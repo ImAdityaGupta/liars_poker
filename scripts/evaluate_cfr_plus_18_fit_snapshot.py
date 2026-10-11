@@ -44,7 +44,14 @@ def compile_current(policy: NeuralRegretMatchingPolicy,
                 history = ((hids[:, None].astype(np.int64) >> bits[None, :]) & 1).astype(np.float32)
                 features = np.empty((len(hids), n_hands, input_dim), dtype=np.float32)
                 features[:, :, :rank_dim] = hand_features[None, :, :rank_dim]
-                features[:, :, rank_dim:] = history[:, None, :]
+                features[:, :, rank_dim:rank_dim + policy.encoder.k] = history[:, None, :]
+                if policy.encoder.claim_probability_features:
+                    features[:, :, policy.encoder.base_input_dim:-1] = hand_features[
+                        None, :, policy.encoder.base_input_dim:-1]
+                    last = np.where(history > 0, bits[None, :], -1).max(axis=1)
+                    probabilities = hand_features[:, policy.encoder.base_input_dim:-1]
+                    features[:, :, -1] = np.where(last[:, None] >= 0,
+                        probabilities[:, last.clip(0)].T, 0)
                 x = torch.from_numpy(features.reshape(-1, input_dim))
                 values = model(x).float().reshape(len(hids), n_hands, action_dim)
                 legal = torch.from_numpy(dense.legal_mask[hids])

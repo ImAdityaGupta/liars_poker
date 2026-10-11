@@ -473,6 +473,92 @@ We found out some key things:
 	- it is quite important to model q_t, though it seems hard to get this into a neural form.
 	- there is still a late-stage plateau that seems quite hard to get past. not too sure what is causing it / how to fix.
 
+Sep 30 2026
+
+I'm running more experiments to figure out why the neural versions are so much worse than exact ones. Also reviewed this paper in AAAI () that has some interesting ideas and implementation. One big difference is they seem to do many fewer iterations generally, but train each network for a *lot* more than we train. 
+
+Let's recap where we are. Everything here is on 18 claims - that's what we've been focusing on. The exact method works and works well: we use CFR+, with regret tables (one per infoset) and exact averaging. By well I mean: smooth, gets low exploitability eventually. Then when we move to neural - and we can move in steps, eg first replacing exact averages with neural ones, but then also using a neural regret network instead of a table - we have a few issues:
+
+	1) we can't explore each infoset, so we have to decide how many to explore. should this expand with time? probably - but how to schedule this?
+	2) relatedly, we generally have to decide on fully expanding the traverser's nodes or not. for now, even up to 30 claims, can fully expand traverser's nodes while sampling opponent - external mccfr, but will need to switch to sampling our things too. here the aforementioned paper can probably help, they do full sampling.
+	3) we get much noisier progress, and we seem to be plateauing much earlier, and it wasnt clear at all what was causing this.
+	4) there doesn't seem to be a good neural way of approximating reach prob q_t(infoset). This isn't ideal, but probably isn't a big deal either. q_t varies dramatically in scale, so maybe log(q_t) is easier to predict and honestly could have a separate network that tries to do this and adds it to the neural update? we did see in a tabular setting q_t is important, even estimate of q_t are good, but issue is for larger games pretty much all infosets we encounter will be encountered only once, so pretty impossibly to estimate q_t without hand abstraction.. maybe there's a way round this, but for now have abandonded q_t and only try to estimate g_t, conditional advantage.
+
+
+Initially, based off paper's hint that they train each network for a lot longer than we do, I thought to increase regret network training steps, but this didn't really help. I was convinced this should, because I took a late plateaued run and replaced neural regrets with tabular ones, and then exploitability started going down! 
+
+But then I thought to increase averaging networks steps, and this made a crazy difference - curves started becoming smooth, progress in general was a lot better. 
+
+Still not sure the exact way we should fit both averaging and regret networks, but the key idea is learning rate should go down over time on some schedule. Right now leaning towards warm fit - ie start off with network from last averaging time - but unclear if it is better. currently running some experiments to figure out best schedule.
+
+But the main ingredients to go to 30 claims are now clear:
+
+1) cumulative regret networks, not divided by iteration number t
+2) some sort of schedule on averaging networks, and more steps in general. exact lr schedule tbd, and we probably want one for regret networks too.
+3) Probably, we want to increase K over time. Again, exactly how we do this is not super clear right now.
+4) [the only clearly open one right now] How do we properly evaluate on 30 claims now that we've lost exact exploitability? Can we come up with good exploitability calculators? Good = CPU-only, fast, reach true exploitability eventually, ideally in a consistent way so can be estimated early on.
+
+
 	
+Oct 1 - Oct 2 2026
+
+Averaging is much better understood on the 18-claim game:
+	- we have one network which does very few number of steps every iteration (online averaging)
+	- in some 18-claim runs the online network was 2-5x worse than the exact average from the same trajectory; six noisy steps per iteration at constant lr were not enough.
+	- this recipe we've called 'O4' helps a bunch: at each snapshot, warm start from the online network, then fit for 5k large-batch steps with cosine lr 1e-3 -> 1e-5. This takes tens of GPU seconds in the tested setup.
+	- also, increasing strategy reservoir to 8M from 2M narrowed the gap from neural to tabular. 
+
+Traversal schedule: ramping K (roots per iteration) up over time, never down, worked best among the tested schedules. Linear increase makes sense.
+
+Best hybrid run (ramp8m: tabular regrets + O4 neural average) gets 0.00029 exact, versus 0.0020 for a saved January full-tree CFR+ policy. 
+
+At this point, clearly improved averaging networks, but unclear if we can improve regret networks too. I tried doing some experiments where, just like how we fit average networks on an annealing schedule, we do the same for regrets every iteration, but this didn't help.
+
+Oct 3 2026
+
+1) Approximate BRs, needed for 30 claims. Calibrated on 18 claim policies with known exact exploitability:
+	- depth-limited expectimax with exact opponent beliefs is the best tested evaluator. d=3 was essentially exact on the 18-claim calibration policies (~11 CPU s per policy after dense compilation); d=2 recovered 92-100% there, but can mis-rank near-ties.
+	- caveat: 30-claim games are longer, so this 18-claim calibration does not carry over automatically. A small depth-3 audit at 30 claims found no clear gain over depth 2, but both depths share the same leaf rule and may miss the same weaknesses. The reported scores are discovered lower bounds so clearly in reality the programs are worse; Monte Carlo confidence intervals cover sampling error only.
+
+2) First real 30 claim run (5 ranks, 3 cards each, quads included), 24h each, W2048 vs W512 regret nets. Depth-2 scores ~0.018 and ~0.025, which isn't too bad! Wider is better.
+
+Oct 5 2026
+
+Big day. Found several concrete contributors to poor neural CFR+ results at 18 claims, though not a complete explanation of the scaling limit:
+
+	1) The regret network's lr is too big late on in the tested recipe. Regrets are cumulative, so late targets differ only slightly from the current outputs, but 24 Adam steps at a fixed 1e-3 can move the network by much more than the intended update. An inverse-iteration regret-lr schedule (floored at 1e-4) produced a persistent exact average-policy improvement and no late rise through 17.5k iterations in one 18-claim seed. 
+
+	The intuition here is that as we go along in iterations, updates to the regret network become very small, so we don't need to start at 1e-3, we should just do constant lr per iteration, but this should go down over time.
+
+
+	2) Exact call averaging: score each call by its exact expectation over the opponent's possible hands (given their actions) instead of 0/1 from one sampled hand. Unbiased, regret-fit loss falls 2-5x on 18 claims. But costs ~20x per iteration at 30 claims as implemented, so not used in the big run.
+
+	3) If you equal roots on starting vs second, there's a big difference in how many updates happen to regret reservoir, because the very first move of the game has the most branching. So evened this out and it does seem to lead to more stable training for longer.
+
+Combined recipe gets 0.00083 exact! This is the best saved fully neural 18-claim policy. For reference June neural CFR+ was 0.024 and Deep CFR was 0.084; the comparison to June neural CFR+ is ~29x. The two big things are call averaging and decreasing lr for regret networks, and rebalancing probably helps a little too.
+
+Also exploring test time compute ideas, but naive things don't work for now.
+
+We now have a basic recipe: decrease regret network lr over time, do cheap averaging every iteration but do proper annealing over time, rebalance roots, and try to do call averaging if you can.
+
+[one idea here is to lower even the cheap average network slowly over time]
+
+Oct 6 - Oct 7 2026
+
+30 claims on a rented RTX 5090: forked the run at 210 min and held regret lr at 1e-4 (motivated by the 18-claim result). Its best measured depth-2 score was 0.01245 at 1110 min, versus 0.01765 for the earlier W2048 run at 1440 min; a paired comparison on shared evaluation shards favoured the fork. But the runs used different hardware, root schedules, average-network widths and numbers of iterations, so this does not isolate the lr change - but generally, positive results. 
+
+The original 5090 trajectory stopped at 240 min. The 1e-4 fork flattened around 1110-1350 min; its later snapshots were not clearly better. So seems we still have to tweak the rate of lr decrease. 
+
+UI rebuilt (with Claude): single arena.py to play any saved policy, with odds / range / range|blockers hints, plus policy_lab.py for strategy tables and ranges. Found the old policy explorer had no combination weighting (1234 can be dealt 256 ways, 1111 only one) - solvers were fine, only the explorer was wrong.
+
+Next:
+	- 30 claims: improve the best-response/leaf evaluation, then test the missing call-averaging and player-root changes. Exact call averaging needs to be made much cheaper before use here.
+	- 69 claims and beyond: revisit traverser's own-action sampling as full expansion becomes expensive, and validate whether the 18-claim improvements transfer.
+	- put a playable version on the website.
+
+Oct 8 2026
+
+Both rented VMs were shut down and destroyed. The 5090 policies, selected resumable checkpoints, logs, and precise per-shard 30-claim evaluations were archived locally under artifacts/cfr_plus_30_5090_archive/. Remaining old-VM experiment artifacts were copied to artifacts/vm_old_remainder/. No further remote runs or evaluations are active; the 18-claim results and 30-claim depth-2 numbers above are the latest completed evidence.
+
 
 

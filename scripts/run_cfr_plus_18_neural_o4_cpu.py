@@ -9,6 +9,7 @@ reservoir tensors. Training time excludes snapshots, fitting and evaluation.
 from __future__ import annotations
 
 import argparse
+import copy
 from datetime import datetime, timezone
 import json
 import math
@@ -112,6 +113,7 @@ def freeze_input(trainer: DeepCFRPlusTrainer, path: Path, progress: dict) -> Non
         "strategy_nets": [net.state_dict() for net in trainer.strategy_nets],
         "strategy_optimizers": [opt.state_dict() for opt in trainer.strategy_optimizers],
         "strategy_buffers": [buffer.state_dict() for buffer in trainer.strategy_buffers],
+        "claim_probability_features": trainer.encoder.claim_probability_features,
     }
     torch.save(state, path)
 
@@ -153,6 +155,52 @@ def publish_current(trainer: DeepCFRPlusTrainer, directory: Path, progress: dict
                         "policy_dir": str(final), "iteration": trainer.iteration,
                         "measured_training_min": progress["measured_training_s"] / 60,
                         "utc": utc()})
+
+
+def _validated_strategy_buffers(states: list[dict]) -> list[dict]:
+    validated = []
+    for player, original in enumerate(states, start=1):
+        state = dict(original)
+        features = state["features"]
+        targets = state["targets"]
+        masks = state["legal_masks"]
+        weights = state["weights"]
+        if not torch.isfinite(weights).all().item():
+            raise FloatingPointError(f"Non-finite strategy targets/weights in player {player} buffer")
+        good_features = torch.isfinite(features).all(dim=1)
+        bad_count = int((~good_features).sum().item())
+        if bad_count:
+            print(f"[fit] excluding {bad_count} replay rows with non-finite features for p{player}",
+                  flush=True)
+            for key in ("features", "targets", "legal_masks", "weights"):
+                state[key] = state[key][good_features]
+            state["size"] = int(good_features.sum().item())
+        if state["size"] == 0:
+            raise FloatingPointError(f"No valid strategy replay rows for player {player}")
+        if not state["legal_masks"].any(dim=1).all().item():
+            raise ValueError(f"Strategy replay has a row with no legal actions for player {player}")
+        legal_targets = state["targets"].masked_fill(~state["legal_masks"], 0.0)
+        if not torch.isfinite(legal_targets).all().item() or (legal_targets < 0).any().item():
+            raise ValueError(f"Invalid legal strategy target for player {player}")
+        target_mass = legal_targets.sum(dim=1, keepdim=True)
+        if (target_mass <= 0).any().item():
+            raise ValueError(f"Strategy target has no legal probability mass for player {player}")
+        state["targets"] = legal_targets / target_mass
+        validated.append(state)
+    return validated
+
+
+def _require_finite_model(model: torch.nn.Module, label: str) -> None:
+    if any(not torch.isfinite(parameter).all().item() for parameter in model.parameters()):
+        raise FloatingPointError(f"Non-finite parameters in {label}; refusing to publish policy")
+
+
+def _require_finite_optimizer(optimizer: torch.optim.Optimizer, label: str) -> None:
+    for state in optimizer.state.values():
+        for value in state.values():
+            if torch.is_tensor(value) and value.is_floating_point():
+                if not torch.isfinite(value).all().item():
+                    raise FloatingPointError(f"Non-finite optimizer state in {label}")
 
 
 def finish_pending(trainer: DeepCFRPlusTrainer, run: Path, progress: dict) -> None:
@@ -350,36 +398,88 @@ def fit_one(input_path: Path, steps: int, batch_size: int, threads: int,
     spec_dict = dict(state["spec"])
     spec_dict["claim_kinds"] = tuple(spec_dict["claim_kinds"])
     spec = GameSpec(**spec_dict)
-    policy = NeuralPolicy(spec, hidden_sizes=tuple(state.get("strategy_hidden_sizes", (256, 256))), device=device)
+    policy = NeuralPolicy(spec, hidden_sizes=tuple(state.get("strategy_hidden_sizes", (256, 256))), device=device,
+                          claim_probability_features=bool(state.get("claim_probability_features", False)))
     models = (policy.model_p1, policy.model_p2)
     for model, weights in zip(models, state["strategy_nets"]):
         model.load_state_dict(weights)
     optimizers = [torch.optim.Adam(m.parameters(), lr=1e-3) for m in models]
     for opt, saved in zip(optimizers, state["strategy_optimizers"]):
         opt.load_state_dict(saved)
-    buffers = [DeviceReservoirBuffer.from_state_dict(b, device=device)
-               for b in state["strategy_buffers"]]
+    for player, (model, opt) in enumerate(zip(models, optimizers), start=1):
+        _require_finite_model(model, f"checkpoint strategy player {player}")
+        _require_finite_optimizer(opt, f"checkpoint strategy player {player}")
+    buffers = [DeviceReservoirBuffer.from_state_dict(b, device="cpu")
+               for b in _validated_strategy_buffers(state["strategy_buffers"])]
     fit_seed = 17031 + int(directory.name[:-1])
     torch.manual_seed(fit_seed)
     for pid, (model, opt, buffer) in enumerate(zip(models, optimizers, buffers)):
-        model.train()
-        for step in range(steps):
-            fraction = step / max(steps - 1, 1)
-            lr = 1e-5 + 0.5 * (1e-3 - 1e-5) * (1 + math.cos(math.pi * fraction))
-            for group in opt.param_groups:
-                group["lr"] = lr
-            x, y, mask, weight = buffer.sample(batch_size)
-            weight = weight / weight.mean().clamp_min(1e-8)
-            logits = model(x).masked_fill(~mask, -1e9)
-            per_sample = -(y * torch.log_softmax(logits, dim=1)).sum(dim=1)
-            loss = (per_sample * weight).mean()
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
-            if (step + 1) % max(steps // 5, 1) == 0:
-                print(f"[fit] {directory.parent.parent.name} {directory.name} "
-                      f"p{pid+1} {step+1}/{steps} loss={loss.item():.6g}", flush=True)
-        model.eval()
+        initial_model = copy.deepcopy(model.state_dict())
+        initial_optimizer = copy.deepcopy(opt.state_dict())
+        completed = False
+        for attempt, max_lr in enumerate((1e-3, 1e-4), start=1):
+            if attempt > 1:
+                model.load_state_dict(initial_model)
+                opt.load_state_dict(initial_optimizer)
+                torch.manual_seed(fit_seed + 1000 * (pid + 1) + attempt)
+                print(f"[fit] retrying {directory.name} p{pid+1} from frozen start "
+                      f"with max_lr={max_lr:.1e}", flush=True)
+            model.train()
+            try:
+                for step in range(steps):
+                    fraction = step / max(steps - 1, 1)
+                    lr = 1e-5 + 0.5 * (max_lr - 1e-5) * (1 + math.cos(math.pi * fraction))
+                    for group in opt.param_groups:
+                        group["lr"] = lr
+                    x, y, mask, weight = buffer.sample(batch_size)
+                    x = policy.encoder.extend_torch(x.to(device))
+                    y, mask, weight = y.to(device), mask.to(device), weight.to(device)
+                    weight = weight / weight.mean().clamp_min(1e-8)
+                    logits = model(x).masked_fill(~mask, -1e9)
+                    per_sample = -(y * torch.log_softmax(logits, dim=1)).sum(dim=1)
+                    loss = (per_sample * weight).mean()
+                    if not torch.isfinite(loss).item():
+                        raise FloatingPointError(
+                            f"Non-finite O4 loss for player {pid + 1} at step {step + 1}; "
+                            f"finite_logits={torch.isfinite(logits).all().item()} "
+                            f"finite_targets={torch.isfinite(y).all().item()} "
+                            f"finite_weights={torch.isfinite(weight).all().item()}"
+                        )
+                    opt.zero_grad(set_to_none=True)
+                    loss.backward()
+                    grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                    if not torch.isfinite(grad_norm).item():
+                        gradients = [parameter.grad for parameter in model.parameters()
+                                     if parameter.grad is not None]
+                        bad_entries = sum(int((~torch.isfinite(gradient)).sum().item())
+                                          for gradient in gradients)
+                        raise FloatingPointError(
+                            f"Non-finite O4 gradient for player {pid + 1} at step {step + 1}; "
+                            f"loss={loss.item():.6g} bad_gradient_entries={bad_entries} "
+                            f"max_normalized_weight={weight.max().item():.6g}"
+                        )
+                    opt.step()
+                    if (step + 1) % 100 == 0:
+                        _require_finite_model(model, f"O4 player {pid + 1} step {step + 1}")
+                        _require_finite_optimizer(
+                            opt, f"O4 optimizer player {pid + 1} step {step + 1}"
+                        )
+                    if (step + 1) % max(steps // 5, 1) == 0:
+                        print(f"[fit] {directory.parent.parent.name} {directory.name} "
+                              f"p{pid+1} {step+1}/{steps} loss={loss.item():.6g} "
+                              f"grad_norm={grad_norm.item():.4g}", flush=True)
+                model.eval()
+                _require_finite_model(model, f"O4 player {pid + 1}")
+                completed = True
+                break
+            except FloatingPointError as exc:
+                if attempt == 2:
+                    raise FloatingPointError(
+                        f"O4 player {pid + 1} remained unstable after lower-LR retry: {exc}"
+                    ) from exc
+                print(f"[fit] unstable O4 attempt for p{pid+1}; rolling back: {exc}", flush=True)
+        if not completed:
+            raise RuntimeError(f"O4 fit did not complete for player {pid + 1}")
     final = directory / "average_policy"
     tmp = directory / "average_policy.tmp"
     if tmp.exists():

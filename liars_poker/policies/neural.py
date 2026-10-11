@@ -37,25 +37,81 @@ def _decode_spec(data: Dict[str, object]) -> GameSpec:
 class InfosetEncoder:
     """Fixed-spec neural encoding: raw hand rank counts plus claim-history bits."""
 
-    def __init__(self, spec: GameSpec) -> None:
+    def __init__(self, spec: GameSpec, *, claim_probability_features: bool = False) -> None:
         self.spec = spec
         self.rules = rules_for_spec(spec)
         self.k = len(self.rules.claims)
-        self.input_dim = spec.ranks + self.k
+        self.claim_probability_features = bool(claim_probability_features)
+        self.base_input_dim = spec.ranks + self.k
+        self.input_dim = self.base_input_dim + (self.k + 1 if claim_probability_features else 0)
         self.action_dim = self.k + 1
+        if self.claim_probability_features:
+            from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
+            from liars_poker.core import possible_starting_hands
+            hands = possible_starting_hands(spec)
+            counts = np.asarray([[sum(card_rank(card, spec) == rank for card in hand)
+                                  for rank in range(1, spec.ranks + 1)] for hand in hands], dtype=np.int64)
+            self.claim_probability_powers = (spec.hand_size + 1) ** np.arange(spec.ranks, dtype=np.int64)
+            table = np.zeros(((spec.hand_size + 1) ** spec.ranks, self.k), dtype=np.float32)
+            for i, hand in enumerate(hands):
+                weights = np.asarray([adjustment_factor(spec, hand, opp) for opp in hands], dtype=np.float64)
+                both = counts[i][None, :] + counts
+                for c, (kind, rank) in enumerate(self.rules.claims):
+                    if kind == 'TwoPair':
+                        a, b = self.rules.two_pair_ranks[rank]
+                        truth = (both[:, a - 1] >= 2) & (both[:, b - 1] >= 2)
+                    elif kind == 'FullHouse':
+                        a, b = self.rules.full_house_ranks[rank]
+                        truth = (both[:, a - 1] >= 3) & (both[:, b - 1] >= 2)
+                    else:
+                        threshold = {'RankHigh': 1, 'Pair': 2, 'Trips': 3, 'Quads': 4}[kind]
+                        truth = both[:, rank - 1] >= threshold
+                    table[int(counts[i] @ self.claim_probability_powers), c] = float(weights @ truth / weights.sum())
+            self.claim_probability_table = table
+            self._claim_probability_device_cache: dict[str, tuple[torch.Tensor, torch.Tensor]] = {}
+
+    def extend_numpy(self, base: np.ndarray) -> np.ndarray:
+        if not self.claim_probability_features:
+            return base
+        keys = base[:, :self.spec.ranks].astype(np.int64) @ self.claim_probability_powers
+        probabilities = self.claim_probability_table[keys]
+        history = base[:, self.spec.ranks:self.base_input_dim]
+        last = np.where(history > 0, np.arange(self.k), -1).max(axis=1)
+        p_last = np.where(last >= 0, probabilities[np.arange(len(base)), last.clip(0)], 0)
+        return np.concatenate((base, probabilities, p_last[:, None]), axis=1).astype(np.float32)
+
+    def extend_torch(self, base: torch.Tensor) -> torch.Tensor:
+        if not self.claim_probability_features:
+            return base
+        cache_key = str(base.device)
+        cached = self._claim_probability_device_cache.get(cache_key)
+        if cached is None:
+            cached = (
+                torch.as_tensor(self.claim_probability_powers, device=base.device),
+                torch.as_tensor(self.claim_probability_table, device=base.device),
+            )
+            self._claim_probability_device_cache[cache_key] = cached
+        powers, table = cached
+        keys = (base[:, :self.spec.ranks].long() * powers).sum(dim=1)
+        probabilities = table.index_select(0, keys)
+        history = base[:, self.spec.ranks:self.base_input_dim]
+        last = torch.arange(self.k, device=base.device)[None, :].expand_as(history)
+        last = last.masked_fill(history == 0, -1).max(dim=1).values
+        p_last = probabilities.gather(1, last.clamp_min(0)[:, None]) * (last >= 0)[:, None]
+        return torch.cat((base, probabilities, p_last), dim=1)
 
     def encode(self, hand: Tuple[int, ...], history: Tuple[int, ...]) -> np.ndarray:
-        out = np.zeros(self.input_dim, dtype=np.float32)
+        out = np.zeros(self.base_input_dim, dtype=np.float32)
         for card in hand:
             out[card_rank(card, self.spec) - 1] += 1.0
         offset = self.spec.ranks
         for action in history:
             if action != CALL:
                 out[offset + action] = 1.0
-        return out
+        return self.extend_numpy(out[None, :])[0]
 
     def encode_hands(self, hands: Sequence[Tuple[int, ...]], history: Tuple[int, ...]) -> np.ndarray:
-        out = np.zeros((len(hands), self.input_dim), dtype=np.float32)
+        out = np.zeros((len(hands), self.base_input_dim), dtype=np.float32)
         for i, hand in enumerate(hands):
             for card in hand:
                 out[i, card_rank(card, self.spec) - 1] += 1.0
@@ -63,7 +119,7 @@ class InfosetEncoder:
         for action in history:
             if action != CALL:
                 out[:, offset + action] = 1.0
-        return out
+        return self.extend_numpy(out)
 
 
 class NeuralMLP(nn.Module):
@@ -98,12 +154,13 @@ class NeuralPolicy(Policy):
         *,
         hidden_sizes: Sequence[int] = (128, 128),
         device: str | torch.device = "cpu",
+        claim_probability_features: bool = False,
     ) -> None:
         super().__init__()
         self.spec = spec
         self.rules = rules_for_spec(spec)
         self.bind_rules(self.rules)
-        self.encoder = InfosetEncoder(spec)
+        self.encoder = InfosetEncoder(spec, claim_probability_features=claim_probability_features)
         self.hidden_sizes = tuple(int(size) for size in hidden_sizes)
         self.device = torch.device(device)
 
@@ -190,6 +247,7 @@ class NeuralPolicy(Policy):
             "version": self.POLICY_VERSION,
             "spec": _encode_spec(self.spec),
             "hidden_sizes": list(self.hidden_sizes),
+            "claim_probability_features": self.encoder.claim_probability_features,
         }
         blobs: Dict[str, object] = {}
         for prefix, model in (("p1", self.model_p1), ("p2", self.model_p2)):
@@ -211,6 +269,7 @@ class NeuralPolicy(Policy):
             _decode_spec(payload["spec"]),
             hidden_sizes=tuple(payload.get("hidden_sizes", (128, 128))),
             device="cpu",
+            claim_probability_features=bool(payload.get("claim_probability_features", False)),
         )
         for prefix, model in (("p1", policy.model_p1), ("p2", policy.model_p2)):
             state = {
@@ -266,8 +325,13 @@ def compile_neural_to_dense(
                     (len(hids), n_hands, input_dim),
                     dtype=np.float32,
                 )
-                features[:, :, :rank_dim] = hand_features[None, :, :rank_dim]
-                features[:, :, rank_dim:] = history_bits[:, None, :]
+                features[:] = hand_features[None, :, :]
+                features[:, :, rank_dim:rank_dim + policy.encoder.k] = history_bits[:, None, :]
+                if policy.encoder.claim_probability_features:
+                    last = np.where(history_bits > 0, claim_bits[None, :], -1).max(axis=1)
+                    probabilities = hand_features[:, policy.encoder.base_input_dim:-1]
+                    features[:, :, -1] = np.where(last[:, None] >= 0,
+                        probabilities[:, last.clip(0)].T, 0)
 
                 x = torch.from_numpy(features.reshape(-1, input_dim)).to(policy.device)
                 logits = model(x).reshape(len(hids), n_hands, action_dim)

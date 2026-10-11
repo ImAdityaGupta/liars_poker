@@ -1,0 +1,51 @@
+{
+  "audit": {
+    "max_probability_sum_error": 5.960464477539062e-07,
+    "max_illegal_probability": 0.0,
+    "mean_total_variation_all_rows": 0.019900495186448097
+  },
+  "mix": [
+    {
+      "search_weight": 0.0,
+      "p_first": 0.547805002079694,
+      "p_second": 0.4751510543500129,
+      "exploitability": 0.022956056429706884
+    },
+    {
+      "search_weight": 0.01,
+      "p_first": 0.5476023294583605,
+      "p_second": 0.4749927383412124,
+      "exploitability": 0.022595067799572988
+    },
+    {
+      "search_weight": 0.05,
+      "p_first": 0.5475781936889347,
+      "p_second": 0.4751987481201565,
+      "exploitability": 0.022776941809091067
+    },
+    {
+      "search_weight": 0.1,
+      "p_first": 0.5484984201967645,
+      "p_second": 0.4765277867274367,
+      "exploitability": 0.025026206924201322
+    },
+    {
+      "search_weight": 0.25,
+      "p_first": 0.5550157631406418,
+      "p_second": 0.4825322121557046,
+      "exploitability": 0.03754797529634635
+    },
+    {
+      "search_weight": 0.5,
+      "p_first": 0.5763477524332108,
+      "p_second": 0.49574339185253913,
+      "exploitability": 0.07209114428574992
+    },
+    {
+      "search_weight": 1.0,
+      "p_first": 0.6516024365230366,
+      "p_second": 0.5263890974929091,
+      "exploitability": 0.1779915340159457
+    }
+  ]
+}

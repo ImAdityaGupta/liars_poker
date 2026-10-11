@@ -1,6 +1,17 @@
 # 18-claim: bootstrapped versus teacher-forced regret networks (N/T)
 
-**Status: running on the VM (2 October 2026).** N and T run concurrently on the RTX 4060 Ti to 24,000 iterations. Exact exploitability runs asynchronously on CPU.
+**Status: complete (results written 5 October 2026).** Both arms reached 24,000 iterations: N in 549 measured minutes and T in 568, sharing the RTX 4060 Ti. Exact exploitability was measured every 250 iterations. [Results](#results-complete-24000-iterations-per-arm).
+
+## Verdict
+
+- **The hypothesis is rejected. Bootstrapping is not what holds the regret network back.** Teacher forcing made things *worse*. T's average was 2.4× N's at 1,000 iterations and still 1.5× at 24,000 (0.0042 against 0.0028).
+- **N did not turn up late.** With an exact average, the bootstrapped network kept improving to 24,000 iterations, ending at its best value, 0.0028. It is slowing down, though: its log-log slope went from −0.36 (4k–12k) to −0.19 (18k–24k).
+- **The gap to the table widens.** N/`exact4096` went from 1.8× at 4k iterations to 2.6× at 24k, because the table keeps falling at about −0.5.
+- **N's network is far from its true regrets and plays better anyway.** At sets visited at least once per iteration, N's network policy differs from its shadow table's by a total variation of 0.1–0.34, and the gap grows over time. T's network reads its table almost exactly at those sets (0.002–0.008). So matching the true cumulative regret is not what makes a good neural CFR+ iterate.
+- **What this means:**
+  - **keep bootstrapped targets** (the 30-claim runs already use them);
+  - the regret network's remaining cost is how it fits, not that it builds on its own output. This fits the [distillation](2026-10-02_13-54-40_18_claim_regret_table_distillation.md) verdict: raw-regret MSE at visited sets, and poor fits at rarely visited sets;
+  - **the late rise in the CPU neural run is now unexplained.** It didn't reproduce here (see below).
 
 ## Summary
 
@@ -118,6 +129,92 @@ A rolling checkpoint every 10 snapshots is enough; checkpoints are only for resu
 Reach means the current policy's reach times chance. Report each quantity by expected-visit bin (<0.1, 0.1–1, 1–10, ≥10 visits per iteration), as in the Part C audits. In T, the policy gap is how well the network reads a table it is trained on. In N, it is that reading error plus everything that has accumulated.
 
 **Timing** per iteration: traversal, fit, shadow-table update, averaging and diagnostics. These tell us what the 30-claim version would cost.
+
+## Results (complete, 24,000 iterations per arm)
+
+![N/T: exploitability by iteration, and each network's policy gap to its shadow table](../../figures/experiment_cfr_plus_18_regret_bootstrap_teacher_forced.png)
+
+- **Left:** exact exploitability of the exact average, with the table (`exact4096`) and the earlier CPU neural run with O4 averaging (`neural_o4_k4096`) for reference.
+- **Middle and right:** for each player, the reach-weighted total variation between the network's regret-matched policy and its shadow table's, by how often a set is visited per iteration.
+
+Data: [`cfr_plus_18_regret_bootstrap_teacher_forced_20261002`](../../data/cfr_plus_18_regret_bootstrap_teacher_forced_20261002); figure: [`plot_cfr_plus_18_regret_bootstrap_teacher_forced.py`](../../../scripts/plot_cfr_plus_18_regret_bootstrap_teacher_forced.py).
+
+### Exploitability of the exact average
+
+| Iteration | N (bootstrapped) | T (teacher-forced) | Table (`exact4096`) | CPU neural, O4 average | N ÷ T | N ÷ table |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 0.0105 | 0.0258 | 0.0053 | 0.0113 | 0.41 | 2.0× |
+| 4,000 | 0.0051 | 0.0114 | 0.0028 | 0.0051 | 0.45 | 1.8× |
+| 8,000 | 0.0038 | 0.0071 | 0.0021 | 0.0040 | 0.53 | 1.8× |
+| 12,000 | 0.0035 | 0.0055 | 0.0015 | 0.0032 | 0.63 | 2.2× |
+| 15,000 | 0.0033 | 0.0048 | 0.0014 | 0.0029 | 0.69 | 2.5× |
+| 20,000 | 0.0028 | 0.0043 | 0.0012 | 0.0048 | 0.65 | 2.3× |
+| 24,000 | **0.0028** | **0.0042** | 0.0011 | (ended at 20.9k: 0.0047) | 0.67 | 2.6× |
+
+Reference values are the nearest snapshot, always within 250 iterations, except for the CPU run's last row.
+
+- **N against the earlier CPU neural run.** N tracks the CPU run with O4 almost exactly up to about 15k iterations. Then the CPU run turns up to 0.0047 while N keeps falling.
+  - The planned expectation was that N would be about 1.15× *below* the CPU run, since exact averaging removes O4's cost. It isn't. Different traversal randomness (GPU against CPU) is one candidate; one seed per run can't say.
+  - Exact averaging rules out the averaging itself as the cause of the late rise, but it does not rule out an interaction between O4 and a neural trajectory: the earlier 1.24× check was on a table run. N has no strategy reservoir, so O4 can't be rerun on N to test this.
+- **T falls faster but from far higher.** T's slope was −0.67 over 4k–12k, against N's −0.36. The ratio closes from 2.4× to 1.5× by 15k iterations, then stays there: both arms slow to −0.19 over 18k–24k. Nothing suggests T would overtake N in a feasible run.
+- **N against the yardstick.** The design expected N at about 1.6× the table from 4k to 12k iterations. It was 1.8–2.2×.
+
+### Current policies
+
+| Iterations | N current (median) | T current (median) |
+| --- | ---: | ---: |
+| 0–2,000 | 0.059 | 0.074 |
+| 4,000–8,000 | 0.039 | 0.038 |
+| 10,000–16,000 | 0.040 | 0.030 |
+| 18,000–24,000 | 0.038 | 0.028 |
+
+From about 10k iterations, **T's individual iterates are better than N's, yet T's average stays 1.5× worse.** The linear average weights later iterates more, so this isn't just T's poor start. N's iterates are individually worse but **average out better**.
+
+### Exploitability by seat (v* = 0.5373)
+
+| Arm, iteration | Responder gain against player 2's strategy | against player 1's strategy | Player 2's share |
+| --- | ---: | ---: | ---: |
+| N, 4k | 0.0022 | 0.0029 | 44% |
+| N, 12k | 0.0017 | 0.0018 | 48% |
+| N, 24k | 0.0014 | 0.0014 | 51% |
+| T, 4k | 0.0038 | 0.0076 | 34% |
+| T, 12k | 0.0019 | 0.0036 | 34% |
+| T, 24k | 0.0013 | 0.0029 | 31% |
+
+**T's extra exploitability is almost all in player 1's strategy.** By 24k, T's player 2 is as good as N's (0.0013 against 0.0014), while its player 1 is twice as exploitable.
+
+### Network against shadow table
+
+Reach-weighted total variation between each network's policy and its own shadow table's. The full series, including regret scales and relative errors, are in `diagnostics.jsonl`.
+
+| Arm, iteration | P1, <0.1 visits | P1, 1–10 | P1, ≥10 | P2, <0.1 | P2, 1–10 | P2, ≥10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| N, 1k | 0.015 | 0.134 | 0.109 | 0.051 | 0.166 | 0.097 |
+| N, 24k | 0.001 | 0.213 | 0.174 | 0.032 | 0.337 | 0.085 |
+| T, 1k | 0.087 | 0.022 | 0.018 | 0.114 | 0.033 | 0.016 |
+| T, 24k | 0.017 | 0.003 | 0.008 | 0.061 | 0.006 | 0.002 |
+
+- **N drifts from its table where data is plentiful**, and the drift grows: player 2, 1–10 visits, went from 0.17 to 0.34. Relative regret error there is 0.6–0.8 and also rising. This is the accumulation the hypothesis predicted. **It just doesn't hurt the way the hypothesis assumed.**
+- **T reads its table almost perfectly at visited sets** but less well at rarely visited ones, up to 0.06 for player 2.
+- **Regret scale grows in both arms** (for example, T's player 1 at ≥10 visits: 37 → 157). This confirms that true cumulative regrets keep growing, roughly like √t, rather than settling.
+
+### Why might teacher forcing be worse? (hypotheses, not tested)
+
+1. **Open loop against closed loop.**
+   - **In N, the network is the regret accumulator.** Whatever it plays, the next increment is measured against that play and added to the network's own output, so its errors get answered by the CFR+ dynamics at the next visit.
+   - **In T, the correction goes into the table** and only reaches play through a fit. A *systematic* reading error, the same wrong generalisation every iteration, is never corrected and doesn't average out.
+   - This would explain why T's iterates are individually better but average worse.
+2. **Harder targets.** T must reproduce the whole cumulative table every iteration: large, growing values (scale up to about 270), with the same 24 steps. N only adds a small correction to its own output. Early on, T's fits at rarely visited sets are poor (TV 0.09–0.11), and that is where T's early iterates are worst.
+3. **Why player 1 specifically** is open. Player 1 has 5× the visit rows of player 2, so its targets dominate each fit's loss. One guess is that interference between its many targets hurts more where its strategy matters most.
+
+### What this changes
+
+- **Belief 6 in the [index](../README.md)** (bootstrapped errors accumulate and cause the late rise) is refuted for the gap. The late rise is open again: the candidates are O4 together with a neural trajectory, the CPU traversal path, or seed noise.
+- **For improving the regret network**, the levers are the fit itself:
+  - normalised or policy-style targets (distillation found raw MSE was the problem at visited sets);
+  - inputs that generalise to rare sets ([claim-probability features](2026-10-05_03-05-34_18_claim_neural_recipe_ablations.md));
+  - more data for player 2 (the same doc's arm P).
+- **Teacher forcing from a table** isn't usable at 30 claims anyway (no table fits). This result means we don't need it.
 
 ## How to read the results
 

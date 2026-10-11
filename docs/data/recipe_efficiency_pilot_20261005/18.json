@@ -1,0 +1,27 @@
+{
+  "spec": "18",
+  "device": "cpu",
+  "threads": 2,
+  "reservoir": {
+    "rows": 50000,
+    "sample_batch": 16384,
+    "baseline_bytes_per_record": 187.0,
+    "packed_bytes_per_record": 49.0,
+    "packed_two_player_8m_gib": 0.7301568984985352,
+    "packed_two_player_40m_gib": 3.650784492492676,
+    "encode_all_rows_s": 0.003811117634177208,
+    "baseline_sample_s": 0.00021122219040989876,
+    "packed_decode_sample_s": 0.00342372702434659,
+    "max_target_abs_error": 0.00024402141571044922,
+    "features_masks_weights_exact": true
+  },
+  "call_queries": {
+    "width": 512,
+    "public_rows": 256,
+    "opponent_hand_types": 10,
+    "queried_rows": 2560,
+    "standard_forward_s": 0.008273556269705296,
+    "split_first_layer_s": 0.007490033004432917,
+    "max_output_abs_error": 3.725290298461914e-08
+  }
+}

@@ -40,6 +40,11 @@ from liars_poker.core import GameSpec, card_rank, generate_deck  # noqa: E402
 from liars_poker.env import Env, rules_for_spec  # noqa: E402
 from liars_poker.infoset import CALL  # noqa: E402
 from liars_poker.serialization import load_policy  # noqa: E402
+from liars_poker.core import possible_starting_hands  # noqa: E402
+from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor  # noqa: E402
+
+import numpy as np  # noqa: E402
+from collections import OrderedDict  # noqa: E402
 
 ARTIFACTS = os.path.join(ROOT, "artifacts")
 DEFAULT_POLICY = os.path.join(
@@ -150,36 +155,191 @@ def truth_odds(spec: GameSpec, hand: Tuple[int, ...]) -> List[float]:
     return [a / total for a in acc]
 
 
-@st.cache_data(show_spinner=False)
-def discover_policies() -> List[Dict[str, str]]:
-    """Saved policies under artifacts/, skipping responders and snapshots."""
+BEST_DOC = os.path.join(ROOT, "docs", "explainers", "best_policies_by_spec.md")
+SKIP_DIRS = ("approx_br", "monitor_brs", "current", "snapshots", "checkpoint", "responder", "_smoke", "/test")
+KIND_SHORT = {"DenseTabularPolicy": "Tabular", "NeuralPolicy": "Neural", "TabularPolicy": "Tabular",
+              "NeuralRegretMatchingPolicy": "Neural (current)", "RandomPolicy": "Random",
+              "ActionConditionedPolicy": "Neural", "ActionConditionedQPolicy": "Neural"}
+METHOD_BY_FOLDER = {
+    "fsp_runs": "FSP", "cfr_plus_runs": "CFR+", "cfr_runs": "CFR", "psro_runs": "PSRO",
+    "deep_cfr_reference_runs": "Deep CFR", "deep_cfr_long_runs": "Deep CFR",
+    "deep_cfr_plus_reference_runs": "Neural CFR+", "neural_method_screens": "Neural screen",
+}
 
-    skip = ("approx_br", "monitor_brs", "current", "snapshots", "checkpoint", "responder", "_smoke", "/test")
-    found = []
+
+def _rel(path: str) -> str:
+    return os.path.relpath(os.path.abspath(path), ROOT).replace("\\", "/")
+
+
+def _num(text: str):
+    import re
+    m = re.search(r"\d+\.\d+(?:e-?\d+)?", text.replace(",", ""))
+    return float(m.group(0)) if m else None
+
+
+def _clean(text: str) -> str:
+    return text.replace("**", "").replace("`", "").strip()
+
+
+def parse_best_doc(path: str = BEST_DOC) -> Dict[str, Dict[str, Any]]:
+    """Map repo-relative policy path -> {method, expl, tags} from the best-policies index."""
+    import re
+    out: Dict[str, Dict[str, Any]] = {}
+    try:
+        lines = open(path, encoding="utf-8").read().splitlines()
+    except OSError:
+        return out
+
+    def add(rel, method, expl_text, tags=(), lower_bound=False):
+        rel = rel.strip().strip("`").rstrip("/")
+        if not rel.startswith("artifacts/"):
+            return
+        e = out.setdefault(rel, {"method": "", "expl": None, "tags": [], "lower_bound": lower_bound})
+        if method and not e["method"]:
+            e["method"] = _clean(method)
+        if e["expl"] is None:
+            e["expl"] = _num(expl_text or "")
+        for t in tags:
+            if t not in e["tags"]:
+                e["tags"].append(t)
+
+    header = None
+    for line in lines:
+        if not line.startswith("|"):
+            header = None
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if header is None:
+            header = [_clean(c).lower() for c in cells]
+            continue
+        if set("".join(cells)) <= set("-: "):
+            continue
+        row = dict(zip(header, cells))
+        if "tabular path" in row:  # main table: best tabular / best neural per spec
+            ncols = [i for i, h in enumerate(header) if h == "exploitability"]
+            add(row["tabular path"], row.get("best tabular: method"), cells[ncols[0]] if ncols else "", ("best tabular",))
+            if len(ncols) > 1 and "neural path" in row:
+                add(row["neural path"], row.get("best neural: method"), cells[ncols[1]], ("best neural",))
+            for m in re.finditer(r"([^;]+?)\s+([0-9.]+)\s*\(`(artifacts/[^`]+)`\)", row.get("other runs on this spec", "")):
+                add(m.group(3), m.group(1), m.group(2))
+        elif "path" in row and "policy" in row:  # detail table
+            col = next((h for h in header if "exploitab" in h), None)
+            lower = col is None
+            if col is None:  # e.g. "Depth-2 score (...)": a responder's discovered lower bound
+                col = next((h for h in header if "score" in h or "bound" in h), None)
+            ex = row.get(col, "") if col else ""
+            low = ex.lower()
+            tags = []
+            if "best overall" in low:
+                tags.append("best overall")
+            elif "best table" in low:
+                tags.append("best tabular")
+            elif "best neural" in low:
+                tags.append("best neural")
+            elif "best so far" in low:
+                tags.append("best so far")
+            value = ex.split("(")[0] if lower else ex  # drop the (± half-width, shards) part
+            add(row["path"], row["policy"].replace(" (run still going)", ""), value, tags, lower_bound=lower)
+    return out
+
+
+def _nice_label(rel: str, method: str) -> str:
+    """Short human name for a policy folder."""
+    import re
+    parts = rel.split("/")[1:]  # drop 'artifacts'
+    folder = next((x for x in parts if x in METHOD_BY_FOLDER), parts[0] if parts else "")
+    tail = []
+    for part in parts:
+        if part == folder or part == "benchmark_runs":
+            continue
+        if part in ("policy", "average_policy", "exact_policy", "policies", "final_policy"):
+            continue
+        if re.search(r"___\d{8}-\d{6}$", part) or re.fullmatch(r"\d{8}-\d{6}", part) or re.fullmatch(r"r\d+_s\d+_h\d+_\w+", part):
+            continue
+        m = re.fullmatch(r"0*(\d+)m", part)
+        if m:
+            tail.append(f"{m.group(1)} min")
+            continue
+        m = re.fullmatch(r"0*(\d{3,})", part)
+        if m:
+            tail.append(f"it {int(m.group(1)):,}")
+            continue
+        tail.append(part)
+    base = METHOD_BY_FOLDER.get(folder) or folder.replace("_", " ").replace("cfr plus", "CFR+")
+    if method:
+        base = method
+    return " · ".join([base] + tail) if tail and not method else base
+
+
+def _run_date(rel: str) -> str:
+    import re
+    m = re.search(r"(20\d{2})(\d{2})(\d{2})-\d{6}", rel)
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
+
+
+@st.cache_data(show_spinner=False, ttl=30)
+def discover_policies() -> List[Dict[str, Any]]:
+    """Saved policies under artifacts/, annotated with exact scores where known.
+
+    Scores come from docs/explainers/best_policies_by_spec.md and from any
+    result.json written next to a policy by an exact evaluation.
+    """
+    doc = parse_best_doc()
+    dirs = []
     for dirpath, dirnames, filenames in os.walk(ARTIFACTS):
         rel = os.path.relpath(dirpath, ARTIFACTS).replace("\\", "/")
-        if any(s in "/" + rel for s in skip):
+        if any(s in "/" + rel for s in SKIP_DIRS):
             dirnames[:] = []
             continue
         if "metadata.json" in filenames:
+            dirs.append(dirpath)
+            dirnames[:] = []
+    seen = {os.path.normcase(os.path.abspath(x)) for x in dirs}
+    for rel in doc:  # include documented policies even where the scan skips them
+        full = os.path.join(ROOT, rel)
+        if os.path.exists(os.path.join(full, "metadata.json")) and os.path.normcase(os.path.abspath(full)) not in seen:
+            dirs.append(full)
+
+    found = []
+    for dirpath in dirs:
+        try:
+            with open(os.path.join(dirpath, "metadata.json"), "r", encoding="utf-8") as fh:
+                meta = json.load(fh)
+            sp = meta.get("spec", {})
+            spec = GameSpec(ranks=sp["ranks"], suits=sp["suits"], hand_size=sp["hand_size"],
+                            claim_kinds=tuple(sp.get("claim_kinds", [])), suit_symmetry=sp.get("suit_symmetry", False))
+        except Exception:
+            continue
+        rel = _rel(dirpath)
+        info = doc.get(rel, {})
+        expl, src = info.get("expl"), "best_policies_by_spec.md" if info.get("expl") is not None else ""
+        res = os.path.join(dirpath, "result.json")
+        if expl is None and os.path.exists(res):
             try:
-                with open(os.path.join(dirpath, "metadata.json"), "r", encoding="utf-8") as fh:
-                    spec = json.load(fh).get("spec", {})
-                kinds = spec.get("claim_kinds", [])
-                n_claims = len(claim_catalog(GameSpec(
-                    ranks=spec["ranks"], suits=spec["suits"], hand_size=spec["hand_size"],
-                    claim_kinds=tuple(kinds), suit_symmetry=spec.get("suit_symmetry", False),
-                )))
-                found.append({
-                    "path": dirpath,
-                    "rel": rel,
-                    "game": f"{spec['ranks']} ranks · {spec['suits']} suits · {spec['hand_size']} cards · {n_claims} claims",
-                    "claims": n_claims,
-                })
+                with open(res, encoding="utf-8") as fh:
+                    expl = float(json.load(fh)["exploitability"])
+                src = "result.json"
             except Exception:
                 pass
-            dirnames[:] = []
-    found.sort(key=lambda d: (d["claims"], d["rel"]))
+        kind_raw = (meta.get("root") or {}).get("kind") or meta.get("kind") or ""
+        n_claims = len(claim_catalog(spec))
+        found.append({
+            "path": dirpath,
+            "rel": rel,
+            "spec": spec.to_short_str(),
+            "game": f"{spec.ranks} ranks · {spec.suits} suits · {spec.hand_size} cards · {n_claims} claims",
+            "claims": n_claims,
+            "hands": len(possible_starting_hands(spec)),
+            "kind": KIND_SHORT.get(kind_raw, kind_raw or "?"),
+            "label": _nice_label(rel, info.get("method", "")),
+            "where": "/".join(rel.split("/")[1:]),
+            "date": _run_date(rel) or time.strftime("%Y-%m-%d", time.localtime(os.path.getmtime(os.path.join(dirpath, "metadata.json")))),
+            "expl": expl,
+            "expl_src": src,
+            "lower_bound": bool(info.get("lower_bound")) and src == "best_policies_by_spec.md",
+            "tags": info.get("tags", []),
+        })
+    found.sort(key=lambda d: (d["claims"], d["hands"], d["spec"], d["expl"] is None, d["expl"] or 0, d["rel"]))
     return found
 
 
@@ -192,6 +352,140 @@ def cached_policy(path: str):
     gc.collect()
     gc.freeze()
     return loaded
+
+
+
+# --------------------------------------------------------------------------
+# Ranges: what a player's own bids say about their hand
+# --------------------------------------------------------------------------
+#
+# P(hand | their bids) ∝ ways(hand) × Π over their decisions π(bid | hand, history so far)
+#
+# ways(hand) counts physical deals (suit multiplicity, and optionally card
+# removal by a known hand) with the same adjustment_factor the exact solvers use.
+
+HINT_MODES = ("off", "odds", "range", "blockers")
+HINT_LABELS = {"off": "Off", "odds": "Odds", "range": "Range", "blockers": "Range|Blockers"}
+
+
+@lru_cache(maxsize=16)
+def hand_space(spec: GameSpec):
+    """All private hands, their rank-count rows, and their deal weights."""
+    hands = tuple(possible_starting_hands(spec))
+    counts = np.zeros((len(hands), spec.ranks + 1), dtype=np.int16)
+    for i, hand in enumerate(hands):
+        for card in hand:
+            counts[i, card_rank(card, spec)] += 1
+    prior = np.array([adjustment_factor(spec, (), h) for h in hands], dtype=float)
+    return hands, counts, prior
+
+
+@lru_cache(maxsize=64)
+def blocked_prior(spec: GameSpec, given: Tuple[int, ...]) -> np.ndarray:
+    hands, _, _ = hand_space(spec)
+    return np.array([adjustment_factor(spec, given, h) for h in hands], dtype=float)
+
+
+def hand_label(spec: GameSpec, hand: Tuple[int, ...]) -> str:
+    sym = spec.suit_symmetry or spec.suits <= 1
+    cards = sorted(hand, key=lambda c: (-card_rank(c, spec), c))
+    if sym:
+        return "".join(str(card_rank(c, spec)) for c in cards)
+    return " ".join(f"{card_rank(c, spec)}{'♠♥♦♣'[c % spec.suits]}" for c in cards)
+
+
+_STRATEGY_CACHE: "OrderedDict[tuple, np.ndarray]" = OrderedDict()
+
+
+def strategy_matrix(policy, spec: GameSpec, history: Tuple[int, ...]) -> np.ndarray:
+    """(hands x actions) probabilities for the player to act after `history`.
+
+    Column 0 is CALL, column i+1 is claim i; illegal actions are 0.
+    """
+    key = (id(policy), spec, tuple(history))
+    hit = _STRATEGY_CACHE.get(key)
+    if hit is not None:
+        _STRATEGY_CACHE.move_to_end(key)
+        return hit
+    hands, _, _ = hand_space(spec)
+    rules = rules_for_spec(spec)
+    k = len(rules.claims)
+    pid = len(history) % 2
+    last = max(history) if history else None
+    legal = rules.legal_actions_from_last(last)
+    cols = [0 if a == CALL else a + 1 for a in legal]
+    out = np.zeros((len(hands), k + 1), dtype=np.float32)
+    kind = type(policy).__name__
+    if kind == "NeuralPolicy" and cols:
+        import torch
+        x = torch.from_numpy(policy.encoder.encode_hands(hands, tuple(history))).to(policy.device)
+        with torch.no_grad():
+            logits = policy._model(pid)(x)[:, cols]
+            out[:, cols] = torch.softmax(logits, dim=1).cpu().numpy()
+    elif kind == "DenseTabularPolicy" and cols:
+        hid = 0
+        for a in history:
+            hid |= 1 << a
+        idx = [policy.hand_to_idx[h] for h in hands]
+        out[:] = policy.S[hid][idx]
+    else:
+        from liars_poker.infoset import InfoSet
+        for i, hand in enumerate(hands):
+            try:
+                dist = policy.prob_dist_at_infoset(InfoSet(pid=pid, hand=hand, history=tuple(history)))
+            except Exception:
+                dist = {}
+            for a, prob in dist.items():
+                out[i, 0 if a == CALL else a + 1] = prob
+    _STRATEGY_CACHE[key] = out
+    while len(_STRATEGY_CACHE) > 4096:
+        _STRATEGY_CACHE.popitem(last=False)
+    return out
+
+
+def bid_likelihood(policy, spec: GameSpec, history: Tuple[int, ...], pid: int) -> np.ndarray:
+    """Per hand: probability that player `pid` would have made their bids in `history`."""
+    hands, _, _ = hand_space(spec)
+    like = np.ones(len(hands), dtype=float)
+    for ply, action in enumerate(history):
+        if ply % 2 != pid or action == CALL:
+            continue
+        like *= strategy_matrix(policy, spec, tuple(history[:ply]))[:, action + 1]
+    return like
+
+
+def range_of(policy, spec: GameSpec, history: Tuple[int, ...], pid: int, given: Tuple[int, ...] = ()) -> np.ndarray:
+    """Normalised range of player `pid`; `given` = cards known to be elsewhere (blockers)."""
+    _, _, prior = hand_space(spec)
+    base = blocked_prior(spec, tuple(sorted(given))) if given else prior
+    weights = base * bid_likelihood(policy, spec, history, pid)
+    total = weights.sum()
+    return weights / total if total > 0 else weights
+
+
+def claim_truth(spec: GameSpec, mine: Tuple[int, ...]) -> np.ndarray:
+    """(hands x claims) bool: the claim holds if the other player holds that hand."""
+    hands, counts, _ = hand_space(spec)
+    base = np.zeros(spec.ranks + 1, dtype=np.int16)
+    for card in mine:
+        base[card_rank(card, spec)] += 1
+    tot = counts + base
+    cat = claim_catalog(spec)
+    out = np.ones((len(hands), len(cat)), dtype=bool)
+    for j, cl in enumerate(cat):
+        for r, n in cl["need"]:
+            out[:, j] &= tot[:, r] >= n
+    return out
+
+
+def range_summary(spec: GameSpec, rng: np.ndarray, top: int = 6) -> Dict[str, Any]:
+    hands, counts, _ = hand_space(spec)
+    exp = (rng[:, None] * counts).sum(axis=0)
+    order = np.argsort(-rng)[:top]
+    return {
+        "exp": [[r, round(float(exp[r]), 2)] for r in range(1, spec.ranks + 1)],
+        "top": [[hand_label(spec, hands[i]), round(float(rng[i]), 4)] for i in order if rng[i] > 0],
+    }
 
 
 # --------------------------------------------------------------------------
@@ -210,7 +504,7 @@ class Arena:
         self.score = [0, 0]  # you, bot
         self.recorded = False
         self.reveal = False
-        self.hints = True
+        self.hint_mode = "odds"
         self.rng = random.Random(time.time())
         self.odds: List[float] = []
         self.bot_moves: List[Dict[str, Any]] = []
@@ -288,6 +582,9 @@ class Arena:
         if kind == "load":
             self.load(str(action.get("path", "")))
             return
+        if kind == "rescan":
+            discover_policies.clear()
+            return
         if self.env is None:
             return
         if kind in ("claim", "call"):
@@ -304,7 +601,9 @@ class Arena:
         elif kind == "reveal":
             self.reveal = not self.reveal
         elif kind == "hints":
-            self.hints = not self.hints
+            self.hint_mode = HINT_MODES[(HINT_MODES.index(self.hint_mode) + 1) % len(HINT_MODES)]
+        elif kind == "hint_mode" and action.get("value") in HINT_MODES:
+            self.hint_mode = action["value"]
         elif kind == "seat":
             seat = 0 if action.get("value") == "first" else 1
             if not self.env._history or self.over:
@@ -343,6 +642,21 @@ class Arena:
         for c in hand:
             out.append({"rank": card_rank(c, self.spec), "suit": None if sym else c % self.spec.suits})
         out.sort(key=lambda d: (-d["rank"], d["suit"] or 0))
+        return out
+
+    def _hint_payload(self) -> Dict[str, Any]:
+        """Per-claim truth chances for the active hint mode, plus the bot's range."""
+        mode = self.hint_mode
+        out = {"hints": mode != "off", "hint_mode": mode, "hint_label": HINT_LABELS[mode],
+               "odds": [round(x, 4) for x in self.odds], "range": None}
+        if mode in ("range", "blockers"):
+            hist = tuple(a for a in self.env._history if a != CALL)
+            bot_pid = 1 - self.human_seat
+            given = tuple(self.my_hand) if mode == "blockers" else ()
+            rng = range_of(self.policy, self.spec, hist, bot_pid, given)
+            truth = claim_truth(self.spec, tuple(self.my_hand))
+            out["odds"] = [round(float(x), 4) for x in rng @ truth]
+            out["range"] = range_summary(self.spec, rng)
         return out
 
     def payload(self) -> Dict[str, Any]:
@@ -422,8 +736,7 @@ class Arena:
             },
             "policy_kind": type(self.policy).__name__,
             "claims": list(catalog),
-            "odds": [round(x, 4) for x in self.odds],
-            "hints": self.hints,
+            **self._hint_payload(),
             "hand": self._cards(self.my_hand),
             "mine": [[r, mine.get(r, 0)] for r in range(1, spec.ranks + 1)],
             "bot_hand": self._cards(self.bot_hand) if (self.reveal or self.over) else None,
@@ -483,36 +796,96 @@ const LP = {
   },
   pct(x) { return Math.round(100 * x) + '%'; },
   claimOf(d, idx) { return idx == null || idx < 0 ? null : d.claims[idx]; },
-  groups(d) {
-    const g = {};
-    for (const p of d.presets) { const top = p.rel.split('/')[0]; (g[top] = g[top] || []).push(p); }
-    return g;
+  // ---------- opponent picker: games on the left, that game's policies on the right ----------
+  // exploitability shown as -log10: 0.001 -> 3.00 (higher is better)
+  fmtEx(x) { return x == null ? '' : (x > 0 ? (-Math.log10(x)).toFixed(2) : '∞'); },
+  pickerItem(p, d) {
+    const cur = p.path === d.policy_path ? ' current' : '';
+    const tags = (p.tags || []).map(t => `<span class="lp-tag">${LP.esc(t)}</span>`).join('');
+    const ex = p.expl != null && p.lower_bound
+      ? `<span class="lp-ex lb" title="Responder lower bound on exploitability: ${p.expl} (from ${LP.esc(p.expl_src)}). True exploitability is at least this, so the −log10 score is at most ${LP.fmtEx(p.expl)}.">≤${LP.fmtEx(p.expl)}</span>`
+      : p.expl != null
+      ? `<span class="lp-ex" title="−log10 exact exploitability = ${LP.fmtEx(p.expl)} (exploitability ${p.expl}, from ${LP.esc(p.expl_src)}). Higher is better.">${LP.fmtEx(p.expl)}</span>`
+      : `<span class="lp-ex none" title="No exact evaluation on file">—</span>`;
+    return `<button class="lp-preset${cur}" data-path="${LP.esc(p.path)}" data-text="${LP.esc((p.label + ' ' + p.where + ' ' + p.spec + ' ' + p.game + ' ' + p.kind + ' ' + (p.tags || []).join(' ')).toLowerCase())}">
+      <span class="lp-kind k-${p.kind.split(' ')[0].toLowerCase()}">${LP.esc(p.kind)}</span>
+      <span class="lp-name"><b>${LP.esc(p.label)}</b>${tags}<small>${LP.esc(p.where)}</small></span>
+      <span class="lp-date">${LP.esc(p.date)}</span>${ex}</button>`;
   },
   loaderHTML(d) {
-    let h = `<div class="lp-modal" data-close="1"><div class="lp-modal-card">
-      <div class="lp-modal-head"><div class="lp-modal-title">Choose an opponent</div><button class="lp-x" data-close="1">×</button></div>
-      <div class="lp-pathrow"><input class="lp-path" placeholder="Paste a policy directory…" value="${LP.esc(d.policy_path || '')}"><button class="lp-go">Load</button></div>
-      ${d.error ? `<div class="lp-err">${LP.esc(d.error)}</div>` : ''}
-      <div class="lp-presets">`;
-    const g = LP.groups(d);
-    for (const top of Object.keys(g)) {
-      h += `<div class="lp-group">${LP.esc(top)}</div>`;
-      for (const p of g[top]) {
-        const cur = p.path === d.policy_path ? ' current' : '';
-        h += `<button class="lp-preset${cur}" data-path="${LP.esc(p.path)}"><span class="lp-preset-game">${LP.esc(p.game)}</span><span class="lp-preset-rel">${LP.esc(p.rel.split('/').slice(1).join(' / ') || p.rel)}</span></button>`;
-      }
+    const P = d.presets || [];
+    const specs = {};
+    for (const p of P) (specs[p.spec] = specs[p.spec] || {spec: p.spec, game: p.game, claims: p.claims, hands: p.hands, items: []}).items.push(p);
+    const keys = Object.keys(specs).sort((a, b) => specs[a].claims - specs[b].claims || specs[a].hands - specs[b].hands || a.localeCompare(b));
+    const cur = P.find(p => p.path === d.policy_path);
+    const sel = LP._spec && specs[LP._spec] ? LP._spec : (cur ? cur.spec : keys[0]);
+    // games with neural runs are the current research focus; tiny tabular benchmarks go below
+    const research = keys.filter(k => specs[k].items.some(p => p.kind.startsWith('Neural')));
+    const bench = keys.filter(k => !research.includes(k));
+    let left = research.length ? `<div class="lp-group">Research games</div>` : '';
+    for (const k of [...research, '__bench__', ...bench]) {
+      if (k === '__bench__') { if (bench.length) left += `<div class="lp-group">Tabular benchmarks</div>`; continue; }
+      const g = specs[k], exact = g.items.filter(p => p.expl != null && !p.lower_bound), pool = exact.length ? exact : g.items.filter(p => p.expl != null);
+      const best = Math.min(...pool.map(p => p.expl)), bestLb = !exact.length && pool.length;
+      left += `<button class="lp-spec ${k === sel ? 'on' : ''}" data-spec="${LP.esc(k)}"><b>${g.claims} claims</b><em>${g.items.length}</em>
+        <small>${g.game.split(' · ').slice(0, 3).join(' · ')}</small>${isFinite(best) ? `<span class="lp-spec-best" title="${bestLb ? 'Best responder bound on file: the −log10 score is at most this' : 'Best −log10 exact exploitability on file (higher is better)'}">${bestLb ? '≤' : ''}${LP.fmtEx(best)}</span>` : ''}</button>`;
     }
-    return h + `</div></div></div>`;
+    let right = '';
+    if (sel) {
+      const g = specs[sel];
+      const best = g.items.filter(p => (p.tags || []).length);
+      const rest = g.items.filter(p => !(p.tags || []).length).sort((a, b) => (a.expl == null) - (b.expl == null) || (a.expl || 0) - (b.expl || 0) || b.date.localeCompare(a.date));
+      right += `<div class="lp-pane-head"><b>${LP.esc(g.game)}</b><small>${LP.esc(g.spec)} · ${g.hands} hand types</small></div>`;
+      if (best.length) right += `<div class="lp-group">Best on file</div>` + best.map(p => LP.pickerItem(p, d)).join('');
+      // fold the rest into one collapsible group per run (archives like vm_old_* hold hundreds)
+      const runOf = p => { const parts = p.where.split('/'); return parts.slice(0, parts[0].startsWith('vm_old') ? 3 : 2).join('/'); };
+      const runs = {};
+      for (const p of rest) (runs[runOf(p)] = runs[runOf(p)] || []).push(p);
+      const score = items => Math.min(...items.map(p => p.expl == null ? Infinity : p.expl));
+      const order = Object.keys(runs).sort((x, y) => score(runs[x]) - score(runs[y]) || Math.max(...runs[y].map(p => +p.date.replace(/-/g, ''))) - Math.max(...runs[x].map(p => +p.date.replace(/-/g, ''))));
+      right += `<div class="lp-group">All saved policies · ${rest.length} in ${order.length} runs · best −log₁₀ exploitability first, then newest</div>`;
+      for (const r of order) {
+        const items = runs[r], sc = score(items), newest = items.map(p => p.date).sort().pop();
+        const lb = isFinite(sc) && items.every(p => p.expl == null || p.lower_bound);
+        right += `<details class="lp-run" ${items.length <= 3 || items.some(p => p.path === d.policy_path) ? 'open' : ''}><summary><span class="lp-run-name">${LP.esc(r)}</span>
+          <span class="lp-run-meta">${items.length} ${items.length === 1 ? 'policy' : 'policies'} · ${LP.esc(newest)}</span><span class="lp-ex ${lb ? 'lb' : ''}">${isFinite(sc) ? (lb ? '≤' : '') + LP.fmtEx(sc) : ''}</span></summary>
+          ${items.map(p => LP.pickerItem(p, d)).join('')}</details>`;
+      }
+      if (!g.items.some(p => p.expl != null && !p.lower_bound)) right += `<div class="lp-note">No exact evaluations for this game: it is too large for the exact best-response solver.${g.items.some(p => p.lower_bound) ? ' Scores marked ≤ come from a depth-2 responder, a lower bound on exploitability, so the true −log10 score is at most that value.' : ''}</div>`;
+    }
+    return `<div class="lp-modal" data-close="1"><div class="lp-modal-card lp-picker">
+      <div class="lp-modal-head"><div class="lp-modal-title">Choose a policy</div><button class="lp-x" data-close="1">×</button></div>
+      <div class="lp-pathrow"><input class="lp-filter" placeholder="Search all ${P.length} policies — e.g. neural 18, o_inverse, ramp8m"><button class="lp-rescan" title="Rescan artifacts/ and the best-policies doc">Rescan</button></div>
+      ${d.error ? `<div class="lp-err">${LP.esc(d.error)}</div>` : ''}
+      <div class="lp-body"><div class="lp-specs">${left}</div><div class="lp-presets lp-pane">${right}</div>
+        <div class="lp-presets lp-flat" hidden>${P.map(p => LP.pickerItem(p, d)).join('')}</div></div>
+      <div class="lp-pathrow lp-pasterow"><input class="lp-path" placeholder="…or paste any policy directory" value=""><button class="lp-go">Load</button></div>
+    </div></div>`;
   },
-  bindLoader(root, c, ui, redraw) {
+  bindLoaderFilter(root, c) {
+    const f = root.querySelector('.lp-filter');
+    if (f) {
+      const apply = () => {
+        const words = f.value.toLowerCase().split(/ +/).filter(Boolean);
+        const flat = root.querySelector('.lp-flat'), pane = root.querySelector('.lp-pane'), specs = root.querySelector('.lp-specs');
+        if (flat) { flat.hidden = !words.length; pane.hidden = !!words.length; specs.hidden = !!words.length; }
+        (flat || root).querySelectorAll('.lp-preset').forEach(el => { el.hidden = !words.every(w => el.dataset.text.includes(w)); });
+      };
+      f.addEventListener('input', apply);
+      f.focus();
+    }
+    root.querySelector('.lp-rescan')?.addEventListener('click', () => LP.send(c, {type: 'rescan'}));
+  },
+  bindLoader(root, c, ui, redraw, onPick) {
+    const pick = onPick || (path => { ui.loading = path; LP.send(c, {type: 'load', path}); });
+    LP.bindLoaderFilter(root, c);
     root.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', e => {
       if (e.target === el) { ui.loader = false; redraw(); }
     }));
-    root.querySelectorAll('.lp-preset').forEach(el => el.addEventListener('click', () => {
-      ui.loader = false; ui.loading = el.dataset.path; LP.send(c, {type: 'load', path: el.dataset.path}); redraw();
-    }));
+    root.querySelectorAll('.lp-spec').forEach(el => el.addEventListener('click', () => { LP._spec = el.dataset.spec; redraw(); }));
+    root.querySelectorAll('.lp-preset').forEach(el => el.addEventListener('click', () => { ui.loader = false; pick(el.dataset.path); redraw(); }));
     const inp = root.querySelector('.lp-path');
-    const go = () => { ui.loader = false; ui.loading = inp.value; LP.send(c, {type: 'load', path: inp.value}); redraw(); };
+    const go = () => { if (!inp.value.trim()) return; ui.loader = false; pick(inp.value); redraw(); };
     root.querySelector('.lp-go')?.addEventListener('click', go);
     inp?.addEventListener('keydown', e => { if (e.key === 'Enter') go(); if (e.key === 'Escape') { ui.loader = false; redraw(); } });
   },
@@ -542,6 +915,9 @@ const LP = {
   },
   setCalcLayout(key, v) { try { localStorage.setItem('lp-calc-' + key, v); } catch (e) {} },
   nextCalcLayout(v) { const L = LP.CALC_LAYOUTS.map(x => x[0]); return L[(L.indexOf(v) + 1) % L.length]; },
+  hintWhy(d) {
+    return {odds: "if the bot's cards were random", range: "given the bot's bids", blockers: "given the bot's bids and your cards"}[d.hint_mode] || '';
+  },
   calcHint(d) {
     if (d.turn === 'bot') return 'The bot is thinking…';
     if (d.turn === 'over') return 'Hand over';
@@ -654,7 +1030,7 @@ const LP = {
         if (!read) return;
         const who = bidBy[idx];
         const tail = who ? ` · bid by ${who === 'you' ? 'you' : 'the bot'}`
-          : b.classList.contains('ok') ? (d.hints ? ` · true ${LP.pct(d.odds[idx])} of the time if the bot's cards were random` : '')
+          : b.classList.contains('ok') ? (d.hints ? ` · true ${LP.pct(d.odds[idx])} of the time ${LP.hintWhy(d)}` : '')
           : ' · too low to bid now';
         read.innerHTML = `<b>${LP.esc(cl.label)}</b>${tail}`;
       });
@@ -694,6 +1070,43 @@ const LP = {
 
 # Structure of the shared calculator; each vision sets the --cc-* colours/sizes.
 COMMON_CSS = r"""
+/* opponent picker (colours come from each app's --soft / --line / accent vars) */
+.lp-modal-card.lp-picker { width:min(1100px,94vw); height:min(760px,88vh); max-height:none; }
+.lp-body { flex:1; min-height:0; display:grid; grid-template-columns:230px 1fr; gap:12px; margin-top:4px; }
+.lp-specs { overflow-y:auto; display:flex; flex-direction:column; gap:3px; padding-right:4px; }
+.lp-spec { position:relative; display:grid; grid-template-columns:1fr auto; text-align:left; padding:7px 10px; border-radius:9px; border:1px solid transparent; background:transparent; color:inherit; font-family:inherit; cursor:pointer; }
+.lp-spec b { font-size:14px; } .lp-spec em { font-style:normal; font-size:11px; opacity:.6; align-self:center; }
+.lp-spec small { grid-column:1 / -1; font-size:11px; opacity:.65; }
+.lp-spec-best { position:absolute; right:10px; bottom:6px; font-size:10px; font-family:'JetBrains Mono',ui-monospace,monospace; opacity:.75; }
+.lp-spec:hover { border-color:var(--line, #555); }
+.lp-spec.on { background:var(--btn-bg, var(--panel2, rgba(127,127,127,.15))); border-color:var(--you, var(--a, #fc4)); }
+.lp-pane, .lp-flat { min-height:0; overflow-y:auto; }
+.lp-flat[hidden], .lp-pane[hidden], .lp-specs[hidden] { display:none !important; }
+.lp-body:has(.lp-flat:not([hidden])) { grid-template-columns:1fr; }
+.lp-pane-head { display:flex; align-items:baseline; gap:10px; padding:2px 2px 6px; }
+.lp-pane-head b { font-size:16px; } .lp-pane-head small { font-size:12px; opacity:.6; }
+.lp-presets .lp-preset { display:grid; grid-template-columns:78px 1fr auto 70px; gap:10px; align-items:center; width:100%; }
+.lp-kind { font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 6px; border-radius:6px; text-align:center; border:1px solid currentColor; opacity:.85; }
+.lp-kind.k-neural { color:var(--bot, var(--b, #f68)); } .lp-kind.k-tabular { color:var(--you, var(--a, #fc4)); }
+.lp-name { min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; }
+.lp-name b { font-size:14px; }
+.lp-name small { flex-basis:100%; font-size:11px; opacity:.6; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lp-tag { font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:999px; background:var(--you, var(--a, #fc4)); color:#14110a; }
+.lp-date { font-size:11px; opacity:.6; white-space:nowrap; }
+.lp-ex { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:13px; font-weight:700; text-align:right; }
+.lp-ex.none { opacity:.35; }
+.lp-ex.lb { font-style:italic; opacity:.8; }
+.lp-note { font-size:12px; opacity:.65; padding:10px 4px; }
+.lp-run { margin:3px 0; border-radius:9px; }
+.lp-run > summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto 70px; gap:10px; align-items:center; padding:7px 10px; border-radius:9px; border:1px dashed var(--line, #555); }
+.lp-run > summary::-webkit-details-marker { display:none; }
+.lp-run > summary::before { content:'▸'; position:absolute; margin-left:-2px; opacity:.5; }
+.lp-run[open] > summary { border-style:solid; margin-bottom:3px; }
+.lp-run-name { font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-left:12px; }
+.lp-run-meta { font-size:11px; opacity:.6; white-space:nowrap; }
+.lp-run > .lp-preset { margin-left:14px; width:calc(100% - 14px); }
+.lp-pasterow { margin-top:10px; margin-bottom:0; }
+@media (max-width: 800px) { .lp-body { grid-template-columns:1fr; } .lp-specs { max-height:160px; } .lp-presets .lp-preset { grid-template-columns:64px 1fr 60px; } .lp-date { display:none; } }
 .calc-frame { --k:1; --cc-hk:calc(var(--cc-h) * var(--k)); --cc-wk:calc(var(--cc-w) * var(--k)); --cc-fsk:calc(var(--cc-fs) * var(--k)); display:flex; flex-direction:column; min-height:0; gap:10px; }
 .calc-head { display:flex; align-items:center; gap:12px; min-height:30px; }
 .calc-read { flex:1; min-width:0; font-size:var(--calc-read-fs, 15px); color:var(--cc-hdr); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -716,6 +1129,7 @@ COMMON_CSS = r"""
 .cc-void { display:block; }
 .cc-hdr { text-align:center; font-family:var(--cc-font); font-weight:700; font-size:calc(var(--cc-fsk) * .9); color:var(--cc-hdr); line-height:1; }
 .cc-hdr i { display:block; font-style:normal; font-size:8px; letter-spacing:1px; color:var(--cc-you); height:10px; margin-top:2px; }
+.cc-hdr em { display:block; font-style:normal; font-family:var(--cc-odds-font, system-ui, sans-serif); font-size:10px; font-weight:700; color:var(--cc-bot); margin-top:1px; letter-spacing:0; }
 .cg-lab, .ct-lab, .cr-lab { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cc-hdr); padding-right:10px; white-space:nowrap; text-align:right; }
 .ct-lab small { display:block; font-size:10px; font-weight:500; letter-spacing:.01em; text-transform:none; opacity:.7; margin-top:2px; }
 /* grid */

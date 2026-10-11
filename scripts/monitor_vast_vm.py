@@ -42,6 +42,10 @@ th,td{text-align:left;padding:.55rem .45rem;border-bottom:1px solid #e8ecf1;whit
 <p id="summary" class="muted">Connecting…</p><p id="error" class="error"></p>
 <div class="card"><div class="metrics" id="metrics"></div><h2>CPU, RAM and disk</h2><img id="host" alt="VM CPU, available RAM and disk history"></div>
 <div class="card"><h2>GPU</h2><img id="gpu" alt="GPU utilization and memory history"></div>
+<div class="card"><h2>RTX 5090 training VM</h2><p id="peer-summary" class="muted">Waiting for telemetryâ€¦</p>
+<div class="metrics" id="peer-metrics"></div><img id="peer-graph" alt="5090 GPU and disk history"></div>
+<div class="card"><h2>30-claim run</h2><p><a href="http://127.0.0.1:18774/" target="_blank">Open the experiment dashboard</a></p>
+<iframe src="http://127.0.0.1:18774/" title="30-claim experiment" style="width:100%;height:900px;border:1px solid #dce3ec"></iframe></div>
 <div class="card"><h2>Recent experiments</h2><small>Active jobs and runs updated in the last 48 hours. Exact exploitability excludes approximate-BR results. Checkpoint size is the largest resumable .pt checkpoint found for that arm.</small>
 <div class="scroll"><table><thead><tr><th>Experiment</th><th>Arm</th><th>Status</th><th>Training min</th><th>Iteration</th><th>Latest exact</th><th>Evaluations</th><th>Checkpoint GiB</th><th>Updated</th></tr></thead><tbody id="runs"></tbody></table></div></div>
 <small>Refreshes every 15 seconds. This page is served on VM loopback and should be reached through SSH local forwarding.</small>
@@ -50,9 +54,13 @@ async function refresh(){try{const r=await fetch('/api/status',{cache:'no-store'
 document.getElementById('summary').textContent=`${s.host} · ${s.active} trainers · ${s.fit_workers} fit workers alive · ${s.recent} recent arms · updated ${s.updated_utc}`;
 const items=[['CPU',`${s.cpu_percent.toFixed(1)}% · ${s.logical_cpus} logical`],['Load average',s.load_average.map(x=>x.toFixed(1)).join(' / ')],['RAM available',`${s.mem_available_gib.toFixed(1)} / ${s.mem_total_gib.toFixed(1)} GiB`],['Disk free',`${s.disk_free_gib.toFixed(1)} / ${s.disk_total_gib.toFixed(1)} GiB`],['GPU',s.gpu.name||'not detected'],['GPU utilization',s.gpu.utilization==null?'—':`${s.gpu.utilization}%`],['GPU memory',s.gpu.used_gib==null?'—':`${s.gpu.used_gib.toFixed(1)} / ${s.gpu.total_gib.toFixed(1)} GiB`]];
 const m=document.getElementById('metrics');m.replaceChildren(...items.map(([k,v])=>{const d=document.createElement('div');d.className='metric';const b=document.createElement('b');b.textContent=v;d.append(b,k);return d}));
+const peer=s.peer||{};const pg=peer.gpu||{};
+document.getElementById('peer-summary').textContent=peer.updated_utc?`${peer.host} Â· ${peer.run} Â· ${peer.updated_utc}`:'No 5090 telemetry received yet';
+const peerItems=[['GPU',pg.name||'â€”'],['GPU utilization',pg.utilization==null?'â€”':`${pg.utilization}%`],['VRAM',pg.used_gib==null?'â€”':`${pg.used_gib.toFixed(1)} / ${pg.total_gib.toFixed(1)} GiB`],['RAM available',peer.mem_available_gib==null?'â€”':`${peer.mem_available_gib.toFixed(1)} GiB`],['Disk free',peer.disk_free_gib==null?'â€”':`${peer.disk_free_gib.toFixed(1)} GiB`]];
+document.getElementById('peer-metrics').replaceChildren(...peerItems.map(([k,v])=>{const d=document.createElement('div');d.className='metric';const b=document.createElement('b');b.textContent=v;d.append(b,k);return d}));
 const body=document.getElementById('runs');body.replaceChildren();for(const a of s.runs){const tr=document.createElement('tr');
 for(const v of [a.experiment,a.arm,a.status,fmt(a.training_min,1),a.iteration??'—',fmt(a.latest_exact,6),a.evaluations,fmt(a.checkpoint_gib,2),a.updated_utc||'—']){const td=document.createElement('td');td.textContent=String(v);if(v==='running')td.className='running';tr.append(td)}body.append(tr)}
-const t=Date.now();document.getElementById('host').src='/host.png?t='+t;document.getElementById('gpu').src='/gpu.png?t='+t;document.getElementById('error').textContent='';
+const t=Date.now();document.getElementById('host').src='/host.png?t='+t;document.getElementById('gpu').src='/gpu.png?t='+t;document.getElementById('peer-graph').src='/peer.png?t='+t;document.getElementById('error').textContent='';
 }catch(e){document.getElementById('error').textContent='Dashboard refresh failed: '+e}}
 function fmt(x,n){return x==null?'—':Number(x).toFixed(n)}refresh();setInterval(refresh,15000);
 </script></body></html>"""
@@ -374,12 +382,32 @@ def plot_history(state_dir: Path, rows: list[dict]) -> None:
         fig.suptitle("GPU utilization and memory")
         tmp = state_dir / "gpu.png.tmp.png"; fig.savefig(tmp, dpi=125); plt.close(fig); tmp.replace(state_dir / "gpu.png")
 
+    peer_rows = [row for row in rows if row.get("peer_gpu_utilization") is not None]
+    if peer_rows:
+        dates = [datetime.fromisoformat(row["utc"]) for row in peer_rows]
+        fig, axes = plt.subplots(1, 3, figsize=(15, 3.3), layout="constrained")
+        for axis, key, color, ylabel in zip(
+            axes, ("peer_gpu_utilization", "peer_gpu_used_gib", "peer_disk_free_gib"),
+            ("#0072b2", "#d55e00", "#009e73"),
+            ("GPU busy (%)", "VRAM used (GiB)", "Disk free (GiB)"),
+        ):
+            axis.plot(dates, [row.get(key) for row in peer_rows], color=color, lw=1.8)
+            axis.set_ylabel(ylabel)
+            axis.grid(alpha=.22)
+            axis.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
+        fig.suptitle("RTX 5090 resource history")
+        tmp = state_dir / "peer.png.tmp.png"
+        fig.savefig(tmp, dpi=125)
+        plt.close(fig)
+        tmp.replace(state_dir / "peer.png")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, nargs="+", default=[Path("artifacts")])
     parser.add_argument("--state-dir", type=Path, default=Path("artifacts/vm_overview"))
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--peer-inbox", type=Path, default=Path("/srv/liars_poker_eval_inbox"))
     parser.add_argument("--interval", type=float, default=15)
     args = parser.parse_args()
     artifacts = [path.resolve() for path in args.artifacts]; state_dir = args.state_dir.resolve()
@@ -395,7 +423,7 @@ def main() -> None:
             elif path == "/api/status":
                 with lock: payload_obj = dict(latest)
                 payload, mime = json.dumps(payload_obj).encode(), "application/json"
-            elif path in ("/host.png", "/gpu.png"):
+            elif path in ("/host.png", "/gpu.png", "/peer.png"):
                 image_path = state_dir / path[1:]
                 if not image_path.exists(): self.send_error(404); return
                 payload, mime = image_path.read_bytes(), "image/png"
@@ -424,10 +452,18 @@ def main() -> None:
         total_memory = current["mem_total"] / 1024**3
         disk = shutil.disk_usage(artifacts[0])
         gpu = gpu_reading()
+        candidates = list(args.peer_inbox.glob("*/VM_STATUS.json"))
+        try:
+            peer = json.loads(max(candidates, key=lambda path: path.stat().st_mtime).read_text()) if candidates else {}
+        except (OSError, ValueError):
+            peer = {}
         stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
         row = {"utc": stamp, "cpu_percent": cpu, "mem_available_gib": memory,
                "disk_free_gib": disk.free / 1024**3,
-               "gpu_utilization": gpu["utilization"], "gpu_used_gib": gpu["used_gib"]}
+               "gpu_utilization": gpu["utilization"], "gpu_used_gib": gpu["used_gib"],
+               "peer_gpu_utilization": peer.get("gpu", {}).get("utilization"),
+               "peer_gpu_used_gib": peer.get("gpu", {}).get("used_gib"),
+               "peer_disk_free_gib": peer.get("disk_free_gib")}
         append_history(state_dir / "resource_history.jsonl", row)
         if time.monotonic() - last_plot >= 60:
             history = read_history(state_dir / "resource_history.jsonl")
@@ -447,7 +483,7 @@ def main() -> None:
                  "disk_total_gib": disk.total / 1024**3, "gpu": gpu,
                  "active": sum(r["status"] == "running" for r in runs),
                  "fit_workers": sum("fit worker alive" in r["status"] for r in runs),
-                 "recent": len(runs), "runs": runs}
+                 "recent": len(runs), "runs": runs, "peer": peer}
         with lock: latest.clear(); latest.update(value)
 
 

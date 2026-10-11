@@ -1,0 +1,16 @@
+{
+  "arm": "full",
+  "call_averaging": false,
+  "fit_batch": 8192,
+  "fit_steps": 2000,
+  "minutes": 20.0,
+  "opponent_action_sampling": "one action from conditional policy",
+  "own_claim_priority_count": 0,
+  "own_claim_sample_count": null,
+  "roots": 512,
+  "seed": 17,
+  "smoke_test": false,
+  "snapshot_minutes": 10.0,
+  "spec": "{\"claim_kinds\": [\"RankHigh\", \"Pair\", \"TwoPair\", \"Trips\"], \"hand_size\": 2, \"ranks\": 4, \"suit_symmetry\": true, \"suits\": 4}",
+  "traversal_batch": 512
+}

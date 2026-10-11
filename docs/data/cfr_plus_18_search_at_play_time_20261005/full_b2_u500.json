@@ -1,0 +1,42 @@
+{
+  "policy": "/root/liars_poker/artifacts/cfr_plus_18_neural_o4_cpu/main_20261001/neural_o4_k4096/policy_snapshots/0015m/average_policy",
+  "spec": "{\"claim_kinds\": [\"RankHigh\", \"Pair\", \"TwoPair\", \"Trips\"], \"hand_size\": 2, \"ranks\": 4, \"suit_symmetry\": true, \"suits\": 4}",
+  "compile_s": 3.283528076019138,
+  "continuation_s": 1.366751552093774,
+  "blueprint_match_p0": 0.5350052749035341,
+  "direct_match_p0": 0.535005281134276,
+  "build": {
+    "elapsed_s": 135.87283986061811,
+    "iterations": 500,
+    "batch_size": 512,
+    "seats": [
+      {
+        "seat": 0,
+        "solved_states": 128780,
+        "skipped_zero_own_reach": 2292,
+        "mean_subgame_nash_gap": 9.673298535442422e-07
+      },
+      {
+        "seat": 1,
+        "solved_states": 128590,
+        "skipped_zero_own_reach": 2482,
+        "mean_subgame_nash_gap": 9.831717101380071e-07
+      }
+    ]
+  },
+  "base_br_seats": [
+    0.5478050158794443,
+    0.47515106433516635
+  ],
+  "search_br_seats": [
+    0.6516024365230366,
+    0.5263890974929091
+  ],
+  "base_exploitability": 0.022956080214610708,
+  "search_exploitability": 0.1779915340159457,
+  "search_vs_blueprint_seats": [
+    0.5446064792093076,
+    0.4730720406138663
+  ],
+  "search_vs_blueprint_advantage": 0.01767851982317392
+}

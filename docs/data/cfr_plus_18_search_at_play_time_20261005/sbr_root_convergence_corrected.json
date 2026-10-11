@@ -1,0 +1,53 @@
+{
+  "policy": "/root/liars_poker/artifacts/cfr_plus_18_neural_o4_cpu/main_20261001/neural_o4_k4096/policy_snapshots/0015m/average_policy",
+  "spec": "{\"claim_kinds\": [\"RankHigh\", \"Pair\", \"TwoPair\", \"Trips\"], \"hand_size\": 2, \"ranks\": 4, \"suit_symmetry\": true, \"suits\": 4}",
+  "device": "cuda",
+  "gadget": "sbr",
+  "alternative_check": {
+    "root_opponent_br_wins": 0.47515106896559395,
+    "direct_opponent_br_wins": 0.4751510671334046
+  },
+  "compile_s": 3.367266026325524,
+  "continuation_s": 1.3490510918200016,
+  "blueprint_p0": 0.5350052749035341,
+  "direct_match_p0": 0.535005281134276,
+  "truth_parity": true,
+  "measurements": [
+    {
+      "last_claim": -1,
+      "seat": 0,
+      "states": 1,
+      "iterations": 500,
+      "elapsed_s": 0.5273517649620771,
+      "seconds_per_state": 0.5273517649620771,
+      "leaves": 171,
+      "nash_gap_mean": 0.00011551380157470703,
+      "nash_gap_max": 0.00011551380157470703,
+      "range_mass_min": 10920.0
+    },
+    {
+      "last_claim": -1,
+      "seat": 0,
+      "states": 1,
+      "iterations": 2000,
+      "elapsed_s": 1.6443156162276864,
+      "seconds_per_state": 1.6443156162276864,
+      "leaves": 171,
+      "nash_gap_mean": 8.42660665512085e-06,
+      "nash_gap_max": 8.42660665512085e-06,
+      "range_mass_min": 10920.0
+    },
+    {
+      "last_claim": -1,
+      "seat": 0,
+      "states": 1,
+      "iterations": 10000,
+      "elapsed_s": 8.251304725650698,
+      "seconds_per_state": 8.251304725650698,
+      "leaves": 171,
+      "nash_gap_mean": -1.5124678611755371e-06,
+      "nash_gap_max": -1.5124678611755371e-06,
+      "range_mass_min": 10920.0
+    }
+  ]
+}

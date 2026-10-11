@@ -1,0 +1,11 @@
+{
+  "audit": {
+    "max_probability_sum_error": 5.960464477539062e-07,
+    "max_illegal_probability": 0.0,
+    "mean_total_variation_all_rows": 0.019900495186448097,
+    "max_total_variation_any_row": 0.9997087717056274,
+    "fraction_rows_tv_above_0.1": 0.03204154968261719,
+    "root_tv_mean": 0.11364142596721649,
+    "root_tv_max": 0.2733459770679474
+  }
+}

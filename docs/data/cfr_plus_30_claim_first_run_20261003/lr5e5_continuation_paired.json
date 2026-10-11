@@ -1,0 +1,126 @@
+{
+  "snapshots": [
+    {
+      "training_min": 990,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.012773504085883847,
+      "fork_score": 0.013411095899287906,
+      "fork_minus_control": 0.0006375918134039272,
+      "paired_half_width_95": 0.0010167216020579828
+    },
+    {
+      "training_min": 1020,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013406863189879381,
+      "fork_score": 0.01302512539508971,
+      "fork_minus_control": -0.00038173779478949495,
+      "paired_half_width_95": 0.000980425510990061
+    },
+    {
+      "training_min": 1050,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013355627311933072,
+      "fork_score": 0.013026050683874413,
+      "fork_minus_control": -0.0003295766280586014,
+      "paired_half_width_95": 0.0011481431436527417
+    },
+    {
+      "training_min": 1080,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013168473034318229,
+      "fork_score": 0.012271698090920546,
+      "fork_minus_control": -0.0008967749433975459,
+      "paired_half_width_95": 0.001207990325455741
+    },
+    {
+      "training_min": 1110,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.012446529489872793,
+      "fork_score": 0.012450652186620337,
+      "fork_minus_control": 4.122696747441791e-06,
+      "paired_half_width_95": 0.0011532750321982443
+    },
+    {
+      "training_min": 1140,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.01325687127658104,
+      "fork_score": 0.012914597555615082,
+      "fork_minus_control": -0.00034227372096568617,
+      "paired_half_width_95": 0.0015316975802007135
+    },
+    {
+      "training_min": 1170,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013507129500044623,
+      "fork_score": 0.013287434944678989,
+      "fork_minus_control": -0.00021969455536557868,
+      "paired_half_width_95": 0.001540464202895569
+    },
+    {
+      "training_min": 1200,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013494677804712918,
+      "fork_score": 0.01287595387235796,
+      "fork_minus_control": -0.0006187239323550456,
+      "paired_half_width_95": 0.0016469625668760544
+    },
+    {
+      "training_min": 1230,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013471878031000362,
+      "fork_score": 0.01381921064150915,
+      "fork_minus_control": 0.00034733261050864565,
+      "paired_half_width_95": 0.0015304759937680502
+    },
+    {
+      "training_min": 1260,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.01440722533033556,
+      "fork_score": 0.013264223594543045,
+      "fork_minus_control": -0.001143001735792365,
+      "paired_half_width_95": 0.001514832583765186
+    },
+    {
+      "training_min": 1290,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013881295822556705,
+      "fork_score": 0.012854605927523632,
+      "fork_minus_control": -0.0010266898950328943,
+      "paired_half_width_95": 0.001649423135298048
+    },
+    {
+      "training_min": 1320,
+      "paired_shards": 99,
+      "paired_sweeps": 5742,
+      "control_score": 0.013951795159020008,
+      "fork_score": 0.013267192412691253,
+      "fork_minus_control": -0.0006846027463285412,
+      "paired_half_width_95": 0.0015431176285617746
+    },
+    {
+      "training_min": 1350,
+      "paired_shards": 90,
+      "paired_sweeps": 5220,
+      "control_score": 0.013453754873425039,
+      "fork_score": 0.013904267775845414,
+      "fork_minus_control": 0.0004505129024203384,
+      "paired_half_width_95": 0.001763703562262458
+    }
+  ],
+  "trajectory_average": {
+    "paired_sweeps": 5220,
+    "fork_minus_control": -0.0004021938759896552,
+    "paired_half_width_95": 0.0007858331115559757
+  }
+}

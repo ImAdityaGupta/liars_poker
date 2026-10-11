@@ -1,0 +1,24 @@
+{
+  "arm": "none",
+  "fit_steps_per_player": 2000,
+  "iteration": 1952,
+  "label": "0010m",
+  "measured_training_min": 10.004003953002393,
+  "scores": {
+    "average_refit": {
+      "evaluation_s": 34.950598125346005,
+      "exploitability": 0.04704488475352542,
+      "p_first": 0.5639543003243415,
+      "p_second": 0.4830905844291839,
+      "policy_kind": "NeuralPolicy"
+    },
+    "current": {
+      "evaluation_s": 52.99679109733552,
+      "exploitability": 0.08833754208314071,
+      "p_first": 0.5869118174017184,
+      "p_second": 0.5014257246814224,
+      "policy_kind": "NeuralRegretMatchingPolicy"
+    }
+  },
+  "utc": "2026-10-08T21:10:49.348162+00:00"
+}

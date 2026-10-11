@@ -1,0 +1,71 @@
+{
+ "checkpoint": "/root/liars_poker/artifacts/cfr_plus_18_neural_recipe_ablations/r4_s4_h2_hp2pt_ss_20261005-051513/O/latest_checkpoint.pt",
+ "iteration": 13001,
+ "scheduled_k": 10816,
+ "rows": [
+  {
+   "k": 10816,
+   "player": 1,
+   "steps": 0,
+   "fit_seed": 0,
+   "fit_s": 0.0,
+   "rows": 133538,
+   "visited_sets": 3584,
+   "visited_mse_visit_weighted": 0.00045574249511246733,
+   "visited_relative_abs_error_visit_weighted": 0.0025149615175966197,
+   "visited_policy_tv_to_target_visit_weighted": 0.001258816696053751,
+   "visited_policy_tv_to_target_unweighted": 0.001851743902079761,
+   "unvisited_policy_drift_reach_weighted": 0.0,
+   "visited_policy_change_reach_weighted": 0.0,
+   "unvisited_reach_share": 0.00027956218343982997
+  },
+  {
+   "k": 10816,
+   "player": 1,
+   "steps": 24,
+   "fit_seed": 0,
+   "fit_s": 0.12,
+   "rows": 133538,
+   "visited_sets": 3584,
+   "visited_mse_visit_weighted": 0.0009683628139145805,
+   "visited_relative_abs_error_visit_weighted": 0.004056428658089185,
+   "visited_policy_tv_to_target_visit_weighted": 0.0011367053402183088,
+   "visited_policy_tv_to_target_unweighted": 0.0018385277362540364,
+   "unvisited_policy_drift_reach_weighted": 0.00046523111284697886,
+   "visited_policy_change_reach_weighted": 0.003233929915821305,
+   "unvisited_reach_share": 0.00027956218343982997
+  },
+  {
+   "k": 10816,
+   "player": 2,
+   "steps": 0,
+   "fit_seed": 0,
+   "fit_s": 0.0,
+   "rows": 27005,
+   "visited_sets": 566,
+   "visited_mse_visit_weighted": 0.000794797983331104,
+   "visited_relative_abs_error_visit_weighted": 0.0020460863439668805,
+   "visited_policy_tv_to_target_visit_weighted": 0.0012071739013622335,
+   "visited_policy_tv_to_target_unweighted": 0.0058812773786485195,
+   "unvisited_policy_drift_reach_weighted": 0.0,
+   "visited_policy_change_reach_weighted": 0.0,
+   "unvisited_reach_share": 0.0038212676772349232
+  },
+  {
+   "k": 10816,
+   "player": 2,
+   "steps": 24,
+   "fit_seed": 0,
+   "fit_s": 0.12,
+   "rows": 27005,
+   "visited_sets": 566,
+   "visited_mse_visit_weighted": 0.0007665343699455188,
+   "visited_relative_abs_error_visit_weighted": 0.003251799867304035,
+   "visited_policy_tv_to_target_visit_weighted": 0.0009291517580597202,
+   "visited_policy_tv_to_target_unweighted": 0.004993613343685865,
+   "unvisited_policy_drift_reach_weighted": 0.004979803507146114,
+   "visited_policy_change_reach_weighted": 0.0019415258472727103,
+   "unvisited_reach_share": 0.0038212676772349232
+  }
+ ]
+}

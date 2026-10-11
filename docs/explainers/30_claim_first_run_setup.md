@@ -2,6 +2,8 @@
 
 This note records the checks behind the first long run on `r5_s4_h3_hp2ptq_ss` (30 claims). It explains why the run uses two regret-network widths, a capped traversal ramp, separate snapshot fitting, and sampled evaluation. It is a setup rationale, not a report on the eventual 24-hour results; see the [experiment record](../experiments/30_claim/2026-10-03_05-12-43_30_claim_first_run.md) for those.
 
+**Later update (9 October):** The statements below that exact 30-claim evaluation was impractical describe the tools available when this run was prepared. A [streaming exact-BR implementation](../experiments/30_claim/2026-10-09_00-00-00_30_claim_streaming_exact_br.md) has since measured the *separate* 5090 fork's 1,110-minute policy at 0.017200 exact exploitability. The first-run policies have not been evaluated exactly.
+
 ## What we needed to establish
 
 The recipe had worked on 18 claims, but several assumptions could fail at 30:

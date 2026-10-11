@@ -1,0 +1,10 @@
+{
+  "arm": "O_inverse",
+  "created_utc": "2026-10-05T17:33:19.190137+00:00",
+  "recipe_version": 1,
+  "regret_schedule": "inverse",
+  "seed": 17,
+  "smoke_test": false,
+  "snapshot_every": 500,
+  "total_iterations": 17500
+}

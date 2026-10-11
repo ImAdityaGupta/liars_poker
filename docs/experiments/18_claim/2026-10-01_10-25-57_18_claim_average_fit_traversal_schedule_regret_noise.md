@@ -330,7 +330,7 @@ Over this range, the regret network costs about as much as cutting a table's roo
 
 #### Next steps
 
-- **A neural run with a ramp-up schedule**, compared with neural K=4,096 using the same O4 averaging. Queue it after the regret-network diagnosis in Part C, because a ramp would help without explaining the network's cost.
+- **A neural run with a ramp-up schedule**, compared with neural K=4,096 using the same O4 averaging. Queue it after the regret-network diagnosis in Part C, because a ramp would help without explaining the network's cost. *Now planned as arm C of the [neural recipe ablations](2026-10-05_03-05-34_18_claim_neural_recipe_ablations.md).*
 - **For tables, no further K work is needed.** Use a ramp or a large constant K, and keep the exact average's fixed cost in mind when comparing by time.
 
 The metrics and final summaries are in [`cfr_plus_18_root_schedules_20261002`](../../data/cfr_plus_18_root_schedules_20261002). [`plot_cfr_plus_18_root_schedules.py`](../../../scripts/plot_cfr_plus_18_root_schedules.py) regenerates the figure.
@@ -381,7 +381,9 @@ From 10M to 260M roots, the constant arms follow about (total roots)^−0.5 to w
 
 **Rule for choosing K:** increase K roughly in proportion to training progress, and never decrease it. The upper limit is set by what one iteration can afford.
 
-### Follow-up: Part B with O4 averaging (running)
+**Saved policy.** The ramp's final exact average (1,140 minutes, 22,507 iterations, exploitability 0.000707, a `DenseTabularPolicy`) was exported before the arm checkpoints were deleted on 5 October. It is at `artifacts/cfr_plus_18_root_schedules/r4_s4_h2_hp2pt_ss___20261002-000859/ramp_up/1140m/average_policy` locally, and at `ramp_up/exported_final_exact_average/average_policy` in the VM run folder. The other arms' checkpoints are gone; their evaluations and logs remain.
+
+### Follow-up: Part B with O4 averaging
 
 **Status: complete (4 October).** All seven arms ran to 1,200 measured minutes (600, then extended to 1,200). Results below.
 
@@ -453,6 +455,11 @@ By roots, its exact average lies on Part B's exact-average ramp (0.00302 against
 - A CPU-only test with an exact-average ramp weighted by t·K_t would settle it, but it is now low priority.
 
 **7. The online network alone stays poor:** 4–20× worse than O4, as before.
+
+**Checkpoints.**
+- The constant-K and ramp-2M arms' checkpoints were deleted on 5 October to free disk: K=1,024, 16,384 and 32,768 earlier, then K=4,096, ramp and ramp-exact.
+- Evaluations, logs and policy snapshots remain.
+- **ramp8m's checkpoint is kept.**
 
 **What it means for 30 claims.**
 - **Ramp K, and never decrease it.**

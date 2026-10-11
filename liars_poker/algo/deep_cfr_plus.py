@@ -92,7 +92,9 @@ class RecentBuffer:
         if n == 0:
             return
         if self.require_no_overwrite and self.seen + n > self.capacity:
-            raise OverflowError("Regret buffer cannot hold all rows from this iteration")
+            raise OverflowError(
+                f"Regret buffer needs {self.seen + n} rows; capacity is {self.capacity}"
+            )
 
         weights_arr = (
             np.full(n, float(weights), dtype=np.float32)
@@ -200,6 +202,8 @@ class DeviceRecentBuffer:
         self.seen = 0
         self.cursor = 0
         self.require_no_overwrite = False
+        self.uniform_reservoir = False
+        self._reservoir_keys = None
 
     def add(
         self,
@@ -233,7 +237,9 @@ class DeviceRecentBuffer:
         if n == 0:
             return
         if self.require_no_overwrite and self.seen + n > self.capacity:
-            raise OverflowError("Regret buffer cannot hold all rows from this iteration")
+            raise OverflowError(
+                f"Regret buffer needs {self.seen + n} rows; capacity is {self.capacity}"
+            )
 
         if torch.is_tensor(weights):
             weights_t = weights.to(self.device, dtype=torch.float32)
@@ -246,6 +252,41 @@ class DeviceRecentBuffer:
                 dtype=torch.float32,
                 device=self.device,
             )
+
+        if self.uniform_reservoir:
+            if self._reservoir_keys is None:
+                self._reservoir_keys = torch.empty(
+                    self.capacity, dtype=torch.float32, device=self.device,
+                )
+            new_keys = torch.rand(n, device=self.device)
+            if self.size + n <= self.capacity:
+                end = self.size + n
+                self.features[self.size:end].copy_(features)
+                self.targets[self.size:end].copy_(targets)
+                self.legal_masks[self.size:end].copy_(legal_masks)
+                self.weights[self.size:end].copy_(weights_t)
+                self._reservoir_keys[self.size:end].copy_(new_keys)
+                self.size = end
+            else:
+                keys = torch.cat((self._reservoir_keys[:self.size], new_keys))
+                kept_count = min(self.capacity, self.size + n)
+                kept = torch.topk(keys, kept_count, sorted=False).indices
+                old_indices = kept[kept < self.size]
+                new_indices = kept[kept >= self.size] - self.size
+                old_count = old_indices.numel()
+                for destination, incoming in (
+                    (self.features, features),
+                    (self.targets, targets),
+                    (self.legal_masks, legal_masks),
+                    (self.weights, weights_t),
+                ):
+                    destination[:old_count].copy_(destination.index_select(0, old_indices))
+                    destination[old_count:kept_count].copy_(incoming.index_select(0, new_indices))
+                self._reservoir_keys[:kept_count].copy_(keys.index_select(0, kept))
+                self.size = kept_count
+            self.seen += n
+            self.cursor = 0
+            return
 
         if n >= self.capacity:
             self.features.copy_(features[-self.capacity :])
@@ -374,19 +415,26 @@ class DeepCFRPlusTrainer:
         traverser_action_sample_schedule: Sequence[int] | None = None,
         traverser_action_priority_count: int = 0,
         traverser_action_baseline: str = "none",
+        action_value_model_path: str | None = None,
+        opponent_action_value_baseline: bool = False,
         traverser_action_sample_mode: str = "random",
+        opponent_action_mode: str = "sample_one",
         traversal_streaming: bool = False,
         traversal_live_row_budget: int | None = None,
         traverser_action_chunk_size: int | None = None,
         traversal_record_flush_size: int = 131_072,
         device_replay: bool = False,
+        strategy_replay_device: str | None = None,
+        claim_probability_features: bool = False,
+        call_averaging: bool = False,
         fused_optimizer: bool | None = None,
         amp_dtype: str | None = None,
         compile_models: bool = False,
     ) -> None:
         self.spec = spec
         self.rules = rules_for_spec(spec)
-        self.encoder = InfosetEncoder(spec)
+        self.encoder = InfosetEncoder(spec, claim_probability_features=claim_probability_features)
+        self.call_averaging = bool(call_averaging)
         shared_hidden_sizes = (
             (256, 256)
             if hidden_sizes is None
@@ -532,16 +580,30 @@ class DeepCFRPlusTrainer:
                 "traverser_action_priority_count cannot exceed the smallest "
                 "traverser_action_sample_schedule entry."
             )
-        if traverser_action_baseline not in {"none", "call"}:
+        if traverser_action_baseline not in {"none", "call", "learned"}:
             raise ValueError(
-                "traverser_action_baseline must be 'none' or 'call'."
+                "traverser_action_baseline must be 'none', 'call', or 'learned'."
             )
         self.traverser_action_baseline = traverser_action_baseline
+        self.action_value_model_path = action_value_model_path
+        self.opponent_action_value_baseline = bool(opponent_action_value_baseline)
+        if traverser_action_baseline == "learned" and not action_value_model_path:
+            raise ValueError("A learned action baseline needs action_value_model_path.")
         if traverser_action_sample_mode not in {"random", "hash"}:
             raise ValueError(
                 "traverser_action_sample_mode must be 'random' or 'hash'."
             )
         self.traverser_action_sample_mode = traverser_action_sample_mode
+        if opponent_action_mode not in {"sample_one", "sample_two", "top_one_plus_tail"}:
+            raise ValueError("Unknown opponent_action_mode.")
+        self.opponent_action_mode = opponent_action_mode
+        if opponent_action_mode != "sample_one" and (
+            self.traversal_backend != "gpu_native" or call_averaging or traversal_streaming
+        ):
+            raise ValueError(
+                "Opponent action expansion requires nonstreamed GPU-native traversal "
+                "without call averaging."
+            )
         if self.regret_increment_reach_mode in {"visit_fraction", "visit_count"} and (
             self.traverser_action_sample_count is not None
             or self.traverser_action_sample_fraction is not None
@@ -587,7 +649,10 @@ class DeepCFRPlusTrainer:
                 "Traverser action sampling is only available with "
                 "traversal_backend='gpu_native'."
             )
+        if self.traverser_action_baseline == "learned" and traversal_streaming:
+            raise ValueError("The learned action baseline requires nonstreamed traversal.")
         self.device_replay = bool(device_replay)
+        self.strategy_replay_device = strategy_replay_device
         if self.traversal_backend == "gpu_native":
             self.device_replay = True
         self.fused_optimizer = (
@@ -649,7 +714,7 @@ class DeepCFRPlusTrainer:
         recent_cls = DeviceRecentBuffer if self.device_replay else RecentBuffer
         recent_args = (self.device,) if self.device_replay else ()
         reservoir_cls = DeviceReservoirBuffer if self.device_replay else ReservoirBuffer
-        reservoir_args = (self.device,) if self.device_replay else ()
+        reservoir_args = ((torch.device(strategy_replay_device) if strategy_replay_device else self.device),) if self.device_replay else ()
         self.regret_buffers = [
             recent_cls(
                 regret_buffer_capacity,
@@ -668,7 +733,7 @@ class DeepCFRPlusTrainer:
             [
                 reservoir_cls(
                     strategy_buffer_capacity,
-                    self.encoder.input_dim,
+                    self.encoder.base_input_dim,
                     self.encoder.action_dim,
                     *reservoir_args,
                 )
@@ -689,7 +754,7 @@ class DeepCFRPlusTrainer:
             [
                 reservoir_cls(
                     validation_buffer_capacity,
-                    self.encoder.input_dim,
+                    self.encoder.base_input_dim,
                     self.encoder.action_dim,
                     *reservoir_args,
                 )
@@ -898,12 +963,13 @@ class DeepCFRPlusTrainer:
                         (len(hids), n_hands, input_dim),
                         dtype=np.float32,
                     )
-                    features[:, :, :rank_dim] = hand_features[
-                        None,
-                        :,
-                        :rank_dim,
-                    ]
-                    features[:, :, rank_dim:] = history_bits[:, None, :]
+                    features[:] = hand_features[None, :, :]
+                    features[:, :, rank_dim:rank_dim + self.encoder.k] = history_bits[:, None, :]
+                    if self.encoder.claim_probability_features:
+                        last = np.where(history_bits > 0, claim_bits[None, :], -1).max(axis=1)
+                        probabilities = hand_features[:, self.encoder.base_input_dim:-1]
+                        features[:, :, -1] = np.where(last[:, None] >= 0,
+                            probabilities[:, last.clip(0)].T, 0)
 
                     x = torch.from_numpy(
                         features.reshape(-1, input_dim)
@@ -985,6 +1051,7 @@ class DeepCFRPlusTrainer:
     ) -> None:
         if not self.use_strategy_network:
             return
+        features = features[:self.encoder.base_input_dim]
         weight = self._strategy_record_weight()
         if isinstance(self.strategy_buffers[pid], DeviceReservoirBuffer):
             features = torch.as_tensor(features, device=self.device)
@@ -1019,6 +1086,33 @@ class DeepCFRPlusTrainer:
         n = int(features.shape[0])
         if n == 0:
             return
+        if isinstance(training_buffer, DeviceReservoirBuffer) and training_buffer.input_dim == self.encoder.base_input_dim:
+            features = features[:, :self.encoder.base_input_dim]
+
+        finite_features = torch.isfinite(features).all(dim=1)
+        if not finite_features.all().item():
+            bad_row = int((~finite_features).nonzero()[0, 0].item())
+            bad_columns = (~torch.isfinite(features[bad_row])).nonzero().flatten().tolist()
+            raise FloatingPointError(
+                f"Non-finite traversal features before replay insertion "
+                f"(row={bad_row}, columns={bad_columns}, "
+                f"values={features[bad_row].detach().cpu().tolist()})"
+            )
+        is_strategy = any(training_buffer is buffer for buffer in self.strategy_buffers)
+        if is_strategy:
+            targets = targets.masked_fill(~legal_masks, 0.0)
+        finite_targets = torch.isfinite(targets).all(dim=1)
+        finite_weights = (torch.isfinite(weights).all() if torch.is_tensor(weights)
+                          else math.isfinite(float(weights)))
+        if not finite_targets.all().item() or not bool(finite_weights):
+            raise FloatingPointError("Non-finite strategy/regret target or replay weight")
+        if is_strategy:
+            if (targets < 0).any().item():
+                raise ValueError("Negative legal strategy target before replay insertion")
+            target_mass = targets.sum(dim=1, keepdim=True)
+            if (target_mass <= 0).any().item():
+                raise ValueError("Strategy target has no positive mass on legal actions")
+            targets = targets / target_mass
 
         if not isinstance(training_buffer, (DeviceReservoirBuffer, DeviceRecentBuffer)):
             features_np = features.detach().cpu().numpy().astype(np.float32, copy=False)
@@ -1275,16 +1369,18 @@ class DeepCFRPlusTrainer:
             sample_size = self.batch_size if strategy_loss else self.regret_batch_size
             features, targets, masks, weights = buffer.sample(sample_size, self.rng)
             if torch.is_tensor(features):
-                x = features
-                y = targets
-                mask = masks
-                weight = weights
+                x = features.to(self.device, non_blocking=True)
+                y = targets.to(self.device, non_blocking=True)
+                mask = masks.to(self.device, non_blocking=True)
+                weight = weights.to(self.device, non_blocking=True)
             else:
                 x = torch.from_numpy(features).to(self.device, non_blocking=True)
                 y = torch.from_numpy(targets).to(self.device, non_blocking=True)
                 mask = torch.from_numpy(masks).to(self.device, non_blocking=True)
                 weight = torch.from_numpy(weights).to(self.device, non_blocking=True)
             weight = weight / weight.mean().clamp_min(1e-8)
+            if strategy_loss:
+                x = self.encoder.extend_torch(x)
 
             with self._autocast():
                 pred = self._forward(model, x)
@@ -1292,6 +1388,8 @@ class DeepCFRPlusTrainer:
             y = y.float()
             if strategy_loss:
                 masked_logits = pred.masked_fill(~mask, -1e9)
+                y = y.masked_fill(~mask, 0.0)
+                y = y / y.sum(dim=1, keepdim=True).clamp_min(1e-8)
                 per_sample = -(y * torch.log_softmax(masked_logits, dim=1)).sum(dim=1)
             else:
                 mask_float = mask.float()
@@ -1402,7 +1500,11 @@ class DeepCFRPlusTrainer:
             ]
         return result
 
-    def run_iteration(self, *, traversals_per_player: int = 100) -> Dict[str, object]:
+    def run_iteration(self, *, traversals_per_player: int | tuple[int, int] = 100) -> Dict[str, object]:
+        roots_by_player = ((int(traversals_per_player),) * 2 if isinstance(traversals_per_player, int)
+                           else tuple(int(v) for v in traversals_per_player))
+        if len(roots_by_player) != 2 or min(roots_by_player) <= 0:
+            raise ValueError("Need positive traversal counts for both players")
         self.iteration += 1
         strategy_seen_before = (
             [buffer.seen for buffer in self.strategy_buffers]
@@ -1415,6 +1517,8 @@ class DeepCFRPlusTrainer:
         action_sampling_totals = {
             "full_claim_edges": 0,
             "sampled_claim_edges": 0,
+            "opponent_full_edges": 0,
+            "opponent_expanded_edges": 0,
             "regret_weight_sum": 0.0,
             "regret_weight_square_sum": 0.0,
             "regret_weight_count": 0,
@@ -1423,6 +1527,7 @@ class DeepCFRPlusTrainer:
             "streamed_row_splits": 0,
         }
         for traverser in (0, 1):
+            roots = roots_by_player[traverser]
             self.regret_buffers[traverser].clear()
             self.regret_validation_buffers[traverser].clear()
             self._synchronize()
@@ -1434,7 +1539,7 @@ class DeepCFRPlusTrainer:
 
                 if self._gpu_traverser is None:
                     self._gpu_traverser = GPUDeepCFRPlusTraverser(self)
-                remaining = int(traversals_per_player)
+                remaining = roots
                 while remaining > 0:
                     batch = min(self.traversal_batch_size, remaining)
                     traversal_stats = self._gpu_traverser.run_traversals(
@@ -1444,6 +1549,8 @@ class DeepCFRPlusTrainer:
                     for key in (
                         "full_claim_edges",
                         "sampled_claim_edges",
+                        "opponent_full_edges",
+                        "opponent_expanded_edges",
                         "regret_weight_sum",
                         "regret_weight_square_sum",
                         "regret_weight_count",
@@ -1457,14 +1564,14 @@ class DeepCFRPlusTrainer:
                     )
                     remaining -= batch
             else:
-                for _ in range(traversals_per_player):
+                for _ in range(roots):
                     p1_hand, p2_hand = self._deal()
                     self._traverse((), p1_hand, p2_hand, traverser)
             self._synchronize()
             traversal_s += time.perf_counter() - start
 
             start = time.perf_counter()
-            regret_losses[traverser] = self._train_regret(traverser, traversals_per_player)
+            regret_losses[traverser] = self._train_regret(traverser, roots)
             self._synchronize()
             regret_training_s += time.perf_counter() - start
 
@@ -1490,6 +1597,11 @@ class DeepCFRPlusTrainer:
             **action_sampling_totals,
             "claim_edge_fraction": (
                 sampled_edges / full_edges if full_edges else 1.0
+            ),
+            "opponent_edge_fraction": (
+                action_sampling_totals["opponent_expanded_edges"]
+                / action_sampling_totals["opponent_full_edges"]
+                if action_sampling_totals["opponent_full_edges"] else 1.0
             ),
             "mean_regret_weight": (
                 weight_sum / weight_count if weight_count else 1.0
@@ -1530,6 +1642,7 @@ class DeepCFRPlusTrainer:
             self.spec,
             hidden_sizes=self.strategy_hidden_sizes,
             device=self.device,
+            claim_probability_features=self.encoder.claim_probability_features,
         )
         policy.model_p1.load_state_dict(self.strategy_nets[0].state_dict())
         policy.model_p2.load_state_dict(self.strategy_nets[1].state_dict())
@@ -1572,12 +1685,18 @@ class DeepCFRPlusTrainer:
                 "traverser_action_sample_schedule": self.traverser_action_sample_schedule,
                 "traverser_action_priority_count": self.traverser_action_priority_count,
                 "traverser_action_baseline": self.traverser_action_baseline,
+                "action_value_model_path": self.action_value_model_path,
+                "opponent_action_value_baseline": self.opponent_action_value_baseline,
                 "traverser_action_sample_mode": self.traverser_action_sample_mode,
+                "opponent_action_mode": self.opponent_action_mode,
                 "traversal_streaming": self.traversal_streaming,
                 "traversal_live_row_budget": self.traversal_live_row_budget,
                 "traverser_action_chunk_size": self.traverser_action_chunk_size,
                 "traversal_record_flush_size": self.traversal_record_flush_size,
                 "device_replay": self.device_replay,
+                "strategy_replay_device": self.strategy_replay_device,
+                "claim_probability_features": self.encoder.claim_probability_features,
+                "call_averaging": self.call_averaging,
                 "fused_optimizer": self.fused_optimizer,
                 "amp_dtype": self.amp_dtype,
                 "compile_models": self.compile_models,
@@ -1640,12 +1759,18 @@ class DeepCFRPlusTrainer:
         config.setdefault("traverser_action_sample_schedule", None)
         config.setdefault("traverser_action_priority_count", 0)
         config.setdefault("traverser_action_baseline", "none")
+        config.setdefault("action_value_model_path", None)
+        config.setdefault("opponent_action_value_baseline", False)
         config.setdefault("traverser_action_sample_mode", "random")
+        config.setdefault("opponent_action_mode", "sample_one")
         config.setdefault("traversal_streaming", False)
         config.setdefault("traversal_live_row_budget", None)
         config.setdefault("traverser_action_chunk_size", None)
         config.setdefault("traversal_record_flush_size", 131_072)
         config.setdefault("device_replay", False)
+        config.setdefault("strategy_replay_device", None)
+        config.setdefault("claim_probability_features", False)
+        config.setdefault("call_averaging", False)
         config.setdefault("fused_optimizer", None)
         config.setdefault("amp_dtype", None)
         config.setdefault("compile_models", False)

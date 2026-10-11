@@ -72,7 +72,7 @@ With Adam, each step moves parameters by roughly the learning rate, fairly indep
 - **Normalized units** (`((t−1)/t) old + g/t`): targets shrink as training proceeds, so a fixed learning rate becomes relatively coarser. This is consistent with the June result that dropping the learning rate helped normalized runs, from about 0.024 to about 0.014.
 - **Cumulative units** (`old + g`): positive regrets grow, so a fixed learning rate becomes relatively *finer*, an implicit annealing. This is consistent with cumulative runs doing well without any schedule, and it means the June learning-rate result may not transfer.
 - **Late training:** at low exploitability, the current policy depends on small differences between action regrets. A lower noise floor (smaller learning rate) and more precise fitting should matter more late than early. The prior is a learning rate that decays late plus a modest increase in steps, but there is no direct evidence in cumulative units.
-- **A principled alternative:** normalise regret targets by a running scale estimate, so outputs stay near size 1. This is the "PopArt" idea (Van Hasselt et al., 2016), which the VR-DeepDCFR+ paper cites for exactly this problem of values spanning orders of magnitude. A learning-rate schedule would then only need to handle noise.
+- **A principled alternative:** normalise regret targets by a running scale estimate, so outputs stay near size 1. This is the "PopArt" idea (Van Hasselt et al., 2016). An earlier version of this note said the VR-DeepDCFR+ paper cites it; on rechecking (5 October), the paper describes no regret-target normalisation, only scaling game payoffs to [−1, 1]. A learning-rate schedule would then only need to handle noise.
 
 ### What has been measured
 

@@ -1,0 +1,57 @@
+{
+  "spec": "18",
+  "roots_per_player": 2048,
+  "iterations": 4,
+  "call_averaging": true,
+  "strategy_replay_device": "cpu",
+  "results": [
+    {
+      "batch": 512,
+      "status": "ok",
+      "mean_iteration_s_after_warmup": 0.5320344272380074,
+      "mean_traversal_s_after_warmup": 0.43037509887168807,
+      "gpu_peak_allocated_gib": 0.5643367767333984,
+      "gpu_peak_reserved_gib": 0.6171875,
+      "last_regret_records": [
+        25543,
+        6950
+      ],
+      "last_strategy_records": [
+        61415,
+        204658
+      ]
+    },
+    {
+      "batch": 1024,
+      "status": "ok",
+      "mean_iteration_s_after_warmup": 0.4570261638921996,
+      "mean_traversal_s_after_warmup": 0.3523767550165455,
+      "gpu_peak_allocated_gib": 0.6864590644836426,
+      "gpu_peak_reserved_gib": 0.73828125,
+      "last_regret_records": [
+        24915,
+        6483
+      ],
+      "last_strategy_records": [
+        60537,
+        193901
+      ]
+    },
+    {
+      "batch": 2048,
+      "status": "ok",
+      "mean_iteration_s_after_warmup": 0.42496074875816703,
+      "mean_traversal_s_after_warmup": 0.3209278971577684,
+      "gpu_peak_allocated_gib": 0.9953618049621582,
+      "gpu_peak_reserved_gib": 1.0546875,
+      "last_regret_records": [
+        22202,
+        5941
+      ],
+      "last_strategy_records": [
+        57654,
+        191713
+      ]
+    }
+  ]
+}

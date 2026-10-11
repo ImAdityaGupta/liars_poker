@@ -1,6 +1,6 @@
 # Explainers
 
-Background notes, specifications and proposals for the neural CFR+ work. For experiment reports and current conclusions, see the [experiment index](../experiments/README.md). **Index updated 2 October 2026.**
+Background notes, specifications and proposals for the neural CFR+ work. For experiment reports and current conclusions, see the [experiment index](../experiments/README.md); for a front page linking everything, see the [docs README](../README.md). **Index updated 9 October 2026.**
 
 Each entry gives the note's purpose and how current it is. Notes written before a result came in are marked where a later experiment changed the picture.
 
@@ -8,10 +8,13 @@ Each entry gives the note's purpose and how current it is. Notes written before 
 
 | Note | What it covers | Currency |
 | --- | --- | --- |
+| [Best policies by spec](best_policies_by_spec.md) | **Master index:** for every spec with exact exploitability, the best tabular and best neural policy, with paths, exploitability and the method that made them. Also an 18-claim detail table and how each method works. | **Current (5 October).** Update when the 18-claim runs finish. |
+| [What moved the neural recipe, and a 30-claim plan](neural_recipe_lessons_and_30_claim_plan.md) | The 5 October 18-claim results: decaying regret learning rate, exact call averaging and rebalanced player roots. What each fixed, especially player 2's late rise. The resulting recipe, and how to carry each lesson to 30 claims (adaptive step size, call-averaging cost, packed reservoirs). | **Current (5 October, evening);** schedule arms and P still running. |
 | [From exact CFR+ to neural CFR+](neural_cfr_plus_from_exact.md) | What the neural trainer replaces in tabular CFR+ (sampled targets, regret network, average network) and how each replacement can stop helping. | Background; still accurate. |
 | [Neural CFR+ code map](neural_cfr_plus_code_map.md) | Reading guide to one `run_iteration()` call through the trainer, traversal and target code. | Describes the code after commit `a66eefc`. |
 | [Exact reference comparison](claim_exact_reference_comparison.md) | Exact full-tree CFR+ against sampled tables with an exact average, neural regrets with O4 refits, and the online-average run, by iteration. Also how to read `p_first` and `p_second`. | **Current (2 October).** Sampled tables beat exact CFR+ early (about 2×) but flatten later; neural regrets with O4 are about 2× worse than the table. |
 | [Preparing the first 30-claim run](30_claim_first_run_setup.md) | Why the smoke checks, hardware limits, resume changes, and approximate evaluation led to the final launch configuration. | Setup rationale; see the linked experiment record for live results. |
+| [The two long 30-claim neural CFR+ runs](two_30_claim_neural_cfr_plus_runs.md) | Exact setup of the RTX 4060 Ti width comparison and RTX 5090 run/forks, including root counts, fitting, evaluation and comparison limits. | Current through the 7 October archive. |
 
 ## Reach, units and regret targets
 
@@ -28,11 +31,23 @@ Each entry gives the note's purpose and how current it is. Notes written before 
 | --- | --- | --- |
 | [Why more compute stops helping](why_more_compute_does_not_help.md) | Hypothesis (28 September) for why exploitability falls, levels out and rises with more iterations. | **Largely superseded.** Most of the plateau turned out to be the online average network, about 5× worse than the exact average ([offline average fitting](../experiments/18_claim/2026-09-30_21-47-00_18_claim_offline_average_fitting.md)), plus a regret-network cost of about 2× ([neural O4 run](../experiments/18_claim/2026-10-01_07-56-40_18_claim_neural_o4_refit_cpu.md)). |
 | [GPU training schedules](gpu_training_schedules.md) | Open questions about fitting steps, learning rate, batch size and averaging on the GPU, with proposed diagnostics. | Plan from 30 September. The averaging questions are answered by Part A of the [schedule experiment](../experiments/18_claim/2026-10-01_10-25-57_18_claim_average_fit_traversal_schedule_regret_noise.md) (use O4); the regret-fit questions remain open (Part C). |
-| [Learned history baselines](learned_history_baselines.md) | The baseline idea from VR-MCCFR, DREAM and VR-DeepDCFR+: estimate untaken actions' values with low variance. | Idea only; not implemented. Relevant once traverser actions are sampled rather than fully expanded. |
+| [Partial action expansion and VR-MCCFR](partial_action_expansion_and_vr_mccfr.md) | Plain-language example of unbiased top-action-plus-remainder opponent sampling, our existing own-action sampling, and how learned action-value baselines reduce noise. | Explainer; the linked 18-claim experiment has since run. |
+| [Testing action expansion at 30 claims](30_claim_action_expansion_test_plan.md) | Staged own-action and opponent-action expansion tests, adaptive claim budgets, fair fresh controls, variance audits and evaluation criteria. | Proposed; no 30-claim expansion runs launched. |
+| [Learned history baselines](learned_history_baselines.md) | The baseline idea from VR-MCCFR, DREAM and VR-DeepDCFR+: estimate untaken actions' values with low variance. | Background. A local traverser-action Q is now implemented; recursive opponent-node corrections remain open. |
+| [Recursive baselines, stronger best responses, and re-solving](next_steps_recursive_baselines_best_response_and_resolving.md) | What the current own-action Q leaves unresolved, how to strengthen evaluation, and how to test guarded play-time search on saved policies. | Plan (10 October 2026), grounded in the 18-claim search pilot and 30-claim exact BR. |
 | [Neural CFR+ refactor plan](neural_cfr_plus_refactor_plan.md) | What the small refactor did, which paper features the code must accommodate, and a staged plan. | Plan; the structural refactor is deliberately delayed until a feature needs it. |
+
+## Playing strength
+
+| Note | What it covers | Currency |
+| --- | --- | --- |
+| [Which starting hands are good (18 claims)](starting_hand_values_18_claim.md) | Exact P(win) for each of the 10 hands as opener and as responder, from ramp8m and O_inverse_P playing themselves; why the opener's 53.7% edge comes from unpaired hands; the hand-against-hand matrix; and the method, with per-hand best-response checks. | **Current (9 October).** |
+| [Search at play time](search_at_play_time.md) | Improving a trained policy at decision time: beliefs, why best-responding to your own model is the wrong way to play, safe subgame re-solving (DeepStack, Libratus, ReBeL), why Liar's Poker suits it, and how a search player would be evaluated. | Explainer (5 October); nothing implemented. |
 
 ## Evaluation beyond exact
 
 | Note | What it covers | Currency |
 | --- | --- | --- |
+| [Why the 30-claim BR confidence intervals are wide](30_claim_br_confidence_intervals.md) | The weighted sweep as the sample unit, the two-seat 95% calculation, a real 960-minute numerical example, pairing, and what the interval cannot say about true exploitability. | Current (7 October 2026). |
 | [Best responses without exact evaluation](non_exact_best_response_methods.md) | Approximate best-response families (LBR, depth-limited search, MCTS, learned responders) and how to calibrate them at 18 claims before 30. | Proposal (1 October); nothing implemented. |
+| [Making the best response better](better_best_responses.md) | What our depth-limited, exact-belief responder does now, the 12× batched/GPU speed-up, where it can still fall short (the leaf rule above all), and the order in which to strengthen it. | Explainer and plan (5 October). |

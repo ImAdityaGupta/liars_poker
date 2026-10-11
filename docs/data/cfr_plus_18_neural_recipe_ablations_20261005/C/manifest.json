@@ -1,0 +1,9 @@
+{
+  "arm": "C",
+  "created_utc": "2026-10-05T05:15:16.163484+00:00",
+  "recipe_version": 1,
+  "seed": 17,
+  "smoke_test": false,
+  "snapshot_every": 500,
+  "total_iterations": 20000
+}

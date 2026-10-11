@@ -1,0 +1,37 @@
+{
+  "checkpoint": "artifacts/cfr30_risk_guided_20261011/latest_checkpoint.pt",
+  "sampled_unique_states": 13881,
+  "risk_ready_at_checkpoint": true,
+  "by_decision_depth": {
+    "0": {
+      "states": 0,
+      "optional_slots": 0.0,
+      "old_dominated_slots": 0.0,
+      "new_dominated_slots": 0.0,
+      "old_low_q_slots": 0.0,
+      "new_low_q_slots": 0.0,
+      "confidently_dominated_states": 0,
+      "gated_optional_slots": 0.0
+    },
+    "1": {
+      "states": 2204,
+      "optional_slots": 22040.0,
+      "old_dominated_slots": 19178.17658189352,
+      "new_dominated_slots": 18738.100640359007,
+      "old_low_q_slots": 19165.83278673647,
+      "new_low_q_slots": 18587.712542785783,
+      "confidently_dominated_states": 402,
+      "gated_optional_slots": 18824.0
+    },
+    "2": {
+      "states": 3959,
+      "optional_slots": 15836.0,
+      "old_dominated_slots": 13183.292386862642,
+      "new_dominated_slots": 12870.76198449452,
+      "old_low_q_slots": 15357.324291775081,
+      "new_low_q_slots": 15072.95142284404,
+      "confidently_dominated_states": 2614,
+      "gated_optional_slots": 7994.0
+    }
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the 30-claim recursive Q baseline works</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f5f7fa; color: #17212d; }
+    body { max-width: 1040px; margin: auto; padding: 28px 18px 72px; line-height: 1.55; }
+    h1, h2 { line-height: 1.2; } h1 { margin-bottom: 6px; }
+    .lead { font-size: 1.1rem; color: #3c4d5e; }
+    .notice { background: #eaf4ff; border-left: 5px solid #2767a8; padding: 14px 18px; border-radius: 8px; }
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+    .card { background: white; border: 1px solid #d6dee6; border-radius: 12px; padding: 16px; box-shadow: 0 2px 6px #1626380a; }
+    .card h3 { margin: 0 0 6px; }
+    .regret { border-top: 5px solid #2663a5; } .average { border-top: 5px solid #24946b; } .q { border-top: 5px solid #b3601d; }
+    .steps { display: grid; grid-template-columns: 1fr 42px 1fr 42px 1fr; gap: 8px; align-items: center; }
+    .arrow { font-size: 2rem; color: #637d96; text-align: center; }
+    .equation { background: #172d43; color: #f4f8fc; border-radius: 9px; padding: 13px 16px; overflow-x: auto; font-family: ui-monospace, Consolas, monospace; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .small { color: #506273; font-size: .94rem; }
+    .featurebar { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .feature { border: 1px solid #93abc0; border-radius: 7px; background: #eef5fb; padding: 8px 12px; font-family: ui-monospace, Consolas, monospace; }
+    .feature.history { border-color: #d8aa75; background: #fff3e7; }
+    .lane { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .lane .card { border-top: 5px solid #b3601d; }
+    .lane .card:last-child { border-top-color: #2663a5; }
+    img { max-width: 100%; height: auto; border: 1px solid #d6dee6; border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; background: white; }
+    th, td { border: 1px solid #d6dee6; padding: 8px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #eaf0f6; }
+    code { background: #e8eef5; padding: 1px 4px; border-radius: 4px; }
+    @media (max-width: 740px) { .flow, .columns, .lane { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); } }
+  </style>
+</head>
+<body>
+  <h1>What does “recursive Q” actually do?</h1>
+  <p class="lead">A guide to the 30-claim experiment. Q is a <strong>control variate for estimating CFR+ updates</strong>, not a new playing policy or an action selector.</p>
+  <div class="notice"><strong>The crucial distinction:</strong> the regret network chooses the current strategy and the two priority claims. Q predicts returns so that sampling fewer branches introduces less noise. The average-strategy network is the policy saved for evaluation.</div>
+
+  <h2>Three different learned objects</h2>
+  <div class="flow">
+    <div class="card regret"><h3>1. Regret network</h3><p>Sees the acting player's private hand and public history. Outputs one regret value per action. Positive regrets are normalized to form the current policy σ. The two highest-regret legal claims are always expanded.</p></div>
+    <div class="card average"><h3>2. Average network</h3><p>Fits the weighted history of current strategies. Its O4 snapshot is evaluated as the actual playing policy. It does <em>not</em> use the opponent's hidden hand at play time.</p></div>
+    <div class="card q"><h3>3. Q baseline network</h3><p>During this experiment's training, sees <em>both dealt hands</em> plus public history, and predicts a return for each action from the acting player's perspective. It is not deployed as the playing policy here.</p></div>
+  </div>
+
+  <h2>Does Q know who is going first or second?</h2>
+  <p><strong>Yes, implicitly; there is no separate seat flag.</strong> For the five-rank, 30-claim game, the Q input is exactly 40 numbers in this order:</p>
+  <div class="featurebar">
+    <div class="feature">P1 hand rank counts: 5</div>
+    <div class="feature">P2 hand rank counts: 5</div>
+    <div class="feature history">Public claim-history bits: 30</div>
+    <div class="feature">→ Q outputs: CALL + 30 claims</div>
+  </div>
+  <p>Example: P1 counts <code>[1,1,1,0,0]</code>, P2 counts <code>[0,2,1,0,0]</code>. If the history has claims 2, 7, and 9 marked, it contains three bids, so <strong>P2 acts next</strong>; after four bids P1 acts next. Claims are strictly increasing, so the set of marked claims determines the number of bids. The two hand vectors always stay in P1/P2 order. A single Q model sees both seats' traversals; at a P2 decision its label is P2's return. When P2 is the <em>opponent</em> during a P1 traversal, the predicted actor return is negated for the P1 backup.</p>
+
+  <h2>How Q is obtained</h2>
+  <div class="steps">
+    <div class="card">Traverse a game with the current regret policy; expand selected <strong>own</strong> claim actions.</div><div class="arrow">→</div>
+    <div class="card">Save sampled action returns from the traverser's perspective, with both hands and history as inputs.</div><div class="arrow">→</div>
+    <div class="card">Every 5 training minutes, fit a 2×256 ReLU MLP on up to 200,000 replay rows. Use it only if held-out MSE beats the zero baseline by 5%.</div>
+  </div>
+  <p class="small">The Q target is a sampled continuation return under the evolving current-policy traversal, <strong>not</strong> an exact best-response value or a privileged instruction about which action to play. Only the selected action's Q output receives a direct training label on each replay row.</p>
+  <div class="card"><h3>One Q training row</h3><p><code>[P1 counts | P2 counts | 30 history bits]</code> + <code>selected expanded claim ID</code> → <code>sampled child return to the actor</code>. Up to 128 expanded own-claim edges per <em>batched traversal layer</em> are copied into replay; those edges are drawn with replacement from expanded edges. An edge's target is its returned child value, <strong>not</strong> its inverse-inclusion-weighted regret estimate. The rolling replay holds 200,000 training rows and 20,000 validation rows; every tenth iteration contributes validation rows.</p></div>
+
+  <h3>Actual rows from the 540-minute recursive-Q checkpoint</h3>
+  <p>Rank-count arrays are ordered from lowest to highest rank. The history column lists the positions of 1-bits among 30 claim-history bits; the action column uses the human-readable claim rather than its Q-output index. The target is the stored <em>single backed-up estimate</em>, not Q's prediction.</p>
+  <table><thead><tr><th>Actor</th><th>P1 counts</th><th>P2 counts</th><th>History 1-bits</th><th>Expanded claim</th><th>Q training target</th></tr></thead><tbody>
+    <tr><td>P1</td><td>[0,0,1,1,1]</td><td>[0,2,0,0,1]</td><td>none</td><td>TwoPair(5)</td><td>−0.9977</td></tr>
+    <tr><td>P1</td><td>[1,0,0,1,1]</td><td>[0,0,1,0,2]</td><td>[2,4]</td><td>Pair(3)</td><td>+0.3689</td></tr>
+    <tr><td>P2</td><td>[0,0,0,2,1]</td><td>[0,1,2,0,0]</td><td>[8]</td><td>TwoPair(5)</td><td>+1.8751</td></tr>
+  </tbody></table>
+  <p>The last target is greater than the terminal payoff bound of +1. That is possible because it is a <strong>sampling-corrected subtree estimate</strong>, not an observed final-game payoff. The checkpoint stores these rows but not each complete continuation trace, so it cannot tell us which later bids or call produced a particular target.</p>
+
+  <div class="steps">
+    <div class="card"><strong>At a P1 node:</strong> freeze both hands and history; expand Pair(3). This creates an edge whose Q input is the 40-number state plus action Pair(3).</div><div class="arrow">→</div>
+    <div class="card"><strong>Below that edge:</strong> sample P2's response from P2's current policy. If P2 calls, the payoff is known; if P2 raises, continue to P1's next decision, with more action sampling and backups.</div><div class="arrow">→</div>
+    <div class="card"><strong>On the way back up:</strong> the value returned from that child—after any deeper corrections—is the edge's single Q label. Separately, the parent uses the edge's inclusion probability to form a regret update.</div>
+  </div>
+  <p>For the second real row, <code>+0.3689</code> is this returned estimate of <em>P1's</em> payoff after choosing Pair(3) at that particular full state. It is not the value of Pair(3) in all games, not an exact expectation, and not the parent regret target. Repeated similar rows let Q learn the conditional mean of these returns under the evolving traversal policies.</p>
+
+  <h3>What does Q output for that row?</h3>
+  <p>The saved Q model takes the same 40-number state and emits <strong>31 raw numbers</strong>: output 0 for CALL, then one output for each of the 30 claims. They are return predictions, <em>not</em> probabilities and not constrained to [−1,+1]. Selected claim Pair(3) is output 8: output index 0 is CALL, while claim indices start at zero.</p>
+  <table><thead><tr><th>Q output</th><th>Action</th><th>Prediction for this state</th><th>Use</th></tr></thead><tbody>
+    <tr><td>0</td><td>CALL</td><td>−0.1862</td><td>Ignored: exact terminal call value replaces it</td></tr>
+    <tr><td>6</td><td>Pair(1)</td><td>+0.0446</td><td>Legal claim baseline</td></tr>
+    <tr><td>8</td><td>Pair(3)</td><td>+0.0359</td><td>Selected output fitted toward this row's +0.3689 target</td></tr>
+    <tr><td>9</td><td>Pair(4)</td><td>+0.1897</td><td>Legal claim baseline</td></tr>
+    <tr><td>11</td><td>TwoPair(0)</td><td>−1.0589</td><td>Legal claim baseline; raw predictions need not be bounded</td></tr>
+  </tbody></table>
+  <p>Only output 8 is directly compared with this row's target in the MSE loss. The shared hidden layers can still shift other outputs. CALL is never used as a Q target in this replay: the code computes CALL exactly. Illegal-claim outputs are masked away.</p>
+
+  <h3>When are rows added, and what about later nodes?</h3>
+  <p>During the forward traversal, the trainer nominates at most 128 <em>already-expanded claim edges</em> per batched layer for Q replay; it does not retain every encountered edge. It can nominate a deep edge before knowing its value. During the reverse backup, it attaches each nominated edge's returned child estimate. Only after the whole training iteration returns does the runner insert those completed rows into the rolling replay. Deep nodes still have labels: the continuation below them is simply shorter, sometimes just a terminal call. They can nevertheless be rarer in the replay.</p>
+  <h3>Batch, layer, state row, edge: four different counts</h3>
+  <p>A <strong>traversal batch</strong> starts with up to 1,024 separately dealt roots and processes them together on the GPU. A <strong>traversal layer</strong> is one turn-depth within that batch: all the live game-state rows currently at that depth are handled together. It is <em>not</em> a hidden layer of the Q network. Branching can create several rows at a later layer from one earlier row, so a layer's row count need not equal the starting root count.</p>
+  <table><thead><tr><th>Example at one traverser layer</th><th>Count</th><th>What it counts</th></tr></thead><tbody>
+    <tr><td>Live parent state rows</td><td>1,000</td><td>1,000 reached deal-and-history instances in this batch</td></tr>
+    <tr><td>Selected claim actions per row</td><td>4</td><td>Four claims followed from each instance; the game still has at most 30 claim types</td></tr>
+    <tr><td>Expanded claim edges</td><td>4,000</td><td>1,000 state rows × 4 selected claims: 4,000 parent-row/action pairs whose children are evaluated</td></tr>
+    <tr><td>Q replay row slots</td><td>At most 128</td><td>A separate subsample of those 4,000 already-evaluated edges</td></tr>
+  </tbody></table>
+  <p>The <em>same claim type</em> can appear in many edges because it is chosen at different dealt hands or histories. An edge is therefore <code>(one parent state row, one selected claim)</code>, not a new kind of claim. At an opponent turn the code samples a response, but this 128-row Q cap is applied to <strong>traverser claim edges</strong>, not to opponent choices or exact <code>CALL</code> evaluations. The next traversal batch and each later traverser layer repeat the process with their own live rows.</p>
+  <div class="card"><h3>What exactly does the 128 limit count?</h3>
+    <p>It is a limit on <strong>Q training-row slots</strong> at one traverser's depth layer in one batched traversal call. Imagine that the claim-expansion rule creates 4,000 child edges at that layer. The traversal still follows and backs up <strong>all 4,000</strong> selected edges, and they can all affect the regret update. Separately, the code randomly picks at most 128 of those edge positions to retain as <code>(state, claim, returned child value)</code> rows for fitting Q. This avoids copying every expanded edge into Q's replay.</p>
+    <p>The draw is <strong>with replacement</strong>: one edge might be recorded twice, and even if there are fewer than 128 edges, not every edge is guaranteed a row. Another depth layer or traversal batch gets its own allowance, so the whole CFR+ iteration can produce more than 128 Q rows. This number is <em>not</em> the claim-expansion cap (<code>30 / 12 / 6</code>), Q's 1,024-row fitting minibatch, or the 200,000-row replay capacity. It limits which already-computed returns Q gets to learn from, not which actions CFR+ examines.</p>
+  </div>
+  <p>In the saved 200,000-row replay, there were 9,216 rows with no previous bid, 37,376 with five previous bids, 3,772 with nine, and 462 with ten. These counts reflect the traversal and replay-sampling scheme—including unequal player-root counts—not the true frequency of states in play. Fewer deep examples can make Q less reliable there even though each deep continuation is shorter.</p>
+
+  <h2>Why refresh every five minutes? Why 200 steps?</h2>
+  <p>These are <strong>experiment settings, not theoretical requirements</strong>. Q is fitted every five <em>measured CFR+ training</em> minutes to refresh a baseline for a changing policy without fitting on every iteration. Each fit takes 200 Adam minibatches of 1,024 rows, sampled with replacement from replay—about 205,000 row draws, not exactly one pass over its 200,000-row capacity. Q uses a <strong>fixed Adam learning rate of 0.001</strong>, 2 hidden ReLU layers of width 256, selected-action MSE, and gradient clipping at 1.0. The model is enabled only if its validation MSE is below 95% of a zero predictor's MSE. No sweep established that five minutes or 200 steps is optimal.</p>
+  <p>The <strong>regret</strong> network has a different schedule, set per CFR+ iteration:</p>
+  <p class="equation">regret_lr(t) = max(0.0001, 0.001 × min(1, 1000 / (t + 1)))</p>
+  <p>Thus it starts at 0.001, is about 0.0005 at iteration 2,000, about 0.0002 at 5,000, and hits its 0.0001 floor near iteration 10,000. It stayed at that floor for most of the 540-minute recursive run. Q's 0.001 learning rate does <em>not</em> follow this schedule.</p>
+
+  <h2>At our own decision: sample claims, correct the estimate</h2>
+  <div class="columns">
+    <div class="card"><h3>Which claims are explored?</h3><p><code>CALL</code> is evaluated exactly whenever legal. At each own node, the two legal claims with the highest <em>regret-network outputs</em> are guaranteed. The remaining slots are sampled uniformly without replacement from other legal claims. The total claim cap follows the depth schedule <code>30 / 12 / 6</code>. Q does not rank claims.</p></div>
+    <div class="card"><h3>What happens to each claim value?</h3><p>An unexpanded claim keeps its predicted baseline B(a). An expanded claim replaces that with a corrected return. The random claim's inclusion probability p(a) is known; for priority claims p(a)=1.</p></div>
+  </div>
+  <p class="equation">estimated_value(a) = B(a) + included(a) × [child_return(a) − B(a)] / p(a)</p>
+  <p>If B(a)=0.4, the actual continuation would return 0.8, and p(a)=0.25, the estimate is 0.4 when omitted and 2.0 when included. Its expectation is 0.8. A good B makes the <em>correction</em> small, reducing variance. An imperfect B does not by itself bias this action-value estimate, provided inclusion probabilities are correct and B is fixed before sampling.</p>
+  <p><strong>Why divide by p here?</strong> CFR+ needs an estimate of the value of <em>each</em> legal own action, including a claim we only choose to expand in 25% of traversals. Without the division, the correction from observing that claim would enter only one-quarter as often and its average would be too small. Because <code>E[included(a) / p(a)] = 1</code>, the correction has the right expectation. Guaranteed claims have <code>p(a)=1</code> and need no amplification.</p>
+  <p>The current policy σ weights these estimated action values to estimate the node value; action value minus node value becomes the instantaneous regret target. CFR+ then updates its regret model. The 2.0 in the toy example is an estimator, not a legal game payoff or an action to play.</p>
+
+  <h2>At the opponent's decision: the new recursive part</h2>
+  <p>The opponent still chooses <strong>one</strong> action sampled from its current strategy σ. Q does not change that choice. In the own-only control, we simply back up the sampled child's value. In recursive Q, we first predict baselines for <em>all</em> legal opponent actions, then correct for the sampled one:</p>
+  <p class="equation">opponent_node_value = Σ σ(a) B(a) + [sampled_child_value − B(sampled_action)]</p>
+  <p>Here B is expressed in the <em>traverser's</em> payoff units, so the actor-perspective Q output is negated at an opponent node. Legal <code>CALL</code> uses its known terminal value instead of Q. Averaging this expression over the opponent's sampled action recovers the current-policy expectation, even with imperfect Q. A good Q reduces the variation between possible sampled actions. The corrected value then flows upward through later own and opponent nodes: that is what “recursive” means here.</p>
+  <p><strong>Why no inverse probability here?</strong> At the opponent node we want <em>one policy-weighted value</em>, not a separate value estimate for every opponent action. We sample the action from the same strategy <code>sigma</code> that defines that average. Thus <code>E[child - B(sampled action)] = sum_a sigma(a) [V(a) - B(a)]</code>; adding <code>sum_a sigma(a) B(a)</code> gives <code>sum_a sigma(a) V(a)</code>. A rare opponent action is sampled rarely <em>because its contribution to the desired average is rare</em>. Dividing its correction by its sampling probability would overcount it. If we instead sampled opponent actions from a different proposal <code>q</code>, the correction would need the importance ratio <code>sigma(a) / q(a)</code>. Any own-action inverse-inclusion corrections further down the sampled child are still applied there; we just do not add a second inverse factor at this opponent node.</p>
+  <div class="lane">
+    <div class="card"><h3>Own-only Q</h3><p><strong>Own node:</strong> Q estimates every legal claim; sampled own claims get inverse-inclusion corrections.</p><p><strong>Opponent node:</strong> sample one action from σ and simply pass up its child return.</p><p><code>opponent backup = sampled child return</code></p></div>
+    <div class="card"><h3>Recursive Q</h3><p><strong>Own node:</strong> identical own-action correction.</p><p><strong>Opponent node:</strong> sample the same one action, but predict all opponent-action baselines and correct the sampled action against its prediction.</p><p><code>opponent backup = σ-weighted Q + child − sampled Q</code></p></div>
+  </div>
+  <p>Numerical opponent-node example, in traverser-payoff units: σ assigns 25% and 75% to two actions, with baselines <code>[+0.4, −0.2]</code>. Suppose the second action was sampled and its child returned <code>−0.5</code>. Own-only passes up <code>−0.5</code>; recursive Q passes up <code>(.25×.4 + .75×−.2) + (−.5 − (−.2)) = −.35</code>. The recursive value is <em>not</em> supposed to equal this single sampled child's return; averaged across sampled actions, its correction gives the right opponent-policy expectation.</p>
+
+  <h2>Could Q itself become a policy?</h2>
+  <p>Potentially: given only our hand and public history, form a posterior belief over opponent hands and average Q over that belief for each legal action. A policy could then choose or mix according to those belief-averaged values. But this experiment does <strong>not</strong> do that. It would require correct belief updates from observed opponent bids, and Q would need evaluation on actions and states that were underrepresented in its expanded-edge training data. A greedy policy could exploit Q's approximation errors. That is a separate policy-improvement experiment.</p>
+
+  <h2>What the experiment tells us so far</h2>
+  <img src="../figures/experiment_cfr_plus_30_recursive_q_results.png" alt="Two plots: depth-two scores for two separate Q-baseline forks, and paired differences with 95% intervals at 60, 90, and 120 minutes.">
+  <p class="small">Dashed orange/brown curves are the earlier 30-minute-prefix C0/CQ fork; solid teal/blue curves are the separate five-minute-prefix own/recursive fork. Do not compare their levels as if they were a single controlled trial. The left vertical axis is logarithmic.</p>
+  <p>These are depth-two discovered-exploitability estimates; <strong>lower is better</strong>. They are lower bounds from a limited responder, not exact exploitability. Both arms share the same first five training minutes.</p>
+  <table><thead><tr><th>Training minute</th><th>Own-only Q</th><th>Recursive Q</th><th>Paired recursive − own, 95% CI</th></tr></thead><tbody>
+    <tr><td>60</td><td>0.03144</td><td>0.03097</td><td>−0.00047 [−0.00354, +0.00260]</td></tr>
+    <tr><td>90</td><td>0.02861</td><td>0.02687</td><td>−0.00174 [−0.00469, +0.00121]</td></tr>
+    <tr><td>120</td><td>0.02768</td><td>0.02408</td><td>−0.00361 [−0.00666, −0.00055]</td></tr>
+  </tbody></table>
+  <p>The recursive arm finishes at 540 minutes with a depth-two score of 0.01963. Its 540-minus-300 paired change is −0.00313 [−0.00583, −0.00043] at nominal 95% confidence: it improved after being roughly flat near 0.023 at 210–300 minutes. The own-only arm ended at 120 minutes, so <strong>there is no matched late control</strong>. At 120 minutes the paired arm interval favors recursive Q; at 60 and 90 it still includes zero. This is encouraging, but it does not prove the recursive correction caused the later gain. A previously selected 30-claim policy scored 0.01245 against depth two and 0.01720 against an exact best response; this new run has not beaten it.</p>
+  <p class="small">Implementation: <code>liars_poker/algo/neural_cfr_plus_gpu.py</code> (action selection and both backups), <code>liars_poker/algo/action_value_baseline.py</code> (Q replay and fitting), <code>scripts/run_cfr_plus_30_action_value_fork.py</code> (experiment schedule). Results are a snapshot from 10 October 2026; consult the live dashboard for updates.</p>
+</body>
+</html>

@@ -309,10 +309,12 @@ class DeviceReservoirBuffer:
             "capacity": self.capacity,
             "input_dim": self.input_dim,
             "action_dim": self.action_dim,
-            "features": self.features[: self.size].detach().cpu(),
-            "targets": self.targets[: self.size].detach().cpu(),
-            "legal_masks": self.legal_masks[: self.size].detach().cpu(),
-            "weights": self.weights[: self.size].detach().cpu(),
+            # A CPU slice shares the full reservoir storage. Torch serialization
+            # would otherwise write all `capacity` rows even when `size` is tiny.
+            "features": self.features[: self.size].detach().cpu().clone(),
+            "targets": self.targets[: self.size].detach().cpu().clone(),
+            "legal_masks": self.legal_masks[: self.size].detach().cpu().clone(),
+            "weights": self.weights[: self.size].detach().cpu().clone(),
             "size": self.size,
             "seen": self.seen,
         }

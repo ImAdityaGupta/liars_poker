@@ -30,6 +30,7 @@ class NeuralRegretMatchingPolicy(Policy):
         *,
         hidden_sizes: Sequence[int] = (2048, 2048),
         device: str | torch.device = "cpu",
+        claim_probability_features: bool = False,
     ) -> None:
         super().__init__()
         from liars_poker.env import rules_for_spec
@@ -37,7 +38,7 @@ class NeuralRegretMatchingPolicy(Policy):
         self.spec = spec
         self.rules = rules_for_spec(spec)
         self.bind_rules(self.rules)
-        self.encoder = InfosetEncoder(spec)
+        self.encoder = InfosetEncoder(spec, claim_probability_features=claim_probability_features)
         self.hidden_sizes = tuple(int(size) for size in hidden_sizes)
         self.device = torch.device(device)
         self.model_p1 = NeuralMLP(
@@ -60,10 +61,12 @@ class NeuralRegretMatchingPolicy(Policy):
         *,
         hidden_sizes: Sequence[int],
         device: str | torch.device = "cpu",
+        claim_probability_features: bool = False,
     ) -> "NeuralRegretMatchingPolicy":
         if len(models) != 2:
             raise ValueError("Expected exactly two regret models.")
-        policy = cls(spec, hidden_sizes=hidden_sizes, device=device)
+        policy = cls(spec, hidden_sizes=hidden_sizes, device=device,
+                     claim_probability_features=claim_probability_features)
         policy.model_p1.load_state_dict(
             {
                 key: value.detach().to(policy.device).clone()
@@ -163,6 +166,7 @@ class NeuralRegretMatchingPolicy(Policy):
             "version": self.POLICY_VERSION,
             "spec": _encode_spec(self.spec),
             "hidden_sizes": list(self.hidden_sizes),
+            "claim_probability_features": self.encoder.claim_probability_features,
         }
         blobs: Dict[str, object] = {}
         for prefix, model in (("p1", self.model_p1), ("p2", self.model_p2)):
@@ -184,6 +188,7 @@ class NeuralRegretMatchingPolicy(Policy):
             _decode_spec(payload["spec"]),
             hidden_sizes=tuple(payload.get("hidden_sizes", (2048, 2048))),
             device="cpu",
+            claim_probability_features=bool(payload.get("claim_probability_features", False)),
         )
         for prefix, model in (("p1", policy.model_p1), ("p2", policy.model_p2)):
             state = {

@@ -1,5 +1,10 @@
 # Running experiments on rented machines
 
+**Agent access:** Read this file before diagnosing a VM. The SSH key lives outside
+the workspace, so a sandboxed shell can report `Permission denied` even when the
+VM is healthy. Use the documented key and current direct SSH address with an
+escalated `exec_command`; do not treat that sandbox denial as a remote outage.
+
 This is the operating procedure for an agent working from the local `liars_poker`
 checkout. The laptop is the source of truth for code and durable results. A rented
 Vast.ai instance is temporary compute, even when its disk survives a stop.

@@ -1,0 +1,11 @@
+{
+  "arm": "C_plus_hi",
+  "created_utc": "2026-10-05T14:17:03.494229+00:00",
+  "recipe_version": 1,
+  "regret_lr": 0.001,
+  "seed": 17,
+  "smoke_test": false,
+  "snapshot_every": 500,
+  "source_checkpoint": "/root/liars_poker/artifacts/cfr_plus_18_neural_recipe_ablations/r4_s4_h2_hp2pt_ss_20261005-051513_continuations/source_C_20000_checkpoint.pt",
+  "total_iterations": 24000
+}

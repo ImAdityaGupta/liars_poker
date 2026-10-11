@@ -20,6 +20,7 @@ from liars_poker.env import rules_for_spec
 from liars_poker.infoset import CALL, InfoSet
 # UPDATED: Use the new serialization logic
 from liars_poker.serialization import load_policy 
+from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
 
 st.set_page_config(page_title="Liar's Poker Explorer", layout="wide")
 
@@ -164,7 +165,8 @@ all_action_labels = claim_labels + ["CALL"]
 def get_actor_range(policy, spec, pid, history, hands):
     if CALL in history:
         return {h: 0.0 for h in hands}
-    weights = {h: 1.0 for h in hands}
+    # prior = number of ways each hand can be dealt (suit multiplicity), as in the exact solvers
+    weights = {h: adjustment_factor(spec, (), h) for h in hands}
     current_history = []
     for action in history:
         actor_to_move = len(current_history) % 2

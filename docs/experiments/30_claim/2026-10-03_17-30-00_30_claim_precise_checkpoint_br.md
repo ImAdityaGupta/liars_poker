@@ -88,3 +88,28 @@ The online average policies of both arms at 60 and 1,440 minutes were scored wit
 - **Cost:** about 18 minutes per depth-3 shard (58 sweeps) with GPU queries, against about 24 s per depth-2 shard.
 
 Output: `artifacts/cfr_plus_30_br_depth_gap/main_20261004/` on the VM (`summary_d3.json`, shard files and logs).
+
+## Current 5090 run evaluation (6 October)
+
+The new 5090 O4 snapshots at 30, 60 and 90 training minutes have each completed an initial 30-shard evaluation. Their discovered depth-two estimates and 95% Monte Carlo half-widths are:
+
+| Snapshot | Estimate | 95% half-width | Games per seat |
+| --- | ---: | ---: | ---: |
+| 30 min | 0.02766 | 0.00462 | 60,900 |
+| 60 min | 0.02745 | 0.00470 | 60,900 |
+| 90 min | 0.02517 | 0.00490 | 60,900 |
+
+The 90-minute snapshot used the new GPU batched evaluator. Its 60 seat jobs took 7–31 seconds each (median 24 seconds); the complete evaluation finished in about 3 minutes. Earlier CPU shards took roughly 11–14 minutes for a full two-seat shard. The full-length GPU scores match the prior CPU shard to within 2.1×10⁻⁸ per sweep.
+
+The confidence intervals remain around ±0.005. This is sampling uncertainty in the fixed depth-two responder's score; it does not cover the responder's gap to an exact BR. We are extending these same snapshots to 60 shards, reusing shards 0–29 and adding paired shards 30–59. At unchanged variance, doubling the sample should reduce half-width by about √2, to roughly ±0.0035. New snapshots will also target 60 shards. Results are on the old VM under `artifacts/cfr_plus_30_incoming_evaluations/precise_evaluations/`.
+
+The 60-shard extension has now completed for all four snapshots through 120 training minutes. One 120-minute seat job ran out of GPU memory at eight workers; it completed on retry with six workers.
+
+| Snapshot | Estimate | 95% half-width | Completed shards | Games per seat |
+| --- | ---: | ---: | ---: | ---: |
+| 30 min | 0.02768 | 0.00327 | 60/60 | 121,800 |
+| 60 min | 0.02628 | 0.00333 | 60/60 | 121,800 |
+| 90 min | 0.02288 | 0.00347 | 60/60 | 121,800 |
+| 120 min | 0.01988 | 0.00366 | 60/60 | 121,800 |
+
+The larger sample reduced the first three half-widths by about 29–30%, close to the 29% reduction predicted by doubling the sample. The 90-minute estimate also moved down by 0.0023 from its initial sample, illustrating why the initial ±0.005 intervals were material. Six concurrent GPU seat jobs are the new limit; eight can exceed VRAM on difficult histories.
