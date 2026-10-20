@@ -1,0 +1,12 @@
+{
+  "N8Ref_L3": {"schedule": [69, 8, 8], "lr": 0.0003, "steps": 24, "microbatch": 128, "adaptive_batch": true},
+  "N12_L3": {"schedule": [69, 12, 12], "lr": 0.0003, "steps": 24, "microbatch": 32, "adaptive_batch": true},
+  "N16_L3": {"schedule": [69, 16, 16], "lr": 0.0003, "steps": 24, "microbatch": 16, "adaptive_batch": true},
+  "N24_L3": {"schedule": [69, 24, 24], "lr": 0.0003, "steps": 24, "microbatch": 5, "adaptive_batch": true},
+  "NP25_L3": {"fraction": 0.25, "lr": 0.0003, "steps": 24, "microbatch": 32, "adaptive_batch": true},
+  "NP50_L3": {"fraction": 0.5, "lr": 0.0003, "steps": 24, "microbatch": 5, "adaptive_batch": true},
+  "NFit48_L3": {"schedule": [69, 8, 8], "lr": 0.0003, "steps": 48, "microbatch": 128, "adaptive_batch": true},
+  "NFit96_L3": {"schedule": [69, 8, 8], "lr": 0.0003, "steps": 96, "microbatch": 128, "adaptive_batch": true},
+  "NLR6_L6": {"schedule": [69, 8, 8], "lr": 0.0006, "steps": 24, "microbatch": 32, "adaptive_batch": true},
+  "NLR10_L10": {"schedule": [69, 8, 8], "lr": 0.001, "steps": 24, "microbatch": 128, "adaptive_batch": true}
+}

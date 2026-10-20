@@ -41,7 +41,7 @@ def atomic_json(path: Path, value: dict | list) -> None:
 
 def targets(root: Path) -> list[dict]:
     found = []
-    for arm in ('w512', 'w2048'):
+    for arm in ('w512', 'w2048', 'sparse_uniform', 'sparse_guided'):
         for snap in sorted((root / arm / 'snapshots').glob('*')):
             policy = snap / 'average_policy'
             if (snap / 'READY.json').exists() and (policy / 'metadata.json').exists():
@@ -321,6 +321,10 @@ def report(root: Path, found: list[dict], shards: int, extra_shards: int = 0,
     t_by_id = {t['id']: t for t in found}
     pairs = []
     for t in found:
+        if t['arm'] == 'sparse_guided':
+            other = f'sparse_uniform_{t["snapshot"]}_o4'
+            if other in t_by_id:
+                pairs.append((t['id'], other))
         if t['arm'] == 'w512':
             other = f'w2048_{t["snapshot"]}_o4'
             if other in t_by_id:

@@ -14,6 +14,7 @@ from liars_poker.env import resolve_call_winner, rules_for_spec
 from liars_poker.infoset import CALL, InfoSet
 from liars_poker.policies.neural import InfosetEncoder, NeuralMLP, NeuralPolicy
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
+from liars_poker.algo.reservoir_skip_ahead import skip_ahead_source_rows
 
 
 def _spec_to_dict(spec: GameSpec) -> Dict[str, object]:
@@ -162,11 +163,17 @@ class DeviceReservoirBuffer:
         input_dim: int,
         action_dim: int,
         device: str | torch.device,
+        sampler: str | None = None,
+        sampler_seed: int = 0,
     ) -> None:
+        self.device = torch.device(device)
+        if sampler is None:
+            sampler = "skip_ahead" if self.device.type == "cpu" else "current"
+        if sampler not in {"current", "skip_ahead"}:
+            raise ValueError("Unknown reservoir sampler")
         self.capacity = int(capacity)
         self.input_dim = int(input_dim)
         self.action_dim = int(action_dim)
-        self.device = torch.device(device)
         self.features = torch.empty(
             (capacity, input_dim),
             dtype=torch.float32,
@@ -185,6 +192,8 @@ class DeviceReservoirBuffer:
         self.weights = torch.empty(capacity, dtype=torch.float32, device=self.device)
         self.size = 0
         self.seen = 0
+        self.sampler = sampler
+        self.sampler_rng = random.Random(sampler_seed)
 
     def add(
         self,
@@ -211,6 +220,9 @@ class DeviceReservoirBuffer:
         rng: random.Random | None = None,
     ) -> None:
         _ = rng
+        if self.sampler == "skip_ahead":
+            self._add_many_skip_ahead(features, targets, legal_masks, weights)
+            return
         features = features.to(self.device, dtype=torch.float32)
         targets = targets.to(self.device, dtype=torch.float32)
         legal_masks = legal_masks.to(self.device, dtype=torch.bool)
@@ -292,6 +304,51 @@ class DeviceReservoirBuffer:
         self.legal_masks[unique_slots] = rem_masks[last_source]
         self.weights[unique_slots] = rem_weights[last_source]
 
+    def _add_many_skip_ahead(
+        self,
+        features: torch.Tensor,
+        targets: torch.Tensor,
+        legal_masks: torch.Tensor,
+        weights: torch.Tensor | float,
+    ) -> None:
+        count = int(features.shape[0])
+        if count == 0:
+            return
+        if torch.is_tensor(weights) and weights.ndim == 0:
+            weights = weights.expand(count)
+        room = min(count, self.capacity - self.size)
+        if room:
+            end = self.size + room
+            self.features[self.size:end].copy_(features[:room].to(self.device))
+            self.targets[self.size:end].copy_(targets[:room].to(self.device))
+            self.legal_masks[self.size:end].copy_(legal_masks[:room].to(self.device))
+            if torch.is_tensor(weights):
+                self.weights[self.size:end].copy_(weights[:room].to(self.device))
+            else:
+                self.weights[self.size:end].fill_(float(weights))
+            self.size = end
+            self.seen += room
+        remaining = count - room
+        if remaining == 0:
+            return
+        slots, sources = skip_ahead_source_rows(
+            self.seen, self.capacity, remaining, self.sampler_rng
+        )
+        self.seen += remaining
+        if len(slots) == 0:
+            return
+        unique_slots, reverse_first = np.unique(slots[::-1], return_index=True)
+        last_sources = sources[len(sources) - 1 - reverse_first] + room
+        source_indices = torch.as_tensor(last_sources, device=features.device)
+        destinations = torch.as_tensor(unique_slots, device=self.device)
+        self.features[destinations] = features.index_select(0, source_indices).to(self.device)
+        self.targets[destinations] = targets.index_select(0, source_indices).to(self.device)
+        self.legal_masks[destinations] = legal_masks.index_select(0, source_indices).to(self.device)
+        if torch.is_tensor(weights):
+            self.weights[destinations] = weights.index_select(0, source_indices).to(self.device)
+        else:
+            self.weights[destinations].fill_(float(weights))
+
     def sample(self, batch_size: int, rng: random.Random | None = None) -> Tuple[torch.Tensor, ...]:
         _ = rng
         n = min(int(batch_size), self.size)
@@ -317,6 +374,8 @@ class DeviceReservoirBuffer:
             "weights": self.weights[: self.size].detach().cpu().clone(),
             "size": self.size,
             "seen": self.seen,
+            "sampler": self.sampler,
+            "sampler_rng_state": self.sampler_rng.getstate(),
         }
 
     @classmethod
@@ -331,9 +390,12 @@ class DeviceReservoirBuffer:
             int(state["input_dim"]),
             int(state["action_dim"]),
             device,
+            sampler=state.get("sampler", "current"),
         )
         buffer.size = int(state["size"])
         buffer.seen = int(state["seen"])
+        if "sampler_rng_state" in state:
+            buffer.sampler_rng.setstate(state["sampler_rng_state"])
         buffer.features[: buffer.size].copy_(
             torch.as_tensor(state["features"], device=buffer.device)
         )

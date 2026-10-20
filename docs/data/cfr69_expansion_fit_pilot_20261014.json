@@ -1,0 +1,191 @@
+{
+  "arms": {
+    "N12_L3": {
+      "lr": 0.0003,
+      "microbatch": 32,
+      "schedule": [
+        69,
+        12,
+        12
+      ],
+      "steps": 24
+    },
+    "N16_L3": {
+      "lr": 0.0003,
+      "microbatch": 16,
+      "schedule": [
+        69,
+        16,
+        16
+      ],
+      "steps": 24
+    },
+    "N24_L3": {
+      "lr": 0.0003,
+      "microbatch": 5,
+      "schedule": [
+        69,
+        24,
+        24
+      ],
+      "steps": 24
+    },
+    "N8Ref_L3": {
+      "lr": 0.0003,
+      "microbatch": 128,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "steps": 24
+    },
+    "NFit48_L3": {
+      "lr": 0.0003,
+      "microbatch": 128,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "steps": 48
+    },
+    "NFit96_L3": {
+      "lr": 0.0003,
+      "microbatch": 128,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "steps": 96
+    },
+    "NLR10_L10": {
+      "lr": 0.001,
+      "microbatch": 128,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "steps": 24
+    },
+    "NLR6_L6": {
+      "lr": 0.0006,
+      "microbatch": 128,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "steps": 24
+    },
+    "NP25_L3": {
+      "fraction": 0.25,
+      "lr": 0.0003,
+      "microbatch": 32,
+      "steps": 24
+    },
+    "NP50_L3": {
+      "fraction": 0.5,
+      "lr": 0.0003,
+      "microbatch": 5,
+      "steps": 24
+    }
+  },
+  "fraction_checkpoint_resume": true,
+  "o4_did_not_modify_online": true,
+  "rows": [
+    {
+      "arm": "N8Ref_L3",
+      "edges": 7677,
+      "edges_per_root": 1535.4,
+      "peak_allocated_gib": 10.017124652862549,
+      "roots_total": 5,
+      "seconds": 4.3567208223976195,
+      "status": "complete"
+    },
+    {
+      "arm": "N12_L3",
+      "edges": 19757,
+      "edges_per_root": 3951.4,
+      "peak_allocated_gib": 10.081210613250732,
+      "roots_total": 5,
+      "seconds": 1.647249844390899,
+      "status": "complete"
+    },
+    {
+      "arm": "N16_L3",
+      "edges": 32667,
+      "edges_per_root": 6533.4,
+      "peak_allocated_gib": 10.086689949035645,
+      "roots_total": 5,
+      "seconds": 1.6231191139668226,
+      "status": "complete"
+    },
+    {
+      "arm": "N24_L3",
+      "edges": 69860,
+      "edges_per_root": 13972.0,
+      "peak_allocated_gib": 10.17898941040039,
+      "roots_total": 5,
+      "seconds": 1.5643608020618558,
+      "status": "complete"
+    },
+    {
+      "arm": "NP25_L3",
+      "edges": 5027,
+      "edges_per_root": 1005.4,
+      "peak_allocated_gib": 10.02116346359253,
+      "roots_total": 5,
+      "seconds": 1.6601259540766478,
+      "status": "complete"
+    },
+    {
+      "arm": "NP50_L3",
+      "edges": 21723,
+      "edges_per_root": 4344.6,
+      "peak_allocated_gib": 10.129088401794434,
+      "roots_total": 5,
+      "seconds": 1.7464581043459475,
+      "status": "complete"
+    },
+    {
+      "arm": "NFit48_L3",
+      "edges": 8481,
+      "edges_per_root": 1696.2,
+      "peak_allocated_gib": 10.021341800689697,
+      "roots_total": 5,
+      "seconds": 1.7210108563303947,
+      "status": "complete"
+    },
+    {
+      "arm": "NFit96_L3",
+      "edges": 8558,
+      "edges_per_root": 1711.6,
+      "peak_allocated_gib": 10.023513793945312,
+      "roots_total": 5,
+      "seconds": 1.9757425040006638,
+      "status": "complete"
+    },
+    {
+      "arm": "NLR6_L6",
+      "edges": 7538,
+      "edges_per_root": 1507.6,
+      "peak_allocated_gib": 10.017124652862549,
+      "roots_total": 5,
+      "seconds": 1.5781111591495574,
+      "status": "complete"
+    },
+    {
+      "arm": "NLR10_L10",
+      "edges": 9373,
+      "edges_per_root": 1874.6,
+      "peak_allocated_gib": 10.041918754577637,
+      "roots_total": 5,
+      "seconds": 1.658140475396067,
+      "status": "complete"
+    }
+  ],
+  "status": "complete"
+}

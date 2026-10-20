@@ -1,0 +1,2187 @@
+{
+  "initial": {
+    "workload": "initial",
+    "source_iteration": 0,
+    "elapsed_s": 110.98606563732028,
+    "results": [
+      {
+        "arm": "historical_full_2",
+        "workload": "initial",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 0.4659396605566144,
+        "timing": {
+          "traversal_s": 0.2797641456127167,
+          "regret_training_s": 0.15953540615737438,
+          "strategy_training_s": 0.026455450803041458
+        },
+        "regret_records": [
+          42856,
+          74214
+        ],
+        "strategy_records": [
+          143779,
+          67837
+        ],
+        "action_sampling": {
+          "full_claim_edges": 790227,
+          "sampled_claim_edges": 210976,
+          "opponent_full_edges": 1949045,
+          "opponent_expanded_edges": 211616,
+          "regret_weight_sum": 13386212.0,
+          "regret_weight_square_sum": 884105805824.0,
+          "regret_weight_count": 117070,
+          "max_regret_weight": 485100.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.26698151290705074,
+          "opponent_edge_fraction": 0.10857419915907535,
+          "mean_regret_weight": 114.34365764072777,
+          "regret_weight_ess_fraction": 0.0017312729222580241
+        },
+        "peak_allocated_gib": 10.666105270385742,
+        "peak_reserved_gib": 12.208984375,
+        "q_record_blocks": 20,
+        "traversal_us_per_root": 364.27623126655817
+      },
+      {
+        "arm": "E42",
+        "workload": "initial",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 0.603569133207202,
+        "timing": {
+          "traversal_s": 0.3863772563636303,
+          "regret_training_s": 0.18766424991190434,
+          "strategy_training_s": 0.029364915564656258
+        },
+        "regret_records": [
+          68126,
+          95151
+        ],
+        "strategy_records": [
+          199020,
+          111791
+        ],
+        "action_sampling": {
+          "full_claim_edges": 939235,
+          "sampled_claim_edges": 310171,
+          "opponent_full_edges": 2439888,
+          "opponent_expanded_edges": 310811,
+          "regret_weight_sum": 19665872.0,
+          "regret_weight_square_sum": 3542591864832.0,
+          "regret_weight_count": 163277,
+          "max_regret_weight": 1164239.75,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.3302379063812571,
+          "opponent_edge_fraction": 0.12738740466775525,
+          "mean_regret_weight": 120.44483913839672,
+          "regret_weight_ess_fraction": 0.0006686214161643563
+        },
+        "peak_allocated_gib": 10.988605976104736,
+        "peak_reserved_gib": 12.025390625,
+        "q_record_blocks": 22,
+        "traversal_us_per_root": 503.09538589014363
+      },
+      {
+        "arm": "E82",
+        "workload": "initial",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 0.8421773687005043,
+        "timing": {
+          "traversal_s": 0.6028826776891947,
+          "regret_training_s": 0.21650893986225128,
+          "strategy_training_s": 0.022649582475423813
+        },
+        "regret_records": [
+          114262,
+          137801
+        ],
+        "strategy_records": [
+          319241,
+          191489
+        ],
+        "action_sampling": {
+          "full_claim_edges": 1266136,
+          "sampled_claim_edges": 510090,
+          "opponent_full_edges": 3457024,
+          "opponent_expanded_edges": 510730,
+          "regret_weight_sum": 14232815.25,
+          "regret_weight_square_sum": 694972637184.0,
+          "regret_weight_count": 252063,
+          "max_regret_weight": 324000.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.4028714134974442,
+          "opponent_edge_fraction": 0.14773689740077015,
+          "mean_regret_weight": 56.465309267921114,
+          "regret_weight_ess_fraction": 0.0011563913049883977
+        },
+        "peak_allocated_gib": 11.730223178863525,
+        "peak_reserved_gib": 14.888671875,
+        "q_record_blocks": 23,
+        "traversal_us_per_root": 785.0034865744723
+      },
+      {
+        "arm": "E43",
+        "workload": "initial",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "status": "complete",
+        "wall_s": 0.6317258113995194,
+        "timing": {
+          "traversal_s": 0.4171673748642206,
+          "regret_training_s": 0.19210625439882278,
+          "strategy_training_s": 0.022319440729916096
+        },
+        "regret_records": [
+          92728,
+          105071
+        ],
+        "strategy_records": [
+          260166,
+          165099
+        ],
+        "action_sampling": {
+          "full_claim_edges": 987125,
+          "sampled_claim_edges": 424625,
+          "opponent_full_edges": 2773271,
+          "opponent_expanded_edges": 425265,
+          "regret_weight_sum": 18282821.0,
+          "regret_weight_square_sum": 1185950007296.0,
+          "regret_weight_count": 197799,
+          "max_regret_weight": 475640.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.43016335317209065,
+          "opponent_edge_fraction": 0.15334419175046363,
+          "mean_regret_weight": 92.43131158398172,
+          "regret_weight_ess_fraction": 0.0014249379097675426
+        },
+        "peak_allocated_gib": 11.291298866271973,
+        "peak_reserved_gib": 13.373046875,
+        "q_record_blocks": 22,
+        "traversal_us_per_root": 543.1866860211206
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "initial",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 2.5690759578719735,
+        "timing": {
+          "traversal_s": 2.0238294135779142,
+          "regret_training_s": 0.518670872785151,
+          "strategy_training_s": 0.026442010886967182
+        },
+        "regret_records": [
+          560251,
+          373893
+        ],
+        "strategy_records": [
+          913957,
+          1003143
+        ],
+        "action_sampling": {
+          "full_claim_edges": 3176435,
+          "sampled_claim_edges": 1916460,
+          "opponent_full_edges": 9902595,
+          "opponent_expanded_edges": 1917100,
+          "regret_weight_sum": 16044473.125,
+          "regret_weight_square_sum": 1737642097664.0,
+          "regret_weight_count": 934144,
+          "max_regret_weight": 802619.8125,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.6033367596062882,
+          "opponent_edge_fraction": 0.19359571910191217,
+          "mean_regret_weight": 17.175588694034325,
+          "regret_weight_ess_fraction": 0.00015859035159078766
+        },
+        "peak_allocated_gib": 16.07711410522461,
+        "peak_reserved_gib": 17.576171875,
+        "q_record_blocks": 23,
+        "traversal_us_per_root": 2635.194548929576
+      },
+      {
+        "arm": "historical_full_2",
+        "workload": "initial",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 2.1607764838263392,
+        "timing": {
+          "traversal_s": 1.6461841315031052,
+          "regret_training_s": 0.48931083362549543,
+          "strategy_training_s": 0.025126499123871326
+        },
+        "regret_records": [
+          410318,
+          481711
+        ],
+        "strategy_records": [
+          1013361,
+          646710
+        ],
+        "action_sampling": {
+          "full_claim_edges": 6190615,
+          "sampled_claim_edges": 1655143,
+          "opponent_full_edges": 15320311,
+          "opponent_expanded_edges": 1660071,
+          "regret_weight_sum": 253427124.0,
+          "regret_weight_square_sum": 5234329080578048.0,
+          "regret_weight_count": 892029,
+          "max_regret_weight": 41579996.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.2673632587392367,
+          "opponent_edge_fraction": 0.10835752616249109,
+          "mean_regret_weight": 284.10188906414476,
+          "regret_weight_ess_fraction": 1.3755177322657388e-05
+        },
+        "peak_allocated_gib": 12.458872318267822,
+        "peak_reserved_gib": 15.2265625,
+        "q_record_blocks": 72,
+        "traversal_us_per_root": 267.93361515350017
+      },
+      {
+        "arm": "E42",
+        "workload": "initial",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 3.328807333484292,
+        "timing": {
+          "traversal_s": 2.5902139777317643,
+          "regret_training_s": 0.7117004422470927,
+          "strategy_training_s": 0.026741323992609978
+        },
+        "regret_records": [
+          644622,
+          734698
+        ],
+        "strategy_records": [
+          1565815,
+          1057667
+        ],
+        "action_sampling": {
+          "full_claim_edges": 7790273,
+          "sampled_claim_edges": 2618554,
+          "opponent_full_edges": 20363494,
+          "opponent_expanded_edges": 2623482,
+          "regret_weight_sum": 131329757.25,
+          "regret_weight_square_sum": 15722299088896.0,
+          "regret_weight_count": 1379320,
+          "max_regret_weight": 1662569.625,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.3361312241560726,
+          "opponent_edge_fraction": 0.12883260603509397,
+          "mean_regret_weight": 95.21340751239741,
+          "regret_weight_ess_fraction": 0.0007953260286455038
+        },
+        "peak_allocated_gib": 14.387444496154785,
+        "peak_reserved_gib": 18.595703125,
+        "q_record_blocks": 75,
+        "traversal_us_per_root": 421.584306271446
+      },
+      {
+        "arm": "E82",
+        "workload": "initial",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 5.352460781112313,
+        "timing": {
+          "traversal_s": 4.234453167766333,
+          "regret_training_s": 1.0914659667760134,
+          "strategy_training_s": 0.026397965848445892
+        },
+        "regret_records": [
+          1096288,
+          1131114
+        ],
+        "strategy_records": [
+          2419795,
+          1832635
+        ],
+        "action_sampling": {
+          "full_claim_edges": 10632341,
+          "sampled_claim_edges": 4247502,
+          "opponent_full_edges": 29125132,
+          "opponent_expanded_edges": 4252430,
+          "regret_weight_sum": 163428163.5,
+          "regret_weight_square_sum": 201047383080960.0,
+          "regret_weight_count": 2227402,
+          "max_regret_weight": 12247089.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.39948888020051276,
+          "opponent_edge_fraction": 0.14600551853292887,
+          "mean_regret_weight": 73.3716515923035,
+          "regret_weight_ess_fraction": 5.964262796628069e-05
+        },
+        "peak_allocated_gib": 18.11247491836548,
+        "peak_reserved_gib": 24.75,
+        "q_record_blocks": 75,
+        "traversal_us_per_root": 689.2013619411349
+      },
+      {
+        "arm": "E43",
+        "workload": "initial",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "status": "complete",
+        "wall_s": 4.108828864991665,
+        "timing": {
+          "traversal_s": 3.210761238820851,
+          "regret_training_s": 0.8677169382572174,
+          "strategy_training_s": 0.030214687809348106
+        },
+        "regret_records": [
+          887917,
+          839512
+        ],
+        "strategy_records": [
+          2016217,
+          1576195
+        ],
+        "action_sampling": {
+          "full_claim_edges": 8407988,
+          "sampled_claim_edges": 3587484,
+          "opponent_full_edges": 23438956,
+          "opponent_expanded_edges": 3592412,
+          "regret_weight_sum": 205992887.5,
+          "regret_weight_square_sum": 144929562392576.0,
+          "regret_weight_count": 1727429,
+          "max_regret_weight": 4461235.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.4266756803173363,
+          "opponent_edge_fraction": 0.15326672399572747,
+          "mean_regret_weight": 119.2482513029479,
+          "regret_weight_ess_fraction": 0.0001694912425712132
+        },
+        "peak_allocated_gib": 16.09009599685669,
+        "peak_reserved_gib": 20.078125,
+        "q_record_blocks": 76,
+        "traversal_us_per_root": 522.5848370476646
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "initial",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "status": "out_of_memory",
+        "error": "CUDA out of memory. Tried to allocate 23.42 GiB. GPU 0 has a total capacity of 31.36 GiB of which 13.16 GiB is free. Including non-PyTorch memory, this process has 18.18 GiB memory in use. Of the allocated memory 12.53 GiB is allocated by PyTorch, and 4.92 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "wall_s": 0.37372875679284334
+      },
+      {
+        "arm": "historical_full_2",
+        "workload": "initial",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 4.151891336776316,
+        "timing": {
+          "traversal_s": 3.233041158877313,
+          "regret_training_s": 0.8770885579288006,
+          "strategy_training_s": 0.04161586984992027
+        },
+        "regret_records": [
+          821418,
+          973062
+        ],
+        "strategy_records": [
+          1946297,
+          1294692
+        ],
+        "action_sampling": {
+          "full_claim_edges": 12168749,
+          "sampled_claim_edges": 3231133,
+          "opponent_full_edges": 30498080,
+          "opponent_expanded_edges": 3240989,
+          "regret_weight_sum": 261445175.0,
+          "regret_weight_square_sum": 148752227688448.0,
+          "regret_weight_count": 1794480,
+          "max_regret_weight": 8349000.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.2655271301922654,
+          "opponent_edge_fraction": 0.10626862412322349,
+          "mean_regret_weight": 145.69411472961525,
+          "regret_weight_ess_fraction": 0.0002560702714431514
+        },
+        "peak_allocated_gib": 13.055992126464844,
+        "peak_reserved_gib": 17.328125,
+        "q_record_blocks": 142,
+        "traversal_us_per_root": 263.1055630596772
+      },
+      {
+        "arm": "E42",
+        "workload": "initial",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 6.350609766319394,
+        "timing": {
+          "traversal_s": 5.028441019356251,
+          "regret_training_s": 1.2910966714844108,
+          "strategy_training_s": 0.030939234420657158
+        },
+        "regret_records": [
+          1291688,
+          1445555
+        ],
+        "strategy_records": [
+          2899100,
+          2117355
+        ],
+        "action_sampling": {
+          "full_claim_edges": 15174547,
+          "sampled_claim_edges": 5006599,
+          "opponent_full_edges": 39610989,
+          "opponent_expanded_edges": 5016455,
+          "regret_weight_sum": 312044363.25,
+          "regret_weight_square_sum": 386964460535808.0,
+          "regret_weight_count": 2737243,
+          "max_regret_weight": 14727634.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.32993400066572004,
+          "opponent_edge_fraction": 0.12664301312951312,
+          "mean_regret_weight": 113.999510912988,
+          "regret_weight_ess_fraction": 9.19280926842712e-05
+        },
+        "peak_allocated_gib": 14.566632747650146,
+        "peak_reserved_gib": 22.45703125,
+        "q_record_blocks": 139,
+        "traversal_us_per_root": 409.2155777470907
+      },
+      {
+        "arm": "E82",
+        "workload": "initial",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 10.377244186587632,
+        "timing": {
+          "traversal_s": 8.340513866394758,
+          "regret_training_s": 2.0169255835935473,
+          "strategy_training_s": 0.019627835601568222
+        },
+        "regret_records": [
+          2188838,
+          2206427
+        ],
+        "strategy_records": [
+          4761043,
+          3660381
+        ],
+        "action_sampling": {
+          "full_claim_edges": 21280040,
+          "sampled_claim_edges": 8411568,
+          "opponent_full_edges": 58286160,
+          "opponent_expanded_edges": 8421424,
+          "regret_weight_sum": 323439505.0,
+          "regret_weight_square_sum": 324387639996416.0,
+          "regret_weight_count": 4395265,
+          "max_regret_weight": 12247089.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.3952797081208494,
+          "opponent_edge_fraction": 0.1444841108077801,
+          "mean_regret_weight": 73.58816931402316,
+          "regret_weight_ess_fraction": 7.337308245482723e-05
+        },
+        "peak_allocated_gib": 18.11271333694458,
+        "peak_reserved_gib": 24.734375,
+        "q_record_blocks": 141,
+        "traversal_us_per_root": 678.7527560542609
+      },
+      {
+        "arm": "E43",
+        "workload": "initial",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "status": "complete",
+        "wall_s": 7.81075515691191,
+        "timing": {
+          "traversal_s": 6.1499888664111495,
+          "regret_training_s": 1.6241227881982923,
+          "strategy_training_s": 0.03651017975062132
+        },
+        "regret_records": [
+          1778534,
+          1691147
+        ],
+        "strategy_records": [
+          3895659,
+          3156665
+        ],
+        "action_sampling": {
+          "full_claim_edges": 16883101,
+          "sampled_claim_edges": 7042468,
+          "opponent_full_edges": 47040414,
+          "opponent_expanded_edges": 7052324,
+          "regret_weight_sum": 360678427.0,
+          "regret_weight_square_sum": 155671138273280.0,
+          "regret_weight_count": 3469681,
+          "max_regret_weight": 4461235.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.41713118934726506,
+          "opponent_edge_fraction": 0.14992053428781474,
+          "mean_regret_weight": 103.95146614342933,
+          "regret_weight_ess_fraction": 0.0002408478007473483
+        },
+        "peak_allocated_gib": 16.12703514099121,
+        "peak_reserved_gib": 25.484375,
+        "q_record_blocks": 146,
+        "traversal_us_per_root": 500.48737519621983
+      },
+      {
+        "arm": "wide_20_10_2",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "status": "skipped_buffer_projection"
+      },
+      {
+        "arm": "historical_full_2",
+        "workload": "initial",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 8.213622177951038,
+        "timing": {
+          "traversal_s": 6.551189886406064,
+          "regret_training_s": 1.6365538416430354,
+          "strategy_training_s": 0.025743059813976288
+        },
+        "regret_records": [
+          1666158,
+          1995511
+        ],
+        "strategy_records": [
+          4012299,
+          2626293
+        ],
+        "action_sampling": {
+          "full_claim_edges": 25113168,
+          "sampled_claim_edges": 6618944,
+          "opponent_full_edges": 62127339,
+          "opponent_expanded_edges": 6638592,
+          "regret_weight_sum": 754569417.0,
+          "regret_weight_square_sum": 3658860056555520.0,
+          "regret_weight_count": 3661669,
+          "max_regret_weight": 35789756.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.2635646765075597,
+          "opponent_edge_fraction": 0.10685460067748918,
+          "mean_regret_weight": 206.07253604845224,
+          "regret_weight_ess_fraction": 4.2498491601828925e-05
+        },
+        "peak_allocated_gib": 16.12542200088501,
+        "peak_reserved_gib": 19.494140625,
+        "q_record_blocks": 270,
+        "traversal_us_per_root": 266.5685988934759
+      },
+      {
+        "arm": "E42",
+        "workload": "initial",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 13.363759342581034,
+        "timing": {
+          "traversal_s": 10.985923822037876,
+          "regret_training_s": 2.3553515169769526,
+          "strategy_training_s": 0.022354474291205406
+        },
+        "regret_records": [
+          2614731,
+          2666979
+        ],
+        "strategy_records": [
+          5740462,
+          4288312
+        ],
+        "action_sampling": {
+          "full_claim_edges": 29530871,
+          "sampled_claim_edges": 10009126,
+          "opponent_full_edges": 77562024,
+          "opponent_expanded_edges": 10028774,
+          "regret_weight_sum": 578832143.5,
+          "regret_weight_square_sum": 477111962900480.0,
+          "regret_weight_count": 5281710,
+          "max_regret_weight": 11692295.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.3389377170758018,
+          "opponent_edge_fraction": 0.1293000553982449,
+          "mean_regret_weight": 109.59180710413862,
+          "regret_weight_ess_fraction": 0.00013295675973096265
+        },
+        "peak_allocated_gib": 18.284061431884766,
+        "peak_reserved_gib": 22.4375,
+        "q_record_blocks": 264,
+        "traversal_us_per_root": 447.018384685786
+      },
+      {
+        "arm": "E82",
+        "workload": "initial",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "complete",
+        "wall_s": 22.899962786585093,
+        "timing": {
+          "traversal_s": 18.89858366176486,
+          "regret_training_s": 3.9673016406595707,
+          "strategy_training_s": 0.03392262291163206
+        },
+        "regret_records": [
+          4442124,
+          4472511
+        ],
+        "strategy_records": [
+          9916877,
+          7427832
+        ],
+        "action_sampling": {
+          "full_claim_edges": 44334060,
+          "sampled_claim_edges": 17325061,
+          "opponent_full_edges": 119976169,
+          "opponent_expanded_edges": 17344709,
+          "regret_weight_sum": 656520452.6875,
+          "regret_weight_square_sum": 735951019405056.0,
+          "regret_weight_count": 8914635,
+          "max_regret_weight": 12247089.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.39078444428504855,
+          "opponent_edge_fraction": 0.14456795165713285,
+          "mean_regret_weight": 73.64524208646793,
+          "regret_weight_ess_fraction": 6.569677383146279e-05
+        },
+        "peak_allocated_gib": 24.008020877838135,
+        "peak_reserved_gib": 29.18359375,
+        "q_record_blocks": 274,
+        "traversal_us_per_root": 768.9853377996769
+      },
+      {
+        "arm": "E43",
+        "workload": "initial",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "status": "complete",
+        "wall_s": 14.787740984931588,
+        "timing": {
+          "traversal_s": 11.812413026578724,
+          "regret_training_s": 2.9367464520037174,
+          "strategy_training_s": 0.03843500651419163
+        },
+        "regret_records": [
+          3612801,
+          2969171
+        ],
+        "strategy_records": [
+          6983489,
+          6413047
+        ],
+        "action_sampling": {
+          "full_claim_edges": 32499997,
+          "sampled_claim_edges": 13376888,
+          "opponent_full_edges": 91351554,
+          "opponent_expanded_edges": 13396536,
+          "regret_weight_sum": 842020771.5,
+          "regret_weight_square_sum": 1909416283219712.0,
+          "regret_weight_count": 6581972,
+          "max_regret_weight": 23664914.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.4115965918396854,
+          "opponent_edge_fraction": 0.14664814569000106,
+          "mean_regret_weight": 127.92834297988506,
+          "regret_weight_ess_fraction": 5.641426806678413e-05
+        },
+        "peak_allocated_gib": 20.82849407196045,
+        "peak_reserved_gib": 27.224609375,
+        "q_record_blocks": 264,
+        "traversal_us_per_root": 480.64831651117856
+      }
+    ],
+    "note": "Short independent timing iterations, not learning runs; fresh optimizers and reservoirs. Q fitting and O4 excluded."
+  },
+  "late": {
+    "workload": "late",
+    "source_iteration": 14884,
+    "elapsed_s": 43.7636040057987,
+    "results": [
+      {
+        "arm": "historical_full_2",
+        "workload": "late",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.30962172895669937,
+        "timing": {
+          "traversal_s": 0.14653719309717417,
+          "regret_training_s": 0.13796544913202524,
+          "strategy_training_s": 0.024912383407354355
+        },
+        "regret_records": [
+          3532,
+          8684
+        ],
+        "strategy_records": [
+          55656,
+          15549
+        ],
+        "action_sampling": {
+          "full_claim_edges": 509250,
+          "sampled_claim_edges": 70565,
+          "opponent_full_edges": 2191757,
+          "opponent_expanded_edges": 71205,
+          "regret_weight_sum": 90385.0,
+          "regret_weight_square_sum": 106914308.0,
+          "regret_weight_count": 12216,
+          "max_regret_weight": 3770.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.13856651939126166,
+          "opponent_edge_fraction": 0.03248763434997584,
+          "mean_regret_weight": 7.398903077930583,
+          "regret_weight_ess_fraction": 0.006255008026603471
+        },
+        "peak_allocated_gib": 10.600043773651123,
+        "peak_reserved_gib": 10.86328125,
+        "q_record_blocks": 11,
+        "traversal_us_per_root": 190.80363684527887
+      },
+      {
+        "arm": "E42",
+        "workload": "late",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.2511778762564063,
+        "timing": {
+          "traversal_s": 0.11284808535128832,
+          "regret_training_s": 0.1130210142582655,
+          "strategy_training_s": 0.02514684572815895
+        },
+        "regret_records": [
+          3981,
+          9554
+        ],
+        "strategy_records": [
+          69509,
+          20506
+        ],
+        "action_sampling": {
+          "full_claim_edges": 544700,
+          "sampled_claim_edges": 89375,
+          "opponent_full_edges": 2599043,
+          "opponent_expanded_edges": 90015,
+          "regret_weight_sum": 149073.9921875,
+          "regret_weight_square_sum": 2080130584.0,
+          "regret_weight_count": 13535,
+          "max_regret_weight": 44459.99609375,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.16408114558472553,
+          "opponent_edge_fraction": 0.034633901786157446,
+          "mean_regret_weight": 11.013963220354636,
+          "regret_weight_ess_fraction": 0.0007893232663822798
+        },
+        "peak_allocated_gib": 10.599106311798096,
+        "peak_reserved_gib": 10.87109375,
+        "q_record_blocks": 12,
+        "traversal_us_per_root": 146.93761113449
+      },
+      {
+        "arm": "E82",
+        "workload": "late",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.287179347127676,
+        "timing": {
+          "traversal_s": 0.14423049334436655,
+          "regret_training_s": 0.11460532248020172,
+          "strategy_training_s": 0.028197421692311764
+        },
+        "regret_records": [
+          4891,
+          11149
+        ],
+        "strategy_records": [
+          96076,
+          30372
+        ],
+        "action_sampling": {
+          "full_claim_edges": 623238,
+          "sampled_claim_edges": 125808,
+          "opponent_full_edges": 3442521,
+          "opponent_expanded_edges": 126448,
+          "regret_weight_sum": 136190.859375,
+          "regret_weight_square_sum": 433772732.0,
+          "regret_weight_count": 16040,
+          "max_regret_weight": 14914.2861328125,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.20186188903757474,
+          "opponent_edge_fraction": 0.03673122110220969,
+          "mean_regret_weight": 8.490701956047381,
+          "regret_weight_ess_fraction": 0.0026658107132725125
+        },
+        "peak_allocated_gib": 10.77446460723877,
+        "peak_reserved_gib": 11.783203125,
+        "q_record_blocks": 12,
+        "traversal_us_per_root": 187.80012154214396
+      },
+      {
+        "arm": "E43",
+        "workload": "late",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.3244312070310116,
+        "timing": {
+          "traversal_s": 0.12779238168150187,
+          "regret_training_s": 0.14969552028924227,
+          "strategy_training_s": 0.04677867330610752
+        },
+        "regret_records": [
+          4123,
+          9333
+        ],
+        "strategy_records": [
+          71141,
+          22543
+        ],
+        "action_sampling": {
+          "full_claim_edges": 541888,
+          "sampled_claim_edges": 93044,
+          "opponent_full_edges": 2660340,
+          "opponent_expanded_edges": 93684,
+          "regret_weight_sum": 150295.828125,
+          "regret_weight_square_sum": 670014784.0,
+          "regret_weight_count": 13456,
+          "max_regret_weight": 15287.998046875,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.17170337781977088,
+          "opponent_edge_fraction": 0.03521504770066984,
+          "mean_regret_weight": 11.16942836838585,
+          "regret_weight_ess_fraction": 0.0025054946941430755
+        },
+        "peak_allocated_gib": 10.601861953735352,
+        "peak_reserved_gib": 10.87109375,
+        "q_record_blocks": 12,
+        "traversal_us_per_root": 166.39633031445555
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "late",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.48558043595403433,
+        "timing": {
+          "traversal_s": 0.34797032456845045,
+          "regret_training_s": 0.11792295146733522,
+          "strategy_training_s": 0.01954558864235878
+        },
+        "regret_records": [
+          9574,
+          17014
+        ],
+        "strategy_records": [
+          218799,
+          94196
+        ],
+        "action_sampling": {
+          "full_claim_edges": 863995,
+          "sampled_claim_edges": 312355,
+          "opponent_full_edges": 7157372,
+          "opponent_expanded_edges": 312995,
+          "regret_weight_sum": 153482.75,
+          "regret_weight_square_sum": 128921156.0,
+          "regret_weight_count": 26588,
+          "max_regret_weight": 8928.8896484375,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.36152408289399823,
+          "opponent_edge_fraction": 0.04373043625509475,
+          "mean_regret_weight": 5.772632390552129,
+          "regret_weight_ess_fraction": 0.006872413508617738
+        },
+        "peak_allocated_gib": 11.71250867843628,
+        "peak_reserved_gib": 12.470703125,
+        "q_record_blocks": 13,
+        "traversal_us_per_root": 453.08636011516984
+      },
+      {
+        "arm": "historical_full_2",
+        "workload": "late",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.7992888167500496,
+        "timing": {
+          "traversal_s": 0.6344222668558359,
+          "regret_training_s": 0.1399221746250987,
+          "strategy_training_s": 0.02479193452745676
+        },
+        "regret_records": [
+          34576,
+          67920
+        ],
+        "strategy_records": [
+          431097,
+          149570
+        ],
+        "action_sampling": {
+          "full_claim_edges": 4282381,
+          "sampled_claim_edges": 575739,
+          "opponent_full_edges": 17940369,
+          "opponent_expanded_edges": 580667,
+          "regret_weight_sum": 1485069.984375,
+          "regret_weight_square_sum": 61709914744.0,
+          "regret_weight_count": 102496,
+          "max_regret_weight": 144494.984375,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.1344436658018051,
+          "opponent_edge_fraction": 0.032366502606496,
+          "mean_regret_weight": 14.48905307890064,
+          "regret_weight_ess_fraction": 0.00034868396624358685
+        },
+        "peak_allocated_gib": 11.057745456695557,
+        "peak_reserved_gib": 11.2578125,
+        "q_record_blocks": 39,
+        "traversal_us_per_root": 103.25883249606704
+      },
+      {
+        "arm": "E42",
+        "workload": "late",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.826639911159873,
+        "timing": {
+          "traversal_s": 0.6536980401724577,
+          "regret_training_s": 0.14453989826142788,
+          "strategy_training_s": 0.028263142332434654
+        },
+        "regret_records": [
+          38639,
+          73426
+        ],
+        "strategy_records": [
+          533131,
+          196867
+        ],
+        "action_sampling": {
+          "full_claim_edges": 4596430,
+          "sampled_claim_edges": 725070,
+          "opponent_full_edges": 21339413,
+          "opponent_expanded_edges": 729998,
+          "regret_weight_sum": 1383765.28125,
+          "regret_weight_square_sum": 27996741100.0,
+          "regret_weight_count": 112065,
+          "max_regret_weight": 111591.9921875,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.1577463379187761,
+          "opponent_edge_fraction": 0.03420890724594908,
+          "mean_regret_weight": 12.347880973095972,
+          "regret_weight_ess_fraction": 0.0006103056397366789
+        },
+        "peak_allocated_gib": 11.082679748535156,
+        "peak_reserved_gib": 11.232421875,
+        "q_record_blocks": 40,
+        "traversal_us_per_root": 106.39616539265262
+      },
+      {
+        "arm": "E82",
+        "workload": "late",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 1.3035937706008554,
+        "timing": {
+          "traversal_s": 1.0810141758993268,
+          "regret_training_s": 0.17664433177560568,
+          "strategy_training_s": 0.04572565108537674
+        },
+        "regret_records": [
+          47812,
+          85068
+        ],
+        "strategy_records": [
+          732651,
+          293491
+        ],
+        "action_sampling": {
+          "full_claim_edges": 5163970,
+          "sampled_claim_edges": 1021214,
+          "opponent_full_edges": 27963186,
+          "opponent_expanded_edges": 1026142,
+          "regret_weight_sum": 1921408.6796875,
+          "regret_weight_square_sum": 64658386806.0,
+          "regret_weight_count": 132880,
+          "max_regret_weight": 203360.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.1977575392575867,
+          "opponent_edge_fraction": 0.036696176179638475,
+          "mean_regret_weight": 14.459728173445967,
+          "regret_weight_ess_fraction": 0.00042968976788333393
+        },
+        "peak_allocated_gib": 12.124706745147705,
+        "peak_reserved_gib": 13.232421875,
+        "q_record_blocks": 45,
+        "traversal_us_per_root": 175.9463176919477
+      },
+      {
+        "arm": "E43",
+        "workload": "late",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 0.870618817396462,
+        "timing": {
+          "traversal_s": 0.7000608630478382,
+          "regret_training_s": 0.1455733459442854,
+          "strategy_training_s": 0.024852095171809196
+        },
+        "regret_records": [
+          40010,
+          73478
+        ],
+        "strategy_records": [
+          552813,
+          216860
+        ],
+        "action_sampling": {
+          "full_claim_edges": 4593565,
+          "sampled_claim_edges": 764745,
+          "opponent_full_edges": 21963776,
+          "opponent_expanded_edges": 769673,
+          "regret_weight_sum": 1418866.4921875,
+          "regret_weight_square_sum": 6026503980.0,
+          "regret_weight_count": 113488,
+          "max_regret_weight": 28746.6640625,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.16648180661425277,
+          "opponent_edge_fraction": 0.0350428359859434,
+          "mean_regret_weight": 12.502348197056076,
+          "regret_weight_ess_fraction": 0.0029435246353995887
+        },
+        "peak_allocated_gib": 11.083698272705078,
+        "peak_reserved_gib": 11.19921875,
+        "q_record_blocks": 44,
+        "traversal_us_per_root": 113.94219776169241
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "late",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 2.782060376368463,
+        "timing": {
+          "traversal_s": 2.5637645358219743,
+          "regret_training_s": 0.193438483402133,
+          "strategy_training_s": 0.024686265736818314
+        },
+        "regret_records": [
+          95652,
+          135531
+        ],
+        "strategy_records": [
+          1748885,
+          925856
+        ],
+        "action_sampling": {
+          "full_claim_edges": 7575954,
+          "sampled_claim_edges": 2669813,
+          "opponent_full_edges": 61389869,
+          "opponent_expanded_edges": 2674741,
+          "regret_weight_sum": 1815585.640625,
+          "regret_weight_square_sum": 66647459174.0,
+          "regret_weight_count": 231183,
+          "max_regret_weight": 235583.109375,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.3524061788125957,
+          "opponent_edge_fraction": 0.0435697460113492,
+          "mean_regret_weight": 7.853456528486091,
+          "regret_weight_ess_fraction": 0.00021394098258369125
+        },
+        "peak_allocated_gib": 15.573086261749268,
+        "peak_reserved_gib": 21.306640625,
+        "q_record_blocks": 44,
+        "traversal_us_per_root": 417.2793840856078
+      },
+      {
+        "arm": "historical_full_2",
+        "workload": "late",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 1.0724917026236653,
+        "timing": {
+          "traversal_s": 0.8809609264135361,
+          "regret_training_s": 0.1662709079682827,
+          "strategy_training_s": 0.02512870915234089
+        },
+        "regret_records": [
+          69025,
+          135314
+        ],
+        "strategy_records": [
+          861001,
+          298791
+        ],
+        "action_sampling": {
+          "full_claim_edges": 8536624,
+          "sampled_claim_edges": 1149936,
+          "opponent_full_edges": 35809765,
+          "opponent_expanded_edges": 1159792,
+          "regret_weight_sum": 2660723.0,
+          "regret_weight_square_sum": 118826453680.0,
+          "regret_weight_count": 204339,
+          "max_regret_weight": 222208.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.1347061789297502,
+          "opponent_edge_fraction": 0.032387590368157956,
+          "mean_regret_weight": 13.021121763344247,
+          "regret_weight_ess_fraction": 0.00029156469025686226
+        },
+        "peak_allocated_gib": 11.057745456695557,
+        "peak_reserved_gib": 11.123046875,
+        "q_record_blocks": 73,
+        "traversal_us_per_root": 71.6927837250599
+      },
+      {
+        "arm": "E42",
+        "workload": "late",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 1.2238468322902918,
+        "timing": {
+          "traversal_s": 1.0258599985390902,
+          "regret_training_s": 0.17331033758819103,
+          "strategy_training_s": 0.024526186287403107
+        },
+        "regret_records": [
+          77418,
+          145454
+        ],
+        "strategy_records": [
+          1061771,
+          393406
+        ],
+        "action_sampling": {
+          "full_claim_edges": 9100329,
+          "sampled_claim_edges": 1445321,
+          "opponent_full_edges": 42509296,
+          "opponent_expanded_edges": 1455177,
+          "regret_weight_sum": 3333558.171875,
+          "regret_weight_square_sum": 246836405010.0,
+          "regret_weight_count": 222872,
+          "max_regret_weight": 437760.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.15882074153582798,
+          "opponent_edge_fraction": 0.034231971284586785,
+          "mean_regret_weight": 14.957276696377292,
+          "regret_weight_ess_fraction": 0.00020199999249780043
+        },
+        "peak_allocated_gib": 11.08411693572998,
+        "peak_reserved_gib": 11.634765625,
+        "q_record_blocks": 74,
+        "traversal_us_per_root": 83.48470040194418
+      },
+      {
+        "arm": "E82",
+        "workload": "late",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 2.0840161722153425,
+        "timing": {
+          "traversal_s": 1.8660200415179133,
+          "regret_training_s": 0.19302033260464668,
+          "strategy_training_s": 0.02483032736927271
+        },
+        "regret_records": [
+          95264,
+          173003
+        ],
+        "strategy_records": [
+          1477739,
+          584280
+        ],
+        "action_sampling": {
+          "full_claim_edges": 10320812,
+          "sampled_claim_edges": 2052163,
+          "opponent_full_edges": 55868304,
+          "opponent_expanded_edges": 2062019,
+          "regret_weight_sum": 3192627.109375,
+          "regret_weight_square_sum": 70837642932.0,
+          "regret_weight_count": 268267,
+          "max_regret_weight": 203360.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.19883735892098411,
+          "opponent_edge_fraction": 0.03690856625968098,
+          "mean_regret_weight": 11.900931196811385,
+          "regret_weight_ess_fraction": 0.0005363706920940312
+        },
+        "peak_allocated_gib": 12.125279903411865,
+        "peak_reserved_gib": 13.669921875,
+        "q_record_blocks": 76,
+        "traversal_us_per_root": 151.8570997329031
+      },
+      {
+        "arm": "E43",
+        "workload": "late",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 1.4741822881624103,
+        "timing": {
+          "traversal_s": 1.273304202593863,
+          "regret_training_s": 0.17591101676225662,
+          "strategy_training_s": 0.024815748445689678
+        },
+        "regret_records": [
+          80121,
+          147653
+        ],
+        "strategy_records": [
+          1109429,
+          433740
+        ],
+        "action_sampling": {
+          "full_claim_edges": 9215749,
+          "sampled_claim_edges": 1533313,
+          "opponent_full_edges": 43977921,
+          "opponent_expanded_edges": 1543169,
+          "regret_weight_sum": 3215703.9296875,
+          "regret_weight_square_sum": 104979821716.0,
+          "regret_weight_count": 227774,
+          "max_regret_weight": 216090.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.16637963989687654,
+          "opponent_edge_fraction": 0.03508963054438158,
+          "mean_regret_weight": 14.117958720870249,
+          "regret_weight_ess_fraction": 0.00043245620535235747
+        },
+        "peak_allocated_gib": 11.083357810974121,
+        "peak_reserved_gib": 11.638671875,
+        "q_record_blocks": 77,
+        "traversal_us_per_root": 103.62176127879745
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "late",
+        "nominal_k": 4096,
+        "roots": [
+          2432,
+          9856
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 5.295563618652523,
+        "timing": {
+          "traversal_s": 4.959110907278955,
+          "regret_training_s": 0.2742683356627822,
+          "strategy_training_s": 0.06204496417194605
+        },
+        "regret_records": [
+          191149,
+          271838
+        ],
+        "strategy_records": [
+          3506795,
+          1845112
+        ],
+        "action_sampling": {
+          "full_claim_edges": 15133064,
+          "sampled_claim_edges": 5342051,
+          "opponent_full_edges": 122741680,
+          "opponent_expanded_edges": 5351907,
+          "regret_weight_sum": 3407920.296875,
+          "regret_weight_square_sum": 74107537668.0,
+          "regret_weight_count": 462987,
+          "max_regret_weight": 235583.109375,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.353005247318058,
+          "opponent_edge_fraction": 0.04360301244043588,
+          "mean_regret_weight": 7.36072567237309,
+          "regret_weight_ess_fraction": 0.00033849143026433144
+        },
+        "peak_allocated_gib": 15.572032451629639,
+        "peak_reserved_gib": 21.744140625,
+        "q_record_blocks": 82,
+        "traversal_us_per_root": 403.573478782467
+      },
+      {
+        "arm": "historical_full_2",
+        "workload": "late",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 1.96973763871938,
+        "timing": {
+          "traversal_s": 1.7366713685914874,
+          "regret_training_s": 0.20847255177795887,
+          "strategy_training_s": 0.02446172945201397
+        },
+        "regret_records": [
+          139489,
+          265532
+        ],
+        "strategy_records": [
+          1710925,
+          604765
+        ],
+        "action_sampling": {
+          "full_claim_edges": 17123761,
+          "sampled_claim_edges": 2296042,
+          "opponent_full_edges": 71825098,
+          "opponent_expanded_edges": 2315690,
+          "regret_weight_sum": 4768898.0,
+          "regret_weight_square_sum": 120315707895.0,
+          "regret_weight_count": 405021,
+          "max_regret_weight": 155231.984375,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.13408514636475014,
+          "opponent_edge_fraction": 0.03224067999183238,
+          "mean_regret_weight": 11.774446263280176,
+          "regret_weight_ess_fraction": 0.00046669827421925346
+        },
+        "peak_allocated_gib": 11.057745456695557,
+        "peak_reserved_gib": 11.63671875,
+        "q_record_blocks": 144,
+        "traversal_us_per_root": 70.66533889125519
+      },
+      {
+        "arm": "E42",
+        "workload": "late",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 2.3262621238827705,
+        "timing": {
+          "traversal_s": 2.08021077234298,
+          "regret_training_s": 0.22566242516040802,
+          "strategy_training_s": 0.0202535567805171
+        },
+        "regret_records": [
+          156294,
+          291367
+        ],
+        "strategy_records": [
+          2119429,
+          796078
+        ],
+        "action_sampling": {
+          "full_claim_edges": 18352395,
+          "sampled_claim_edges": 2895859,
+          "opponent_full_edges": 85302896,
+          "opponent_expanded_edges": 2915507,
+          "regret_weight_sum": 6047556.119140625,
+          "regret_weight_square_sum": 309866518130.0,
+          "regret_weight_count": 447661,
+          "max_regret_weight": 437760.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.15779188492837037,
+          "opponent_edge_fraction": 0.034178288624573776,
+          "mean_regret_weight": 13.509231581801016,
+          "regret_weight_ess_fraction": 0.0002636549331319926
+        },
+        "peak_allocated_gib": 11.082539081573486,
+        "peak_reserved_gib": 11.634765625,
+        "q_record_blocks": 143,
+        "traversal_us_per_root": 84.64399301525798
+      },
+      {
+        "arm": "E82",
+        "workload": "late",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          8,
+          2,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 4.187065798789263,
+        "timing": {
+          "traversal_s": 3.8921776451170444,
+          "regret_training_s": 0.2629845831543207,
+          "strategy_training_s": 0.031757937744259834
+        },
+        "regret_records": [
+          195522,
+          342883
+        ],
+        "strategy_records": [
+          2935833,
+          1192397
+        ],
+        "action_sampling": {
+          "full_claim_edges": 20774807,
+          "sampled_claim_edges": 4108582,
+          "opponent_full_edges": 112211015,
+          "opponent_expanded_edges": 4128230,
+          "regret_weight_sum": 6079641.291015625,
+          "regret_weight_square_sum": 100729213321.0,
+          "regret_weight_count": 538405,
+          "max_regret_weight": 203360.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.1977675171663448,
+          "opponent_edge_fraction": 0.036789881991531756,
+          "mean_regret_weight": 11.291948052145921,
+          "regret_weight_ess_fraction": 0.0006815400554658899
+        },
+        "peak_allocated_gib": 12.138745307922363,
+        "peak_reserved_gib": 15.720703125,
+        "q_record_blocks": 147,
+        "traversal_us_per_root": 158.3731138149839
+      },
+      {
+        "arm": "E43",
+        "workload": "late",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 2.9662481639534235,
+        "timing": {
+          "traversal_s": 2.7068277318030596,
+          "regret_training_s": 0.22874464839696884,
+          "strategy_training_s": 0.0305435536429286
+        },
+        "regret_records": [
+          162866,
+          293498
+        ],
+        "strategy_records": [
+          2205555,
+          880021
+        ],
+        "action_sampling": {
+          "full_claim_edges": 18408315,
+          "sampled_claim_edges": 3065928,
+          "opponent_full_edges": 87781628,
+          "opponent_expanded_edges": 3085576,
+          "regret_weight_sum": 5958180.408203125,
+          "regret_weight_square_sum": 114413507012.5,
+          "regret_weight_count": 456364,
+          "max_regret_weight": 216090.0,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.16655125686408562,
+          "opponent_edge_fraction": 0.03515058982501441,
+          "mean_regret_weight": 13.055763399836808,
+          "regret_weight_ess_fraction": 0.0006798899512322829
+        },
+        "peak_allocated_gib": 11.084806442260742,
+        "peak_reserved_gib": 11.638671875,
+        "q_record_blocks": 150,
+        "traversal_us_per_root": 110.14110236828856
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "late",
+        "nominal_k": 8192,
+        "roots": [
+          4928,
+          19648
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 1024,
+        "status": "complete",
+        "wall_s": 10.153116119094193,
+        "timing": {
+          "traversal_s": 9.706493644043803,
+          "regret_training_s": 0.4187126439064741,
+          "strategy_training_s": 0.02777074184268713
+        },
+        "regret_records": [
+          387752,
+          531006
+        ],
+        "strategy_records": [
+          6874858,
+          3739722
+        ],
+        "action_sampling": {
+          "full_claim_edges": 30087855,
+          "sampled_claim_edges": 10594932,
+          "opponent_full_edges": 244333986,
+          "opponent_expanded_edges": 10614580,
+          "regret_weight_sum": 6104269.08203125,
+          "regret_weight_square_sum": 76314270875.75,
+          "regret_weight_count": 918758,
+          "max_regret_weight": 235583.109375,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.3521331779882614,
+          "opponent_edge_fraction": 0.04344291260406156,
+          "mean_regret_weight": 6.644044549305965,
+          "regret_weight_ess_fraction": 0.0005314475950114104
+        },
+        "peak_allocated_gib": 15.653595924377441,
+        "peak_reserved_gib": 26.900390625,
+        "q_record_blocks": 157,
+        "traversal_us_per_root": 394.95823746923026
+      }
+    ],
+    "note": "Short independent timing iterations, not learning runs; fresh optimizers and reservoirs. Q fitting and O4 excluded."
+  },
+  "wide_batch128": {
+    "workload": "initial",
+    "source_iteration": 0,
+    "elapsed_s": 16.62618923652917,
+    "results": [
+      {
+        "arm": "wide_20_10_2",
+        "workload": "initial",
+        "nominal_k": 256,
+        "roots": [
+          128,
+          640
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 128,
+        "status": "complete",
+        "wall_s": 2.7688766792416573,
+        "timing": {
+          "traversal_s": 2.2137189274653792,
+          "regret_training_s": 0.5288461251184344,
+          "strategy_training_s": 0.0261058546602726
+        },
+        "regret_records": [
+          560251,
+          385277
+        ],
+        "strategy_records": [
+          939382,
+          1003143
+        ],
+        "action_sampling": {
+          "full_claim_edges": 3225703,
+          "sampled_claim_edges": 1941885,
+          "opponent_full_edges": 10042862,
+          "opponent_expanded_edges": 1942525,
+          "regret_weight_sum": 18742759.78125,
+          "regret_weight_square_sum": 3107988211536.0,
+          "regret_weight_count": 945528,
+          "max_regret_weight": 802619.8125,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.6020036562572562,
+          "opponent_edge_fraction": 0.1934234484154019,
+          "mean_regret_weight": 19.822532787236337,
+          "regret_weight_ess_fraction": 0.00011954001913781688
+        },
+        "peak_allocated_gib": 16.076611042022705,
+        "peak_reserved_gib": 17.61328125,
+        "q_record_blocks": 61,
+        "traversal_us_per_root": 2882.4465201372127
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "initial",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 128,
+        "status": "out_of_memory",
+        "error": "CUDA out of memory. Tried to allocate 2.79 GiB. GPU 0 has a total capacity of 31.36 GiB of which 2.69 GiB is free. Including non-PyTorch memory, this process has 28.65 GiB memory in use. Of the allocated memory 24.39 GiB is allocated by PyTorch, and 3.52 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "wall_s": 13.537675400264561
+      }
+    ],
+    "note": "Short independent timing iterations, not learning runs; fresh optimizers and reservoirs. Q fitting and O4 excluded."
+  },
+  "wide_expandable": {
+    "workload": "initial",
+    "source_iteration": 0,
+    "elapsed_s": 33.51286649424583,
+    "results": [
+      {
+        "arm": "wide_20_10_2",
+        "workload": "initial",
+        "nominal_k": 1024,
+        "roots": [
+          640,
+          2432
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 128,
+        "status": "complete",
+        "wall_s": 11.16947762388736,
+        "timing": {
+          "traversal_s": 9.175667976029217,
+          "regret_training_s": 1.97208197042346,
+          "strategy_training_s": 0.021462395787239075
+        },
+        "regret_records": [
+          2820622,
+          1338372
+        ],
+        "strategy_records": [
+          3523055,
+          5044740
+        ],
+        "action_sampling": {
+          "full_claim_edges": 14654640,
+          "sampled_claim_edges": 8565363,
+          "opponent_full_edges": 46147823,
+          "opponent_expanded_edges": 8567795,
+          "regret_weight_sum": 76917380.0,
+          "regret_weight_square_sum": 8555016780164.0,
+          "regret_weight_count": 4158994,
+          "max_regret_weight": 2079135.125,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.5844812973911334,
+          "opponent_edge_fraction": 0.1856597872450018,
+          "mean_regret_weight": 18.494227209753127,
+          "regret_weight_ess_fraction": 0.00016627991956687328
+        },
+        "peak_allocated_gib": 19.019333839416504,
+        "peak_reserved_gib": 20.630859375,
+        "q_record_blocks": 245,
+        "traversal_us_per_root": 2986.8710859470107
+      },
+      {
+        "arm": "wide_20_10_2",
+        "workload": "initial",
+        "nominal_k": 2048,
+        "roots": [
+          1216,
+          4928
+        ],
+        "effective_schedule": [
+          "full",
+          20,
+          10,
+          2,
+          2,
+          2
+        ],
+        "traversal_batch_size": 128,
+        "status": "complete",
+        "wall_s": 21.836328799836338,
+        "timing": {
+          "traversal_s": 17.994657300412655,
+          "regret_training_s": 3.803262760862708,
+          "strategy_training_s": 0.03824003878980875
+        },
+        "regret_records": [
+          5385083,
+          2836978
+        ],
+        "strategy_records": [
+          6937693,
+          9629538
+        ],
+        "action_sampling": {
+          "full_claim_edges": 28095183,
+          "sampled_claim_edges": 16562303,
+          "opponent_full_edges": 88076353,
+          "opponent_expanded_edges": 16567231,
+          "regret_weight_sum": 145396393.046875,
+          "regret_weight_square_sum": 11313447233542.0,
+          "regret_weight_count": 8222061,
+          "max_regret_weight": 2079135.125,
+          "streamed_edge_chunks": 0,
+          "streamed_row_splits": 0,
+          "claim_edge_fraction": 0.5895068560329363,
+          "opponent_edge_fraction": 0.1881007834191318,
+          "mean_regret_weight": 17.683691844037035,
+          "regret_weight_ess_fraction": 0.00022726450716564273
+        },
+        "peak_allocated_gib": 27.177324295043945,
+        "peak_reserved_gib": 30.181640625,
+        "q_record_blocks": 501,
+        "traversal_us_per_root": 2928.8179199890387
+      }
+    ],
+    "note": "Short independent timing iterations, not learning runs; fresh optimizers and reservoirs. Q fitting and O4 excluded."
+  }
+}

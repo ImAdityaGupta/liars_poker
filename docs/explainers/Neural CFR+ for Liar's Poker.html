@@ -1,0 +1,1054 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Neural CFR+ for Liar's Poker</title>
+<meta name="description" content="How the Liar's Poker solver evolved from exact tabular CFR+ to the current neural recipe, what each network learns from, what a traversal visits, and where the compute goes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Layout: a field manual. Sticky stage index on the left, a 68ch reading column, figures that break wider. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #141821;
+  --ink-2: #454b58;
+  --muted: #737a87;
+  --rule: #dfe2e8;
+  --soft: #eceef2;
+  --accent: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --context: #9aa0ab;
+  --callout: #e9f1fb;
+  --warn: #fbeee6;
+  --code-bg: #eef0f4;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --surface: #181b21; --ink: #eceef2; --ink-2: #b8bdc8; --muted: #8b919d;
+    --rule: #2b2f38; --soft: #20242c; --accent: #3987e5; --s2: #d95926; --s3: #199e70;
+    --context: #6c727e; --callout: #16223a; --warn: #2e1f17; --code-bg: #1f232b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #181b21; --ink: #eceef2; --ink-2: #b8bdc8; --muted: #8b919d;
+  --rule: #2b2f38; --soft: #20242c; --accent: #3987e5; --s2: #d95926; --s3: #199e70;
+  --context: #6c727e; --callout: #16223a; --warn: #2e1f17; --code-bg: #1f232b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 17px; line-height: 1.6; margin: 0; padding-inline: 16px;
+}
+.page { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; padding-block: 40px 96px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-family: var(--font-display); font-size: 13px; }
+nav.toc .label { text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+nav.toc a { display: grid; grid-template-columns: 26px 1fr; gap: 4px; color: var(--ink-2); text-decoration: none; padding: 5px 8px; border-radius: 4px; line-height: 1.3; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--soft); color: var(--ink); outline: none; }
+nav.toc a span.n { color: var(--muted); font-family: var(--font-mono); font-size: 11px; padding-top: 1px; }
+main { min-width: 0; }
+.col { max-width: 70ch; }
+header.hero { margin-bottom: 40px; }
+.eyebrow { font-family: var(--font-display); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+h1 { font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: clamp(34px, 5vw, 54px); line-height: 1.02; letter-spacing: -.01em; margin: 10px 0 18px; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-stretch: 90%; font-weight: 750; font-size: 30px; line-height: 1.1; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 19px; margin: 30px 0 6px; text-wrap: balance; }
+h4 { font-family: var(--font-display); font-weight: 650; font-size: 15px; margin: 20px 0 4px; }
+p { margin: 0 0 14px; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 64ch; }
+section.stage { padding-top: 56px; margin-top: 8px; border-top: 1px solid var(--rule); }
+section.stage:first-of-type { border-top: 0; }
+.stage-head { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: baseline; margin-bottom: 16px; }
+.stage-no { font-family: var(--font-mono); font-size: 13px; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 6px; position: relative; top: -4px; }
+.kicker { color: var(--ink-2); font-size: 18px; margin: 0 0 18px; max-width: 64ch; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .84em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
+ul, ol.plain { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 28px 0 8px; }
+.stat { background: var(--surface); padding: 16px 18px 18px; min-width: 0; }
+.stat .k { font-family: var(--font-display); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+.stat .v { font-family: var(--font-display); font-stretch: 80%; font-size: 34px; font-weight: 750; line-height: 1.1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.stat .d { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
+figure { margin: 26px 0 30px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 14px; min-width: 0; }
+figure .ftitle { font-family: var(--font-display); font-weight: 700; font-size: 16px; margin: 0 0 2px; }
+figure .fsub { font-family: var(--font-display); font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+figcaption { font-size: 14.5px; color: var(--ink-2); line-height: 1.5; margin-top: 10px; max-width: 80ch; }
+.chart { position: relative; width: 100%; overflow-x: auto; overflow-y: hidden; }
+.chart svg { width: 100%; min-width: 680px; height: auto; display: block; }
+.wide > svg { min-width: 760px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-display); font-size: 13px; color: var(--ink-2); margin: 2px 0 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.legend i.dash { background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px) !important; height: 2px; }
+.legend i.dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend i.dia { width: 10px; height: 10px; transform: rotate(45deg); border-radius: 1px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: 8px 10px; font-family: var(--font-display); font-size: 12.5px; color: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,.12); min-width: 150px; z-index: 5; font-variant-numeric: tabular-nums; }
+.tip .th { font-weight: 700; margin-bottom: 4px; }
+.tip .tr { display: grid; grid-template-columns: 10px 1fr auto; gap: 7px; align-items: center; }
+.tip .tr i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.axis text, .lbl { font-family: var(--font-display); font-size: 12px; fill: var(--muted); }
+.axis line.grid { stroke: var(--rule); stroke-width: 1; }
+.axis path.base { stroke: var(--context); stroke-width: 1; }
+.alabel { font-family: var(--font-display); font-size: 12.5px; fill: var(--ink-2); }
+.annot { font-family: var(--font-display); font-size: 12px; fill: var(--ink); }
+.annot.m { fill: var(--ink-2); }
+.cross { stroke: var(--context); stroke-width: 1; stroke-dasharray: 3 3; }
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 18px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-display); font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.callout { background: var(--callout); border-radius: 6px; padding: 14px 18px; margin: 18px 0; max-width: 70ch; }
+.callout.warn { background: var(--warn); }
+.callout .ct { font-family: var(--font-display); font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.math { overflow-x: auto; overflow-y: hidden; margin: 10px 0 16px; padding: 4px 0; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 24px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; min-width: 0; }
+.card h4 { margin-top: 0; font-size: 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.card h4 .tag { font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--muted); }
+.card dl { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 12px; margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; }
+.card dt { font-family: var(--font-display); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.card dd { margin: 0; min-width: 0; }
+.timeline { display: grid; gap: 0; margin: 22px 0 10px; }
+.tl { display: grid; grid-template-columns: 120px 22px minmax(0, 1fr); gap: 0 14px; }
+.tl .when { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); text-align: right; padding-top: 3px; }
+.tl .rail { position: relative; }
+.tl .rail::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--rule); }
+.tl .rail::after { content: ""; position: absolute; left: 5px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.tl.now .rail::after { background: var(--accent); }
+.tl .what { padding-bottom: 18px; }
+.tl .what b { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.tl .what .res { font-family: var(--font-mono); font-size: 13px; color: var(--accent); white-space: nowrap; }
+.tl .what p { margin: 2px 0 0; font-size: 15.5px; color: var(--ink-2); }
+.diagram svg { width: 100%; height: auto; display: block; }
+.d-node { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.4; }
+.d-node.t { stroke: var(--accent); stroke-width: 2; }
+.d-node.o { stroke: var(--s2); stroke-width: 2; }
+.d-node.q { stroke: var(--s3); stroke-width: 2; }
+.d-fill-t { fill: var(--accent); }
+.d-fill-o { fill: var(--s2); }
+.d-fill-q { fill: var(--s3); }
+.d-edge { stroke: var(--ink-2); stroke-width: 1.4; fill: none; }
+.d-edge.faint { stroke: var(--context); stroke-dasharray: 3 4; }
+.d-edge.t { stroke: var(--accent); stroke-width: 2; }
+.d-edge.o { stroke: var(--s2); stroke-width: 2; }
+.d-edge.q { stroke: var(--s3); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.d-txt { font-family: var(--font-display); font-size: 13px; fill: var(--ink); }
+.d-txt.s { font-size: 11.5px; fill: var(--ink-2); }
+.d-txt.m { font-family: var(--font-mono); font-size: 11.5px; fill: var(--ink-2); }
+.d-txt.b { font-weight: 700; }
+.d-box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.2; }
+.d-box.hl { fill: var(--callout); stroke: var(--accent); }
+.d-arrow { stroke: var(--ink-2); stroke-width: 1.4; fill: none; marker-end: url(#arr); }
+.d-arrow.o { stroke: var(--s2); marker-end: url(#arr-o); }
+.d-arrow.q { stroke: var(--s3); marker-end: url(#arr-q); stroke-dasharray: 5 4; }
+.d-arrow.t { stroke: var(--accent); marker-end: url(#arr-t); }
+.lever { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid var(--rule); }
+.lever:first-of-type { border-top: 0; }
+.lever .rank { font-family: var(--font-display); font-stretch: 80%; font-size: 30px; font-weight: 800; color: var(--accent); line-height: 1; }
+.lever h4 { margin: 0 0 6px; font-size: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.chip { font-family: var(--font-display); font-size: 12px; border-radius: 999px; padding: 2px 10px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--surface); }
+.chip.exact { border-color: var(--s3); color: var(--ink); }
+.chip.stat { border-color: var(--accent); color: var(--ink); }
+.chip.unk { border-color: var(--s2); color: var(--ink); }
+.lever p { font-size: 16px; }
+.lever .test { font-size: 15px; color: var(--ink-2); border-left: 2px solid var(--rule); padding-left: 12px; margin-top: 6px; }
+details { margin: 4px 0 0; font-family: var(--font-display); font-size: 13px; }
+details summary { cursor: pointer; color: var(--muted); }
+details table { font-family: var(--font-body); font-size: 13.5px; }
+.src { font-size: 14px; color: var(--ink-2); }
+.src li { margin-bottom: 4px; }
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+@media (max-width: 980px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px 64px; }
+  nav.toc { display: none; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .tl { grid-template-columns: 74px 22px minmax(0, 1fr); gap: 0 8px; }
+  .card dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .card dt { padding-top: 8px; }
+  figure { padding: 14px 12px 12px; }
+  h2 { font-size: 25px; }
+}
+</style>
+
+<div class="page">
+<nav class="toc" aria-label="Contents">
+  <div class="label">Contents</div>
+  <ol>
+    <li><a href="#sizes"><span class="n">00</span>The game, in sizes</a></li>
+    <li><a href="#lineage"><span class="n">01</span>Lineage at a glance</a></li>
+    <li><a href="#exact"><span class="n">02</span>Exact CFR+</a></li>
+    <li><a href="#sampled"><span class="n">03</span>Sampled tables</a></li>
+    <li><a href="#regret"><span class="n">04</span>The regret network</a></li>
+    <li><a href="#average"><span class="n">05</span>The average network</a></li>
+    <li><a href="#iteration"><span class="n">06</span>One iteration, end to end</a></li>
+    <li><a href="#traversal"><span class="n">07</span>What a traversal visits</a></li>
+    <li><a href="#thirty"><span class="n">08</span>30 claims</a></li>
+    <li><a href="#q"><span class="n">09</span>Partial expansion and Q</a></li>
+    <li><a href="#compute"><span class="n">10</span>Where the compute goes</a></li>
+    <li><a href="#levers"><span class="n">11</span>Efficiency levers</a></li>
+    <li><a href="#sources"><span class="n">12</span>Caveats and sources</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Liar's Poker solver · method notes · 11 October 2026</div>
+  <h1>Neural CFR+, from exact tables to 30 claims</h1>
+  <p class="lede">This page follows the solver from exact tabular CFR+ to the current neural recipe. For each network, it says what the network represents, what data it trains on, and how that data is produced. It then uses the 30-claim training logs to show where the time goes, and ranks the efficiency gains that look most likely.</p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><div class="k">18 claims, best neural</div><div class="v">0.000826</div><div class="d">Exact exploitability, O_inverse_P. Best overall 0.000291: table regrets with a neural average.</div></div>
+    <div class="stat" role="listitem"><div class="k">30 claims, best measured</div><div class="v">0.01720</div><div class="d">Exact exploitability of the 1,110-minute RTX 5090 policy. Its depth-2 score was 0.01245.</div></div>
+    <div class="stat" role="listitem"><div class="k">Late iteration time in traversal</div><div class="v">96%</div><div class="d">3.22 s of 3.35 s at 1,350 min. Regret fit 0.107 s, average fit 0.021 s.</div></div>
+    <div class="stat" role="listitem"><div class="k">Average-policy records kept</div><div class="v">≈ 680</div><div class="d">of 7.9 million generated per late iteration. The rest are produced, copied and dropped.</div></div>
+  </div>
+</header>
+
+<!-- ============ 00 SIZES ============ -->
+<section class="stage" id="sizes">
+  <div class="stage-head"><span class="stage-no">00</span><h2>The game, in sizes</h2></div>
+  <div class="col">
+    <p>Each player holds a hand of ranks; suits only matter through how many cards of each rank exist, so hands are rank multisets. Players alternately make strictly higher claims about the <em>combined</em> hand (rank-high, pair, two pair, trips, and in larger specs full house and quads), or call. A call ends the game: the claimant wins if the claim is true of both hands together.</p>
+    <p>Because claims only go up, a public history is just the <strong>set</strong> of claims made so far, a bitmask over the \(k\) claims, and its largest set bit is the current claim. The player to move is fixed by the number of claims made. An information set is (own hand, history), so each player has (hand types) × \(2^{k-1}\) of them.</p>
+  </div>
+  <div class="wide">
+  <table>
+    <thead><tr><th></th><th>18 claims</th><th>30 claims</th><th>69 claims</th></tr></thead>
+    <tbody>
+      <tr><td>Spec</td><td><code>r4_s4_h2_hp2pt_ss</code></td><td><code>r5_s4_h3_hp2ptq_ss</code></td><td><code>r6_s4_h4_hp2ptfhq_ss</code></td></tr>
+      <tr><td>Ranks · suits · hand size</td><td>4 · 4 · 2</td><td>5 · 4 · 3</td><td>6 · 4 · 4</td></tr>
+      <tr><td>Hand types \(n\)</td><td class="num">10</td><td class="num">35</td><td class="num">126</td></tr>
+      <tr><td>Public histories \(2^k\)</td><td class="num">262,144</td><td class="num">1.07 × 10⁹</td><td class="num">5.9 × 10²⁰</td></tr>
+      <tr><td>Information sets per player \(n\,2^{k-1}\)</td><td class="num">1.3 × 10⁶</td><td class="num">1.9 × 10¹⁰</td><td class="num">3.7 × 10²²</td></tr>
+      <tr><td>One exact CFR+ sweep (histories × hand pairs)</td><td class="num">2.6 × 10⁷</td><td class="num">1.3 × 10¹²</td><td class="num">≈ 10²⁵</td></tr>
+      <tr><td>Exact best response</td><td>Seconds, any policy</td><td>Streaming over all 2³⁰ histories, hours of GPU time, done once</td><td>None</td></tr>
+      <tr><td>Best result</td><td>0.000291 hybrid, 0.000826 neural (exact)</td><td>0.01720 (exact), one policy</td><td>June recipe, weak evaluators</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="col">
+    <p><strong>Exploitability</strong> throughout is \(p_\text{first} + p_\text{second} - 1\): the best responder's win probability moving first, plus moving second, minus one. It is zero at equilibrium. Traversal payoffs are \(\pm 1\), so a win probability \(p\) is a value of \(2p-1\).</p>
+  </div>
+</section>
+
+<!-- ============ 01 LINEAGE ============ -->
+<section class="stage" id="lineage">
+  <div class="stage-head"><span class="stage-no">01</span><h2>Lineage at a glance</h2></div>
+  <p class="kicker">Each step replaced one exact part of CFR+ with something cheaper, then had to find where the replacement was losing accuracy.</p>
+  <div class="timeline">
+    <div class="tl"><div class="when">Jan 2026</div><div class="rail"></div><div class="what"><b>Exact full-tree CFR+</b> <span class="res">0.00197 @ 10,350 it.</span><p>Reach-weighted regrets for every information set, alternating updates, linear averaging. Feasible only at 18 claims.</p></div></div>
+    <div class="tl"><div class="when">Jun 2026</div><div class="rail"></div><div class="what"><b>First neural attempts</b> <span class="res">0.0837 / 0.0241</span><p>Deep CFR and an early neural CFR+, at 18 claims. Both far from the table.</p></div></div>
+    <div class="tl"><div class="when">27–29 Sep</div><div class="rail"></div><div class="what"><b>Sampled tables expose the update rules</b> <span class="res">0.0013 → 0.000449</span><p>External sampling, conditional increments, aggregate then clip, roots ramped and never reduced. Sampling turned out not to be the bottleneck.</p></div></div>
+    <div class="tl"><div class="when">29 Sep – 1 Oct</div><div class="rail"></div><div class="what"><b>Cumulative neural regrets; O4 averaging</b> <span class="res">0.0065 → 0.0029</span><p>Bootstrapped cumulative targets. The online average network was about 5× worse than the exact average; a warm, annealed refit (O4) fixed most of that.</p></div></div>
+    <div class="tl"><div class="when">5–6 Oct</div><div class="rail"></div><div class="what"><b>The 18-claim neural recipe</b> <span class="res">0.000826</span><p>Regret learning rate decayed like 1/t, exact call averaging, rebalanced roots. Level with the table per sample until about 20M roots.</p></div></div>
+    <div class="tl"><div class="when">3–9 Oct</div><div class="rail"></div><div class="what"><b>30 claims on one GPU</b> <span class="res">0.01720 exact</span><p>W2048 regrets, W1024 average, 8M CPU reservoir, roots ramped by time, no call averaging. A constant <code>1e-4</code> regret rate from minute 210 gave the best policy.</p></div></div>
+    <div class="tl now"><div class="when">9–11 Oct</div><div class="rail"></div><div class="what"><b>Partial expansion with learned baselines</b> <span class="res">0.0196 @ 540 min</span><p>Own claims capped at 30/12/6, a Q network as control variate at own and opponent nodes. Not yet better than full expansion; aimed at 69 claims.</p></div></div>
+  </div>
+
+  <figure>
+    <div class="ftitle">18 claims: exact exploitability of saved policies</div>
+    <div class="fsub">Log scale. Lower is better. Each bar is a separate run; one seed throughout.</div>
+    <div class="legend" id="ladder-legend"></div>
+    <div class="chart" id="ladder"></div>
+    <figcaption>The neural recipe closed most of the gap to the sampled table, but not all: the best fully neural policy (0.000826) is 1.8× the best table with an exact average (0.000449), and 2.8× the hybrid that keeps table regrets and uses an O4 neural average (0.000291). That hybrid shows the average network is not what limits the neural runs at this size. The regret network is.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 02 EXACT ============ -->
+<section class="stage" id="exact">
+  <div class="stage-head"><span class="stage-no">02</span><h2>Stage 0: exact tabular CFR+</h2></div>
+  <div class="col">
+    <p>For player \(i\), information set \(I\), and a profile \(\sigma\), let \(\pi^\sigma_{-i}(h)\) be the probability that chance and the opponent reach history \(h\), and \(u_i^\sigma(h)\) the expected payoff from \(h\). CFR+ keeps one regret table per player and updates it with counterfactual regrets:</p>
+    <div class="math">\[ v_i^{\sigma}(I,a) = \sum_{h\in I} \pi^{\sigma}_{-i}(h)\,u_i^{\sigma}(h a), \qquad r_t(I,a) = v_i^{\sigma_t}(I,a) - \sum_b \sigma_t(I,b)\,v_i^{\sigma_t}(I,b) \]</div>
+    <div class="math">\[ R^+_t(I,a) = \max\!\big(0,\; R^+_{t-1}(I,a) + r_t(I,a)\big), \qquad \sigma_{t+1}(I,a) = \frac{R^+_t(I,a)}{\sum_b R^+_t(I,b)} \]</div>
+    <p>If every regret at \(I\) is zero, the policy is uniform over legal actions. Players update alternately. The policy that converges is the linear average, weighted by each player's own reach:</p>
+    <div class="math">\[ \bar\sigma_T(I,a) = \frac{\sum_{t\le T} t\,\pi_i^{\sigma_t}(I)\,\sigma_t(I,a)}{\sum_{t\le T} t\,\pi_i^{\sigma_t}(I)} \]</div>
+    <p>One iteration evaluates every history against every pair of hands: about 2.6 × 10⁷ terms at 18 claims and 1.3 × 10¹² at 30. That is why it stops at 18. It reached 0.00197 after 10,350 iterations, which is the reference every later method was measured against.</p>
+  </div>
+</section>
+
+<!-- ============ 03 SAMPLED ============ -->
+<section class="stage" id="sampled">
+  <div class="stage-head"><span class="stage-no">03</span><h2>Stage 1: sampled tables, and the four rules they settled</h2></div>
+  <p class="kicker">Before any network, the September work kept the regrets in a table but sampled the traversal. That isolated which update rules matter, with exact evaluation.</p>
+  <div class="col">
+    <h3>External sampling</h3>
+    <p>Each iteration draws \(K\) deals per traverser. At the traverser's own nodes every legal action is expanded. At the opponent's nodes one action is sampled from the opponent's current policy. A call is a leaf worth \(\pm1\) for the dealt hands. Values back up as</p>
+    <div class="math">\[ \hat V(h) = \sum_a \sigma_t(I,a)\,\hat Q(h,a), \qquad \hat Q(h,a) = \hat V(ha), \qquad \hat g(h,a) = \hat Q(h,a) - \hat V(h) \]</div>
+    <p>Because the traverser's own actions are all expanded, its own reach never gates a visit. A traversal reaches \(h\) with probability \(\rho_t(h) = \pi_c(h)\,\pi^{\sigma_t}_{-i}(h)\). So, conditional on a visit landing in \(I\), the histories inside it are drawn from exactly the posterior CFR needs, and</p>
+    <div class="math">\[ \mathbb E\big[\hat g \mid \text{visit in } I\big] = \sum_{h\in I}\frac{\pi_c(h)\,\pi^{\sigma_t}_{-i}(h)}{\sum_{h'\in I}\pi_c(h')\,\pi^{\sigma_t}_{-i}(h')}\big(u(ha)-u(h)\big) = \frac{r_t(I,a)}{\tilde\pi^{\sigma_t}_{-i}(I)} \]</div>
+    <p>where \(\tilde\pi_{-i}(I)\) includes chance. This is the <strong>conditional</strong> regret: the counterfactual regret divided by the opponent's reach of \(I\).</p>
+
+    <h3>Rule 1: conditional increments, no reach factor</h3>
+    <p>The tables and every neural run since add the mean conditional advantage of this iteration's visits, \(\bar g_t(I)\), rather than \(\tilde\pi_{-i}(I)\,\bar g_t(I)\). This is less of a departure than it looks. If the opponent's reach of \(I\) were the same at every iteration, \(\tilde\pi_{-i}(I) = c(I)\), then by induction \(R^{\text{cf}}_t(I) = c(I)\,R^{\text{cond}}_t(I)\), since \(\max(0, cx) = c\max(0,x)\) for \(c>0\). Regret matching is invariant to a positive scale on one information set's regret vector, so the two would give identical policies. They differ only through how the opponent's reach of \(I\) changes from iteration to iteration.</p>
+    <p>The tabular bridge agreed: conditional-only tables reached 0.0108 against 0.0114 for exact reach at 300 minutes. Neural targets multiplied by visit counts (\(N\) or \(N/K\)) failed badly (0.46–0.56). At 30 claims most sets are visited about once per iteration, so visit counts say little about reach anyway.</p>
+
+    <h3>Rule 2: aggregate, then clip</h3>
+    <p>Clipping each noisy row before averaging inflates regrets, because \(\mathbb E[\max(0, R+\hat g)] \ge \max(0, R + \mathbb E\hat g)\). On the toy game the per-row clip gave mean targets of 0.347 against 0.144 exact. So rows are first averaged per information set, then clipped once:</p>
+    <div class="math">\[ R^+_t(I) = \Big[\, R^+_{t-1}(I) + \bar g_t(I) \,\Big]^+, \qquad \bar g_t(I) = \frac{\sum_{v \in I} w_v\,\hat g_v}{\sum_{v\in I} w_v} \]</div>
+    <p>With full own expansion every weight \(w_v\) is 1. Aggregating won 86 of 88 matched comparisons.</p>
+
+    <h3>Rule 3: samples, not iterations, set the result</h3>
+    <p>With exact averages, tables at constant \(K\) from 256 to 16,384 agree within about 15% when compared by cumulative roots, each falling roughly as roots<sup>−0.5</sup>. Cutting \(K\) late costs within a few hundred iterations. A ramp that only increases \(K\) is best per root, 1.15–1.3× better than any constant. Every run since compares by roots or by measured time, not iterations.</p>
+
+    <h3>Rule 4: CFR+ with linear averaging is enough</h3>
+    <p>Discounted variants (DCFR, DCFR+, quadratic averaging) landed within about 9% of linear CFR+ at matched iterations. Vanilla CFR diverged on these conditional increments.</p>
+  </div>
+</section>
+
+<!-- ============ 04 REGRET ============ -->
+<section class="stage" id="regret">
+  <div class="stage-head"><span class="stage-no">04</span><h2>Stage 2: the regret network</h2></div>
+  <p class="kicker">The table is replaced by one MLP per player. It is the only memory of cumulative regret; each iteration's rows are discarded after the fit.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h4>Regret network \(R_\theta^{i}\) <span class="tag">one per player</span></h4>
+      <dl>
+        <dt>Input</dt><dd>Own hand as rank counts, plus the history bitmask: 4 + 18 = 22 inputs at 18 claims, 5 + 30 = 35 at 30.</dd>
+        <dt>Output</dt><dd>\(k+1\) raw regrets (CALL first). The policy is regret matching on the positive part, masked to legal actions.</dd>
+        <dt>Shape</dt><dd>MLP, two hidden ReLU layers: 512² in the 18-claim recipe, <strong>2048²</strong> at 30 claims. The last layer starts at zero, so the first policy is uniform.</dd>
+        <dt>Rows</dt><dd>One per traverser-node visit: features, target, legal mask, weight \(1/\text{path inclusion}\).</dd>
+        <dt>Loss</dt><dd>Masked MSE, mean over legal actions, weights normalised to mean 1 per batch.</dd>
+        <dt>Fit</dt><dd>24 Adam steps per iteration per player, batch 1,024 (18) or 4,096 (30). Adam state kept across iterations.</dd>
+        <dt>Buffer</dt><dd>Cleared every iteration; 2M rows per player at 30 claims, guarded against overflow.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4>What the fit is asked to do</h4>
+      <p style="font-size:15px;margin:8px 0 6px">Each row's target is the old positive regret plus this visit's advantage, averaged per information set and clipped:</p>
+      <div class="math">\[ y(I) = \Big[\max\big(0, R_{\theta_{t-1}}(x_I)\big) + \bar g_t(I)\Big]^+ \]</div>
+      <div class="math">\[ \mathcal L(\theta) = \mathbb E_{\text{rows}}\Big[\tilde w \cdot \tfrac{1}{|A(I)|}\textstyle\sum_{a\in A(I)} \big(R_\theta(x_I)_a - y_a(I)\big)^2\Big] \]</div>
+      <p style="font-size:15px;margin:0">The old value \(R_{\theta_{t-1}}\) comes from the same frozen network the traversal used. The target therefore asks the network to move by \(\bar g_t\) at visited sets and stay put elsewhere. Late in training that requested change is small: at iteration 13,000 (18 claims) targets differ from outputs by only about 0.25%.</p>
+    </div>
+  </div>
+
+  <div class="col">
+    <h3>What made the network trail the table, and the fixes</h3>
+    <p><strong>Bootstrapping is fine.</strong> Fitting to the true cumulative regret from a shadow table (teacher forcing) was worse, 1.5× at 24,000 iterations. Capacity is fine too: distilling an exact regret table matched every set visited at least 0.1 times per iteration.</p>
+    <p><strong>The step size was the main problem.</strong> Twenty-four Adam steps at a fixed <code>1e-3</code> move the outputs by roughly the same amount at any stage. Late on, that is two to seven times more than the 0.25% the targets ask for. An exact probe at 18 claims compared each fit with the update a perfect table would make in expectation. The <code>1e-3</code> fit moved both players <em>away</em> from it, at visited and unvisited sets. Decaying the rate from iteration 1,000 like \(1/t\), floored at <code>1e-4</code> (O_inverse), gave 0.45× the constant-rate run late and removed player 2's late rise. A sudden late drop instead disturbed the average.</p>
+    <p><strong>Generalisation is real but uneven.</strong> At <code>1e-4</code>, player 1's network closed a third to a half of the true step at sets it received no data for. Player 2's moved unvisited sets the wrong way at every setting tested.</p>
+    <p><strong>Cleaner targets help.</strong> Exact call averaging scores each call by its expectation over the opponent's hands, given what the opponent did, instead of the dealt hand's 0/1 outcome. It gave 0.6–0.7× early at 18 claims and faded as visits per set grew. Rebalancing roots (player 1 at 0.6K, player 2 at 3K at 18 claims) equalised regret rows and helped player 2 until the decay made that unnecessary.</p>
+  </div>
+  <div class="callout">
+    <div class="ct">Scale at 30 claims</div>
+    <p style="margin:0">A late 30-claim iteration visits about 95,000 distinct player-1 information sets and 50,000 for player 2. That is about 5 × 10⁻⁶ of each player's 1.9 × 10¹⁰ sets. Everything else is carried by generalisation from the shared weights.</p>
+  </div>
+</section>
+
+<!-- ============ 05 AVERAGE ============ -->
+<section class="stage" id="average">
+  <div class="stage-head"><span class="stage-no">05</span><h2>Stage 3: the average network</h2></div>
+  <p class="kicker">The policy we evaluate is the average, not the regret-matching iterate. It is learned from records written at the opponent's nodes.</p>
+  <div class="col">
+    <h3>Why opponent nodes give the right weights</h3>
+    <p>When player \(i\) traverses, every node where the opponent \(o\) acts writes a record: the features of \(o\)'s information set, \(o\)'s current policy there, and weight \(t\). The traverser's actions are all expanded and \(o\)'s are sampled from \(\sigma_t\), so the expected number of records at \(I\) is proportional to \(K_t\,\pi_c\,\pi_o^{\sigma_t}(I)\): the opponent's <em>own</em> reach, which is exactly the weight the average needs. Fitting a network to the weighted records therefore targets</p>
+    <div class="math">\[ \hat\sigma(I) \;\propto\; \sum_t t\,K_t\,\pi_o^{\sigma_t}(I)\,\sigma_t(I) \]</div>
+    <p>That is linear averaging with an extra factor \(K_t\). With \(K\) ramping roughly 16× over a run, later iterations weigh more than pure linear averaging gives them. In the 30-claim logs, the last 10% of iterations carry 31–32% of the total record weight, against 19% for pure linear weights. When own claims are capped, each record also carries \(1/\text{path inclusion}\) to undo the traverser's sampling.</p>
+
+    <h3>Reservoir, online network, O4</h3>
+    <p>Records go into a reservoir (Algorithm R), which is always a uniform sample of every record ever offered: 8M per player at 30 claims, held in CPU memory at 299 bytes a record. A small online network takes six Adam steps per iteration on reservoir batches (cross-entropy to the recorded policy, weighted by \(t\)).</p>
+    <p>That online network alone was 4.6–5.7× worse than the exact average at 18 claims. <strong>O4</strong> fixes it at each snapshot: copy the online network and its Adam state, then fit 5,000 steps at batch 16,384 with the learning rate on a cosine from <code>1e-3</code> to <code>1e-5</code>, on the frozen reservoir. O4 is the policy that is saved and scored. Its time is excluded from measured training minutes.</p>
+    <p>Both stages matter. The warm start carries information the reservoir has since evicted: a fresh fit to the reservoir was 2.30× the exact average late in a long run, against 1.24× for O4. With 8M records O4 matched exact averaging by samples at 18 claims, and 8M beat 2M in 39 of 41 late snapshots.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h4>Average network \(S_\phi^{o}\) <span class="tag">one per player</span></h4>
+      <dl>
+        <dt>Input</dt><dd>Same features as the regret network.</dd>
+        <dt>Output</dt><dd>Logits over \(k+1\) actions, softmax over legal ones.</dd>
+        <dt>Shape</dt><dd>256² in the 18-claim recipe, 512² in the first 30-claim run, <strong>1024²</strong> on the RTX 5090.</dd>
+        <dt>Records</dt><dd>Every opponent-node visit: \((x_I, \sigma_t(I), \text{mask}, t/\text{path inclusion})\).</dd>
+        <dt>Online</dt><dd>6 steps × 1,024 per iteration, <code>1e-3</code>.</dd>
+        <dt>O4</dt><dd>Warm start, 5,000 steps × 16,384, cosine <code>1e-3</code> → <code>1e-5</code>.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4>What the reservoir actually holds at 30 claims</h4>
+      <p style="font-size:15px;margin:8px 0 8px">By minute 1,350 the run had offered 8.0 × 10¹⁰ records for player 1 and 1.04 × 10¹¹ for player 2. The reservoir keeps 8M of each, about 1 in 10,000 to 13,000.</p>
+      <p style="font-size:15px;margin:0">Algorithm R keeps a new record with probability capacity / records seen so far. Late on, each iteration offers 3.3M + 4.6M records and keeps about 330 + 350. At 18 claims we know the averaging cost is small with 8M. <strong>At 30 claims it has never been measured.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 ITERATION ============ -->
+<section class="stage" id="iteration">
+  <div class="stage-head"><span class="stage-no">06</span><h2>One iteration, end to end</h2></div>
+  <p class="kicker">The data flow of the current 30-claim recipe, with the optional Q branch in green. Player 1 traverses and fits, then player 2 traverses against the updated player-1 network and fits, then both average networks take their online steps.</p>
+  <figure class="diagram">
+    <div class="ftitle">Data flow of one CFR+ iteration</div>
+    <div class="fsub">Blue: regret path. Orange: average path. Green, dashed: the learned baseline used in the partial-expansion runs.</div>
+    <div class="wide">
+    <svg viewBox="0 0 940 470" role="img" aria-label="Data flow: deals feed the traversal; traverser nodes produce regret rows which are aggregated, clipped and fitted into the regret network; opponent nodes produce strategy records into a reservoir, which trains the online average network and the O4 refit; selected edges feed a Q replay and Q fit.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker>
+        <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+        <marker id="arr-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s2)"/></marker>
+        <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s3)"/></marker>
+      </defs>
+      <!-- deals -->
+      <rect class="d-box" x="10" y="190" width="132" height="76" rx="6"/>
+      <text class="d-txt b" x="22" y="214">Deal K roots</text>
+      <text class="d-txt s" x="22" y="233">0.6K for P1, 2.4K for P2</text>
+      <text class="d-txt s" x="22" y="250">K ramps by time</text>
+      <!-- traversal -->
+      <rect class="d-box hl" x="180" y="150" width="200" height="156" rx="6"/>
+      <text class="d-txt b" x="194" y="176">Batched GPU traversal</text>
+      <text class="d-txt s" x="194" y="198">frozen regret nets for both seats</text>
+      <text class="d-txt s" x="194" y="222">own node: expand claims, CALL exact</text>
+      <text class="d-txt s" x="194" y="242">opponent node: sample 1 action</text>
+      <text class="d-txt s" x="194" y="262">reverse pass: back up values</text>
+      <text class="d-txt m" x="194" y="290">96% of late iteration time</text>
+      <path class="d-arrow" d="M142 228 L176 228"/>
+      <!-- regret path -->
+      <rect class="d-box" x="430" y="40" width="168" height="74" rx="6"/>
+      <text class="d-txt b" x="442" y="64">Regret rows</text>
+      <text class="d-txt s" x="442" y="83">x, relu(R_old) + ĝ, mask, w</text>
+      <text class="d-txt m" x="442" y="102">≈ 420k + 297k late</text>
+      <rect class="d-box" x="640" y="40" width="130" height="74" rx="6"/>
+      <text class="d-txt b" x="652" y="64">Group by set</text>
+      <text class="d-txt s" x="652" y="83">weighted mean,</text>
+      <text class="d-txt s" x="652" y="100">then clip at 0</text>
+      <rect class="d-box" x="805" y="34" width="126" height="86" rx="6"/>
+      <text class="d-txt b" x="817" y="58">Regret fit</text>
+      <text class="d-txt s" x="817" y="77">24 × 4,096 Adam</text>
+      <text class="d-txt s" x="817" y="94">masked MSE</text>
+      <text class="d-txt m" x="817" y="111">0.107 s</text>
+      <path class="d-arrow t" d="M380 175 C 405 150, 405 80, 426 78"/>
+      <path class="d-arrow t" d="M598 77 L636 77"/>
+      <path class="d-arrow t" d="M770 77 L801 77"/>
+      <path class="d-arrow t" d="M868 120 C 868 140, 300 132, 290 146"/>
+      <text class="d-txt s" x="560" y="146">next traversal reads the updated net</text>
+      <!-- average path -->
+      <rect class="d-box" x="430" y="330" width="168" height="74" rx="6"/>
+      <text class="d-txt b" x="442" y="354">Strategy records</text>
+      <text class="d-txt s" x="442" y="373">x, σ_t(I), mask, t / incl.</text>
+      <text class="d-txt m" x="442" y="392">≈ 3.3M + 4.6M late</text>
+      <rect class="d-box" x="640" y="330" width="130" height="74" rx="6"/>
+      <text class="d-txt b" x="652" y="354">Reservoir</text>
+      <text class="d-txt s" x="652" y="373">Algorithm R, 8M</text>
+      <text class="d-txt m" x="652" y="392">keeps ≈ 680</text>
+      <rect class="d-box" x="805" y="300" width="126" height="64" rx="6"/>
+      <text class="d-txt b" x="817" y="324">Online avg net</text>
+      <text class="d-txt s" x="817" y="343">6 × 1,024 per it.</text>
+      <rect class="d-box" x="805" y="384" width="126" height="74" rx="6"/>
+      <text class="d-txt b" x="817" y="408">O4 at snapshot</text>
+      <text class="d-txt s" x="817" y="427">5,000 × 16,384</text>
+      <text class="d-txt s" x="817" y="444">= the saved policy</text>
+      <path class="d-arrow o" d="M380 282 C 405 305, 405 365, 426 366"/>
+      <path class="d-arrow o" d="M598 367 L636 367"/>
+      <path class="d-arrow o" d="M770 355 L801 335"/>
+      <path class="d-arrow o" d="M770 380 L801 410"/>
+      <path class="d-arrow o" d="M868 364 L868 380"/>
+      <!-- Q path -->
+      <rect class="d-box" x="430" y="186" width="168" height="84" rx="6" style="stroke:var(--s3)"/>
+      <text class="d-txt b" x="442" y="210">Q replay</text>
+      <text class="d-txt s" x="442" y="229">(both hands, history, a, Y)</text>
+      <text class="d-txt s" x="442" y="246">≤128 edges per layer</text>
+      <text class="d-txt m" x="442" y="262">200k rows</text>
+      <rect class="d-box" x="640" y="186" width="130" height="84" rx="6" style="stroke:var(--s3)"/>
+      <text class="d-txt b" x="652" y="210">Q fit</text>
+      <text class="d-txt s" x="652" y="229">every 5 min,</text>
+      <text class="d-txt s" x="652" y="246">200 steps; gate on</text>
+      <text class="d-txt s" x="652" y="263">held-out MSE</text>
+      <path class="d-arrow q" d="M380 228 L426 228"/>
+      <path class="d-arrow q" d="M598 228 L636 228"/>
+      <path class="d-arrow q" d="M705 270 C 705 300, 400 300, 386 276"/>
+      <text class="d-txt s" x="520" y="296" style="fill:var(--s3)">frozen Q used as control variate</text>
+    </svg>
+    </div>
+    <figcaption>Late counts are from the 30-claim RTX 5090 fork at 1,350 measured minutes. The regret rows of one traverser feed only that traverser's network; the strategy records written while player \(i\) traverses belong to the <em>other</em> player's average. Measured training minutes exclude O4, checkpoints, and Q refits.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 07 TRAVERSAL ============ -->
+<section class="stage" id="traversal">
+  <div class="stage-head"><span class="stage-no">07</span><h2>What a traversal visits</h2></div>
+  <p class="kicker">The traversal is layered: each layer is one depth across every live root in the batch. A forward pass goes down, recording what each node needs. A reverse pass backs values up and writes the regret rows.</p>
+  <figure class="diagram">
+    <div class="ftitle">One root, as the code sees it</div>
+    <div class="fsub">Left: full own expansion (the 5090 recipe). Right: a capped own node with a learned baseline, and the recursive correction at an opponent node.</div>
+    <div class="wide">
+    <svg viewBox="0 0 940 380" role="img" aria-label="Two traversal trees. Left: the traverser's node expands every claim plus an exact call; each opponent child samples one action. Right: the traverser expands some claims and uses Q predictions for the rest; the opponent node adds the expected baseline and corrects the sampled child.">
+      <!-- LEFT TREE -->
+      <text class="d-txt b" x="20" y="22">Full own expansion</text>
+      <circle class="d-node t" cx="220" cy="62" r="16"/><text class="d-txt b" x="214" y="67" style="fill:var(--accent)">T</text>
+      <text class="d-txt s" x="244" y="58">traverser, infoset I</text>
+      <text class="d-txt m" x="244" y="74">writes 1 regret row</text>
+      <!-- call leaf -->
+      <path class="d-edge t" d="M206 72 L70 150"/><rect x="48" y="150" width="44" height="26" rx="3" class="d-box"/><text class="d-txt m" x="54" y="168">±1</text>
+      <text class="d-txt s" x="28" y="196">CALL: exact</text><text class="d-txt s" x="28" y="211">for this deal</text>
+      <!-- claims -->
+      <path class="d-edge t" d="M210 76 L150 150"/><path class="d-edge t" d="M216 78 L210 150"/><path class="d-edge t" d="M224 78 L270 150"/><path class="d-edge t" d="M232 74 L340 150"/>
+      <text class="d-txt s" x="292" y="128">every legal claim</text>
+      <circle class="d-node o" cx="150" cy="164" r="13"/><circle class="d-node o" cx="210" cy="164" r="13"/><circle class="d-node o" cx="270" cy="164" r="13"/><circle class="d-node o" cx="340" cy="164" r="13"/>
+      <text class="d-txt b" x="145" y="169" style="fill:var(--s2)">O</text><text class="d-txt b" x="205" y="169" style="fill:var(--s2)">O</text><text class="d-txt b" x="265" y="169" style="fill:var(--s2)">O</text><text class="d-txt b" x="335" y="169" style="fill:var(--s2)">O</text>
+      <text class="d-txt m" x="362" y="160">each: 1 forward pass,</text><text class="d-txt m" x="362" y="175">1 strategy record</text>
+      <!-- opponent sampled branches from node at 210 -->
+      <path class="d-edge faint" d="M204 176 L170 236"/><path class="d-edge faint" d="M216 176 L250 236"/><path class="d-edge o" d="M210 177 L210 236"/>
+      <text class="d-txt s" x="120" y="258">one action sampled from σ_t</text>
+      <circle class="d-node t" cx="210" cy="252" r="13"/><text class="d-txt b" x="205" y="257" style="fill:var(--accent)">T</text>
+      <path class="d-edge t" d="M204 264 L176 312"/><path class="d-edge t" d="M210 265 L210 312"/><path class="d-edge t" d="M216 264 L244 312"/>
+      <text class="d-txt s" x="252" y="300">expand again</text>
+      <path class="d-edge o" d="M150 177 L150 236"/><rect x="132" y="236" width="36" height="22" rx="3" class="d-box"/><text class="d-txt m" x="139" y="251">±1</text>
+      <text class="d-txt s" x="40" y="282">opponent calls: leaf</text>
+      <text class="d-txt m" x="40" y="340">V̂(h) = Σ_a σ(a) Q̂(h,a)</text>
+      <text class="d-txt m" x="40" y="358">ĝ(h,a) = Q̂(h,a) − V̂(h)</text>
+      <!-- divider -->
+      <line x1="470" y1="20" x2="470" y2="360" style="stroke:var(--rule)"/>
+      <!-- RIGHT TREE -->
+      <text class="d-txt b" x="490" y="22">Capped expansion with Q</text>
+      <circle class="d-node t" cx="690" cy="62" r="16"/><text class="d-txt b" x="684" y="67" style="fill:var(--accent)">T</text>
+      <text class="d-txt m" x="714" y="58">2 top-regret claims</text><text class="d-txt m" x="714" y="74">+ sampled rest, CALL exact</text>
+      <path class="d-edge t" d="M680 76 L600 150"/><path class="d-edge t" d="M686 78 L660 150"/>
+      <path class="d-edge q" d="M694 78 L720 150"/><path class="d-edge t" d="M700 76 L780 150"/><path class="d-edge q" d="M704 74 L840 150"/>
+      <circle class="d-node o" cx="600" cy="164" r="13"/><circle class="d-node o" cx="660" cy="164" r="13"/><circle class="d-node o" cx="780" cy="164" r="13"/>
+      <rect x="704" y="152" width="32" height="24" rx="3" class="d-box" style="stroke:var(--s3)"/><text class="d-txt m" x="711" y="169" style="fill:var(--s3)">b</text>
+      <rect x="824" y="152" width="32" height="24" rx="3" class="d-box" style="stroke:var(--s3)"/><text class="d-txt m" x="831" y="169" style="fill:var(--s3)">b</text>
+      <text class="d-txt b" x="595" y="169" style="fill:var(--s2)">O</text><text class="d-txt b" x="655" y="169" style="fill:var(--s2)">O</text><text class="d-txt b" x="775" y="169" style="fill:var(--s2)">O</text>
+      <text class="d-txt s" x="742" y="200">unselected: Q value</text>
+      <text class="d-txt m" x="500" y="114">Q̂ = b + 1[a∈S](V̂ − b)/p(a)</text>
+      <!-- recursive opponent node -->
+      <path class="d-edge faint" d="M774 176 L744 236"/><path class="d-edge o" d="M780 177 L780 236"/><path class="d-edge faint" d="M786 176 L816 236"/>
+      <rect x="728" y="238" width="28" height="20" rx="3" class="d-box" style="stroke:var(--s3)"/><text class="d-txt m" x="733" y="252" style="fill:var(--s3)">B</text>
+      <rect x="804" y="238" width="28" height="20" rx="3" class="d-box" style="stroke:var(--s3)"/><text class="d-txt m" x="809" y="252" style="fill:var(--s3)">B</text>
+      <circle class="d-node t" cx="780" cy="252" r="13"/><text class="d-txt b" x="775" y="257" style="fill:var(--accent)">T</text>
+      <text class="d-txt m" x="560" y="300">recursive opponent backup:</text>
+      <text class="d-txt m" x="560" y="318">V̂(h) = Σ_a σ(a)B(a) + V̂(ha*) − B(a*)</text>
+      <text class="d-txt m" x="560" y="336">B(a) = −Q(both hands, h, a); B(CALL) exact</text>
+      <text class="d-txt s" x="560" y="356">Unbiased for any Q fixed before the draw.</text>
+    </svg>
+    </div>
+    <figcaption>Every expanded own claim creates exactly one opponent node, and every opponent node needs a forward pass of the 2048-wide regret network to sample its action. That is why own-action expansion drives the cost: the opponent nodes it spawns account for 92% of forward passes late in the run.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>Per root, late in the 30-claim run</h3>
+    <p>At 1,350 minutes, each player-1 root produced on average <strong>45 own decisions</strong> (regret rows) and <strong>491 opponent nodes</strong> (strategy records). Each player-2 root produced <strong>8</strong> and <strong>90</strong>. That is about 11 expanded claims per own decision for both seats. Player 1 opens, so its root alone expands all 30 claims; player 2 answers a sampled opening and expands only the claims above it.</p>
+    <p>The iteration ran 9,280 player-1 roots and 36,992 player-2 roots: 0.72M own-node rows and 7.9M opponent nodes. Every one of those 8.6M nodes is a forward pass of a 35 → 2048 → 2048 → 31 network, about 8.7 MFLOP each, so about 74 TFLOP per iteration in 3.2 s of traversal. That is roughly 23 TFLOP/s, a fifth of the card's FP32 peak. The traversal is not purely arithmetic-bound, so a profile should come before any guess about what to speed up.</p>
+    <p>The capped runs record the same quantities differently: at the risk-guided run's layers, the 30/12/6 cap expanded 68% of available own-claim edges. Since opponent nodes are one per expanded claim, the opponent work falls by about the same third.</p>
+  </div>
+</section>
+
+<!-- ============ 08 THIRTY ============ -->
+<section class="stage" id="thirty">
+  <div class="stage-head"><span class="stage-no">08</span><h2>30 claims: the recipe that produced the best policy</h2></div>
+  <div class="wide">
+  <table>
+    <thead><tr><th>Component</th><th>RTX 5090 recipe</th><th>Why, and what changed from 18 claims</th></tr></thead>
+    <tbody>
+      <tr><td>Regret network</td><td>2048², 24 steps × 4,096</td><td>W2048 beat W512 late in the first run (0.0177 against 0.0253 at 1,440 min) despite 36% fewer iterations.</td></tr>
+      <tr><td>Regret learning rate</td><td><code>max(3e-5, 1e-3·min(1, 1000/t))</code>, then constant <code>1e-4</code> from minute 210</td><td>The 1/t shape from 18 claims, but at 30 claims it fell to 4.6 × 10⁻⁵ by minute 210. Raising it to <code>1e-4</code> coincided with renewed progress; a <code>5e-5</code> fork from 960 min showed no gain.</td></tr>
+      <tr><td>Targets</td><td>Cumulative, conditional, aggregate then clip, plain MSE</td><td>Unchanged.</td></tr>
+      <tr><td>Call values</td><td>Sampled 0/1 outcome</td><td>Exact call averaging cost about 20× per iteration at 30 claims (35 hands at every opponent node), so it was dropped.</td></tr>
+      <tr><td>Roots</td><td>Nominal K from 1,024 to 16,384 over 24 measured hours; P1 0.6K, P2 2.4K</td><td>Ramp by time rather than iteration. About 3K roots per iteration in total.</td></tr>
+      <tr><td>Averaging</td><td>1024² average net, 8M CPU reservoir per player, O4 every 30 min</td><td>Larger average network and reservoir than the first run (512², 4M on GPU).</td></tr>
+      <tr><td>Traversal batch</td><td>1,024 roots per GPU batch</td><td>16% faster than 512; 2,048 was 9% faster again but near out-of-memory.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure>
+    <div class="ftitle">30 claims: depth-2 discovered exploitability by measured training time</div>
+    <div class="fsub">Log scale; lower is better. Shaded bands are 95% Monte Carlo half-widths (about ±0.003). These are lower bounds from a depth-2 responder, except the one exact point.</div>
+    <div class="legend" id="traj-legend"></div>
+    <div class="chart" id="traj"></div>
+    <figcaption>The full-expansion run (original to minute 210, then the <code>1e-4</code> fork) is the best trajectory. At 540 minutes it scored 0.0173 at 38,375 iterations; capped expansion with recursive Q scored 0.0196 at 47,616 iterations. The exact best response of the 1,110-minute policy is 0.01720, about 0.0048 above its depth-2 score, so depth 2 misses roughly a quarter of the exploitability on this policy. The 1,110-minute pick is also the lowest of many snapshots; its true depth-2 value is probably nearer 0.013. Different rentals and checkpoints: compare shapes, not small differences.</figcaption>
+    <details><summary>Show data table</summary><div class="wide" id="traj-table"></div></details>
+  </figure>
+</section>
+
+<!-- ============ 09 Q ============ -->
+<section class="stage" id="q">
+  <div class="stage-head"><span class="stage-no">09</span><h2>Partial expansion with learned baselines</h2></div>
+  <p class="kicker">At 69 claims, expanding every own claim at every own node is out of reach. The 9–11 October runs tested whether a learned action-value baseline makes a capped expansion good enough at 30 claims.</p>
+  <div class="col">
+    <h3>The estimator</h3>
+    <p>At a capped own node, CALL is evaluated exactly, the two claims with the highest predicted regret are always expanded, and the remaining slots are filled by a fixed-size random sample in which claim \(a\) has inclusion probability \(p(a)\). With a baseline \(b(h,a)\) fixed before the draw,</p>
+    <div class="math">\[ \hat Q(h,a) = b(h,a) + \mathbf 1[a\in S]\,\frac{\hat V(ha) - b(h,a)}{p(a)}, \qquad \mathbb E\big[\hat Q(h,a)\big] = \mathbb E\big[\hat V(ha)\big] \]</div>
+    <p>so the regret target stays unbiased before clipping, whatever \(b\) is. A good \(b\) only lowers variance. Deeper rows carry weight \(1/\prod p\) over the own selections above them, which keeps the regression objective equal to full expansion in expectation.</p>
+    <p>The recursive variant applies the same idea at opponent nodes, where one action \(a^*\) is drawn from \(\sigma\) (so \(p = \sigma\)):</p>
+    <div class="math">\[ \hat V(h) = \sum_a \sigma(a)\,B(h,a) + \hat V(ha^*) - B(h,a^*), \qquad B(h,a) = -Q_\psi(h,a),\;\; B(h,\text{CALL}) = u_i(h\cdot\text{CALL}) \]</div>
+    <p>Because the corrected \(\hat V\) is what the parent receives, the reduction compounds up the tree. With two replies sampled without replacement at inclusion \(\pi(a)\), the correction becomes \(\sum_{a\in S}\frac{\sigma(a)}{\pi(a)}\big(\hat V(ha) - B(h,a)\big)\).</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h4>Q network \(Q_\psi\) <span class="tag">shared by both seats</span></h4>
+      <dl>
+        <dt>Input</dt><dd><strong>Both</strong> hands' rank counts plus history: 5 + 5 + 30 = 40. Allowed because it only ever acts as a corrected baseline, never as a policy.</dd>
+        <dt>Output</dt><dd>31 action values from the acting player's view. The CALL head is unused; the exact payoff replaces it.</dd>
+        <dt>Shape</dt><dd>40 → 256 → 256 → 31 (a 512 variant was tested).</dd>
+        <dt>Labels</dt><dd>At own nodes, up to 128 selected claim edges per layer per batch: \(Y\) is the child's backed-up value, already corrected below, before this edge's inclusion correction.</dd>
+        <dt>Fit</dt><dd>Every 5 measured minutes: 200 Adam steps, batch 1,024, <code>1e-3</code>, gradient clip 1. Active only if held-out MSE is below 0.95× that of predicting zero.</dd>
+        <dt>Replay</dt><dd>200k training rows, 20k validation (every tenth iteration).</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4>Risk network \(m_\omega\) <span class="tag">proposal only</span></h4>
+      <dl>
+        <dt>Target</dt><dd>\(m(x,a) \approx \mathbb E[(Y - Q(x,a))^2]\), the residual second moment, softplus output.</dd>
+        <dt>Use</dt><dd>Inclusion \(p_i = \min(1, f + \lambda\sqrt{m_i})\) with floor \(f = 0.5\,k/n\), redistributed to sum to the budget, drawn by systematic fixed-size sampling.</dd>
+        <dt>Fit</dt><dd>Every measured minute, 100 steps, from rows collected after the last Q refit.</dd>
+        <dt>Variant</dt><dd>Decision-aware: down-weight claims far below the best Q or CALL value, and shrink the budget when all options look dominated.</dd>
+      </dl>
+    </div>
+  </div>
+  <h3>What the runs found</h3>
+  <div class="wide">
+  <table>
+    <thead><tr><th>Experiment</th><th>Change tested</th><th class="num">Result (depth 2)</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td>18 claims, cap 4</td><td>Top 2 + 2 random own claims</td><td class="num">0.0346 vs 0.0134 full</td><td>2.6× worse exact average at 20 min; only 5–8% more iterations.</td></tr>
+      <tr><td>18 claims, opponent split</td><td>Top opponent action + sampled remainder</td><td class="num">0.0148 vs 0.0134</td><td>41× more rows, ESS fraction 0.04; no gain.</td></tr>
+      <tr><td>18 claims, frozen Q</td><td>Learned baseline fitted once</td><td class="num">0.0301 vs 0.0229</td><td>Worse, despite 6% more iterations. Q removed only 2.4% of state-value variance.</td></tr>
+      <tr><td>30 claims, own Q (CQ vs C0)</td><td>Refreshed Q at own nodes, cap 30/12/6</td><td class="num">−0.0008 [−0.0032, +0.0016] at 60 min</td><td>No measurable effect.</td></tr>
+      <tr><td>30 claims, recursive Q</td><td>Add opponent-node correction</td><td class="num">−0.0036 [−0.0067, −0.0006] at 120 min</td><td>Helps the capped recipe. Reached 0.0196 at 540 min.</td></tr>
+      <tr><td>30 claims, Q width 512</td><td>Wider baseline</td><td class="num">no clear gain to 330 min</td><td>Capacity is not the limit.</td></tr>
+      <tr><td>30 claims, risk-guided</td><td>Sample by \(\sqrt m\)</td><td class="num">0.0200 ± 0.0041 vs 0.0196</td><td>No gain; 87% of optional slots went to claims Q already ranks far below the best.</td></tr>
+      <tr><td>30 claims, decision-aware</td><td>Relevance weight + budget gate</td><td class="num">+0.0013 [+0.0000, +0.0025] at 720</td><td>60% vs 68% of edges, but only 1% faster per iteration; slightly worse.</td></tr>
+      <tr><td>30 claims, two replies</td><td>Sample 2 opponent actions</td><td class="num">no improvement</td><td>14–17 s per iteration, regret-row overflow, weight ESS 0.023.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout warn">
+    <div class="ct">Why the cap has not paid for itself at 30 claims</div>
+    <p style="margin:0 0 8px">The cap removed about a third of own-claim edges, and with them about a third of opponent forward passes. In the 4,500–5,200 iteration window traversal fell 33% but the whole iteration only 19%, because fitting cost stays fixed. Meanwhile regret rows fell from about 75,000 to 54,000 per iteration and inverse-inclusion weights became heavy-tailed. The recursive Q helps, but the full-expansion run is still ahead per root and per minute. At roughly 634 million roots it scored about 0.0141, against 0.0207 for the capped risk-guided run.</p>
+    <p style="margin:0">One structural point limits what Q can do: Q sees both hands, so it cannot remove the variance that comes from <em>which hand the opponent was dealt</em>. That noise enters every call outcome. The 30-claim call audit put a single dealt-hand call outcome at RMSE 0.42 against its exact conditional value at ordinary histories. Exact call averaging addresses that source; Q does not.</p>
+  </div>
+</section>
+
+<!-- ============ 10 COMPUTE ============ -->
+<section class="stage" id="compute">
+  <div class="stage-head"><span class="stage-no">10</span><h2>Where the compute goes</h2></div>
+  <p class="kicker">Everything below comes from the 58,700-iteration training log of the 5090 run (original to minute 210, then the <code>1e-4</code> fork). Values are averaged over 40 iterations around each half hour.</p>
+
+  <figure>
+    <div class="ftitle">Seconds per iteration, by phase</div>
+    <div class="fsub">Stacked. Traversal grows with the root ramp; the two fits stay fixed.</div>
+    <div class="legend" id="time-legend"></div>
+    <div class="chart" id="time"></div>
+    <figcaption>Traversal went from 0.26 s to 3.22 s as roots grew from about 3,500 to 46,000 per iteration. The regret fit stayed at 0.10–0.11 s and the average fit at about 0.02 s. Over the whole run, traversal was 91% of measured time (73,592 s), the regret fit 7.5%, and the average fit 1.6%. So iterations per minute fell about 7× while each iteration's learning step stayed the same size.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="ftitle">Forward passes in one late iteration</div>
+    <div class="fsub">Minute 1,350. Each pass is the 2048-wide regret network.</div>
+    <div class="chart" id="passes"></div>
+    <figcaption>The 7.9M opponent nodes exist only to sample one action and write one strategy record each. Own-node rows need FP32 precision, because their output becomes the old regret inside the target. Opponent-node passes only need a sample from the policy.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="ftitle">How much of each iteration's regret data the fit touches</div>
+    <div class="fsub">Regret rows produced, distinct information sets visited, and the fixed 98,304 rows the fit draws per player.</div>
+    <div class="legend" id="cov-legend"></div>
+    <div class="chart" id="cov"></div>
+    <figcaption>Early on the fit drew each row about 2.5 times. By minute 1,350 it drew 98,304 rows, with replacement, from 420k player-1 rows covering 95k distinct sets. A set visited once then has a 21% chance of receiving any gradient that iteration; one visited four times, 61%. Since the buffer is cleared after the fit, an increment that is not sampled is lost, apart from what generalisation carries. Player 2's distinct sets stopped growing at about 50k from minute 600 while its roots doubled: the extra roots revisit the same sets.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="ftitle">Average-policy records: generated against kept</div>
+    <div class="fsub">Both players, per iteration, log scale.</div>
+    <div class="legend" id="res-legend"></div>
+    <div class="chart" id="res"></div>
+    <figcaption>Records offered per iteration rose from 0.81M at 30 minutes to 7.9M at 1,350, while the number Algorithm R keeps fell from about 3,900 to about 680. The current code copies every offered record from GPU to CPU before the keep-or-drop draw. A later <a href="../experiments/30_claim/2026-10-11_20-06-00_30_claim_1110_traversal_profile.md">1,110-minute policy profile</a> found that the per-record Python reservoir loop, rather than the transfer, dominated record-insertion time on the tested 5090.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 11 LEVERS ============ -->
+<section class="stage" id="levers">
+  <div class="stage-head"><span class="stage-no">11</span><h2>Efficiency levers, ranked</h2></div>
+  <p class="kicker">Ordered by expected gain per unit of risk and effort. Tags say whether a change leaves the algorithm's statistics exactly unchanged, changes them in a controlled way, or needs a measurement before anyone can size it.</p>
+  <div class="chips" style="margin-bottom:6px"><span class="chip exact">Exact: same estimator, less time</span><span class="chip stat">Statistical: changes the learning</span><span class="chip unk">Unmeasured: size unknown</span></div>
+
+  <div class="lever"><div class="rank">1</div><div>
+    <h4>Profile the traversal before changing it</h4>
+    <div class="chips"><span class="chip unk">Measurement</span><span class="chip">Hours</span></div>
+    <p>The 1,110-minute 30-claim profile measured a 1,024-root first-player traversal at about 105 ms without saving records: about 92 ms was regret-network inference. Saving strategy records added roughly 40 ms. These are batch timings, not a full iteration.</p>
+    <p class="test">Profile: <code>docs/experiments/30_claim/2026-10-11_20-06-00_30_claim_1110_traversal_profile.md</code>.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">2</div><div>
+    <h4>Skip rejected reservoir rows before copying</h4>
+    <div class="chips"><span class="chip exact">Same distribution if implemented correctly</span><span class="chip">Benchmark required</span></div>
+    <p>The trainer uses a CPU <code>DeviceReservoirBuffer</code>, not the legacy NumPy per-row loop. At the synthetic late-run reservoir state, a tested skip-ahead sampler reduced player-1 strategy insertion from about 38 ms to 0.9 ms per 1,024-root batch, and strategy-only traversal from 146 ms to 106 ms. It samples only records selected to replace slots, then copies those rows to CPU.</p>
+    <p class="test">Promising prototype, not merged: validate the skip CDF at large seen counts, checkpoint its RNG state, and test full-iteration throughput and resume. See the profile report above.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">3</div><div>
+    <h4>Cache opponent policies at the shallow opponent layers</h4>
+    <div class="chips"><span class="chip exact">Exact</span><span class="chip">Moderate code change</span></div>
+    <p>During one traverser's pass the opponent network is frozen, and the opponent's input is just (hand, history). In a saved profile, the first two opponent layers held 39% of opponent rows in player-1 traversals and 21% in player-2 traversals. Those layers have at most 35 × (30 + 4,060) = 143k and 35 × (1 + 435) = 15k distinct inputs, against about 1.8M and 0.7M rows. Computing them once per pass would remove roughly a quarter of all forward passes.</p>
+    <p class="test">Test: compare sampled actions and records against the uncached path under fixed random numbers; time it.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">4</div><div>
+    <h4>Fit every visited information set, every iteration</h4>
+    <div class="chips"><span class="chip stat">Statistical</span><span class="chip">About 2% more time</span></div>
+    <p>The aggregation step already computes the distinct sets (<code>torch.unique</code> in <code>_aggregate_regret_targets</code>). Late on, player 1 has about 95k of them, and the fit's budget of 24 × 4,096 = 98,304 rows is almost exactly one pass over them. Spending that budget as an epoch over distinct sets, weighted by their summed visit weight (the same expected objective), would apply this iteration's increment to every visited set rather than to a random 21–60% subset. That is much closer to what a table does. Player 2 needs only about 12 steps for its 50k sets.</p>
+    <p class="test">Test: 18-claim exact first, on the O_inverse_P recipe: control against epoch-over-sets, matched iterations, scored by exact exploitability. Log the requested change and the fit's movement (n and m) at the same time, because full coverage changes how far each step moves the network.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">5</div><div>
+    <h4>Test BF16 inference on both players</h4>
+    <div class="chips"><span class="chip stat">Promising, needs training test</span><span class="chip">Small code change</span></div>
+    <p>On the 1,110-minute 30-claim policy, BF16 autocast cut a 1,024-root traversal from 105 to 45 ms for player 1 and from 30 to 24 ms for player 2. On real traversal states, mean policy TV versus FP32 was 0.00077 / 0.00034, with greedy-action disagreement 0.125% / 0.024%. This is promising but needs a paired training continuation and exact average-policy evaluation before adoption. Autocast currently applies to both player nodes.</p>
+    <p class="test">See the profile report for numerical checks. Next test BF16 in a short controlled training run; frozen-inference agreement alone does not establish training equivalence.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">6</div><div>
+    <h4>Recursive Q at opponent nodes, with full own expansion</h4>
+    <div class="chips"><span class="chip stat">Statistical</span><span class="chip">Mostly existing code</span></div>
+    <p>The one Q result that excluded zero was the opponent-node correction (−0.0036 at 120 minutes, on capped runs). It has never been tried without the cap. With full own expansion every claim has inclusion 1, so Q has no effect at own nodes and acts purely as an opponent-action control variate. Its forward pass is about 2% of the regret network's, and the recursive run measured 1.4% extra iteration time.</p>
+    <p class="test">Test: same-checkpoint fork of the full-expansion recipe, with and without the opponent correction, paired depth-2 every 30 minutes. Also measure the actual regret-target variance at a frozen policy, by depth and seat. That measurement is still missing for every Q variant.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">7</div><div>
+    <h4>Decompose the target noise before choosing a variance fix</h4>
+    <div class="chips"><span class="chip unk">Measurement</span></div>
+    <p>A regret target has three random sources: the deal, the opponent's hidden hand given the deal's public evidence, and the opponent's sampled actions. Q can only reduce the third. Call averaging reduces the second at calls. Aggregation over visits reduces all three, but late player-1 sets average only about 4.4 visits.</p>
+    <p class="test">Test: at a frozen 30-claim checkpoint, for a panel of (own hand, history) pairs, resample each source separately and record the variance of \(\bar g\). Then choose between selective call averaging (only up to the traverser's first call opportunity, where 5.6% / 0.8% of opponent rows sit), recursive Q, or more roots.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">8</div><div>
+    <h4>Measure what averaging costs at 30 claims</h4>
+    <div class="chips"><span class="chip unk">Unmeasured</span></div>
+    <p>The reservoir holds about 1 in 10,000 of all records ever produced, and O4 is the policy we score. At 18 claims 8M beat 2M (median 0.79×), but no one knows whether 8M is enough at 30. If it is not, packed records (75 bytes instead of 299) allow about 32M per player in the same RAM.</p>
+    <p class="test">Test without retraining: refit O4 on a random 2M and 4M subset of a saved 8M reservoir and score each against the 8M fit. The 1,110-minute checkpoint has exact BR infrastructure. If halving the reservoir costs little, averaging is not the limit; if it costs a lot, grow it.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">9</div><div>
+    <h4>Re-tune the root split and the ramp</h4>
+    <div class="chips"><span class="chip stat">Statistical</span></div>
+    <p>The 0.6 / 2.4 split was chosen to equalise regret rows. Late in the run player 1 produced more rows than player 2 (420k against 297k), and player 2's distinct sets stopped growing at about 50k while its roots doubled. Extra player-2 roots now mostly add revisits. Those do lower noise in the aggregated target, so this needs a fork, not a guess.</p>
+    <p class="test">Test: same-checkpoint forks from 600 minutes: current split, against player-2 roots frozen at the 600-minute value with the saved time given to more iterations.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">10</div><div>
+    <h4>Control the regret step size from the data</h4>
+    <div class="chips"><span class="chip stat">Statistical</span></div>
+    <p>The best 30-claim policy came after the rate was <em>raised</em> from 4.6 × 10⁻⁵ to <code>1e-4</code>; <code>5e-5</code> from 960 minutes gained nothing. The proposed controller keeps the fit's movement \(m\) at 0.7–0.95 of the requested change \(n\), measured each iteration from the regret buffer alone. It transfers across game sizes, where an iteration schedule does not. Lever 4 changes \(n\) and \(m\), so they should be tested together.</p>
+  </div></div>
+
+  <div class="lever"><div class="rank">11</div><div>
+    <h4>Keep partial own expansion for 69 claims</h4>
+    <div class="chips"><span class="chip stat">Statistical</span></div>
+    <p>At 30 claims the cap has cost more quality than it saved time. Levers 2, 3 and 5 make traversal cheaper without changing the estimator, which makes the cap's trade worse still at this size. At 69 claims full expansion is not an option, so the right question there is which baseline and which proposal are least bad. Run that test at 69 claims, or at an intermediate spec, after the variance decomposition says which noise source dominates.</p>
+  </div></div>
+</section>
+
+<!-- ============ 12 SOURCES ============ -->
+<section class="stage" id="sources">
+  <div class="stage-head"><span class="stage-no">12</span><h2>Caveats and sources</h2></div>
+  <div class="col">
+    <ul>
+      <li><strong>One seed</strong> (17) for almost everything. Single snapshots scatter by about ±15% at 18 claims and ±0.003 at 30 claims.</li>
+      <li><strong>Depth-2 scores are lower bounds</strong> from an approximate responder. For the one 30-claim policy measured exactly, depth 2 found 72% of its exploitability.</li>
+      <li><strong>Cross-run comparisons at 30 claims</strong> mix rentals, checkpoints, root schedules and learning-rate rules. Only same-checkpoint forks are controlled.</li>
+      <li>The <strong>telemetry estimates</strong> here (arithmetic rate, records per root, coverage probabilities, cache sizes) are derived from logged counts and the code, not from a profiler. Lever 1 is there to replace them with measurements.</li>
+    </ul>
+    <h3>Where the numbers come from</h3>
+    <ul class="src">
+      <li>Code: <code>liars_poker/algo/neural_cfr_plus_gpu.py</code> (traversal, estimators), <code>deep_cfr_plus.py</code> (buffers, fits, iteration), <code>cfr_plus_targets.py</code>, <code>action_value_baseline.py</code>, <code>action_risk.py</code>, <code>scripts/run_cfr_plus_30_5090.py</code>, <code>scripts/run_cfr_plus_30_action_value_fork.py</code>.</li>
+      <li>Training logs: <code>artifacts/cfr_plus_30_5090_archive/extracted_policies/cfr30_5090_export_20261007/*/training.jsonl</code>.</li>
+      <li>Evaluations: <code>docs/data/cfr_plus_30_claim_first_run_20261003/5090_eval_summary.json</code>; recursive-Q scores from <code>scripts/plot_cfr_plus_30_q_baselines.py</code>.</li>
+      <li>Reports: <code>docs/experiments/README.md</code>, <code>docs/explainers/best_policies_by_spec.md</code>, <code>neural_recipe_lessons_and_30_claim_plan.md</code>, <code>two_30_claim_neural_cfr_plus_runs.md</code>, <code>30_claim_recursive_q_work_comparison.md</code>, <code>next_steps_recursive_baselines_best_response_and_resolving.md</code>, and the 30-claim reports from 9–11 October.</li>
+    </ul>
+  </div>
+  <footer>Built from the repository state of 11 October 2026. Exploitability is \(p_\text{first}+p_\text{second}-1\) throughout.</footer>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const fmtInt = v => Math.round(v).toLocaleString('en-US');
+  const fmtSI = v => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(0) + 'k' : String(Math.round(v));
+
+  /* ---------- data ---------- */
+  const LADDER = [
+    ['Deep CFR, June reference', 0.0837, 'old'],
+    ['Neural CFR+, June reference', 0.0241, 'old'],
+    ['FSP, dense', 0.01776, 'old'],
+    ['Neural, online average network (29 Sep)', 0.0065, 'neural'],
+    ['Neural with O4 averaging, CPU (1 Oct)', 0.0029, 'neural'],
+    ['C: neural, ramped K, 8M reservoir, O4', 0.00207, 'neural'],
+    ['Full-tree CFR+, 10,350 it. (Jan)', 0.001971, 'table'],
+    ['P: + rebalanced roots', 0.00156, 'neural'],
+    ['Sampled table, exact average, K = 4,096', 0.001264, 'table'],
+    ['O_inverse: + call averaging, 1/t regret rate', 0.000881, 'neural'],
+    ['O_inverse_P: + rebalanced roots', 0.000826, 'neural'],
+    ['Sampled table, K ramp, exact average', 0.000449, 'table'],
+    ['ramp8m: table regrets + O4 neural average', 0.000291, 'hybrid'],
+  ];
+  const W2048 = [[60,.04034],[120,.03093],[180,.02698],[240,.02746],[300,.02609],[360,.02604],[420,.02539],[480,.02588],[540,.026],[600,.02491],[660,.02579],[720,.02377],[780,.02097],[840,.02089],[900,.02136],[960,.01947],[1020,.01929],[1080,.01871],[1140,.01841],[1200,.01888],[1260,.01946],[1320,.01788],[1380,.0181],[1440,.01765]];
+  const FULL = [[30,.02871],[60,.02774],[90,.02398],[120,.0206],[150,.01834],[180,.01868],[210,.02067],[240,.0181],[270,.01766],[300,.01778],[330,.01953],[360,.01808],[390,.01806],[420,.01884],[450,.01666],[480,.01709],[510,.01791],[540,.01729],[570,.01674],[600,.01696],[630,.01625],[660,.01643],[690,.01544],[720,.01577],[750,.0145],[780,.01455],[810,.01485],[840,.01487],[870,.01402],[900,.01421],[930,.0146],[960,.01315],[990,.01277],[1020,.01341],[1050,.01336],[1080,.01317],[1110,.01245],[1140,.01326],[1170,.01351],[1200,.01349],[1230,.01347],[1260,.01441],[1290,.01388],[1320,.01395]];
+  const REC = [[30,.03996],[60,.03097],[90,.02687],[120,.02408],[150,.02500],[180,.02399],[210,.02276],[240,.02330],[270,.02322],[300,.02276],[330,.02246],[360,.02211],[390,.02168],[420,.02169],[450,.02020],[480,.02086],[510,.02014],[540,.01963]];
+  const OWN = [[60,.03144],[90,.02861],[120,.02768]];
+  // [min, iter, trav, rfit, sfit, rowsP1, rowsP2, uniqP1, uniqP2, srecP1, srecP2, rootsP1, rootsP2, keptP1, keptP2]
+  const TEL = [[30,4566,.312,.103,.023,38721,34278,24955,22199,387797,426126,832,3200,1859.6,2041.0],[60,8313,.383,.103,.023,48780,39185,29324,23291,431146,529878,1024,3968,1072.6,1247.6],[90,11584,.452,.102,.022,58859,44761,33775,24920,490655,646248,1216,4736,829.3,982.1],[120,14541,.516,.103,.023,68643,55216,37327,29596,600972,748391,1408,5504,755.5,821.1],[150,17216,.613,.103,.023,77557,63201,40454,31936,687732,845685,1600,6272,679.6,720.4],[180,19626,.673,.103,.021,86679,69524,42967,33749,758779,935402,1792,7040,615.1,650.3],[210,21775,.764,.105,.023,95340,76149,45498,35269,833080,1026158,1984,7808,575.5,604.0],[240,23783,.805,.103,.021,102337,79966,47039,34965,884210,1119487,2176,8576,531.3,570.0],[270,25674,.862,.103,.022,111273,87863,49132,36805,966382,1224109,2368,9344,512.8,547.2],[300,27454,.958,.105,.023,122731,95047,52565,38291,1049623,1339116,2560,10112,497.7,531.8],[330,29085,1.011,.103,.022,128892,99158,53180,37946,1096556,1415848,2752,10880,470.8,506.6],[360,30622,1.088,.104,.023,137336,107046,54968,39794,1186594,1507547,2944,11648,465.3,490.5],[390,32069,1.168,.103,.021,147438,113616,57884,40817,1263720,1615847,3136,12416,455.6,481.9],[420,33442,1.208,.104,.022,156015,118915,60112,40885,1326334,1723232,3328,13184,442.6,473.8],[450,34772,1.237,.104,.023,162311,124863,60377,41424,1387100,1794519,3520,13952,430.5,456.9],[480,36048,1.351,.104,.023,173049,130734,63228,42132,1450959,1899618,3712,14720,420.8,450.2],[510,37242,1.441,.104,.023,183615,137092,65122,42763,1522979,2013480,3904,15488,415.0,446.6],[540,38375,1.497,.104,.023,191270,145300,66744,45187,1627049,2107134,4096,16256,418.1,439.2],[570,39458,1.566,.104,.022,202527,149956,69891,45017,1680787,2219461,4288,17024,408.5,436.2],[600,40503,1.62,.104,.023,211963,158478,71045,46787,1781550,2319222,4480,17792,410.3,430.9],[630,41518,1.725,.104,.023,220336,163374,72400,46348,1826752,2408726,4672,18560,399.7,424.1],[660,42484,1.753,.104,.022,227360,166422,73534,45804,1861589,2499464,4864,19328,388.3,418.4],[690,43416,1.844,.104,.023,237159,175360,75323,47802,1959274,2608609,5056,20096,390.5,416.0],[720,44315,1.895,.104,.023,245035,179191,76278,46996,2014572,2678813,5248,20864,384.2,408.0],[750,45194,1.955,.104,.023,254160,187080,77062,48304,2091770,2771746,5440,21632,382.4,403.9],[780,46053,1.999,.105,.023,263563,194040,78105,48894,2167714,2883611,5632,22400,380.4,402.4],[810,46884,2.07,.105,.023,269969,200866,78984,50479,2250470,2958539,5824,23168,379.7,396.2],[840,47684,2.16,.105,.023,281423,204863,81288,49316,2289400,3071192,6016,23936,372.0,395.4],[870,48462,2.248,.105,.023,287639,217951,81519,52865,2432575,3152186,6208,24704,381.0,390.7],[900,49219,2.276,.105,.023,293484,223774,82347,53698,2500116,3233246,6400,25472,377.8,386.3],[930,49958,2.327,.105,.023,309977,229458,85493,54363,2562075,3373360,6592,26240,374.0,388.9],[960,50678,2.421,.105,.023,316332,235259,86649,54001,2631085,3458111,6784,27008,371.4,385.1],[990,51377,2.465,.105,.023,316491,239118,84598,52974,2677272,3490268,6976,27776,366.0,376.0],[1020,52058,2.546,.105,.023,327999,248159,86655,55718,2788775,3606853,7168,28544,369.5,376.3],[1050,52720,2.614,.105,.023,338074,253742,88120,55652,2850315,3702226,7360,29312,366.3,374.5],[1080,53373,2.647,.105,.022,347223,253459,88837,52939,2842693,3794029,7552,30080,354.7,372.2],[1110,54015,2.745,.106,.023,353770,256406,89960,51173,2879649,3878939,7744,30848,349.3,369.4],[1140,54638,2.772,.107,.023,361366,260954,90458,50253,2923472,3946168,7936,31616,345.2,365.3],[1170,55252,2.85,.107,.024,371502,260958,92006,48573,2938791,4052324,8128,32384,338.0,364.8],[1200,55852,2.895,.107,.024,381348,265545,93438,47211,2982868,4163820,8320,33152,334.5,364.8],[1230,56442,2.955,.107,.023,387543,274870,93055,48804,3076846,4217003,8512,33920,336.6,359.8],[1260,57024,2.993,.107,.023,394810,279942,93916,48772,3136056,4277943,8704,34688,334.8,355.6],[1290,57593,3.063,.107,.022,400206,286545,94468,50067,3212457,4365663,8896,35456,334.9,353.9],[1320,58148,3.122,.107,.024,408525,288582,94068,48226,3236289,4446913,9088,36224,329.7,351.8],[1350,58694,3.219,.107,.021,419747,296950,95328,49564,3332747,4556357,9280,36992,331.9,351.9]];
+
+  /* ---------- generic line chart ---------- */
+  function lineChart(host, cfg) {
+    const W = cfg.w || 880, H = cfg.h || 340, M = Object.assign({ l: 64, r: 22, t: 14, b: 46 }, cfg.m || {});
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.aria || '' }, host);
+    const iw = W - M.l - M.r, ih = H - M.t - M.b;
+    const sx = cfg.x.log ? v => M.l + iw * (Math.log10(v) - Math.log10(cfg.x.min)) / (Math.log10(cfg.x.max) - Math.log10(cfg.x.min))
+                         : v => M.l + iw * (v - cfg.x.min) / (cfg.x.max - cfg.x.min);
+    const sy = cfg.y.log ? v => M.t + ih * (1 - (Math.log10(v) - Math.log10(cfg.y.min)) / (Math.log10(cfg.y.max) - Math.log10(cfg.y.min)))
+                         : v => M.t + ih * (1 - (v - cfg.y.min) / (cfg.y.max - cfg.y.min));
+    const ax = el('g', { class: 'axis' }, svg);
+    cfg.y.ticks.forEach(t => {
+      el('line', { class: 'grid', x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t) }, ax);
+      el('text', { x: M.l - 8, y: sy(t) + 4, 'text-anchor': 'end' }, ax, cfg.y.fmt ? cfg.y.fmt(t) : t);
+    });
+    el('path', { class: 'base', d: `M${M.l},${M.t + ih} H${W - M.r}` }, ax);
+    cfg.x.ticks.forEach(t => {
+      el('line', { x1: sx(t), x2: sx(t), y1: M.t + ih, y2: M.t + ih + 5, style: 'stroke:var(--context)' }, ax);
+      el('text', { x: sx(t), y: M.t + ih + 19, 'text-anchor': 'middle' }, ax, cfg.x.fmt ? cfg.x.fmt(t) : t);
+    });
+    el('text', { class: 'alabel', x: M.l + iw / 2, y: H - 6, 'text-anchor': 'middle' }, svg, cfg.x.label);
+    el('text', { class: 'alabel', x: 14, y: M.t + ih / 2, transform: `rotate(-90 14 ${M.t + ih / 2})`, 'text-anchor': 'middle' }, svg, cfg.y.label);
+    (cfg.vlines || []).forEach(v => {
+      el('line', { x1: sx(v.x), x2: sx(v.x), y1: M.t, y2: M.t + ih, style: 'stroke:var(--context);stroke-width:1;stroke-dasharray:3 4' }, svg);
+    });
+    (cfg.hlines || []).forEach(h => {
+      el('line', { x1: M.l, x2: W - M.r, y1: sy(h.y), y2: sy(h.y), style: `stroke:${h.color || 'var(--ink-2)'};stroke-width:1.5;stroke-dasharray:6 4` }, svg);
+      el('text', { class: 'annot', x: h.anchor === 'start' ? M.l + 6 : W - M.r - 4, y: sy(h.y) - 6, 'text-anchor': h.anchor || 'end' }, svg, h.label);
+    });
+    const series = cfg.series;
+    series.forEach(s => {
+      if (s.band) {
+        const up = s.data.map(d => `${sx(d[0])},${sy(d[1] + s.band)}`), dn = s.data.slice().reverse().map(d => `${sx(d[0])},${sy(Math.max(d[1] - s.band, cfg.y.min * 1.0001))}`);
+        el('path', { d: `M${up.join('L')}L${dn.join('L')}Z`, style: `fill:${s.color};opacity:.12;stroke:none` }, svg);
+      }
+    });
+    series.forEach(s => {
+      const d = s.data.map((p, i) => `${i ? 'L' : 'M'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join('');
+      el('path', { d, style: `fill:none;stroke:${s.color};stroke-width:${s.width || 2};${s.dash ? 'stroke-dasharray:' + s.dash : ''};stroke-linejoin:round;stroke-linecap:round` }, svg);
+      if (s.markers) s.data.forEach(p => el('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 3, style: `fill:${s.color};stroke:var(--surface);stroke-width:1.5` }, svg));
+    });
+    (cfg.points || []).forEach(p => {
+      const x = sx(p.x), y = sy(p.y);
+      el('rect', { x: x - 6, y: y - 6, width: 12, height: 12, transform: `rotate(45 ${x} ${y})`, style: `fill:${p.color || 'var(--ink)'};stroke:var(--surface);stroke-width:2` }, svg);
+      if (p.label) {
+        const tx = p.lx != null ? sx(p.lx) : x + (p.dx || 10), ty = p.ly != null ? sy(p.ly) : y + (p.dy || 4);
+        if (p.lx != null) el('path', { d: `M${tx + 40},${ty + 20} L${x + 2},${y - 7}`, style: 'stroke:var(--ink-2);stroke-width:1;fill:none' }, svg);
+        const t = el('text', { class: 'annot', x: tx, y: ty, 'text-anchor': p.anchor || 'start' }, svg);
+        p.label.split('\n').forEach((line, i) => el('tspan', { x: tx, dy: i ? 15 : 0 }, t, line));
+      }
+    });
+    (cfg.notes || []).forEach(n => {
+      const t = el('text', { class: 'annot m', x: sx(n.x), y: sy(n.y), 'text-anchor': n.anchor || 'start' }, svg);
+      n.text.split('\n').forEach((line, i) => el('tspan', { x: sx(n.x), dy: i ? 15 : 0 }, t, line));
+    });
+    // hover layer
+    const cross = el('line', { class: 'cross', y1: M.t, y2: M.t + ih, x1: -10, x2: -10, visibility: 'hidden' }, svg);
+    const dots = series.map(s => el('circle', { r: 4.5, style: `fill:${s.color};stroke:var(--surface);stroke-width:2`, visibility: 'hidden' }, svg));
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; host.appendChild(tip);
+    const hit = el('rect', { x: M.l, y: M.t, width: iw, height: ih, style: 'fill:transparent' }, svg);
+    const inv = px => cfg.x.log ? Math.pow(10, Math.log10(cfg.x.min) + (px - M.l) / iw * (Math.log10(cfg.x.max) - Math.log10(cfg.x.min))) : cfg.x.min + (px - M.l) / iw * (cfg.x.max - cfg.x.min);
+    function move(ev) {
+      const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) * W / r.width; const xv = inv(px);
+      let nearestX = null, best = Infinity;
+      series.forEach(s => s.data.forEach(d => { const dd = Math.abs(d[0] - xv); if (dd < best) { best = dd; nearestX = d[0]; } }));
+      if (nearestX == null) return;
+      cross.setAttribute('x1', sx(nearestX)); cross.setAttribute('x2', sx(nearestX)); cross.setAttribute('visibility', 'visible');
+      let rows = '';
+      series.forEach((s, i) => {
+        const d = s.data.find(p => p[0] === nearestX);
+        if (d) { dots[i].setAttribute('cx', sx(d[0])); dots[i].setAttribute('cy', sy(d[1])); dots[i].setAttribute('visibility', 'visible');
+          rows += `<div class="tr"><i style="background:${s.color}"></i><span>${s.label}</span><b>${(cfg.tipFmt || (v => v))(d[1])}</b></div>`; }
+        else dots[i].setAttribute('visibility', 'hidden');
+      });
+      tip.innerHTML = `<div class="th">${(cfg.x.tipFmt || (v => v))(nearestX)}</div>${rows}`;
+      tip.hidden = false;
+      const sw = svg.getBoundingClientRect().width; const left = (sx(nearestX) / W) * sw;
+      tip.style.left = (left + 12 + tip.offsetWidth > sw ? Math.max(left - tip.offsetWidth - 12, 0) : left + 12) + 'px';
+      tip.style.top = '8px';
+    }
+    function leave() { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); }
+    hit.addEventListener('pointermove', move); hit.addEventListener('pointerleave', leave);
+    return { svg, sx, sy };
+  }
+  function legend(id, items) {
+    const box = document.getElementById(id);
+    box.innerHTML = items.map(it => `<span><i class="${it.kind || ''}" style="background:${it.color};color:${it.color}"></i>${it.label}</span>`).join('');
+  }
+
+  function render() {
+    const C = { a: css('--accent'), o: css('--s2'), q: css('--s3'), ctx: css('--context'), ink: css('--ink') };
+    document.querySelectorAll('.chart').forEach(c => c.innerHTML = '');
+
+    /* ladder */
+    (function () {
+      const host = document.getElementById('ladder');
+      const W = 880, rowH = 30, M = { l: 300, r: 70, t: 8, b: 40 }, H = M.t + M.b + rowH * LADDER.length;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Exact exploitability of 18-claim policies, log scale' }, host);
+      const lo = Math.log10(0.0002), hi = Math.log10(0.1), iw = W - M.l - M.r;
+      const sx = v => M.l + iw * (Math.log10(v) - lo) / (hi - lo);
+      const col = { old: C.ctx, table: C.a, neural: C.o, hybrid: C.q };
+      [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1].forEach(t => {
+        el('line', { x1: sx(t), x2: sx(t), y1: M.t, y2: H - M.b, style: 'stroke:var(--rule)' }, svg);
+        el('text', { class: 'lbl', x: sx(t), y: H - M.b + 18, 'text-anchor': 'middle' }, svg, String(t));
+      });
+      el('text', { class: 'alabel', x: M.l + iw / 2, y: H - 6, 'text-anchor': 'middle' }, svg, 'Exact exploitability (log scale)');
+      LADDER.forEach((r, i) => {
+        const y = M.t + i * rowH + 6, x0 = sx(0.0002), x1 = sx(r[1]);
+        el('text', { class: 'lbl', x: M.l - 10, y: y + 13, 'text-anchor': 'end', style: 'fill:var(--ink-2)' }, svg, r[0]);
+        el('rect', { x: x0, y, width: Math.max(2, x1 - x0), height: 18, rx: 3, style: `fill:${col[r[2]]}` }, svg);
+        el('text', { class: 'lbl', x: x1 + 6, y: y + 13, style: 'fill:var(--ink);font-variant-numeric:tabular-nums' }, svg, r[1] < 0.001 ? r[1].toFixed(6) : r[1].toFixed(4));
+      });
+      legend('ladder-legend', [{ label: 'Tabular regrets', color: C.a }, { label: 'Neural regrets', color: C.o }, { label: 'Table regrets, neural average', color: C.q }, { label: 'Earlier methods', color: C.ctx }]);
+    })();
+
+    /* 30-claim trajectories */
+    lineChart(document.getElementById('traj'), {
+      aria: 'Depth-2 exploitability against training minutes for four 30-claim runs',
+      h: 360, m: { l: 70, b: 48 },
+      x: { min: 0, max: 1460, ticks: [0, 240, 480, 720, 960, 1200, 1440], label: 'Measured training minutes', tipFmt: v => v + ' min' },
+      y: { min: 0.011, max: 0.045, log: true, ticks: [0.012, 0.015, 0.02, 0.025, 0.03, 0.04], fmt: v => v.toFixed(3), label: 'Discovered exploitability' },
+      tipFmt: v => v.toFixed(4),
+      series: [
+        { label: 'First run, W2048', color: C.ctx, data: W2048, dash: '6 4' },
+        { label: 'Full expansion, RTX 5090', color: C.a, data: FULL, band: 0.0029, width: 2.4 },
+        { label: 'Capped + recursive Q', color: C.o, data: REC, band: 0.003, width: 2.4 },
+        { label: 'Capped + own-only Q', color: C.q, data: OWN, markers: true },
+      ],
+      points: [{ x: 1110, y: 0.0172, color: C.ink, label: 'exact best response of the\n1,110-minute policy: 0.0172', lx: 980, ly: 0.033 }],
+      vlines: [{ x: 210 }],
+      notes: [{ x: 222, y: 0.0395, text: 'regret rate held\nat 1e-4 from here' }],
+    });
+    // marker line at fork
+    legend('traj-legend', [{ label: 'Full expansion, RTX 5090', color: C.a }, { label: 'Capped 30/12/6 + recursive Q', color: C.o }, { label: 'Capped + own-only Q', color: C.q }, { label: 'First run, W2048', color: C.ctx, kind: 'dash' }, { label: 'Exact best response', color: C.ink, kind: 'dia' }]);
+    (function () {
+      const rows = W2048.map(r => r[0]); const all = Array.from(new Set([...FULL.map(r => r[0]), ...REC.map(r => r[0]), ...rows])).sort((a, b) => a - b);
+      const get = (arr, m) => { const r = arr.find(x => x[0] === m); return r ? r[1].toFixed(4) : ''; };
+      document.getElementById('traj-table').innerHTML = '<table><thead><tr><th class="num">Minutes</th><th class="num">Full expansion</th><th class="num">Recursive Q</th><th class="num">Own-only Q</th><th class="num">First run W2048</th></tr></thead><tbody>' +
+        all.map(m => `<tr><td class="num">${m}</td><td class="num">${get(FULL, m)}</td><td class="num">${get(REC, m)}</td><td class="num">${get(OWN, m)}</td><td class="num">${get(W2048, m)}</td></tr>`).join('') + '</tbody></table>';
+    })();
+
+    /* stacked time */
+    (function () {
+      const host = document.getElementById('time');
+      const W = 880, H = 300, M = { l: 64, r: 22, t: 12, b: 46 }, iw = W - M.l - M.r, ih = H - M.t - M.b;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Seconds per iteration by phase, stacked' }, host);
+      const sx = v => M.l + iw * v / 1360, sy = v => M.t + ih * (1 - v / 3.5);
+      const ax = el('g', { class: 'axis' }, svg);
+      [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5].forEach(t => { el('line', { class: 'grid', x1: M.l, x2: W - M.r, y1: sy(t), y2: sy(t) }, ax); el('text', { x: M.l - 8, y: sy(t) + 4, 'text-anchor': 'end' }, ax, t.toFixed(1)); });
+      [0, 240, 480, 720, 960, 1200].forEach(t => el('text', { x: sx(t), y: M.t + ih + 19, 'text-anchor': 'middle' }, ax, t));
+      el('text', { class: 'alabel', x: M.l + iw / 2, y: H - 6, 'text-anchor': 'middle' }, svg, 'Measured training minutes');
+      el('text', { class: 'alabel', x: 14, y: M.t + ih / 2, transform: `rotate(-90 14 ${M.t + ih / 2})`, 'text-anchor': 'middle' }, svg, 'Seconds per iteration');
+      const layers = [[r => r[4], C.q, 'Average fit'], [r => r[3], C.o, 'Regret fit'], [r => r[2], C.a, 'Traversal']];
+      let base = TEL.map(() => 0);
+      layers.forEach(([f, color]) => {
+        const top = TEL.map((r, i) => base[i] + f(r));
+        const d = 'M' + TEL.map((r, i) => `${sx(r[0])},${sy(top[i])}`).join('L') + 'L' + TEL.slice().reverse().map((r, j) => `${sx(r[0])},${sy(base[TEL.length - 1 - j])}`).join('L') + 'Z';
+        el('path', { d, style: `fill:${color};opacity:.85;stroke:var(--surface);stroke-width:1` }, svg);
+        base = top;
+      });
+      el('text', { class: 'annot', x: sx(1350) - 4, y: sy(3.35) - 8, 'text-anchor': 'end' }, svg, '3.35 s per iteration at 1,350 min');
+      el('text', { class: 'annot', x: sx(40), y: sy(0.42) - 10 }, svg, '0.44 s at 30 min');
+      // hover
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; host.appendChild(tip);
+      const cross = el('line', { class: 'cross', y1: M.t, y2: M.t + ih, visibility: 'hidden' }, svg);
+      const hit = el('rect', { x: M.l, y: M.t, width: iw, height: ih, style: 'fill:transparent' }, svg);
+      hit.addEventListener('pointermove', ev => {
+        const r = svg.getBoundingClientRect(); const xv = ((ev.clientX - r.left) * W / r.width - M.l) / iw * 1360;
+        const row = TEL.reduce((a, b) => Math.abs(b[0] - xv) < Math.abs(a[0] - xv) ? b : a);
+        cross.setAttribute('x1', sx(row[0])); cross.setAttribute('x2', sx(row[0])); cross.setAttribute('visibility', 'visible');
+        const tot = row[2] + row[3] + row[4];
+        tip.innerHTML = `<div class="th">${row[0]} min · iteration ${fmtInt(row[1])}</div>` +
+          [[C.a, 'Traversal', row[2]], [C.o, 'Regret fit', row[3]], [C.q, 'Average fit', row[4]]].map(([c, n, v]) => `<div class="tr"><i style="background:${c}"></i><span>${n}</span><b>${v.toFixed(3)} s</b></div>`).join('') +
+          `<div class="tr"><i></i><span>Traversal share</span><b>${(100 * row[2] / tot).toFixed(0)}%</b></div><div class="tr"><i></i><span>Roots P1 / P2</span><b>${fmtInt(row[11])} / ${fmtInt(row[12])}</b></div>`;
+        tip.hidden = false; const hw = svg.getBoundingClientRect().width, left = sx(row[0]) / W * hw;
+        tip.style.left = (left + 12 + tip.offsetWidth > hw ? left - tip.offsetWidth - 12 : left + 12) + 'px'; tip.style.top = '8px';
+      });
+      hit.addEventListener('pointerleave', () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); });
+      legend('time-legend', [{ label: 'Traversal', color: C.a }, { label: 'Regret fit', color: C.o }, { label: 'Average fit', color: C.q }]);
+    })();
+
+    /* forward passes */
+    (function () {
+      const host = document.getElementById('passes');
+      const W = 880, H = 110, M = { l: 10, r: 10 };
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Forward passes: 0.72 million at own nodes, 7.89 million at opponent nodes' }, host);
+      const own = 419747 + 296950, opp = 3332747 + 4556357, tot = own + opp, iw = W - M.l - M.r;
+      const wOwn = iw * own / tot;
+      el('rect', { x: M.l, y: 30, width: wOwn - 2, height: 34, rx: 3, style: `fill:${C.a}` }, svg);
+      el('rect', { x: M.l + wOwn, y: 30, width: iw - wOwn, height: 34, rx: 3, style: `fill:${C.o}` }, svg);
+      el('text', { class: 'annot', x: M.l, y: 20 }, svg, `Own nodes: ${(own / 1e6).toFixed(2)}M (${(100 * own / tot).toFixed(0)}%)`);
+      el('text', { class: 'annot', x: W - M.r, y: 20, 'text-anchor': 'end' }, svg, `Opponent nodes: ${(opp / 1e6).toFixed(2)}M (${(100 * opp / tot).toFixed(0)}%)`);
+      el('text', { class: 'annot m', x: M.l, y: 86 }, svg, 'regret rows; output feeds the target');
+      el('text', { class: 'annot m', x: W - M.r, y: 86, 'text-anchor': 'end' }, svg, 'sample one action, write one strategy record');
+      el('text', { class: 'annot m', x: W - M.r, y: 103, 'text-anchor': 'end' }, svg, 'P1 traversals 4.56M · P2 traversals 3.33M');
+    })();
+
+    /* coverage */
+    lineChart(document.getElementById('cov'), {
+      aria: 'Regret rows and distinct information sets per iteration against fixed fit samples',
+      h: 330, m: { l: 70 },
+      x: { min: 0, max: 1360, ticks: [0, 240, 480, 720, 960, 1200], label: 'Measured training minutes', tipFmt: v => v + ' min' },
+      y: { min: 0, max: 450000, ticks: [0, 100000, 200000, 300000, 400000], fmt: v => fmtSI(v), label: 'Per iteration' },
+      tipFmt: v => fmtInt(v),
+      hlines: [{ y: 98304, label: 'rows the fit draws per player: 24 × 4,096', anchor: 'end', color: 'var(--ink)' }],
+      series: [
+        { label: 'P1 regret rows', color: C.a, data: TEL.map(r => [r[0], r[5]]), width: 2.4 },
+        { label: 'P1 distinct sets', color: C.a, data: TEL.map(r => [r[0], r[7]]), dash: '5 4' },
+        { label: 'P2 regret rows', color: C.o, data: TEL.map(r => [r[0], r[6]]), width: 2.4 },
+        { label: 'P2 distinct sets', color: C.o, data: TEL.map(r => [r[0], r[8]]), dash: '5 4' },
+      ],
+    });
+    legend('cov-legend', [{ label: 'Player 1 rows', color: C.a }, { label: 'Player 1 distinct sets', color: C.a, kind: 'dash' }, { label: 'Player 2 rows', color: C.o }, { label: 'Player 2 distinct sets', color: C.o, kind: 'dash' }]);
+
+    /* reservoir */
+    lineChart(document.getElementById('res'), {
+      aria: 'Strategy records generated and kept per iteration, log scale',
+      h: 300, m: { l: 70 },
+      x: { min: 0, max: 1360, ticks: [0, 240, 480, 720, 960, 1200], label: 'Measured training minutes', tipFmt: v => v + ' min' },
+      y: { min: 300, max: 2e7, log: true, ticks: [1e3, 1e4, 1e5, 1e6, 1e7], fmt: v => fmtSI(v), label: 'Records per iteration' },
+      tipFmt: v => fmtInt(v),
+      series: [
+        { label: 'Generated', color: C.o, data: TEL.map(r => [r[0], r[9] + r[10]]), width: 2.4 },
+        { label: 'Kept by the reservoir', color: C.a, data: TEL.map(r => [r[0], r[13] + r[14]]), width: 2.4 },
+      ],
+      notes: [{ x: 700, y: 9e5, text: '7.9M generated per iteration at 1,350 min' }, { x: 700, y: 1500, text: '≈ 680 kept' }],
+    });
+    legend('res-legend', [{ label: 'Generated (both players)', color: C.o }, { label: 'Kept by Algorithm R', color: C.a }]);
+  }
+
+  render();
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', render);
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+
+</body></html>

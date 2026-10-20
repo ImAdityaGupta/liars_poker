@@ -1,0 +1,1598 @@
+{
+ "fetched_utc": "2026-10-14T22:41:02+00:00",
+ "source": "http://127.0.0.1:18783/data.json?format=full",
+ "block_iterations": 500,
+ "windows": {
+  "A2_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98848940,
+    "roots": 998175
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100040592,
+    "roots": 1246200
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100022865,
+    "roots": 1250575
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100008546,
+    "roots": 1238900
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100003214,
+    "roots": 1215375
+   }
+  ],
+  "A2_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 99007118,
+    "roots": 980225
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100003769,
+    "roots": 1143475
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 99991063,
+    "roots": 1146350
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100019487,
+    "roots": 1128975
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100035418,
+    "roots": 1122525
+   }
+  ],
+  "A4_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98614949,
+    "roots": 765775
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100035718,
+    "roots": 1024425
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100034716,
+    "roots": 1022300
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100005101,
+    "roots": 1019700
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100043774,
+    "roots": 983525
+   }
+  ],
+  "A4_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98610528,
+    "roots": 804000
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100206595,
+    "roots": 1004525
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100003838,
+    "roots": 907525
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100036093,
+    "roots": 911450
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100004374,
+    "roots": 879150
+   }
+  ],
+  "A8_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98450510,
+    "roots": 536725
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 99933393,
+    "roots": 814300
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100093416,
+    "roots": 815125
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100058461,
+    "roots": 789100
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100050001,
+    "roots": 763350
+   }
+  ],
+  "A8_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98497270,
+    "roots": 508875
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 99984621,
+    "roots": 832025
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100123176,
+    "roots": 739250
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100122984,
+    "roots": 654925
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100002276,
+    "roots": 624575
+   }
+  ],
+  "B4_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98005348,
+    "roots": 784350
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100035831,
+    "roots": 1005150
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100072146,
+    "roots": 992100
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100002546,
+    "roots": 943175
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100033927,
+    "roots": 929250
+   }
+  ],
+  "B4_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98174680,
+    "roots": 756950
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100122090,
+    "roots": 839075
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100073397,
+    "roots": 763125
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 99990276,
+    "roots": 754475
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100081479,
+    "roots": 746300
+   }
+  ],
+  "B84_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97932333,
+    "roots": 533825
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100022629,
+    "roots": 726125
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100082046,
+    "roots": 678450
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100008323,
+    "roots": 641000
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 100014010,
+    "roots": 635350
+   }
+  ],
+  "B84_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98064507,
+    "roots": 560150
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100135396,
+    "roots": 600225
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100016227,
+    "roots": 535525
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 99990348,
+    "roots": 522475
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 99967581,
+    "roots": 547100
+   }
+  ],
+  "B8_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97366129,
+    "roots": 516550
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100021005,
+    "roots": 581450
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100008063,
+    "roots": 572575
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100028383,
+    "roots": 571150
+   },
+   {
+    "end": 2500,
+    "iterations": 500,
+    "edges": 99973457,
+    "roots": 559600
+   }
+  ],
+  "B8_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97658195,
+    "roots": 471375
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 99969209,
+    "roots": 484025
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100066460,
+    "roots": 456400
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100067736,
+    "roots": 428850
+   }
+  ],
+  "C12_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98073081,
+    "roots": 388050
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 99925476,
+    "roots": 556575
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100246166,
+    "roots": 535500
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100006168,
+    "roots": 509750
+   }
+  ],
+  "C12_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97907599,
+    "roots": 358475
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100145315,
+    "roots": 542300
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100195887,
+    "roots": 467075
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100100489,
+    "roots": 432200
+   }
+  ],
+  "C20_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97766151,
+    "roots": 277775
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100056963,
+    "roots": 365200
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100279293,
+    "roots": 352150
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100069879,
+    "roots": 322125
+   }
+  ],
+  "C20_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98084220,
+    "roots": 238050
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100210070,
+    "roots": 285175
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100174751,
+    "roots": 308125
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100185233,
+    "roots": 251300
+   }
+  ],
+  "C30_L1": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97813111,
+    "roots": 186625
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100160255,
+    "roots": 244825
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100128177,
+    "roots": 232475
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100228801,
+    "roots": 210700
+   }
+  ],
+  "C30_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97861937,
+    "roots": 188175
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100242164,
+    "roots": 207150
+   },
+   {
+    "end": 1500,
+    "iterations": 500,
+    "edges": 100317611,
+    "roots": 182500
+   },
+   {
+    "end": 2000,
+    "iterations": 500,
+    "edges": 100122701,
+    "roots": 165025
+   }
+  ],
+  "N12_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97696317,
+    "roots": 287900
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100050280,
+    "roots": 287200
+   }
+  ],
+  "N16_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 97281307,
+    "roots": 190250
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100062449,
+    "roots": 202700
+   }
+  ],
+  "N24_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 96268723,
+    "roots": 110175
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 99974178,
+    "roots": 129375
+   }
+  ],
+  "N8Ref_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98357225,
+    "roots": 467725
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100116802,
+    "roots": 433600
+   }
+  ],
+  "NFit48_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98275533,
+    "roots": 414175
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100008563,
+    "roots": 409350
+   }
+  ],
+  "NFit96_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98173975,
+    "roots": 408325
+   },
+   {
+    "end": 1000,
+    "iterations": 232,
+    "edges": 46404367,
+    "roots": 201120
+   }
+  ],
+  "NLR10_L10": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98028706,
+    "roots": 408950
+   }
+  ],
+  "NLR6_L6": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98363040,
+    "roots": 424050
+   }
+  ],
+  "NP25_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98877510,
+    "roots": 342850
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100041387,
+    "roots": 360725
+   }
+  ],
+  "NP50_L3": [
+   {
+    "end": 500,
+    "iterations": 500,
+    "edges": 98523709,
+    "roots": 124800
+   },
+   {
+    "end": 1000,
+    "iterations": 500,
+    "edges": 100063430,
+    "roots": 140850
+   }
+  ]
+ },
+ "scores": [
+  {
+   "arm": "A2_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6518153508518254,
+   "low": 0.6491486822972111,
+   "high": 0.6544820194064397,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A2_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.5785675842514784,
+   "low": 0.5756878371610927,
+   "high": 0.581447331341864,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A2_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.5463136798603068,
+   "low": 0.5433520975505187,
+   "high": 0.5492752621700948,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A2_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.49262499936042303,
+   "low": 0.4894287383491344,
+   "high": 0.49582126037171165,
+   "games_per_seat": 37200
+  },
+  {
+   "arm": "A2_L1",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.46163667016610743,
+   "low": 0.45795054810405506,
+   "high": 0.4653227922281598,
+   "games_per_seat": 30800
+  },
+  {
+   "arm": "A2_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6760453830101956,
+   "low": 0.6735891282996878,
+   "high": 0.6785016377207034,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A2_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.5660374953749319,
+   "low": 0.5632824201887737,
+   "high": 0.56879257056109,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A2_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.4881526485312775,
+   "low": 0.4852289521515972,
+   "high": 0.49107634491095775,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A2_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.41325300178806224,
+   "low": 0.4100784960579033,
+   "high": 0.41642750751822116,
+   "games_per_seat": 37200
+  },
+  {
+   "arm": "A2_L3",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.3915958178225365,
+   "low": 0.38775449240921034,
+   "high": 0.39543714323586265,
+   "games_per_seat": 30800
+  },
+  {
+   "arm": "A4_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6584342914809211,
+   "low": 0.655846892385885,
+   "high": 0.6610216905759573,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A4_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.5529868941041394,
+   "low": 0.5501489441068484,
+   "high": 0.5558248441014303,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A4_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.48933803389337105,
+   "low": 0.48621015195367523,
+   "high": 0.49246591583306687,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A4_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.42959007644354186,
+   "low": 0.4261856050951696,
+   "high": 0.4329945477919141,
+   "games_per_seat": 37200
+  },
+  {
+   "arm": "A4_L1",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.3901428774503144,
+   "low": 0.38634020294904986,
+   "high": 0.39394555195157893,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "A4_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6255855216673551,
+   "low": 0.6229623267428773,
+   "high": 0.628208716591833,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A4_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.49079723658583174,
+   "low": 0.48789162929825775,
+   "high": 0.49370284387340574,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A4_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.4111320931465845,
+   "low": 0.40804435402338507,
+   "high": 0.4142198322697839,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A4_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.37104702969288983,
+   "low": 0.3677318941206125,
+   "high": 0.37436216526516713,
+   "games_per_seat": 37200
+  },
+  {
+   "arm": "A4_L3",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.35124073335941275,
+   "low": 0.34712973225905847,
+   "high": 0.35535173445976703,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "A8_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6561187324626316,
+   "low": 0.6535043928929942,
+   "high": 0.658733072032269,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A8_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.5325473968360026,
+   "low": 0.5296712687774663,
+   "high": 0.5354235248945389,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A8_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.47145060721239784,
+   "low": 0.4683564528247073,
+   "high": 0.4745447616000884,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A8_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.42495736020836095,
+   "low": 0.42157453223554153,
+   "high": 0.42834018818118036,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "A8_L1",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.3971865100715788,
+   "low": 0.3934810436827932,
+   "high": 0.4008919764603644,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "A8_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6525335911435113,
+   "low": 0.6500247304313889,
+   "high": 0.6550424518556337,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A8_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.47891650007722486,
+   "low": 0.4759701546841074,
+   "high": 0.4818628454703423,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A8_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.41083519656681067,
+   "low": 0.40768347257228765,
+   "high": 0.4139869205613337,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "A8_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.365440857165785,
+   "low": 0.3620600532917052,
+   "high": 0.3688216610398648,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "A8_L3",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.3447521950686192,
+   "low": 0.3405751278322073,
+   "high": 0.34892926230503113,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "B4_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6003413836508811,
+   "low": 0.5975700492724522,
+   "high": 0.60311271802931,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B4_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.5084939259624184,
+   "low": 0.5054288178705549,
+   "high": 0.5115590340542818,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B4_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.42226714400678933,
+   "low": 0.418882624819496,
+   "high": 0.42565166319408265,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B4_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.37455903507689414,
+   "low": 0.37071363788137524,
+   "high": 0.37840443227241305,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B4_L1",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.34449566717834523,
+   "low": 0.33998066925235737,
+   "high": 0.3490106651043331,
+   "games_per_seat": 29200
+  },
+  {
+   "arm": "B4_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.5512874244872275,
+   "low": 0.5483782186054023,
+   "high": 0.5541966303690526,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B4_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.4193383123021259,
+   "low": 0.4161696852604636,
+   "high": 0.42250693934378825,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B4_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.3513709431814611,
+   "low": 0.34764101549231224,
+   "high": 0.35510087087061,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B4_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.32662305133980496,
+   "low": 0.3225358206539814,
+   "high": 0.3307102820256285,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B4_L3",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.31074806659765253,
+   "low": 0.305953037450571,
+   "high": 0.31554309574473405,
+   "games_per_seat": 29200
+  },
+  {
+   "arm": "B84_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.6011862088246054,
+   "low": 0.5984420789177973,
+   "high": 0.6039303387314134,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B84_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.4794706237530555,
+   "low": 0.47640362905525546,
+   "high": 0.4825376184508555,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B84_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.38997345828064267,
+   "low": 0.3865379741706603,
+   "high": 0.393408942390625,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B84_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.3492638505458465,
+   "low": 0.34531675989254024,
+   "high": 0.3532109411991528,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B84_L1",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.328395058970421,
+   "low": 0.3238971539531548,
+   "high": 0.33289296398768714,
+   "games_per_seat": 29200
+  },
+  {
+   "arm": "B84_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.5096546270404576,
+   "low": 0.506633495804895,
+   "high": 0.5126757582760202,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B84_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.3936655257475137,
+   "low": 0.39034139536432877,
+   "high": 0.3969896561306986,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B84_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.35070277612239265,
+   "low": 0.3468205855877372,
+   "high": 0.3545849666570481,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B84_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.3249687574642628,
+   "low": 0.3204855846553548,
+   "high": 0.32945193027317077,
+   "games_per_seat": 34800
+  },
+  {
+   "arm": "B84_L3",
+   "snapshot": "00002500i",
+   "exploitability_estimate": 0.31006578637087934,
+   "low": 0.3050354795988273,
+   "high": 0.31509609314293135,
+   "games_per_seat": 29200
+  },
+  {
+   "arm": "B8_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.4905772459116635,
+   "low": 0.48740096616968154,
+   "high": 0.4937535256536455,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B8_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.3720696579371827,
+   "low": 0.36834131150334926,
+   "high": 0.3757980043710162,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B8_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.3332092648276457,
+   "low": 0.32906509765992886,
+   "high": 0.3373534319953625,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B8_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.3202040013083838,
+   "low": 0.3157223894273451,
+   "high": 0.32468561318942246,
+   "games_per_seat": 34600
+  },
+  {
+   "arm": "B8_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.3880118969519524,
+   "low": 0.38460383104192064,
+   "high": 0.3914199628619841,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B8_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.3067480121780899,
+   "low": 0.3026164500128664,
+   "high": 0.31087957434331337,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "B8_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.28629590669998084,
+   "low": 0.2817711054424577,
+   "high": 0.290820707957504,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "B8_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.26315904374204924,
+   "low": 0.2581496239593668,
+   "high": 0.26816846352473167,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "C12_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.5862979066313079,
+   "low": 0.5835752811210136,
+   "high": 0.5890205321416021,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C12_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.4975543606703756,
+   "low": 0.49448346525432035,
+   "high": 0.5006252560864308,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C12_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.4153756804642472,
+   "low": 0.41206433929977676,
+   "high": 0.4186870216287177,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "C12_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.38603819771775827,
+   "low": 0.3820010887635444,
+   "high": 0.39007530667197216,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "C12_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.5610794962231076,
+   "low": 0.5582525498976793,
+   "high": 0.563906442548536,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C12_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.4492557661829646,
+   "low": 0.4461535379815033,
+   "high": 0.45235799438442587,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C12_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.3820710589755425,
+   "low": 0.3787420170709359,
+   "high": 0.3854001008801491,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "C12_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.34727818944991795,
+   "low": 0.3431658379116457,
+   "high": 0.3513905409881902,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "C20_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.5368298273296093,
+   "low": 0.5338792344481553,
+   "high": 0.5397804202110632,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C20_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.4474979647293611,
+   "low": 0.4443334893603884,
+   "high": 0.4506624400983338,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C20_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.40007037223641806,
+   "low": 0.39643893664708096,
+   "high": 0.40370180782575515,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "C20_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.36900219997800376,
+   "low": 0.36464962982946947,
+   "high": 0.37335477012653806,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "C20_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.4968644743915205,
+   "low": 0.4938433708534848,
+   "high": 0.4998855779295562,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C20_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.4125173380332299,
+   "low": 0.4093303640932982,
+   "high": 0.41570431197316154,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C20_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.35369615257808396,
+   "low": 0.34985967520687616,
+   "high": 0.35753262994929175,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "C20_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.3279890453618801,
+   "low": 0.32346216427947727,
+   "high": 0.33251592644428296,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "C30_L1",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.5154556770347565,
+   "low": 0.5124242165534151,
+   "high": 0.5184871375160979,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C30_L1",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.42282295740670994,
+   "low": 0.41953499200938427,
+   "high": 0.4261109228040356,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C30_L1",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.37693631374919345,
+   "low": 0.3731735194556416,
+   "high": 0.3806991080427453,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "C30_L1",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.35531773289256274,
+   "low": 0.35090210282181716,
+   "high": 0.3597333629633083,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "C30_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.4736162541511517,
+   "low": 0.4705149891261246,
+   "high": 0.47671751917617883,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C30_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.3857442495332275,
+   "low": 0.38222254551307144,
+   "high": 0.38926595355338356,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "C30_L3",
+   "snapshot": "00001500i",
+   "exploitability_estimate": 0.33653130532659303,
+   "low": 0.3323145244636861,
+   "high": 0.3407480861895,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "C30_L3",
+   "snapshot": "00002000i",
+   "exploitability_estimate": 0.3114715158874779,
+   "low": 0.30679583379165815,
+   "high": 0.31614719798329766,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "N8Ref_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.3761061978203637,
+   "low": 0.37247301357628,
+   "high": 0.3797393820644474,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "N8Ref_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.3061312772385545,
+   "low": 0.30151208380834416,
+   "high": 0.3107504706687648,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "N12_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.32327759982584814,
+   "low": 0.31928470741054904,
+   "high": 0.32727049224114724,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "N12_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.27286562365091305,
+   "low": 0.2680980319880776,
+   "high": 0.2776332153137485,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "N16_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.3157738546700759,
+   "low": 0.3117412452808483,
+   "high": 0.3198064640593035,
+   "games_per_seat": 38600
+  },
+  {
+   "arm": "N16_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.273564593147793,
+   "low": 0.2687476256501151,
+   "high": 0.2783815606454709,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "N24_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.32073491603428494,
+   "low": 0.31671848618198317,
+   "high": 0.3247513458865867,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "N24_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.28186474170923015,
+   "low": 0.2771195391531443,
+   "high": 0.286609944265316,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "NP25_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.35224211208221234,
+   "low": 0.34852929098500834,
+   "high": 0.35595493317941634,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "NP25_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.2750974534841859,
+   "low": 0.2705741262087233,
+   "high": 0.2796207807596485,
+   "games_per_seat": 30600
+  },
+  {
+   "arm": "NP50_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.31830602871091274,
+   "low": 0.31438833061530425,
+   "high": 0.3222237268065212,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "NP50_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.27893975597588216,
+   "low": 0.2741548620074025,
+   "high": 0.2837246499443618,
+   "games_per_seat": 29000
+  },
+  {
+   "arm": "NFit48_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.3410650353206204,
+   "low": 0.33713528960312267,
+   "high": 0.3449947810381181,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "NFit48_L3",
+   "snapshot": "00001000i",
+   "exploitability_estimate": 0.2750875881005581,
+   "low": 0.2702027225509935,
+   "high": 0.27997245365012274,
+   "games_per_seat": 29020
+  },
+  {
+   "arm": "NFit96_L3",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.311097937994947,
+   "low": 0.3067825066662453,
+   "high": 0.3154133693236487,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "NLR6_L6",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.33970867398130355,
+   "low": 0.3359471572950705,
+   "high": 0.3434701906675366,
+   "games_per_seat": 37000
+  },
+  {
+   "arm": "NLR10_L10",
+   "snapshot": "00000500i",
+   "exploitability_estimate": 0.34434573875170793,
+   "low": 0.3405278305396972,
+   "high": 0.34816364696371865,
+   "games_per_seat": 34600
+  }
+ ],
+ "progress": {
+  "A2_L1": {
+   "iteration": 2500,
+   "measured_training_min": 18.237337923112015
+  },
+  "A2_L3": {
+   "iteration": 2500,
+   "measured_training_min": 19.154577418587483
+  },
+  "A4_L1": {
+   "iteration": 2500,
+   "measured_training_min": 15.73520022026884
+  },
+  "A4_L3": {
+   "iteration": 2500,
+   "measured_training_min": 16.340756132174285
+  },
+  "A8_L1": {
+   "iteration": 2500,
+   "measured_training_min": 15.859368833464881
+  },
+  "A8_L3": {
+   "iteration": 2500,
+   "measured_training_min": 16.288762240825843
+  },
+  "B4_L1": {
+   "iteration": 2500,
+   "measured_training_min": 17.617284389104075
+  },
+  "B4_L3": {
+   "iteration": 2500,
+   "measured_training_min": 17.206659700178232
+  },
+  "B84_L1": {
+   "iteration": 2500,
+   "measured_training_min": 16.065180883804956
+  },
+  "B84_L3": {
+   "iteration": 2500,
+   "measured_training_min": 15.287941610595832
+  },
+  "B8_L1": {
+   "iteration": 2500,
+   "measured_training_min": 15.327684866900865
+  },
+  "B8_L3": {
+   "iteration": 2000,
+   "measured_training_min": 11.363829476789881
+  },
+  "C12_L1": {
+   "iteration": 2000,
+   "measured_training_min": 12.493766971848284
+  },
+  "C12_L3": {
+   "iteration": 2000,
+   "measured_training_min": 11.972833268716931
+  },
+  "C20_L1": {
+   "iteration": 2000,
+   "measured_training_min": 10.516213947984701
+  },
+  "C20_L3": {
+   "iteration": 2000,
+   "measured_training_min": 10.515931659673031
+  },
+  "C30_L1": {
+   "iteration": 2000,
+   "measured_training_min": 11.749572454858571
+  },
+  "C30_L3": {
+   "iteration": 2000,
+   "measured_training_min": 11.893949917579691
+  },
+  "N12_L3": {
+   "iteration": 1000,
+   "measured_training_min": 39.93440515307399
+  },
+  "N16_L3": {
+   "iteration": 1000,
+   "measured_training_min": 48.34134434557054
+  },
+  "N24_L3": {
+   "iteration": 1000,
+   "measured_training_min": 34.5061492659462
+  },
+  "N8Ref_L3": {
+   "iteration": 1000,
+   "measured_training_min": 25.655561217983873
+  },
+  "NFit48_L3": {
+   "iteration": 1000,
+   "measured_training_min": 23.245286098937505
+  },
+  "NFit96_L3": {
+   "iteration": 730,
+   "measured_training_min": 23.763548411855783
+  },
+  "NLR10_L10": {
+   "iteration": 500,
+   "measured_training_min": 9.090562080979968
+  },
+  "NLR6_L6": {
+   "iteration": 500,
+   "measured_training_min": 11.383962403563782
+  },
+  "NP25_L3": {
+   "iteration": 1000,
+   "measured_training_min": 19.02212323974042
+  },
+  "NP50_L3": {
+   "iteration": 1000,
+   "measured_training_min": 23.53138388194299
+  }
+ },
+ "colors": {
+  "A2": "#444444",
+  "A4": "#0072b2",
+  "A8": "#56b4e9",
+  "B4": "#009e73",
+  "B84": "#7b8d00",
+  "B8": "#b18a00",
+  "C12": "#d55e00",
+  "C20": "#9b59b6",
+  "C30": "#cc79a7",
+  "N8Ref": "#444444",
+  "N12": "#0072b2",
+  "N16": "#009e73",
+  "N24": "#d55e00",
+  "NP25": "#9b59b6",
+  "NP50": "#cc79a7",
+  "NFit48": "#b18a00",
+  "NFit96": "#7b8d00",
+  "NLR6": "#327c9c",
+  "NLR10": "#8c564b"
+ }
+}

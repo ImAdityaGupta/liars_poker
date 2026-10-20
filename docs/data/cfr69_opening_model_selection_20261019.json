@@ -1,0 +1,46 @@
+{
+  "train_replicates_per_hand": 48,
+  "heldout_replicates_per_hand": 16,
+  "arms": {
+    "B": {
+      "heldout_signed_delta_vs_B": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "total_variation_from_B": 0.0
+    },
+    "S_fitted": {
+      "heldout_signed_delta_vs_B": 0.03297796495925317,
+      "ci95": [
+        -0.009824365387760069,
+        0.0757802953062664
+      ],
+      "total_variation_from_B": 0.8000110171612012
+    },
+    "S_empirical": {
+      "heldout_signed_delta_vs_B": -0.022457200802878496,
+      "ci95": [
+        -0.06013063840648785,
+        0.015216236800730858
+      ],
+      "total_variation_from_B": 0.9316090003468297
+    },
+    "S_blend": {
+      "heldout_signed_delta_vs_B": -0.008361426827726962,
+      "ci95": [
+        -0.04858700950457624,
+        0.03186415584912232
+      ],
+      "total_variation_from_B": 0.8829965990989231
+    }
+  },
+  "fitted_vs_empirical_same_claim_fraction": 0.20634920634920634,
+  "fitted_minus_empirical_heldout_signed": {
+    "mean": 0.05543516576213167,
+    "ci95": [
+      0.000477532483346782,
+      0.11039279904091656
+    ]
+  }
+}

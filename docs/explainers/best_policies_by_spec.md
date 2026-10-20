@@ -98,7 +98,7 @@ The 1,110-minute policy has **exact exploitability 0.017200** (`p_first = 0.5125
   - **First run:** 2,048- or 512-wide regret networks with a 512×512 O4 average network; the W2048 arm reached 15,608 iterations.
 - **The fork beats the first run.** On 90 shared shards, the 1,110-min fork policy minus the first run's W2048 1,440-min policy is −0.0047, with a 95% interval of [−0.0080, −0.0014].
 - **The 1,110-min pick is flattered by selection.** It is the lowest of the fork's snapshots, chosen after seeing them all. On shared shards, every fork snapshot from 840 to 1,350 min is within about 0.002 of it, inside the paired noise. Its true depth-2 score is probably nearer 0.013.
-- The W512 entry was scored on 30 shards in the [precise checkpoint evaluation](../experiments/30_claim/2026-10-03_17-30-00_30_claim_precise_checkpoint_br.md), with the same responder. See the [5090 run report](../experiments/30_claim/2026-10-06_30_claim_rtx5090_current_run.md) for the full trajectory. A second fork (regret-fit LR `5e-5` from 960 min) was evaluated separately; its 1,050-minute depth-2 score was 0.01364 ± 0.00307.
+- The W512 entry was scored on 30 shards in the [precise checkpoint evaluation](../experiments/30_claim/2026-10-03_17-30-00_30_claim_precise_checkpoint_br.md), with the same responder. See the [5090 run report](../experiments/30_claim/2026-10-06_16-30-00_30_claim_rtx5090_current_run.md) for the full trajectory. A second fork (regret-fit LR `5e-5` from 960 min) was evaluated separately; its 1,050-minute depth-2 score was 0.01364 ± 0.00307.
 
 ## How each was made
 

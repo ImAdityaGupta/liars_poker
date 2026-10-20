@@ -63,8 +63,21 @@ class _ProbCache:
 
 class BatchedLimitedBestResponse(LimitedBestResponse):
     def __init__(self, opponent, depth: int = 1, epsilon: float = 0.0, *,
-                 cache_size: int = 300_000, max_batch_histories: int = 4096):
+                 cache_size: int = 300_000, max_batch_histories: int = 4096,
+                 root_probabilities: np.ndarray | None = None):
         super().__init__(opponent, depth=depth, epsilon=epsilon)
+        self.root_probabilities = None
+        if root_probabilities is not None:
+            if isinstance(opponent, DenseTabularPolicy):
+                raise TypeError("Root probability overrides require a neural opponent")
+            root_probabilities = np.asarray(root_probabilities, dtype=np.float64)
+            if root_probabilities.shape != (self.n, self.k):
+                raise ValueError(f"Root probabilities must have shape {(self.n, self.k)}")
+            if (not np.all(np.isfinite(root_probabilities)) or
+                    np.any(root_probabilities < -1e-8) or
+                    not np.allclose(root_probabilities.sum(axis=1), 1.0, atol=1e-6)):
+                raise ValueError("Root opening probabilities must be finite distributions")
+            self.root_probabilities = root_probabilities.astype(np.float32)
         self.batch_calls = 0
         self.max_batch_histories = max_batch_histories
         # Column a of not_true[hand] is 1 where claim a is false given (hand, opponent hand):
@@ -81,10 +94,20 @@ class BatchedLimitedBestResponse(LimitedBestResponse):
         self._bits = np.arange(self.k, dtype=np.int64)
         self._ranks = self.spec.ranks
 
+    def _probs_uncached(self, hid: int) -> np.ndarray:
+        if hid == 0 and self.root_probabilities is not None:
+            row = np.zeros((self.n, self.k + 1), dtype=np.float32)
+            row[:, 1:] = self.root_probabilities
+            return row
+        return super()._probs_uncached(hid)
+
     # ------------------------------------------------------------------
     def _fetch(self, hids: list[int]) -> None:
         """Evaluate the opponent network for many public histories at once."""
         todo = [h for h in dict.fromkeys(hids) if h not in self._probs]
+        if 0 in todo and self.root_probabilities is not None:
+            self._probs.put(0, self._probs_uncached(0))
+            todo.remove(0)
         if not todo:
             return
         start = time.perf_counter()
@@ -95,9 +118,18 @@ class BatchedLimitedBestResponse(LimitedBestResponse):
             for at in range(0, len(group), self.max_batch_histories):
                 chunk = group[at:at + self.max_batch_histories]
                 m = len(chunk)
-                H = np.asarray(chunk, dtype=np.int64)
                 x = np.broadcast_to(self._hand_x, (m, self.n, self._hand_x.shape[1])).copy()
-                x[:, :, self._ranks:] = ((H[:, None] >> self._bits) & 1)[:, None, :]
+                if self.k <= 63:
+                    histories = np.asarray(chunk, dtype=np.int64)
+                    bits = (histories[:, None] >> self._bits) & 1
+                else:
+                    width = (self.k + 7) // 8
+                    packed = np.frombuffer(
+                        b"".join(history.to_bytes(width, "little") for history in chunk),
+                        dtype=np.uint8,
+                    ).reshape(m, width)
+                    bits = np.unpackbits(packed, axis=1, bitorder="little")[:, :self.k]
+                x[:, :, self._ranks:] = bits[:, None, :]
                 mask = np.zeros((m, self.k + 1), dtype=bool)
                 for i, h in enumerate(chunk):
                     for action in self._actions(h):
@@ -151,6 +183,79 @@ class BatchedLimitedBestResponse(LimitedBestResponse):
                     nxt[h1 | (1 << action)] = d - 1
             responder = list(nxt.items())
 
+    def depth_one_choices_many(self, histories, hands, seat: int,
+                               history_batch_size: int = 32) -> np.ndarray:
+        """Choose at many depth-one infosets, batching shared policy queries.
+
+        Multiple responder hands at the same public history share the same
+        opponent policy rows and reach vector.  Fetch those rows for a group of
+        histories, then evaluate all requested hands for each history at once.
+        """
+        if self.depth != 1:
+            raise ValueError("Only depth-one choices are supported")
+        histories = np.asarray(histories, dtype=object)
+        hands = np.asarray(hands, dtype=np.int64)
+        if histories.shape != hands.shape or histories.ndim != 1:
+            raise ValueError("Histories and hands must be one-dimensional and aligned")
+        result = np.empty(len(hands), dtype=np.int16)
+        groups = {}
+        for index, hid in enumerate(histories):
+            groups.setdefault(int(hid), []).append(index)
+        unique = list(groups)
+        for first in range(0, len(unique), history_batch_size):
+            batch = unique[first:first + history_batch_size]
+            needed = []
+            for hid in batch:
+                needed.extend(hid | (1 << action) for action in self._actions(hid)
+                              if action != CALL)
+                ancestor = hid
+                while ancestor:
+                    action = self._last_claim(ancestor)
+                    prev = ancestor ^ (1 << action)
+                    if (prev.bit_count() & 1) != seat:
+                        needed.append(prev)
+                    ancestor = prev
+            self._fetch(needed)
+            for hid in batch:
+                indices = groups[hid]
+                requested = hands[indices]
+                distinct, inverse = np.unique(requested, return_inverse=True)
+                actions = self._depth_one_choices_for_hands(hid, distinct, seat)
+                result[indices] = actions[inverse]
+        return result
+
+    def _depth_one_choices_for_hands(self, hid: int, hands: np.ndarray,
+                                     seat: int) -> np.ndarray:
+        reach = self._reach(hid, seat)
+        bw = self.blockers[hands] * reach[None, :]
+        actions = self._actions(hid)
+        values = np.full((len(hands), len(actions)), -1.0, dtype=np.float64)
+        if CALL in actions:
+            last = self._last_claim(hid)
+            values[:, actions.index(CALL)] = np.einsum(
+                "hn,hn->h", bw, self._not_true[hands, :, last])
+        claim_positions = [i for i, action in enumerate(actions) if action != CALL]
+        if claim_positions:
+            claims = np.asarray([actions[i] for i in claim_positions], dtype=np.int64)
+            S = np.stack([self._probs(hid | (1 << int(action))) for action in claims])
+            legal = np.zeros((len(claims), self.k + 1), dtype=bool)
+            legal[:, 0] = True
+            legal[:, 1:] = np.arange(self.k)[None, :] > claims[:, None]
+            masses = np.einsum("hn,mnc->hmc", bw, S)
+            baseline = bw.sum(axis=1)[:, None, None]
+            alive = (masses > 0) & legal[None, :, :]
+            pruned = alive & (baseline > 0) & (masses < self.epsilon * baseline)
+            pruned[:, :, 0] = False
+            keep = alive & ~pruned
+            true = self._true[hands][:, :, claims]
+            call_value = np.einsum("hn,mn,hnm->hm", bw, S[:, :, 0], true)
+            leaf = np.einsum("hn,mnc,hnc->hmc", bw, S[:, :, 1:],
+                             self._not_true[hands])
+            values[:, claim_positions] = (
+                np.where(keep[:, :, 0], call_value, 0.0)
+                + (leaf * keep[:, :, 1:]).sum(axis=2))
+        return np.asarray(actions, dtype=np.int16)[values.argmax(axis=1)]
+
     def _next_opponent(self, hid: int, hand: int, seat: int,
                        depth: int, *, planning: bool) -> float:
         """Vectorised planning step: all opponent replies' masses in one product."""
@@ -187,26 +292,22 @@ class BatchedLimitedBestResponse(LimitedBestResponse):
         leaf = (bw[:, None] * S[:, cols[claim_idx]]) * self._not_true[hand][:, claims]
         return total + float(leaf.sum())
 
-    def _plan_uncached(self, hid: int, hand: int, seat: int, depth: int) -> float:
-        """Depth-1 responder nodes in one batched computation over all our actions."""
-        if depth != 1:
-            return super()._plan_uncached(hid, hand, seat, depth)
-        self.plan_nodes += 1
+    def _depth_one_action_values(self, hid: int, hand: int, seat: int):
         reach = self._reach(hid, seat)
         bw = self.blockers[hand] * reach
         actions = self._actions(hid)
-        best = -1.0
-        claims = [a for a in actions if a != CALL]
+        values = np.full(len(actions), -1.0, dtype=np.float64)
+        claim_positions = [index for index, action in enumerate(actions) if action != CALL]
         if CALL in actions:
-            # We call the opponent's last claim: we win when it is false.
-            best = float(bw @ self._not_true[hand][:, self._last_claim(hid)])
-        if not claims:
-            return best
-        A = np.asarray(claims, dtype=np.int64)
-        S = np.stack([self._probs(hid | (1 << a)) for a in claims])          # (m, n, k+1)
+            values[actions.index(CALL)] = float(bw @ self._not_true[hand][:, self._last_claim(hid)])
+        if not claim_positions:
+            return actions, values
+        claims = [actions[index] for index in claim_positions]
+        claim_indices = np.asarray(claims, dtype=np.int64)
+        S = np.stack([self._probs(hid | (1 << action)) for action in claims])
         legal = np.zeros((len(claims), self.k + 1), dtype=bool)
         legal[:, 0] = True                                                    # the opponent may call
-        legal[:, 1:] = np.arange(self.k)[None, :] > A[:, None]               # or raise above our claim
+        legal[:, 1:] = np.arange(self.k)[None, :] > claim_indices[:, None]
         masses = np.einsum("n,mnc->mc", bw, S)
         baseline = float(bw.sum())
         alive = (masses > 0) & legal
@@ -215,12 +316,23 @@ class BatchedLimitedBestResponse(LimitedBestResponse):
         self.search_branches += int(alive.sum())
         self.skipped_search_branches += int(pruned.sum())
         keep = alive & ~pruned
-        call_value = np.einsum("n,mn,nm->m", bw, S[:, :, 0], self._true[hand][:, A])
+        call_value = np.einsum("n,mn,nm->m", bw, S[:, :, 0], self._true[hand][:, claim_indices])
         leaf = np.einsum("n,mnc,nc->mc", bw, S[:, :, 1:], self._not_true[hand])
-        values = np.where(keep[:, 0], call_value, 0.0) + (leaf * keep[:, 1:]).sum(axis=1)
-        return max(best, float(values.max()))
+        values[claim_positions] = np.where(keep[:, 0], call_value, 0.0) + (leaf * keep[:, 1:]).sum(axis=1)
+        return actions, values
+
+    def _plan_uncached(self, hid: int, hand: int, seat: int, depth: int) -> float:
+        """Depth-1 responder nodes in one batched computation over all our actions."""
+        if depth != 1:
+            return super()._plan_uncached(hid, hand, seat, depth)
+        self.plan_nodes += 1
+        _, values = self._depth_one_action_values(hid, hand, seat)
+        return float(values.max())
 
     def _choice_uncached(self, hid: int, hand: int, seat: int) -> int:
         if not isinstance(self.opponent, DenseTabularPolicy):
             self._prefetch(hid, hand, seat)
-        return super()._choice_uncached(hid, hand, seat)
+        if self.depth != 1:
+            return super()._choice_uncached(hid, hand, seat)
+        actions, values = self._depth_one_action_values(hid, hand, seat)
+        return actions[int(values.argmax())]

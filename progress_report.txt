@@ -560,5 +560,26 @@ Oct 8 2026
 
 Both rented VMs were shut down and destroyed. The 5090 policies, selected resumable checkpoints, logs, and precise per-shard 30-claim evaluations were archived locally under artifacts/cfr_plus_30_5090_archive/. Remaining old-VM experiment artifacts were copied to artifacts/vm_old_remainder/. No further remote runs or evaluations are active; the 18-claim results and 30-claim depth-2 numbers above are the latest completed evidence.
 
+Oct 9 - Oct 11 2026
+
+We rented new machines to test partial claim expansion and learned action-value baselines on the 30-claim game. The Oct 8 shutdown statement above describes the earlier machines, not the current rental state.
+
+- First own-action Q fork: expand all claims on the first traverser decision, then cap at 12 and 6. A refreshed Q network predicted sampled returns well but did not clearly improve the depth-2 policy score over a zero baseline by 120 minutes. Capping saved traversal time but the historical full-expansion recipe remained better per iteration; that historical comparison differs in other settings too.
+- Recursive Q: also use the learned baseline when backing up sampled opponent actions. In a matched 120-minute fork, recursive Q scored 0.02408 against depth two versus 0.02768 for own-only Q. The recursive arm improved to 0.01963 by 540 minutes, but there was no own-only control that late. Wider Q (512 rather than 256) did not show a clear gain in the available comparison.
+- Risk-guided allocation of the remaining optional claims did not consistently beat the recursive-Q control. A later same-checkpoint decision-aware version saved more claim edges but only about 1% iteration time in a matched window; its 720-minute depth-2 score was 0.01991 versus 0.01863 for the unchanged control. This does not establish a large or generalizable loss, but it gives no reason to adopt the decision-aware selector as tested.
+- Expanding two opponent replies created much more downstream work, exceeded the fixed regret-row buffer and showed no convincing depth-2 quality gain over one reply.
+
+The capped risk-guided run still expanded about 68% of the traverser claim edges available at its generated layers: moderate savings, not an outcome-sampling-scale reduction. At equal cumulative roots, the historical full-expansion 5090 trajectory remains stronger, but the old run did not log claim edges, and the two recipes/hardware differ. The 30-claim work comparison in docs/explainers/30_claim_recursive_q_work_comparison.md plots the honest axes. Unlike the 18-claim reference, these new 30-claim y-values are depth-2 discovered lower bounds, not exact exploitability. The most valuable missing diagnostic is variance of the actual corrected regret vector by actor/depth/inclusion probability, followed by a same-recipe full-versus-capped comparison at logged equal work.
+
+Oct 11 2026 - Profiling the 30-claim 1110m policy
+
+The 1110m export has both current regret networks and the O4 average, but not a full resumable trainer checkpoint. For traversal profiling we can load those current networks into a trainer with the same recipe and synthetic, full-sized strategy reservoirs; no 5 GB checkpoint upload is needed. A source-only tar of liars_poker/, scripts/, requirements.txt and pyproject.toml is about 2.5 MB, versus hundreds of MB for a whole-repository archive. This makes a short GPU rental practical. The Vast PyTorch image's working interpreter was /venv/main/bin/python, not the shell's python. Direct SSH worked after the image finished loading. Offer availability and initial image loading remain the main rental delays; there was no recurring SSH permission blocker when using the documented key and direct port.
+
+On a rented RTX 5090, the 1110m current networks took about 105 ms per 1024 first-player roots for traversal without recording and 148 ms with recording. The extra time was almost entirely strategy-reservoir insertion: about 42 ms inside its Python add_many loop; regret insertion was negligible. Model inference itself took about 90 ms. See docs/experiments/30_claim/2026-10-11_20-06-00_30_claim_1110_traversal_profile.md for the paired timings and limits. The next efficiency test should target mathematically exact reservoir skip-ahead selection before assuming GPU-to-CPU transfer is the bottleneck.
+
+Oct 14 2026 - Correction to the 69-claim expansion labels
+
+Verified the deployed GPU sampler and LR-screen runner against local file hashes and the saved L1 manifest. The schedule [4, 2] with full-first override means full/2/2/...: decision zero's 4 is overridden, decision one's budget is 2, and the final entry repeats. The 69-claim overnight archive stores the same sequence. Previous descriptions of these runs as full/4/2 were wrong; the policies and measured results are unchanged. The separate 30-claim sparse-selector run stored [30, 4, 2] and genuinely used full/4/2. Keep manifests/checkpoints unchanged as evidence; correct human-facing labels instead. New full/4/2 must store [69, 4, 2]. Wider-expansion timing, including full/20/10/2, is documented in docs/experiments/69_claim/2026-10-14_00-15-01_69_claim_expansion_profile.md before choosing fixed K for the next from-scratch comparison.
+
 
 

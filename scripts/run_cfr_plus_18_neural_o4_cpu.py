@@ -44,6 +44,7 @@ C_ARMS = {
     "c_low": (3e-4, 1024, "constant"),
 }
 ARMS.update({name: 4096 for name in C_ARMS})
+ARMS["O_inverse_P_adaptive"] = 4096
 FIT_STEPS = 5000
 FIT_BATCH = 16384
 SNAPSHOT_MIN = 15.0
@@ -114,6 +115,8 @@ def freeze_input(trainer: DeepCFRPlusTrainer, path: Path, progress: dict) -> Non
         "strategy_optimizers": [opt.state_dict() for opt in trainer.strategy_optimizers],
         "strategy_buffers": [buffer.state_dict() for buffer in trainer.strategy_buffers],
         "claim_probability_features": trainer.encoder.claim_probability_features,
+        "cumulative_sampled_claim_edges": progress.get("cumulative_sampled_claim_edges"),
+        "cumulative_roots": progress.get("cumulative_roots"),
     }
     torch.save(state, path)
 
@@ -495,6 +498,8 @@ def fit_one(input_path: Path, steps: int, batch_size: int, threads: int,
         "policy_dir": str(final), "fit_steps_per_player": steps,
         "fit_batch_size": batch_size, "fit_seed": fit_seed,
         "fit_s": time.perf_counter() - start, "utc": utc(),
+        "cumulative_sampled_claim_edges": state.get("cumulative_sampled_claim_edges"),
+        "cumulative_roots": state.get("cumulative_roots"),
     })
     backing = input_path.resolve()
     input_path.unlink()

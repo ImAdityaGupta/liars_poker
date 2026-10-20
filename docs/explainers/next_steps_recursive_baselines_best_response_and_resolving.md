@@ -1,6 +1,6 @@
 # Next steps for scaling: recursive baselines, stronger best responses, and re-solving
 
-**Status: research and implementation plan, 10 October 2026.** These are three separate projects. The first changes how we *train* a policy; the second changes how we *measure* a saved policy; the third changes how a saved policy *plays*. No new experiment is reported here.
+**Status: section 1 updated with 30-claim results, 11 October 2026; sections 2–3 remain plans.** These are three separate projects. The first changes how we *train* a policy; the second changes how we *measure* a saved policy; the third changes how a saved policy *plays*.
 
 ## Where we stand
 
@@ -10,7 +10,7 @@ The near-term question is whether better sampling lets a neural CFR-style learne
 
 ## 1. Recursive learned baselines for training
 
-### What the current experiment actually implements
+### What the first Q experiment implemented
 
 The 30-claim fork expands every own claim at each player's first traverser decision, then caps claims at 12 and 6. It always evaluates `CALL`. At capped traverser nodes, it predicts a value `b(h,a)` for every claim from a network that sees both dealt hands and the public history. If claim `a` is selected with inclusion probability `p(a)`, its estimated value is
 
@@ -18,7 +18,7 @@ The 30-claim fork expands every own claim at each player's first traverser decis
 estimated_value(h,a) = b(h,a) + (sampled_child_value - b(h,a)) / p(a).
 ```
 
-Unselected claims retain `b(h,a)`. The model is an estimator, not the playing policy; allowing it to see both hands is legitimate provided the sampling correction remains valid. The code is in [`neural_cfr_plus_gpu.py`](../../liars_poker/algo/neural_cfr_plus_gpu.py) (`_learned_action_values` and the reverse traversal) and [`action_value_baseline.py`](../../liars_poker/algo/action_value_baseline.py). The fork's settings and first paired result are in the [30-claim Q experiment](../experiments/30_claim/2026-10-09_30_claim_first_decision_full_q_fork.md).
+Unselected claims retain `b(h,a)`. The model is an estimator, not the playing policy; allowing it to see both hands is legitimate provided the sampling correction remains valid. The code is in [`neural_cfr_plus_gpu.py`](../../liars_poker/algo/neural_cfr_plus_gpu.py) (`_learned_action_values` and the reverse traversal) and [`action_value_baseline.py`](../../liars_poker/algo/action_value_baseline.py). The fork's settings and first paired result are in the [30-claim Q experiment](../experiments/30_claim/2026-10-09_18-14-10_30_claim_first_decision_full_q_fork.md).
 
 This is a **local own-action baseline**. Ordinary opponent nodes still choose one action and pass its sampled child return upward. The optional `top_one_plus_tail` opponent mode expands extra branches but also lacks a learned correction for the remaining sampled mass. Thus a selected own claim still receives a noisy continuation, even when Q predicts that claim's *mean* perfectly. The Q replay stores a limited number of selected-edge returns, including noise from deeper sampling. It mixes data from earlier policies, and the five-minute refresh is gated by held-out return MSE versus zero. That gate tests prediction of observed labels; it does not test variance of corrected regret targets or policy quality.
 
@@ -39,11 +39,19 @@ The current reverse pass already constructs layers, so the conceptual change bel
 
 The baseline never gets to choose the playing action. It may see the hidden deal as an estimator because its errors are corrected; the actual regret policy still sees only its information set. Full claim expansion remains an available mode and a useful reference: at a fully expanded own node, no own-action inclusion correction is needed, while correcting opponent continuation noise may still help.
 
+### What the 30-claim tests actually found
+
+The recursive opponent-node correction was subsequently **implemented**, not merely proposed. In a matched own-only-versus-recursive-Q256 fork, the 120-minute depth-two score was **0.02768 versus 0.02408** (paired recursive-minus-own difference −0.00361, 95% interval [−0.00666, −0.00055]). The recursive run reached 0.01963 at 540 minutes, but the own-only arm stopped at 120, so its later progress cannot be attributed to recursion alone. The earlier own-only-Q-versus-zero fork had no clear 120-minute benefit. Q's strong held-out return MSE is not proof of lower corrected-regret variance. See the [matched Q report](../experiments/30_claim/2026-10-10_00-40-00_30_claim_recursive_q_baseline.md).
+
+Doubling Q width from 256 to 512 yielded no clear quality gain through the available 330-minute comparison. Allocating optional claim slots by predicted residual risk also did not show a persistent gain over uniform remainder sampling. A later same-checkpoint decision-aware/risk fork reduced claim-edge work but gained only about 1% iteration speed in a matched window; its last paired depth-two score was slightly worse. Two sampled opponent replies multiplied descendant work, overflowed the fixed regret-row buffer and gave no convincing quality gain. These are results for particular estimators and budgets, not a rejection of recursive control variates in general. See the [risk](../experiments/30_claim/2026-10-10_23-55-16_30_claim_risk_guided_expansion.md), [decision-aware](../experiments/30_claim/2026-10-11_11-25-31_30_claim_decision_aware_risk_allocation.md), and [two-reply](../experiments/30_claim/2026-10-11_04-47-24_30_claim_opponent_branching_with_recursive_q.md) reports.
+
+The cap still expands about **68% of the own-claim edges** available at the layers reached by the risk-guided run, because it fully expands each first own decision and often encounters fewer legal actions than the cap. The [work-axis comparison](30_claim_recursive_q_work_comparison.md) plots this and explains why the historical full-expansion run cannot be placed on the same cumulative-edge axis from its available logs. On a roots axis, the historical full-expansion trajectory is still stronger; per-root is not per-unit-work, and those trajectories were not a same-hardware controlled fork.
+
 ### How to tell whether it works
 
 First, on a small exactly enumerable spec, freeze both players' policies and enumerate the expected *unclipped* regret vector produced by the new sampler. It should match the intended full-expansion sampled-policy expectation at every tested information set. Check `CALL`, sampled and unsampled claims, multiple own selections, opponent samples, opponent split, and zero-probability or empty tails. Check variance separately; unbiasedness does not imply a useful estimator.
 
-Then compare zero baseline, current own-only Q, and recursive Q from the same checkpoint and sampling schedule. Record per-action regret variance, weight distribution, Q refresh and inference time, regret-fit quality, average-policy exploitability, and iterations **per hour**. At 18 claims use exact exploitability; at 30 use paired depth-two evaluations, with exact BR for a promising final policy. The decisive test is whether the same partial-expansion budget learns a better average policy per hour, not whether Q has low MSE. CFR+ clipping and neural fitting can change the final result even when the raw estimator is unbiased.
+The own-only-versus-recursive training fork has now been done, but the more diagnostic **fixed-policy variance measurement of the actual corrected regret vector** remains missing. Next record variance by actor, decision depth and inclusion-probability band, along with Q inference, replay turnover, correction-weight tails and GPU-hours. A more convincing policy test would pair a same-hardware, same-recipe full-expansion control with a sampled arm and evaluate both exactly at a selected 30-claim snapshot. At 18 claims use exact exploitability; at 30 use paired depth-two screens, then exact BR for promising finalists. The decisive metric is average-policy quality per hour or logged expansion work, not Q label MSE. CFR+ clipping and neural fitting can change the final result even when the raw estimator is unbiased.
 
 ## 2. Stronger best responses for evaluation
 

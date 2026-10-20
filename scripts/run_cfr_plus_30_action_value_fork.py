@@ -47,6 +47,17 @@ def fit_snapshot_in_subprocess(fit_input: Path, config: dict) -> None:
     raise RuntimeError(f"O4 snapshot fit failed twice for {fit_input}")
 from scripts.run_cfr_plus_30_5090 import SPEC, make_trainer, root_counts
 
+SPARSE_ARMS = {"sparse_uniform", "sparse_guided"}
+RISK_ARMS = {"risk", "risk2", "risk_control", "risk_decision"} | SPARSE_ARMS
+
+
+def iteration_root_counts(iteration: int, config: dict) -> tuple[int, int]:
+    fraction = min(1.0, iteration / config["root_ramp_iterations"])
+    base = config["k_start"] + (config["k_end"] - config["k_start"]) * fraction
+    nominal = max(64, round(base / 64) * 64)
+    return (max(64, round(0.6 * nominal / 64) * 64),
+            max(64, round(2.4 * nominal / 64) * 64))
+
 
 def settings(args: argparse.Namespace) -> dict:
     config = {
@@ -62,16 +73,23 @@ def settings(args: argparse.Namespace) -> dict:
         "snapshot_minutes": args.snapshot_minutes,
         "fork_training_minutes": args.fork_training_minutes,
         "o4_steps": args.o4_steps, "o4_batch": args.o4_batch,
-        "action_schedule": [30, 12, 6], "action_priority_count": 2,
+        "action_schedule": None if args.full_expansion else (
+            [30, 4, 2] if args.arm in SPARSE_ARMS else [30, 12, 6]
+        ),
+        "action_priority_count": 0 if args.full_expansion else (
+            1 if args.arm in SPARSE_ARMS else 2
+        ),
         "action_value_record_limit_per_layer": 128,
         "q_fit_steps": args.q_fit_steps,
         "q_fit_minutes": args.q_fit_minutes,
         "regret_lr_initial": 1e-3, "regret_lr_floor": 1e-4,
         "regret_lr_warmup_iterations": 1000,
     }
+    if args.roots_by_iteration or args.arm in SPARSE_ARMS:
+        config["root_ramp_iterations"] = args.root_ramp_iterations
     if args.q_hidden_size != 256:
         config["q_hidden_size"] = args.q_hidden_size
-    if args.arm in {"risk", "risk2", "risk_control", "risk_decision"}:
+    if args.arm in RISK_ARMS:
         config.update(risk_fit_steps=args.risk_fit_steps,
                       risk_fit_minutes=args.risk_fit_minutes,
                       risk_hidden_size=args.risk_hidden_size,
@@ -113,7 +131,7 @@ def install_q(trainer: DeepCFRPlusTrainer, fitter: ActionValueFitter, run: Path)
     staged = run / "action_value_model.pt.tmp"
     fitter.save_inference(staged)
     os.replace(staged, path)
-    mode = "learned" if fitter.ready else "none"
+    mode = "learned" if fitter.ready and trainer.traverser_action_sample_schedule is not None else "none"
     model_path = str(path) if fitter.ready else None
     if (trainer.traverser_action_baseline != mode
             or trainer.action_value_model_path != model_path):
@@ -186,7 +204,7 @@ def load_run(args: argparse.Namespace, run: Path, config: dict):
             fitter = ActionValueFitter(input_dim, claim_count + 1,
                                        hidden_size=config.get("q_hidden_size", 256))
             fitter.load_state_dict(state["action_value_fitter"])
-        if args.arm in {"risk", "risk2", "risk_control", "risk_decision"}:
+        if args.arm in RISK_ARMS:
             risk_replay = ActionValueReplay.from_state_dict(state["action_risk_replay"])
             risk_fitter = ActionRiskFitter(input_dim, claim_count + 1,
                                            hidden_size=config["risk_hidden_size"])
@@ -200,7 +218,9 @@ def load_run(args: argparse.Namespace, run: Path, config: dict):
         if (run / "manifest.json").exists():
             raise RuntimeError("Manifest exists but checkpoint is missing")
         trainer = make_trainer(config)
-        trainer.traverser_action_sample_schedule = tuple(config["action_schedule"])
+        trainer.traverser_action_sample_schedule = (
+            tuple(config["action_schedule"]) if config["action_schedule"] is not None else None
+        )
         trainer.traverser_action_priority_count = config["action_priority_count"]
         trainer.traverser_action_sample_mode = "random"
         replay = ActionValueReplay(input_dim)
@@ -225,10 +245,15 @@ def load_run(args: argparse.Namespace, run: Path, config: dict):
             raise ValueError("Fork source must have completed its shared prefix")
         replay = ActionValueReplay.from_state_dict(state["action_value_replay"])
         trainer = DeepCFRPlusTrainer.load_checkpoint(source, device="cuda")
-        if args.arm in {"cq", "own", "recursive", "recursive512", "risk", "risk2", "risk_control", "risk_decision"}:
+        if args.arm in {"cq", "own", "recursive", "recursive512", "full_recursive"} | RISK_ARMS:
             trainer.opponent_action_value_baseline = args.arm in {
-                "recursive", "recursive512", "risk", "risk2", "risk_control", "risk_decision"
-            }
+                "recursive", "recursive512", "full_recursive"
+            } | RISK_ARMS
+            if args.arm in SPARSE_ARMS:
+                trainer.traverser_action_sample_schedule = tuple(config["action_schedule"])
+                trainer.traverser_action_priority_count = config["action_priority_count"]
+                trainer.traverser_action_full_first = True
+                trainer._gpu_traverser = None
             trainer.opponent_action_mode = config.get("opponent_action_mode", "sample_one")
             if args.arm in {"risk2", "risk_control", "risk_decision"}:
                 if (state.get("action_risk_fitter") is None
@@ -255,7 +280,7 @@ def load_run(args: argparse.Namespace, run: Path, config: dict):
                 )
                 append_jsonl(run / "q_fit.jsonl", {"utc": utc(), "at_fork": True, **fit_result})
             install_q(trainer, fitter, run)
-            if args.arm == "risk":
+            if args.arm in {"risk"} | SPARSE_ARMS:
                 risk_replay = ActionValueReplay(input_dim,
                                                 capacity=config["risk_replay_capacity"],
                                                 validation_capacity=10_000)
@@ -280,8 +305,16 @@ def load_run(args: argparse.Namespace, run: Path, config: dict):
     if fitter is not None:
         install_q(trainer, fitter, run)
     if risk_fitter is not None:
-        install_risk(trainer, risk_fitter, risk_generator)
-    trainer.action_risk_selection_mode = "decision" if args.arm == "risk_decision" else "residual"
+        if args.arm == "sparse_uniform":
+            trainer.action_risk_model = None
+            trainer.action_risk_generator = risk_generator
+            trainer._gpu_traverser = None
+        else:
+            install_risk(trainer, risk_fitter, risk_generator)
+    trainer.action_risk_selection_mode = (
+        "frontier" if args.arm == "sparse_guided" else
+        "decision" if args.arm == "risk_decision" else "residual"
+    )
     return trainer, progress, replay, fitter, risk_replay, risk_fitter, risk_generator
 
 
@@ -310,7 +343,8 @@ def run(args: argparse.Namespace) -> None:
         if (args.stop_training_minutes is not None
                 and progress["measured_training_s"] >= args.stop_training_minutes * 60):
             break
-        counts = root_counts(progress, config)
+        counts = (iteration_root_counts(trainer.iteration, config)
+                  if "root_ramp_iterations" in config else root_counts(progress, config))
         trainer.regret_fit_learning_rate = max(
             config["regret_lr_floor"],
             config["regret_lr_initial"] * min(
@@ -370,7 +404,8 @@ def run(args: argparse.Namespace) -> None:
                     capacity=config["risk_replay_capacity"], validation_capacity=10_000,
                 )
                 risk_fitter.ready = False
-                install_risk(trainer, risk_fitter, risk_generator)
+                if args.arm != "sparse_uniform":
+                    install_risk(trainer, risk_fitter, risk_generator)
                 progress["next_risk_fit_s"] = (
                     progress["measured_training_s"] + 60 * config["risk_fit_minutes"]
                 )
@@ -389,7 +424,8 @@ def run(args: argparse.Namespace) -> None:
             fit_seconds = time.perf_counter() - fit_start
             progress["risk_fit_s"] += fit_seconds
             progress["next_risk_fit_s"] += 60 * config["risk_fit_minutes"]
-            install_risk(trainer, risk_fitter, risk_generator)
+            if args.arm != "sparse_uniform":
+                install_risk(trainer, risk_fitter, risk_generator)
             append_jsonl(run / "risk_fit.jsonl", {
                 "utc": utc(), "iteration": trainer.iteration,
                 "measured_training_min": progress["measured_training_s"] / 60,
@@ -418,7 +454,7 @@ def run(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arm", choices=("prefix", "c0", "cq", "own", "recursive", "recursive512", "risk", "risk2", "risk_control", "risk_decision"), required=True)
+    parser.add_argument("--arm", choices=("prefix", "c0", "cq", "own", "recursive", "recursive512", "full_recursive", "risk", "risk2", "risk_control", "risk_decision", "sparse_uniform", "sparse_guided"), required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--source-checkpoint", type=Path)
     parser.add_argument("--stop-training-minutes", type=float)
@@ -427,6 +463,8 @@ def main() -> None:
     parser.add_argument("--traversal-batch-size", type=int, default=1024)
     parser.add_argument("--runtime-traversal-batch-size", type=int)
     parser.add_argument("--k-start", type=int, default=1024)
+    parser.add_argument("--root-ramp-iterations", type=int, default=20000)
+    parser.add_argument("--roots-by-iteration", action="store_true")
     parser.add_argument("--o4-steps", type=int, default=5000)
     parser.add_argument("--o4-batch", type=int, default=16384)
     parser.add_argument("--q-fit-steps", type=int, default=200)
@@ -437,10 +475,15 @@ def main() -> None:
     parser.add_argument("--risk-fit-minutes", type=float, default=1)
     parser.add_argument("--max-iterations", type=int, default=0)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--full-expansion", action="store_true")
     args = parser.parse_args()
+    if args.arm == "full_recursive" and not args.full_expansion:
+        parser.error("full_recursive requires --full-expansion")
+    if args.full_expansion and args.arm not in {"prefix", "full_recursive"}:
+        parser.error("--full-expansion is only valid for prefix and full_recursive")
     if min(args.snapshot_minutes, args.fork_training_minutes,
            args.traversal_batch_size,
-           args.k_start, args.o4_steps, args.o4_batch, args.q_fit_steps,
+           args.k_start, args.root_ramp_iterations, args.o4_steps, args.o4_batch, args.q_fit_steps,
            args.q_fit_minutes, args.q_hidden_size, args.risk_hidden_size,
            args.risk_fit_steps, args.risk_fit_minutes) <= 0:
         parser.error("All training, fit, and schedule parameters must be positive")

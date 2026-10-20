@@ -1,0 +1,93 @@
+{
+  "elapsed_s": 423.5225432559382,
+  "fit_wall_s": 300.45814199303277,
+  "games_per_seat": 2000,
+  "gpu_peak_gib": 0.37387704849243164,
+  "process_peak_rss_mib": 4826.8984375,
+  "projected_evaluation_s": 423.5225432559382,
+  "scores": {
+    "call": {
+      "exploitability_estimate": 0.26349038351217646,
+      "games_per_seat": 2000,
+      "high": 0.2848816333498111,
+      "low": 0.24209913367454183,
+      "p_first": 0.6312575538532925,
+      "p_second": 0.6322328296588839
+    },
+    "fitted": {
+      "exploitability_estimate": 0.21720090117085622,
+      "games_per_seat": 2000,
+      "high": 0.23820958458007754,
+      "low": 0.1961922177616349,
+      "p_first": 0.6074722669525313,
+      "p_second": 0.609728634218325
+    },
+    "value": {
+      "exploitability_estimate": 0.2632529789470426,
+      "games_per_seat": 2000,
+      "high": 0.28477772409015284,
+      "low": 0.24172823380393232,
+      "p_first": 0.6244889635396401,
+      "p_second": 0.6387640154074026
+    }
+  },
+  "search_metrics": {
+    "call": {
+      "network_queries": 1155,
+      "network_query_s": 2.6539418501779437,
+      "network_rows": 5328792,
+      "plan_nodes": 0,
+      "search_branches": 3530219
+    },
+    "fitted": {
+      "network_queries": 1067,
+      "network_query_s": 0.6949283399153501,
+      "network_rows": 134442,
+      "plan_nodes": 0,
+      "search_branches": 0
+    },
+    "value": {
+      "network_queries": 2787,
+      "network_query_s": 7.6099148648791015,
+      "network_rows": 14656824,
+      "plan_nodes": 0,
+      "search_branches": 5799179
+    }
+  },
+  "status": "complete",
+  "timing_s": {
+    "call": 13.602099211188033,
+    "fitted": 5.511201726505533,
+    "value": 391.07803404773585
+  },
+  "updated_utc": "2026-10-13T21:42:58.694413+00:00",
+  "value_minus_call": {
+    "high": 0.020714479780259025,
+    "low": -0.02118928891052546,
+    "mean": -0.00023740456513321982
+  },
+  "value_minus_fitted": {
+    "high": 0.06889396356055452,
+    "low": 0.023210191991822414,
+    "mean": 0.04605207777618847
+  },
+  "call_minus_fitted": {
+    "mean": 0.046289482341321575,
+    "low": 0.02642188155326933,
+    "high": 0.06615708312937382
+  },
+  "final_validation": [
+    {
+      "rows": 4135,
+      "mse": 0.8833698034286499,
+      "prediction_mean": 0.20768718421459198,
+      "return_mean": 0.23095525801181793
+    },
+    {
+      "rows": 3752,
+      "mse": 0.8587686419487,
+      "prediction_mean": 0.24352972209453583,
+      "return_mean": 0.26172709465026855
+    }
+  ]
+}

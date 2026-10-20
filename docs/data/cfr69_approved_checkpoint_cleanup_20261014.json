@@ -1,0 +1,139 @@
+{
+  "utc": "2026-10-14T12:52:00.867093+00:00",
+  "files": [
+    {
+      "path": "cfr69_allocation_real_smoke_20261014/A2_L1/latest_checkpoint.pt.gz",
+      "bytes": 128554333
+    },
+    {
+      "path": "cfr69_allocation_real_smoke_20261014/C30_L3/latest_checkpoint.pt.gz",
+      "bytes": 140054577
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/A2_L1/latest_checkpoint.pt.gz",
+      "bytes": 107981065
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/A2_L3/latest_checkpoint.pt.gz",
+      "bytes": 108122540
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/A4_L1/latest_checkpoint.pt.gz",
+      "bytes": 93749790
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/A4_L3/latest_checkpoint.pt.gz",
+      "bytes": 94225781
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/A8_L1/latest_checkpoint.pt.gz",
+      "bytes": 104501908
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/A8_L3/latest_checkpoint.pt.gz",
+      "bytes": 104601565
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/B4_L1/latest_checkpoint.pt.gz",
+      "bytes": 102975852
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/B4_L3/latest_checkpoint.pt.gz",
+      "bytes": 102728413
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/B84_L1/latest_checkpoint.pt.gz",
+      "bytes": 93623903
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/B84_L3/latest_checkpoint.pt.gz",
+      "bytes": 93705180
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/B8_L1/latest_checkpoint.pt.gz",
+      "bytes": 102971804
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/B8_L3/latest_checkpoint.pt.gz",
+      "bytes": 102665558
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/C12_L1/latest_checkpoint.pt.gz",
+      "bytes": 103268330
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/C12_L3/latest_checkpoint.pt.gz",
+      "bytes": 103567696
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/C20_L1/latest_checkpoint.pt.gz",
+      "bytes": 99310608
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/C20_L3/latest_checkpoint.pt.gz",
+      "bytes": 99189390
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/C30_L1/latest_checkpoint.pt.gz",
+      "bytes": 94755357
+    },
+    {
+      "path": "cfr69_allocation_screen_smoke_20261014/C30_L3/latest_checkpoint.pt.gz",
+      "bytes": 92473752
+    },
+    {
+      "path": "cfr69_edge_allocation_20261014/E20/latest_checkpoint.pt",
+      "bytes": 10675930884
+    },
+    {
+      "path": "cfr69_edge_allocation_20261014/E42/latest_checkpoint.pt",
+      "bytes": 10675930884
+    },
+    {
+      "path": "cfr69_edge_allocation_20261014/E43/latest_checkpoint.pt",
+      "bytes": 10675930820
+    },
+    {
+      "path": "cfr69_edge_allocation_20261014/E82/latest_checkpoint.pt",
+      "bytes": 10675930884
+    },
+    {
+      "path": "cfr69_edge_rotation_smoke_20261014/continuous/latest_checkpoint.pt",
+      "bytes": 150466690
+    },
+    {
+      "path": "cfr69_edge_rotation_smoke_20261014/resumed/latest_checkpoint.pt",
+      "bytes": 150466882
+    },
+    {
+      "path": "cfr69_edge_smoke_20261014/E20/latest_checkpoint.pt",
+      "bytes": 149164162
+    },
+    {
+      "path": "cfr69_lr_screen_20261013/L1/latest_checkpoint.pt",
+      "bytes": 10675930756
+    },
+    {
+      "path": "cfr69_lr_screen_20261013/L10/latest_checkpoint.pt",
+      "bytes": 10675930692
+    },
+    {
+      "path": "cfr69_lr_screen_20261013/L3/latest_checkpoint.pt",
+      "bytes": 10675930692
+    },
+    {
+      "path": "cfr69_lr_screen_20261013/prefix/latest_checkpoint.pt",
+      "bytes": 10675930244
+    },
+    {
+      "path": "cfr69_lr_smoke_gpu/latest_checkpoint.pt",
+      "bytes": 46029975
+    },
+    {
+      "path": "cfr69_lr_smoke_gpu_small/latest_checkpoint.pt",
+      "bytes": 137925058
+    }
+  ],
+  "total_bytes": 88114526025,
+  "applied": true
+}

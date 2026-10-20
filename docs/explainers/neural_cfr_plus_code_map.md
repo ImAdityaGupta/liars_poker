@@ -39,7 +39,7 @@ The concrete 69-claim configuration is in [`run_cfr_plus_69_claim_adaptive.py`](
 | --- | --- |
 | `traversals_per_player` | Sampled starting deals for each player's update in one CFR+ iteration. Passed to `run_iteration`, not the constructor. |
 | `traversal_batch_size` | How many of those deals are traversed together. This mainly affects execution and memory. |
-| `traverser_action_sample_schedule` | Maximum number of legal *claim* actions sampled at successive traverser decisions. This changes statistical coverage and variance. `CALL` is handled separately. Full traverser-action expansion requires no schedule, count, or fraction cap. |
+| `traverser_action_sample_schedule` | Claim caps indexed by absolute own-decision number, starting at zero; the last cap repeats. With full-first override, index zero is ignored, not removed: `(69, 4, 2)` means full/4/2/2..., whereas `(4, 2)` means full/2/2.... `CALL` is separate. Full expansion everywhere requires no cap. |
 | `traverser_action_sample_mode`, `traverser_action_baseline` | How claims are selected and how unselected actions are estimated. These can materially change the learning signal. Read `_claim_edges` and the action-value correction in the traversal code. |
 | `traversal_streaming`, `traversal_live_row_budget`, `traverser_action_chunk_size` | Which traversal implementation runs and how much expansion is held live or processed per chunk. These primarily control memory and throughput; they do not mean fewer sampled actions by themselves. |
 | `batch_size` | Minibatch size for *network fitting*. It is independent of `traversal_batch_size`. |

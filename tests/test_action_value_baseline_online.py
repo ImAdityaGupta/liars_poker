@@ -8,6 +8,39 @@ from liars_poker.core import GameSpec
 
 
 class ActionValueBaselineOnlineTests(unittest.TestCase):
+    def test_full_expansion_uses_q_only_at_opponent_nodes(self) -> None:
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+
+        spec = GameSpec(
+            ranks=4, suits=4, hand_size=2,
+            claim_kinds=("RankHigh", "Pair", "TwoPair", "Trips"),
+            suit_symmetry=True,
+        )
+        fitter = ActionValueFitter(26, 19, device="cpu")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "q.pt"
+            fitter.save_inference(path)
+            trainer = DeepCFRPlusTrainer(
+                spec, device="cpu", seed=17,
+                regret_hidden_sizes=(32,), strategy_hidden_sizes=(16,),
+                learning_rate=1e-3, batch_size=16,
+                regret_train_steps=1, strategy_train_steps=1,
+                regret_buffer_capacity=20_000, strategy_buffer_capacity=20_000,
+                regret_target_mode="aggregate_then_clip",
+                regret_accumulation_mode="cumulative", regret_positive_weight=0.0,
+                traversal_backend="gpu_native", traversal_batch_size=4,
+            )
+            trainer.traverser_action_baseline = "none"
+            trainer.opponent_action_value_baseline = True
+            trainer.action_value_model_path = str(path)
+            trainer._action_value_records = []
+            result = trainer.run_iteration(traversals_per_player=4)
+            self.assertIsNotNone(trainer._gpu_traverser.action_value_model)
+            self.assertIsNone(trainer._gpu_traverser.action_sample_schedule)
+            self.assertEqual(trainer._gpu_traverser.action_baseline, "none")
+            self.assertEqual(result["action_sampling"]["claim_edge_fraction"], 1.0)
+
     def test_traversal_collects_selected_action_returns(self) -> None:
         spec = GameSpec(
             ranks=4, suits=4, hand_size=2,

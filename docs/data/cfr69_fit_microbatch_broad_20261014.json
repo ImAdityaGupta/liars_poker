@@ -1,0 +1,607 @@
+{
+  "elapsed_s": 193.63643940584734,
+  "late_source": "N16_L3",
+  "note": "Cold stress uses 256/1024 roots. Late uses frozen source weights/Q with each schedule, not its own fitted policy. No fits or training-state updates.",
+  "rows": [
+    {
+      "arm": "N16_L3",
+      "batch": 5,
+      "error": "Microbatch case exceeded 15 seconds",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 15.001371640246361,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 16,
+      "edges": 3837930,
+      "peak_allocated_gib": 12.576995372772217,
+      "peak_reserved_gib": 12.681640625,
+      "q_records": 25464,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 10.565269043203443,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 32,
+      "edges": 3875659,
+      "peak_allocated_gib": 14.889272689819336,
+      "peak_reserved_gib": 15.064453125,
+      "q_records": 13423,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 7.8439087201841176,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 64,
+      "error": "CUDA out of memory. Tried to allocate 4.46 GiB. GPU 0 has a total capacity of 31.36 GiB of which 3.70 GiB is free. Process 2627 has 10.48 GiB memory in use. Including non-PyTorch memory, this process has 16.15 GiB memory in use. Of the allocated memory 15.49 GiB is allocated by PyTorch, and 83.94 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 0.6796504859812558,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 128,
+      "error": "CUDA out of memory. Tried to allocate 4.46 GiB. GPU 0 has a total capacity of 31.36 GiB of which 3.73 GiB is free. Process 2627 has 10.45 GiB memory in use. Including non-PyTorch memory, this process has 16.15 GiB memory in use. Of the allocated memory 15.49 GiB is allocated by PyTorch, and 83.94 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 0.6718899798579514,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 256,
+      "error": "CUDA out of memory. Tried to allocate 4.46 GiB. GPU 0 has a total capacity of 31.36 GiB of which 3.64 GiB is free. Process 2627 has 10.54 GiB memory in use. Including non-PyTorch memory, this process has 16.15 GiB memory in use. Of the allocated memory 15.49 GiB is allocated by PyTorch, and 83.94 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 0.672411902807653,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 512,
+      "error": "CUDA out of memory. Tried to allocate 4.46 GiB. GPU 0 has a total capacity of 31.36 GiB of which 3.62 GiB is free. Process 2627 has 10.56 GiB memory in use. Including non-PyTorch memory, this process has 16.15 GiB memory in use. Of the allocated memory 15.49 GiB is allocated by PyTorch, and 83.94 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 0.6794451139867306,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 5,
+      "error": "Microbatch case exceeded 15 seconds",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 15.009866858832538,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 16,
+      "error": "Microbatch case exceeded 15 seconds",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 15.009336319286376,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 32,
+      "edges": 8477349,
+      "peak_allocated_gib": 21.613587379455566,
+      "peak_reserved_gib": 22.03515625,
+      "q_records": 14240,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 13.697604863904417,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 64,
+      "error": "CUDA out of memory. Tried to allocate 9.47 GiB. GPU 0 has a total capacity of 31.36 GiB of which 8.19 GiB is free. Including non-PyTorch memory, this process has 22.14 GiB memory in use. Of the allocated memory 21.41 GiB is allocated by PyTorch, and 153.96 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.1244405470788479,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 128,
+      "error": "CUDA out of memory. Tried to allocate 9.47 GiB. GPU 0 has a total capacity of 31.36 GiB of which 8.19 GiB is free. Including non-PyTorch memory, this process has 22.14 GiB memory in use. Of the allocated memory 21.41 GiB is allocated by PyTorch, and 153.96 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.1166621469892561,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 256,
+      "error": "CUDA out of memory. Tried to allocate 9.47 GiB. GPU 0 has a total capacity of 31.36 GiB of which 8.19 GiB is free. Including non-PyTorch memory, this process has 22.14 GiB memory in use. Of the allocated memory 21.41 GiB is allocated by PyTorch, and 153.96 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.3036164329387248,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 512,
+      "error": "CUDA out of memory. Tried to allocate 9.47 GiB. GPU 0 has a total capacity of 31.36 GiB of which 8.19 GiB is free. Including non-PyTorch memory, this process has 22.14 GiB memory in use. Of the allocated memory 21.41 GiB is allocated by PyTorch, and 153.96 MiB is reserved by PyTorch but unallocated.",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.104503364302218,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 5,
+      "error": "Microbatch case exceeded 15 seconds",
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 15.004470460116863,
+      "status": "failed",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 16,
+      "edges": 2130470,
+      "peak_allocated_gib": 11.351357460021973,
+      "peak_reserved_gib": 11.42578125,
+      "q_records": 25286,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 7.573484801221639,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 32,
+      "edges": 1921862,
+      "peak_allocated_gib": 12.71214485168457,
+      "peak_reserved_gib": 12.857421875,
+      "q_records": 12916,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 4.888839291874319,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 64,
+      "edges": 2045484,
+      "peak_allocated_gib": 15.362267017364502,
+      "peak_reserved_gib": 15.609375,
+      "q_records": 6723,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 4.023686132859439,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 128,
+      "edges": 2038501,
+      "peak_allocated_gib": 15.362267017364502,
+      "peak_reserved_gib": 15.609375,
+      "q_records": 4188,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 3.49054009700194,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 256,
+      "edges": 1958007,
+      "peak_allocated_gib": 15.362267017364502,
+      "peak_reserved_gib": 15.609375,
+      "q_records": 4284,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 3.1282727802172303,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 512,
+      "edges": 1958007,
+      "peak_allocated_gib": 15.362267017364502,
+      "peak_reserved_gib": 15.609375,
+      "q_records": 4284,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 3.152720692101866,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 5,
+      "edges": 203620,
+      "peak_allocated_gib": 9.90489912033081,
+      "peak_reserved_gib": 9.921875,
+      "q_records": 48729,
+      "roots": [
+        81,
+        324
+      ],
+      "seconds": 12.230775183066726,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 16,
+      "edges": 207471,
+      "peak_allocated_gib": 9.981045246124268,
+      "peak_reserved_gib": 10.001953125,
+      "q_records": 18264,
+      "roots": [
+        81,
+        324
+      ],
+      "seconds": 4.208183081820607,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 32,
+      "edges": 196058,
+      "peak_allocated_gib": 10.10734224319458,
+      "peak_reserved_gib": 10.142578125,
+      "q_records": 9458,
+      "roots": [
+        81,
+        324
+      ],
+      "seconds": 2.312582773156464,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 64,
+      "edges": 204012,
+      "peak_allocated_gib": 10.310356616973877,
+      "peak_reserved_gib": 10.33984375,
+      "q_records": 5848,
+      "roots": [
+        81,
+        324
+      ],
+      "seconds": 1.4489439078606665,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 128,
+      "edges": 206834,
+      "peak_allocated_gib": 10.423950672149658,
+      "peak_reserved_gib": 10.4609375,
+      "q_records": 3142,
+      "roots": [
+        81,
+        324
+      ],
+      "seconds": 0.8144853631965816,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 256,
+      "edges": 204079,
+      "peak_allocated_gib": 10.423950672149658,
+      "peak_reserved_gib": 10.4609375,
+      "q_records": 3134,
+      "roots": [
+        81,
+        324
+      ],
+      "seconds": 0.6493237041868269,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N16_L3",
+      "batch": 512,
+      "edges": 205558,
+      "peak_allocated_gib": 10.466548442840576,
+      "peak_reserved_gib": 10.5,
+      "q_records": 3268,
+      "roots": [
+        81,
+        324
+      ],
+      "seconds": 0.5085937520489097,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 5,
+      "edges": 205747,
+      "peak_allocated_gib": 9.964788913726807,
+      "peak_reserved_gib": 9.982421875,
+      "q_records": 26825,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 6.272535150870681,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 16,
+      "edges": 192307,
+      "peak_allocated_gib": 10.097825050354004,
+      "peak_reserved_gib": 10.123046875,
+      "q_records": 9738,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 2.2518231351859868,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 32,
+      "edges": 205743,
+      "peak_allocated_gib": 10.402980327606201,
+      "peak_reserved_gib": 10.443359375,
+      "q_records": 5637,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 1.3609412000514567,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 64,
+      "edges": 207222,
+      "peak_allocated_gib": 10.504246234893799,
+      "peak_reserved_gib": 10.5625,
+      "q_records": 3276,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.8951856959611177,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 128,
+      "edges": 209094,
+      "peak_allocated_gib": 10.504246234893799,
+      "peak_reserved_gib": 10.5625,
+      "q_records": 2601,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.7428040960803628,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 256,
+      "edges": 210161,
+      "peak_allocated_gib": 10.504246234893799,
+      "peak_reserved_gib": 10.5625,
+      "q_records": 2652,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.5534154959022999,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N24_L3",
+      "batch": 512,
+      "edges": 210161,
+      "peak_allocated_gib": 10.504246234893799,
+      "peak_reserved_gib": 10.5625,
+      "q_records": 2652,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.5765021461993456,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 5,
+      "edges": 175454,
+      "peak_allocated_gib": 9.955978870391846,
+      "peak_reserved_gib": 9.982421875,
+      "q_records": 24860,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 6.1114232968539,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 16,
+      "edges": 163389,
+      "peak_allocated_gib": 10.094315528869629,
+      "peak_reserved_gib": 10.12109375,
+      "q_records": 9224,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 2.2731780749745667,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 32,
+      "edges": 177934,
+      "peak_allocated_gib": 10.350324630737305,
+      "peak_reserved_gib": 10.384765625,
+      "q_records": 5192,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 1.2981765698641539,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 64,
+      "edges": 190394,
+      "peak_allocated_gib": 10.438833713531494,
+      "peak_reserved_gib": 10.484375,
+      "q_records": 3144,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.8052124041132629,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 128,
+      "edges": 175233,
+      "peak_allocated_gib": 10.438833713531494,
+      "peak_reserved_gib": 10.484375,
+      "q_records": 2370,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.61614288110286,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 256,
+      "edges": 176075,
+      "peak_allocated_gib": 10.438833713531494,
+      "peak_reserved_gib": 10.484375,
+      "q_records": 2457,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.47567450208589435,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP50_L3",
+      "batch": 512,
+      "edges": 176075,
+      "peak_allocated_gib": 10.438833713531494,
+      "peak_reserved_gib": 10.484375,
+      "q_records": 2457,
+      "roots": [
+        40,
+        160
+      ],
+      "seconds": 0.4636185197159648,
+      "status": "complete",
+      "workload": "late_proxy"
+    }
+  ],
+  "selected": {
+    "N16_L3": 32,
+    "N24_L3": 32,
+    "NP50_L3": 256
+  },
+  "status": "complete"
+}

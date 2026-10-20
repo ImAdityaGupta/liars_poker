@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 import torch
 
 from liars_poker.algo.deep_cfr_plus import DeepCFRPlusTrainer
+from liars_poker.algo.regret_lr_controller import AdaptiveRegretLRController
 from liars_poker.policies.neural_regret import NeuralRegretMatchingPolicy
 from liars_poker.serialization import save_policy
 from scripts.run_cfr_plus_18_neural_o4_cpu import (
@@ -28,7 +29,8 @@ from scripts.run_cfr_plus_18_neural_o4_cpu import (
 )
 from scripts.run_cfr_plus_18_tabular_discount import SPEC
 
-ARMS = ("C", "F", "O", "P", "C_plus_lo", "C_plus_hi", "O_sqrt", "O_inverse", "O_inverse_P")
+ADAPTIVE_ARM = "O_inverse_P_adaptive"
+ARMS = ("C", "F", "O", "P", "C_plus_lo", "C_plus_hi", "O_sqrt", "O_inverse", "O_inverse_P", ADAPTIVE_ARM)
 TOTAL_ITERATIONS = 20_000
 SNAPSHOT_EVERY = 500
 SHM_ROOT = Path(os.environ.get("RECIPE_SHM_ROOT", "/dev/shm/claim_neural_recipe"))
@@ -61,7 +63,7 @@ def locked(root: Path, name: str):
 def roots(iteration: int, arm: str) -> tuple[int, int]:
     k = int(round((512 + (16_384 - 512) * min(iteration, TOTAL_ITERATIONS) /
                    TOTAL_ITERATIONS) / 64)) * 64
-    if arm in ("P", "O_inverse_P"):
+    if arm in ("P", "O_inverse_P", ADAPTIVE_ARM):
         return max(64, int(round(0.6 * k / 64)) * 64), 3 * k
     return k, k
 
@@ -77,7 +79,8 @@ def scheduled_regret_lr(iteration: int, schedule: str) -> float:
 def make_trainer(arm: str, *, device: str = "cuda",
                  regret_capacity: int = 1_000_000,
                  strategy_capacity: int = 8_000_000,
-                 traversal_batch_size: int = 512) -> DeepCFRPlusTrainer:
+                 traversal_batch_size: int = 512,
+                 track_regret_fit_metrics: bool = False) -> DeepCFRPlusTrainer:
     return DeepCFRPlusTrainer(
         SPEC, device=device, seed=17,
         regret_hidden_sizes=(512, 512), strategy_hidden_sizes=(256, 256),
@@ -88,12 +91,13 @@ def make_trainer(arm: str, *, device: str = "cuda",
         regret_target_mode="aggregate_then_clip",
         regret_accumulation_mode="cumulative",
         regret_increment_reach_mode="none",
+        track_regret_fit_metrics=track_regret_fit_metrics,
         regret_positive_weight=0.0, strategy_weighting="linear",
         traversal_backend="gpu_native", traversal_batch_size=traversal_batch_size,
         device_replay=True, strategy_replay_device="cpu",
         fused_optimizer=device == "cuda", validation_fraction=0.0,
         claim_probability_features=arm == "F",
-        call_averaging=arm in ("O", "O_sqrt", "O_inverse", "O_inverse_P"),
+        call_averaging=arm in ("O", "O_sqrt", "O_inverse", "O_inverse_P", ADAPTIVE_ARM),
     )
 
 
@@ -175,7 +179,8 @@ def policy_snapshot(trainer: DeepCFRPlusTrainer, run: Path, progress: dict) -> P
     return directory
 
 
-def finish_snapshot(trainer: DeepCFRPlusTrainer, run: Path, progress: dict) -> None:
+def finish_snapshot(trainer: DeepCFRPlusTrainer, run: Path, progress: dict,
+                    async_o4: bool = False) -> None:
     directory = policy_snapshot(trainer, run, progress)
     ready = directory / "READY.json"
     if ready.exists():
@@ -195,12 +200,19 @@ def finish_snapshot(trainer: DeepCFRPlusTrainer, run: Path, progress: dict) -> N
             freeze_input(trainer, stage, {"measured_training_s": progress["training_s"]})
             os.replace(stage, backing)
             link.symlink_to(backing)
+    if async_o4:
+        return
     # One O4 process at a time keeps the transient GPU peak bounded.
     lock_root = Path(os.environ.get("RECIPE_SHARED_LOCK_ROOT", run.parent))
     with locked(lock_root, ".fit.lock"):
+        fit_env = os.environ.copy()
+        fit_env["RECIPE_DEVICE"] = os.environ.get(
+            "RECIPE_FIT_DEVICE", os.environ.get("RECIPE_DEVICE", "cuda")
+        )
         result = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "fit-one",
              "--input", str(link)], cwd=ROOT, check=False,
+            env=fit_env,
         )
         if result.returncode:
             raise RuntimeError(f"O4 fit failed for {link}: {result.returncode}")
@@ -214,14 +226,18 @@ def train(args: argparse.Namespace) -> None:
     expected = {"arm": args.arm, "seed": 17, "total_iterations": args.iterations,
                 "snapshot_every": args.snapshot_every, "recipe_version": 1,
                 "smoke_test": args.smoke_test}
+    if args.track_regret_fit_metrics or args.regret_controller:
+        expected["track_regret_fit_metrics"] = args.track_regret_fit_metrics
+        expected["regret_controller"] = args.regret_controller
     if args.regret_schedule != "none":
         expected["regret_schedule"] = args.regret_schedule
-    if args.arm == "O_inverse_P":
+    if args.arm in ("O_inverse_P", ADAPTIVE_ARM):
         expected["traversal_batch_size"] = args.traversal_batch_size
     if args.resume_from is not None:
         expected.update({"source_checkpoint": str(args.resume_from.resolve()),
                          "regret_lr": args.regret_lr})
     ckpt = run / "latest_checkpoint.pt"
+    controller = AdaptiveRegretLRController() if args.regret_controller else None
     if args.resume_from is not None and not ckpt.exists() and not manifest.exists():
         source = args.resume_from.resolve()
         if not source.is_file():
@@ -234,11 +250,13 @@ def train(args: argparse.Namespace) -> None:
         state = torch.load(ckpt, map_location="cpu", weights_only=False)
         progress = state["experiment_progress"]
         del state
+        if controller is not None:
+            controller = AdaptiveRegretLRController.from_state_dict(progress["regret_lr_controller"])
         trainer = DeepCFRPlusTrainer.load_checkpoint(
             ckpt, device=os.environ.get("RECIPE_DEVICE", "cuda"))
         if trainer.iteration != progress["iteration"]:
             raise ValueError("Checkpoint progress disagrees with trainer")
-        if args.arm == "O_inverse_P" and trainer.traversal_batch_size != args.traversal_batch_size:
+        if args.arm in ("O_inverse_P", ADAPTIVE_ARM) and trainer.traversal_batch_size != args.traversal_batch_size:
             raise ValueError("Traversal batch size disagrees with checkpoint")
         if args.resume_from is not None and ckpt.samefile(args.resume_from):
             if trainer.iteration != TOTAL_ITERATIONS:
@@ -252,13 +270,16 @@ def train(args: argparse.Namespace) -> None:
             args.arm, device=os.environ.get("RECIPE_DEVICE", "cuda"),
             regret_capacity=int(os.environ.get("RECIPE_REGRET_CAPACITY", "1000000")),
             strategy_capacity=int(os.environ.get("RECIPE_STRATEGY_CAPACITY", "8000000")),
-            traversal_batch_size=args.traversal_batch_size if args.arm == "O_inverse_P" else 512)
+            traversal_batch_size=args.traversal_batch_size if args.arm in ("O_inverse_P", ADAPTIVE_ARM) else 512,
+            track_regret_fit_metrics=args.track_regret_fit_metrics)
         if args.smoke_test:
             trainer.regret_train_steps = 1
             trainer.strategy_train_steps = 1
             trainer.batch_size = trainer.regret_batch_size = 32
             trainer.traversal_batch_size = 4
         progress = {"iteration": 0, "training_s": 0.0, "pending": False}
+        if controller is not None:
+            progress["regret_lr_controller"] = controller.state_dict()
         atomic_json(manifest, {**expected, "created_utc": utc()})
         checkpoint(trainer, run, progress)
     if args.regret_lr is not None:
@@ -268,12 +289,18 @@ def train(args: argparse.Namespace) -> None:
             for group in optimizer.param_groups:
                 group["lr"] = args.regret_lr
     if progress["pending"]:
-        finish_snapshot(trainer, run, progress)
+        finish_snapshot(trainer, run, progress, async_o4=args.async_o4)
         progress["pending"] = False
     stop = [False]
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: stop.__setitem__(0, True))
     while trainer.iteration < args.iterations and not stop[0] and not (args.output_root / "PAUSE").exists():
+        if controller is not None:
+            trainer.regret_fit_schedule = "constant"
+            trainer.regret_fit_learning_rate = None
+            for optimizer, rate in zip(trainer.regret_optimizers, controller.learning_rates):
+                for group in optimizer.param_groups:
+                    group["lr"] = rate
         if args.regret_schedule != "none":
             regret_lr = scheduled_regret_lr(trainer.iteration + 1, args.regret_schedule)
             trainer.regret_fit_schedule = "constant"
@@ -281,12 +308,16 @@ def train(args: argparse.Namespace) -> None:
             for optimizer in trainer.regret_optimizers:
                 for group in optimizer.param_groups:
                     group["lr"] = regret_lr
-        counts = ((4, 8) if args.arm in ("P", "O_inverse_P") else (4, 4)) if args.smoke_test else roots(trainer.iteration, args.arm)
+        counts = ((4, 8) if args.arm in ("P", "O_inverse_P", ADAPTIVE_ARM) else (4, 4)) if args.smoke_test else roots(trainer.iteration, args.arm)
         measure_noise = args.arm in ("C", "O") and (trainer.iteration + 1) % args.snapshot_every == 0
         trainer._noise_records = [] if measure_noise else None
         start = time.perf_counter()
         row = trainer.run_iteration(traversals_per_player=counts)
         elapsed = time.perf_counter() - start
+        rates_used = [optimizer.param_groups[0]["lr"] for optimizer in trainer.regret_optimizers]
+        if controller is not None:
+            controller.observe(row["regret_fit_metrics"])
+            progress["regret_lr_controller"] = controller.state_dict()
         noise = target_noise(trainer._noise_records) if measure_noise else None
         trainer._noise_records = None
         progress["iteration"] = trainer.iteration
@@ -306,6 +337,10 @@ def train(args: argparse.Namespace) -> None:
             "strategy_buffer_sizes": row["strategy_buffer_sizes"],
             "regret_loss": row["regret_loss"], "strategy_loss": row["strategy_loss"],
             "regret_learning_rate": trainer.regret_optimizers[0].param_groups[0]["lr"],
+            "regret_learning_rates": rates_used,
+            "regret_fit_metrics": row["regret_fit_metrics"],
+            "regret_lr_ema": list(controller.ratio_ema) if controller is not None else None,
+            "next_regret_learning_rates": list(controller.learning_rates) if controller is not None else None,
             "strategy_learning_rate": trainer.strategy_optimizers[0].param_groups[0]["lr"],
             "action_sampling": row["action_sampling"],
             "timing": row["timing"],
@@ -314,7 +349,7 @@ def train(args: argparse.Namespace) -> None:
         if trainer.iteration % args.snapshot_every == 0 or trainer.iteration == args.iterations:
             progress["pending"] = True
             checkpoint(trainer, run, progress)
-            finish_snapshot(trainer, run, progress)
+            finish_snapshot(trainer, run, progress, async_o4=args.async_o4)
             progress["pending"] = False
             print(f"[snapshot] {args.arm} iter={trainer.iteration} "+
                   f"train={progress['training_s']/60:.1f}m", flush=True)
@@ -383,6 +418,10 @@ def main() -> None:
                         help="Regret optimizer rate; strategy optimizer is unchanged")
     parser.add_argument("--regret-schedule", choices=("none", "inverse_sqrt", "inverse"),
                         default="none")
+    parser.add_argument("--track-regret-fit-metrics", action="store_true")
+    parser.add_argument("--regret-controller", action="store_true")
+    parser.add_argument("--async-o4", action="store_true",
+                        help="Freeze O4 inputs at snapshots and let a separate fitter process them")
     args = parser.parse_args()
     if args.command == "fit-one" and args.input is None:
         parser.error("fit-one requires --input")
@@ -399,6 +438,11 @@ def main() -> None:
         expected_schedule = "inverse_sqrt" if args.arm == "O_sqrt" else "inverse"
         if args.regret_schedule != expected_schedule or args.resume_from is not None:
             parser.error(f"{args.arm} requires --regret-schedule {expected_schedule}")
+    if args.command == "train" and (
+        (args.arm == ADAPTIVE_ARM) != args.regret_controller
+        or (args.regret_controller and (args.regret_schedule != "none" or not args.track_regret_fit_metrics))
+    ):
+        parser.error(f"{ADAPTIVE_ARM} requires --regret-controller and --track-regret-fit-metrics")
     if args.command == "fit-one":
         fit_one(args.input, int(os.environ.get("RECIPE_FIT_STEPS", "5000")),
                 int(os.environ.get("RECIPE_FIT_BATCH", "16384")), 2,

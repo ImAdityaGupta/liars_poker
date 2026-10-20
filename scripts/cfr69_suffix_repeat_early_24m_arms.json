@@ -1,0 +1,41 @@
+{
+  "S8X2_K24_EARLY": {
+    "schedule": [69, 8, 8],
+    "suffix_repeats": 2,
+    "lr": 0.0003,
+    "steps": 120,
+    "strategy_steps": 30,
+    "edge_target": 24000000,
+    "block_iterations": 128,
+    "snapshot_iterations": 128,
+    "q_fit_iterations": 4,
+    "start_iteration": 40576,
+    "initial_roots": 65,
+    "microbatch": 128,
+    "adaptive_batch": true,
+    "checkpoint_format": "zstd",
+    "regret_record_weighting": "unit",
+    "fork_from": "artifacts/cfr69_plateau_D8M_40576_source"
+  },
+  "S8X2_K24_CALL2": {
+    "schedule": [69, 8, 8],
+    "suffix_repeats": 2,
+    "lr": 0.0003,
+    "steps": 120,
+    "strategy_steps": 30,
+    "edge_target": 24000000,
+    "block_iterations": 64,
+    "snapshot_iterations": 64,
+    "q_fit_iterations": 4,
+    "start_iteration": 42368,
+    "initial_roots": 65,
+    "microbatch": 128,
+    "adaptive_batch": true,
+    "checkpoint_format": "zstd",
+    "regret_record_weighting": "unit",
+    "call_averaging_opportunities": 2,
+    "call_averaging_row_cap": 65536,
+    "call_averaging_cache_size": 2048,
+    "fork_from": "artifacts/cfr69_suffix_repeat_early_24m_20261018/S8X2_K24_EARLY"
+  }
+}

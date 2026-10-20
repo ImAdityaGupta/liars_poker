@@ -1,0 +1,2513 @@
+{
+  "active_arm": null,
+  "arms": {
+    "A2": [
+      69,
+      2
+    ],
+    "A4": [
+      69,
+      4,
+      2
+    ],
+    "A8": [
+      69,
+      8,
+      2
+    ],
+    "B4": [
+      69,
+      4,
+      4
+    ],
+    "B8": [
+      69,
+      8,
+      8
+    ],
+    "B84": [
+      69,
+      8,
+      4
+    ],
+    "C12": [
+      69,
+      12,
+      6,
+      2
+    ],
+    "C20": [
+      69,
+      20,
+      10,
+      2
+    ],
+    "C30": [
+      69,
+      30,
+      15,
+      2
+    ]
+  },
+  "case": 81,
+  "case_count": 81,
+  "description": "Frozen fresh policies; fitting costs measured on temporary copies, then discarded.",
+  "initial_seed": 17,
+  "q_ready": false,
+  "regret_lr": 0.0001,
+  "regret_steps": 24,
+  "rows": [
+    {
+      "arm": "A2",
+      "cost_ratio": 2.786402796129178,
+      "edges": 1723,
+      "edges_by_player": [
+        568,
+        1155
+      ],
+      "edges_per_root": 344.6,
+      "fitting_s": 0.21452124323695898,
+      "peak_allocated_gib": 0.9030857086181641,
+      "regret_rows_by_player": [
+        348,
+        727
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": true,
+      "traversal_s": 0.59774259198457
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.7619825851559932,
+      "edges": 2851,
+      "edges_by_player": [
+        975,
+        1876
+      ],
+      "edges_per_root": 570.2,
+      "fitting_s": 0.09413474705070257,
+      "peak_allocated_gib": 0.9235696792602539,
+      "regret_rows_by_player": [
+        585,
+        1121
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07172903791069984
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.7507457391259635,
+      "edges": 4891,
+      "edges_by_player": [
+        1657,
+        3234
+      ],
+      "edges_per_root": 978.2,
+      "fitting_s": 0.09490793105214834,
+      "peak_allocated_gib": 0.9554476737976074,
+      "regret_rows_by_player": [
+        967,
+        1914
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07125172484666109
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.7453953076146081,
+      "edges": 5248,
+      "edges_by_player": [
+        1937,
+        3311
+      ],
+      "edges_per_root": 1049.6,
+      "fitting_s": 0.09347209893167019,
+      "peak_allocated_gib": 0.9495306015014648,
+      "regret_rows_by_player": [
+        1032,
+        1758
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06967366393655539
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.6861251857604306,
+      "edges": 9141,
+      "edges_by_player": [
+        3309,
+        5832
+      ],
+      "edges_per_root": 1828.2,
+      "fitting_s": 0.10561519954353571,
+      "peak_allocated_gib": 1.004082202911377,
+      "regret_rows_by_player": [
+        1742,
+        3097
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07246524840593338
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 0.7022330824835861,
+      "edges": 20665,
+      "edges_by_player": [
+        8443,
+        12222
+      ],
+      "edges_per_root": 4133.0,
+      "fitting_s": 0.13626405876129866,
+      "peak_allocated_gib": 1.0459604263305664,
+      "regret_rows_by_player": [
+        4236,
+        6195
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.09568913001567125
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.5591731515133779,
+      "edges": 12619,
+      "edges_by_player": [
+        4497,
+        8122
+      ],
+      "edges_per_root": 2523.8,
+      "fitting_s": 0.12350392807275057,
+      "peak_allocated_gib": 1.0444483757019043,
+      "regret_rows_by_player": [
+        2482,
+        4463
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06906008068472147
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 0.5897614098897809,
+      "edges": 24661,
+      "edges_by_player": [
+        8917,
+        15744
+      ],
+      "edges_per_root": 4932.2,
+      "fitting_s": 0.13795918226242065,
+      "peak_allocated_gib": 1.0481204986572266,
+      "regret_rows_by_player": [
+        4916,
+        8667
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08136300183832645
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 0.7194033046081196,
+      "edges": 40215,
+      "edges_by_player": [
+        15103,
+        25112
+      ],
+      "edges_per_root": 8043.0,
+      "fitting_s": 0.14278217125684023,
+      "peak_allocated_gib": 1.0527844429016113,
+      "regret_rows_by_player": [
+        8480,
+        14006
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.10271796584129333
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.6697265116298291,
+      "edges": 1262,
+      "edges_by_player": [
+        570,
+        692
+      ],
+      "edges_per_root": 252.4,
+      "fitting_s": 0.09014462120831013,
+      "peak_allocated_gib": 0.9031105041503906,
+      "regret_rows_by_player": [
+        353,
+        441
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06037224270403385
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.4978178146049345,
+      "edges": 2027,
+      "edges_by_player": [
+        880,
+        1147
+      ],
+      "edges_per_root": 405.4,
+      "fitting_s": 0.13379924092441797,
+      "peak_allocated_gib": 0.9074058532714844,
+      "regret_rows_by_player": [
+        539,
+        703
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06660764571279287
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.5477301500331021,
+      "edges": 3402,
+      "edges_by_player": [
+        1661,
+        1741
+      ],
+      "edges_per_root": 680.4,
+      "fitting_s": 0.13880739826709032,
+      "peak_allocated_gib": 0.9163436889648438,
+      "regret_rows_by_player": [
+        993,
+        1001
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07602899707853794
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.5450309395761523,
+      "edges": 4193,
+      "edges_by_player": [
+        2133,
+        2060
+      ],
+      "edges_per_root": 838.6,
+      "fitting_s": 0.14203631412237883,
+      "peak_allocated_gib": 0.9236435890197754,
+      "regret_rows_by_player": [
+        1156,
+        1124
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07741418574005365
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.5671279347590096,
+      "edges": 6479,
+      "edges_by_player": [
+        3421,
+        3058
+      ],
+      "edges_per_root": 1295.8,
+      "fitting_s": 0.14311795309185982,
+      "peak_allocated_gib": 0.9445748329162598,
+      "regret_rows_by_player": [
+        1849,
+        1640
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08116618916392326
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 0.5607954931259818,
+      "edges": 15937,
+      "edges_by_player": [
+        9550,
+        6387
+      ],
+      "edges_per_root": 3187.4,
+      "fitting_s": 0.14895295724272728,
+      "peak_allocated_gib": 1.0113234519958496,
+      "regret_rows_by_player": [
+        4888,
+        3248
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08353214710950851
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.48526658248860904,
+      "edges": 7880,
+      "edges_by_player": [
+        4050,
+        3830
+      ],
+      "edges_per_root": 1576.0,
+      "fitting_s": 0.14700882881879807,
+      "peak_allocated_gib": 0.96282958984375,
+      "regret_rows_by_player": [
+        2281,
+        2089
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07133847195655107
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 0.5280677039421162,
+      "edges": 16199,
+      "edges_by_player": [
+        8632,
+        7567
+      ],
+      "edges_per_root": 3239.8,
+      "fitting_s": 0.1510593742132187,
+      "peak_allocated_gib": 1.0441813468933105,
+      "regret_rows_by_player": [
+        4825,
+        4158
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07976957689970732
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 0.5295974392151921,
+      "edges": 26857,
+      "edges_by_player": [
+        14811,
+        12046
+      ],
+      "edges_per_root": 5371.4,
+      "fitting_s": 0.15260397177189589,
+      "peak_allocated_gib": 1.046417236328125,
+      "regret_rows_by_player": [
+        8344,
+        6717
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08081867266446352
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.4419816763844747,
+      "edges": 1095,
+      "edges_by_player": [
+        456,
+        639
+      ],
+      "edges_per_root": 219.0,
+      "fitting_s": 0.14813381619751453,
+      "peak_allocated_gib": 0.9016776084899902,
+      "regret_rows_by_player": [
+        282,
+        392
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06547243241220713
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.4642222062500598,
+      "edges": 1767,
+      "edges_by_player": [
+        800,
+        967
+      ],
+      "edges_per_root": 353.4,
+      "fitting_s": 0.14047312457114458,
+      "peak_allocated_gib": 0.9060044288635254,
+      "regret_rows_by_player": [
+        481,
+        572
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06521074380725622
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.49435910144509043,
+      "edges": 3002,
+      "edges_by_player": [
+        1397,
+        1605
+      ],
+      "edges_per_root": 600.4,
+      "fitting_s": 0.1413493575528264,
+      "peak_allocated_gib": 0.9163436889648438,
+      "regret_rows_by_player": [
+        826,
+        897
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06987734138965607
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.5004009417018623,
+      "edges": 2974,
+      "edges_by_player": [
+        1539,
+        1435
+      ],
+      "edges_per_root": 594.8,
+      "fitting_s": 0.1404352942481637,
+      "peak_allocated_gib": 0.9163436889648438,
+      "regret_rows_by_player": [
+        837,
+        760
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07027395348995924
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.555256212834226,
+      "edges": 5280,
+      "edges_by_player": [
+        2737,
+        2543
+      ],
+      "edges_per_root": 1056.0,
+      "fitting_s": 0.1428971840068698,
+      "peak_allocated_gib": 0.931276798248291,
+      "regret_rows_by_player": [
+        1452,
+        1309
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07934454921633005
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 0.5029027866194296,
+      "edges": 9853,
+      "edges_by_player": [
+        5924,
+        3929
+      ],
+      "edges_per_root": 1970.6,
+      "fitting_s": 0.14740698877722025,
+      "peak_allocated_gib": 0.9673981666564941,
+      "regret_rows_by_player": [
+        3010,
+        1976
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07413138542324305
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.5833867845031734,
+      "edges": 7278,
+      "edges_by_player": [
+        3640,
+        3638
+      ],
+      "edges_per_root": 1455.6,
+      "fitting_s": 0.14679988380521536,
+      "peak_allocated_gib": 0.9573149681091309,
+      "regret_rows_by_player": [
+        2030,
+        1949
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08564111217856407
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 0.4738229162532821,
+      "edges": 12498,
+      "edges_by_player": [
+        7069,
+        5429
+      ],
+      "edges_per_root": 2499.6,
+      "fitting_s": 0.1505232620984316,
+      "peak_allocated_gib": 1.0040535926818848,
+      "regret_rows_by_player": [
+        3914,
+        2883
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07132137101143599
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 0.49971963984595874,
+      "edges": 19103,
+      "edges_by_player": [
+        12034,
+        7069
+      ],
+      "edges_per_root": 3820.6,
+      "fitting_s": 0.1516570746898651,
+      "peak_allocated_gib": 1.0326218605041504,
+      "regret_rows_by_player": [
+        6744,
+        3797
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        1,
+        4
+      ],
+      "roots_total": 5,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07578601874411106
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.48989928193329724,
+      "edges": 5488,
+      "edges_by_player": [
+        2121,
+        3367
+      ],
+      "edges_per_root": 274.4,
+      "fitting_s": 0.15806915052235126,
+      "peak_allocated_gib": 0.9632091522216797,
+      "regret_rows_by_player": [
+        1314,
+        2104
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07743796333670616
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.527730993424399,
+      "edges": 8661,
+      "edges_by_player": [
+        3368,
+        5293
+      ],
+      "edges_per_root": 433.05,
+      "fitting_s": 0.1452808314934373,
+      "peak_allocated_gib": 1.0071163177490234,
+      "regret_rows_by_player": [
+        2013,
+        3178
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07666919752955437
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.585108174188007,
+      "edges": 14705,
+      "edges_by_player": [
+        5826,
+        8879
+      ],
+      "edges_per_root": 735.25,
+      "fitting_s": 0.1476742159575224,
+      "peak_allocated_gib": 1.045133113861084,
+      "regret_rows_by_player": [
+        3392,
+        5247
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08640539087355137
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.572071435876676,
+      "edges": 17375,
+      "edges_by_player": [
+        7413,
+        9962
+      ],
+      "edges_per_root": 868.75,
+      "fitting_s": 0.1492050802335143,
+      "peak_allocated_gib": 1.0451874732971191,
+      "regret_rows_by_player": [
+        3951,
+        5310
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08535596448928118
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.6203808389200544,
+      "edges": 28017,
+      "edges_by_player": [
+        11555,
+        16462
+      ],
+      "edges_per_root": 1400.85,
+      "fitting_s": 0.15103921480476856,
+      "peak_allocated_gib": 1.0481605529785156,
+      "regret_rows_by_player": [
+        6064,
+        8712
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.09370183479040861
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 0.7506835515274863,
+      "edges": 64470,
+      "edges_by_player": [
+        26862,
+        37608
+      ],
+      "edges_per_root": 3223.5,
+      "fitting_s": 0.1593201132491231,
+      "peak_allocated_gib": 1.0572094917297363,
+      "regret_rows_by_player": [
+        13558,
+        19072
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.11959898844361305
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.5478228840496218,
+      "edges": 36889,
+      "edges_by_player": [
+        15070,
+        21819
+      ],
+      "edges_per_root": 1844.45,
+      "fitting_s": 0.15332648064941168,
+      "peak_allocated_gib": 1.05106782913208,
+      "regret_rows_by_player": [
+        8330,
+        12040
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08399575483053923
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 0.694394611535106,
+      "edges": 72198,
+      "edges_by_player": [
+        29261,
+        42937
+      ],
+      "edges_per_root": 3609.9,
+      "fitting_s": 0.16072563268244267,
+      "peak_allocated_gib": 1.080735683441162,
+      "regret_rows_by_player": [
+        16173,
+        23745
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.1116070132702589
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 0.9625698679251098,
+      "edges": 114830,
+      "edges_by_player": [
+        47867,
+        66963
+      ],
+      "edges_per_root": 5741.5,
+      "fitting_s": 0.17139536887407303,
+      "peak_allocated_gib": 1.2109837532043457,
+      "regret_rows_by_player": [
+        26678,
+        37345
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.16498001758009195
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.44462316884087943,
+      "edges": 4260,
+      "edges_by_player": [
+        2088,
+        2172
+      ],
+      "edges_per_root": 213.0,
+      "fitting_s": 0.14165426418185234,
+      "peak_allocated_gib": 0.933499813079834,
+      "regret_rows_by_player": [
+        1318,
+        1358
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.06298276782035828
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.5079302632938458,
+      "edges": 7010,
+      "edges_by_player": [
+        3505,
+        3505
+      ],
+      "edges_per_root": 350.5,
+      "fitting_s": 0.1455624708905816,
+      "peak_allocated_gib": 0.9632091522216797,
+      "regret_rows_by_player": [
+        2122,
+        2104
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07393558416515589
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.5254119055573879,
+      "edges": 11869,
+      "edges_by_player": [
+        6205,
+        5664
+      ],
+      "edges_per_root": 593.45,
+      "fitting_s": 0.14826324209570885,
+      "peak_allocated_gib": 1.0099763870239258,
+      "regret_rows_by_player": [
+        3680,
+        3252
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07789927255362272
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.5187587664729658,
+      "edges": 13130,
+      "edges_by_player": [
+        7442,
+        5688
+      ],
+      "edges_per_root": 656.5,
+      "fitting_s": 0.1518589537590742,
+      "peak_allocated_gib": 1.0074691772460938,
+      "regret_rows_by_player": [
+        4010,
+        3087
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.0787781635299325
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.5563572392898699,
+      "edges": 21542,
+      "edges_by_player": [
+        12313,
+        9229
+      ],
+      "edges_per_root": 1077.1,
+      "fitting_s": 0.1511492095887661,
+      "peak_allocated_gib": 1.0448026657104492,
+      "regret_rows_by_player": [
+        6602,
+        4869
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08409295696765184
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 0.6092258242287714,
+      "edges": 45350,
+      "edges_by_player": [
+        28327,
+        17023
+      ],
+      "edges_per_root": 2267.5,
+      "fitting_s": 0.15607444662600756,
+      "peak_allocated_gib": 1.0481047630310059,
+      "regret_rows_by_player": [
+        14427,
+        8648
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.09508458338677883
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.5025632059273746,
+      "edges": 27276,
+      "edges_by_player": [
+        15272,
+        12004
+      ],
+      "edges_per_root": 1363.8,
+      "fitting_s": 0.15903589688241482,
+      "peak_allocated_gib": 1.0461950302124023,
+      "regret_rows_by_player": [
+        8524,
+        6463
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07992559019476175
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 0.5796810284125532,
+      "edges": 51901,
+      "edges_by_player": [
+        30606,
+        21295
+      ],
+      "edges_per_root": 2595.05,
+      "fitting_s": 0.15751743502914906,
+      "peak_allocated_gib": 1.050633430480957,
+      "regret_rows_by_player": [
+        17009,
+        11543
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.09130986873060465
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 0.6291115049465261,
+      "edges": 81993,
+      "edges_by_player": [
+        50941,
+        31052
+      ],
+      "edges_per_root": 4099.65,
+      "fitting_s": 0.16514315363019705,
+      "peak_allocated_gib": 1.1082968711853027,
+      "regret_rows_by_player": [
+        28666,
+        16965
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.10389345791190863
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.5014213659996983,
+      "edges": 4632,
+      "edges_by_player": [
+        2132,
+        2500
+      ],
+      "edges_per_root": 231.6,
+      "fitting_s": 0.14118091110140085,
+      "peak_allocated_gib": 0.9397745132446289,
+      "regret_rows_by_player": [
+        1330,
+        1528
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07079112529754639
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.5183488182202368,
+      "edges": 7483,
+      "edges_by_player": [
+        3550,
+        3933
+      ],
+      "edges_per_root": 374.15,
+      "fitting_s": 0.1452855784446001,
+      "peak_allocated_gib": 0.9724564552307129,
+      "regret_rows_by_player": [
+        2162,
+        2314
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07530860789120197
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.4575576438977004,
+      "edges": 12272,
+      "edges_by_player": [
+        6057,
+        6215
+      ],
+      "edges_per_root": 613.6,
+      "fitting_s": 0.15951637644320726,
+      "peak_allocated_gib": 1.0228667259216309,
+      "regret_rows_by_player": [
+        3613,
+        3567
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.07298793736845255
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.6108408046579313,
+      "edges": 14373,
+      "edges_by_player": [
+        7842,
+        6531
+      ],
+      "edges_per_root": 718.65,
+      "fitting_s": 0.13303273357450962,
+      "peak_allocated_gib": 1.0199847221374512,
+      "regret_rows_by_player": [
+        4243,
+        3492
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08126182202249765
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.6012868660991768,
+      "edges": 23465,
+      "edges_by_player": [
+        13024,
+        10441
+      ],
+      "edges_per_root": 1173.25,
+      "fitting_s": 0.14466934744268656,
+      "peak_allocated_gib": 1.045389175415039,
+      "regret_rows_by_player": [
+        6936,
+        5540
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08698777854442596
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 0.656087943189079,
+      "edges": 51247,
+      "edges_by_player": [
+        31634,
+        19613
+      ],
+      "edges_per_root": 2562.35,
+      "fitting_s": 0.15611119847744703,
+      "peak_allocated_gib": 1.049302101135254,
+      "regret_rows_by_player": [
+        16073,
+        10019
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.1024226751178503
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.5554419151874795,
+      "edges": 30790,
+      "edges_by_player": [
+        16312,
+        14478
+      ],
+      "edges_per_root": 1539.5,
+      "fitting_s": 0.15117506589740515,
+      "peak_allocated_gib": 1.0474143028259277,
+      "regret_rows_by_player": [
+        9151,
+        7858
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08396896813064814
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 0.6871967210714375,
+      "edges": 58307,
+      "edges_by_player": [
+        32764,
+        25543
+      ],
+      "edges_per_root": 2915.35,
+      "fitting_s": 0.15296972822397947,
+      "peak_allocated_gib": 1.0527229309082031,
+      "regret_rows_by_player": [
+        18375,
+        13935
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.10512029565870762
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 0.6920259393161676,
+      "edges": 92881,
+      "edges_by_player": [
+        56215,
+        36666
+      ],
+      "edges_per_root": 4644.05,
+      "fitting_s": 0.15918855089694262,
+      "peak_allocated_gib": 1.1361298561096191,
+      "regret_rows_by_player": [
+        31905,
+        20180
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        4,
+        16
+      ],
+      "roots_total": 20,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.11016260646283627
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.6008198367263535,
+      "edges": 21795,
+      "edges_by_player": [
+        8471,
+        13324
+      ],
+      "edges_per_root": 272.4375,
+      "fitting_s": 0.13924886658787727,
+      "peak_allocated_gib": 1.0477752685546875,
+      "regret_rows_by_player": [
+        5336,
+        8268
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08366348128765821
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.5806796481219847,
+      "edges": 34877,
+      "edges_by_player": [
+        13683,
+        21194
+      ],
+      "edges_per_root": 435.9625,
+      "fitting_s": 0.14285819325596094,
+      "peak_allocated_gib": 1.0515499114990234,
+      "regret_rows_by_player": [
+        8257,
+        12589
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.0829548453912139
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.6346965028033232,
+      "edges": 59029,
+      "edges_by_player": [
+        23523,
+        35506
+      ],
+      "edges_per_root": 737.8625,
+      "fitting_s": 0.15026717074215412,
+      "peak_allocated_gib": 1.058751106262207,
+      "regret_rows_by_player": [
+        13932,
+        20832
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.09537404775619507
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.5759683125822692,
+      "edges": 66250,
+      "edges_by_player": [
+        28594,
+        37656
+      ],
+      "edges_per_root": 828.125,
+      "fitting_s": 0.1653432436287403,
+      "peak_allocated_gib": 1.058213710784912,
+      "regret_rows_by_player": [
+        15372,
+        20217
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.0952324690297246
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.8035255867621768,
+      "edges": 113489,
+      "edges_by_player": [
+        48484,
+        65005
+      ],
+      "edges_per_root": 1418.6125,
+      "fitting_s": 0.16244317404925823,
+      "peak_allocated_gib": 1.1263079643249512,
+      "regret_rows_by_player": [
+        25752,
+        34494
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.13052724674344063
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 1.996286515179883,
+      "edges": 254672,
+      "edges_by_player": [
+        113837,
+        140835
+      ],
+      "edges_per_root": 3183.4,
+      "fitting_s": 0.19315561186522245,
+      "peak_allocated_gib": 1.4674015045166016,
+      "regret_rows_by_player": [
+        57816,
+        71357
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.385593943297863
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 1.0038087831060536,
+      "edges": 145376,
+      "edges_by_player": [
+        60969,
+        84407
+      ],
+      "edges_per_root": 1817.2,
+      "fitting_s": 0.17298963200300932,
+      "peak_allocated_gib": 1.367231845855713,
+      "regret_rows_by_player": [
+        33965,
+        46339
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.1736485119909048
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 1.7416149652024608,
+      "edges": 282575,
+      "edges_by_player": [
+        122704,
+        159871
+      ],
+      "edges_per_root": 3532.1875,
+      "fitting_s": 0.20294151082634926,
+      "peak_allocated_gib": 1.842665672302246,
+      "regret_rows_by_player": [
+        68445,
+        87949
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.3534459723159671
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 2.4234138955816973,
+      "edges": 446717,
+      "edges_by_player": [
+        203817,
+        242900
+      ],
+      "edges_per_root": 5583.9625,
+      "fitting_s": 0.24241024255752563,
+      "peak_allocated_gib": 2.2991814613342285,
+      "regret_rows_by_player": [
+        115133,
+        135036
+      ],
+      "replicate": 0,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.5874603502452374
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.5964677258417166,
+      "edges": 19521,
+      "edges_by_player": [
+        8949,
+        10572
+      ],
+      "edges_per_root": 244.0125,
+      "fitting_s": 0.13845044653862715,
+      "peak_allocated_gib": 1.0462751388549805,
+      "regret_rows_by_player": [
+        5694,
+        6551
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.0825812229886651
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.6278371374381104,
+      "edges": 30848,
+      "edges_by_player": [
+        14082,
+        16766
+      ],
+      "edges_per_root": 385.6,
+      "fitting_s": 0.14253645483404398,
+      "peak_allocated_gib": 1.049173355102539,
+      "regret_rows_by_player": [
+        8584,
+        9868
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08948967978358269
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.5831090407361441,
+      "edges": 52757,
+      "edges_by_player": [
+        24995,
+        27762
+      ],
+      "edges_per_root": 659.4625,
+      "fitting_s": 0.15887054987251759,
+      "peak_allocated_gib": 1.054490566253662,
+      "regret_rows_by_player": [
+        14944,
+        15955
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.09263885393738747
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.6400958993127119,
+      "edges": 57630,
+      "edges_by_player": [
+        29375,
+        28255
+      ],
+      "edges_per_root": 720.375,
+      "fitting_s": 0.157213038764894,
+      "peak_allocated_gib": 1.0538086891174316,
+      "regret_rows_by_player": [
+        15853,
+        15174
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.10063142143189907
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.6617192069279595,
+      "edges": 98738,
+      "edges_by_player": [
+        51872,
+        46866
+      ],
+      "edges_per_root": 1234.225,
+      "fitting_s": 0.1660883715376258,
+      "peak_allocated_gib": 1.0620946884155273,
+      "regret_rows_by_player": [
+        27689,
+        24660
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.10990386549383402
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 1.1273665286081278,
+      "edges": 219699,
+      "edges_by_player": [
+        126215,
+        93484
+      ],
+      "edges_per_root": 2746.2375,
+      "fitting_s": 0.18634923547506332,
+      "peak_allocated_gib": 1.4034676551818848,
+      "regret_rows_by_player": [
+        64063,
+        47168
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.21008389070630074
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.721575381347817,
+      "edges": 125226,
+      "edges_by_player": [
+        63824,
+        61402
+      ],
+      "edges_per_root": 1565.325,
+      "fitting_s": 0.17216268554329872,
+      "peak_allocated_gib": 1.2282719612121582,
+      "regret_rows_by_player": [
+        35712,
+        33260
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.12422835547477007
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 1.3195495805266368,
+      "edges": 240832,
+      "edges_by_player": [
+        128210,
+        112622
+      ],
+      "edges_per_root": 3010.4,
+      "fitting_s": 0.19637245405465364,
+      "peak_allocated_gib": 1.6059341430664062,
+      "regret_rows_by_player": [
+        71262,
+        61388
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.2591231893748045
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 1.755472679242164,
+      "edges": 380269,
+      "edges_by_player": [
+        214642,
+        165627
+      ],
+      "edges_per_root": 4753.3625,
+      "fitting_s": 0.23206411488354206,
+      "peak_allocated_gib": 2.0567898750305176,
+      "regret_rows_by_player": [
+        120795,
+        91430
+      ],
+      "replicate": 1,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.4073822135105729
+    },
+    {
+      "arm": "A2",
+      "cost_ratio": 0.5578684035996654,
+      "edges": 21188,
+      "edges_by_player": [
+        8723,
+        12465
+      ],
+      "edges_per_root": 264.85,
+      "fitting_s": 0.14831645507365465,
+      "peak_allocated_gib": 1.0472831726074219,
+      "regret_rows_by_player": [
+        5524,
+        7708
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08274106401950121
+    },
+    {
+      "arm": "A4",
+      "cost_ratio": 0.5242692743475195,
+      "edges": 34578,
+      "edges_by_player": [
+        14846,
+        19732
+      ],
+      "edges_per_root": 432.225,
+      "fitting_s": 0.1517317770048976,
+      "peak_allocated_gib": 1.0508179664611816,
+      "regret_rows_by_player": [
+        9103,
+        11756
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        4,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.0795483086258173
+    },
+    {
+      "arm": "A8",
+      "cost_ratio": 0.5598918921556628,
+      "edges": 57889,
+      "edges_by_player": [
+        25254,
+        32635
+      ],
+      "edges_per_root": 723.6125,
+      "fitting_s": 0.1561186546459794,
+      "peak_allocated_gib": 1.05711030960083,
+      "regret_rows_by_player": [
+        15142,
+        18960
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.08740956895053387
+    },
+    {
+      "arm": "B4",
+      "cost_ratio": 0.620792385624232,
+      "edges": 66483,
+      "edges_by_player": [
+        32034,
+        34449
+      ],
+      "edges_per_root": 831.0375,
+      "fitting_s": 0.15789245814085007,
+      "peak_allocated_gib": 1.056795597076416,
+      "regret_rows_by_player": [
+        17329,
+        18599
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        4,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.09801843576133251
+    },
+    {
+      "arm": "B84",
+      "cost_ratio": 0.6832601982198588,
+      "edges": 110639,
+      "edges_by_player": [
+        53432,
+        57207
+      ],
+      "edges_per_root": 1382.9875,
+      "fitting_s": 0.16717003099620342,
+      "peak_allocated_gib": 1.1035656929016113,
+      "regret_rows_by_player": [
+        28505,
+        30128
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        4
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.1142206285148859
+    },
+    {
+      "arm": "B8",
+      "cost_ratio": 1.278585332765543,
+      "edges": 246118,
+      "edges_by_player": [
+        132919,
+        113199
+      ],
+      "edges_per_root": 3076.475,
+      "fitting_s": 0.1905410699546337,
+      "peak_allocated_gib": 1.4579353332519531,
+      "regret_rows_by_player": [
+        67502,
+        57120
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        8,
+        8
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.24362301733344793
+    },
+    {
+      "arm": "C12",
+      "cost_ratio": 0.73796073837281,
+      "edges": 141301,
+      "edges_by_player": [
+        66511,
+        74790
+      ],
+      "edges_per_root": 1766.2625,
+      "fitting_s": 0.1719573875889182,
+      "peak_allocated_gib": 1.317697525024414,
+      "regret_rows_by_player": [
+        37458,
+        40570
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        12,
+        6,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.12689780071377754
+    },
+    {
+      "arm": "C20",
+      "cost_ratio": 1.44945727093951,
+      "edges": 268923,
+      "edges_by_player": [
+        135525,
+        133398
+      ],
+      "edges_per_root": 3361.5375,
+      "fitting_s": 0.20149793289601803,
+      "peak_allocated_gib": 1.6965460777282715,
+      "regret_rows_by_player": [
+        76099,
+        72643
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        20,
+        10,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.2920626439154148
+    },
+    {
+      "arm": "C30",
+      "cost_ratio": 1.7387125597221635,
+      "edges": 422855,
+      "edges_by_player": [
+        225871,
+        196984
+      ],
+      "edges_per_root": 5285.6875,
+      "fitting_s": 0.2408559788018465,
+      "peak_allocated_gib": 2.116408348083496,
+      "regret_rows_by_player": [
+        127622,
+        108742
+      ],
+      "replicate": 2,
+      "roots_by_player": [
+        16,
+        64
+      ],
+      "roots_total": 80,
+      "schedule": [
+        69,
+        30,
+        15,
+        2
+      ],
+      "status": "complete",
+      "timing_warmup": false,
+      "traversal_s": 0.4187793154269457
+    }
+  ],
+  "status": "complete",
+  "strategy_lr": 0.001,
+  "strategy_steps": 6,
+  "wall_s": 23.88502235058695
+}

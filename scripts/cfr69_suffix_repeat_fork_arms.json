@@ -1,0 +1,20 @@
+{
+  "S8X2": {
+    "schedule": [69, 8, 8],
+    "suffix_repeats": 2,
+    "lr": 0.0003,
+    "steps": 120,
+    "strategy_steps": 30,
+    "edge_target": 8000000,
+    "block_iterations": 128,
+    "snapshot_iterations": 128,
+    "q_fit_iterations": 12,
+    "start_iteration": 46336,
+    "initial_roots": 65,
+    "microbatch": 128,
+    "adaptive_batch": true,
+    "checkpoint_format": "zstd",
+    "regret_record_weighting": "unit",
+    "fork_from": "artifacts/cfr69_plateau_forks_20261016/D8M"
+  }
+}

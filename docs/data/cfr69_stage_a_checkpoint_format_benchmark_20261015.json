@@ -1,0 +1,37 @@
+{
+  "source": "artifacts/cfr69_regret_weight_stage_a_20261015/W1-8/latest_checkpoint.pt.gz",
+  "iteration": 500,
+  "source_decompress_s": 24.70613949932158,
+  "source_load_s": 7.2067479360848665,
+  "rows": [
+    {
+      "format": "raw",
+      "write_s": 8.701987527310848,
+      "read_s": 8.005963306874037,
+      "size_bytes": 10675927646
+    },
+    {
+      "format": "gzip-1",
+      "write_s": 76.69817243143916,
+      "read_s": 32.72724693547934,
+      "decompress_s": 26.104677191004157,
+      "size_bytes": 1734557586
+    },
+    {
+      "format": "zstd-1-T4",
+      "write_s": 19.226770530454814,
+      "compress_s": 10.524783003143966,
+      "read_s": 16.581523878499866,
+      "decompress_s": 10.162526812404394,
+      "size_bytes": 1579850665
+    },
+    {
+      "format": "zstd-3-T4",
+      "write_s": 16.963432813063264,
+      "compress_s": 8.261445285752416,
+      "read_s": 16.838610681705177,
+      "decompress_s": 10.333430970087647,
+      "size_bytes": 1593536055
+    }
+  ]
+}

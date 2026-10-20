@@ -1,0 +1,822 @@
+{
+  "L1": [
+    {
+      "snapshot": "0010m",
+      "iteration": 2283,
+      "cumulative_roots": [
+        1646016,
+        6558528
+      ],
+      "cumulative_sampled_claim_edges": 699361717,
+      "measured_training_min": 15.000885106250644,
+      "roots_by_player": [
+        832,
+        3200
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0020m",
+      "iteration": 3831,
+      "cumulative_roots": [
+        3024256,
+        12123776
+      ],
+      "cumulative_sampled_claim_edges": 1264212207,
+      "measured_training_min": 25.006133338995276,
+      "roots_by_player": [
+        960,
+        3840
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0030m",
+      "iteration": 5269,
+      "cumulative_roots": [
+        4519104,
+        18057408
+      ],
+      "cumulative_sampled_claim_edges": 1887887443,
+      "measured_training_min": 35.002585708365466,
+      "roots_by_player": [
+        1088,
+        4480
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0045m",
+      "iteration": 7151,
+      "cumulative_roots": [
+        6752960,
+        26994112
+      ],
+      "cumulative_sampled_claim_edges": 2835778112,
+      "measured_training_min": 50.00119783580303,
+      "roots_by_player": [
+        1280,
+        5056
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0060m",
+      "iteration": 8853,
+      "cumulative_roots": [
+        9051328,
+        36198464
+      ],
+      "cumulative_sampled_claim_edges": 3830100991,
+      "measured_training_min": 65.00822174788142,
+      "roots_by_player": [
+        1408,
+        5696
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0075m",
+      "iteration": 10535,
+      "cumulative_roots": [
+        11588864,
+        46340224
+      ],
+      "cumulative_sampled_claim_edges": 4930310880,
+      "measured_training_min": 80.00798049958733,
+      "roots_by_player": [
+        1600,
+        6272
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0090m",
+      "iteration": 12080,
+      "cumulative_roots": [
+        14140352,
+        56588032
+      ],
+      "cumulative_sampled_claim_edges": 6078964594,
+      "measured_training_min": 95.00711816581898,
+      "roots_by_player": [
+        1728,
+        6912
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0105m",
+      "iteration": 13539,
+      "cumulative_roots": [
+        16767808,
+        67044608
+      ],
+      "cumulative_sampled_claim_edges": 7270537075,
+      "measured_training_min": 110.00290615996346,
+      "roots_by_player": [
+        1856,
+        7360
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0120m",
+      "iteration": 14884,
+      "cumulative_roots": [
+        19355840,
+        77402560
+      ],
+      "cumulative_sampled_claim_edges": 8472040975,
+      "measured_training_min": 125.00770518753367,
+      "roots_by_player": [
+        1984,
+        8000
+      ],
+      "edge_controller": null
+    }
+  ],
+  "L3": [
+    {
+      "snapshot": "0010m",
+      "iteration": 2085,
+      "cumulative_roots": [
+        1481280,
+        5924928
+      ],
+      "cumulative_sampled_claim_edges": 663924594,
+      "measured_training_min": 15.00052871176352,
+      "roots_by_player": [
+        832,
+        3200
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0020m",
+      "iteration": 3534,
+      "cumulative_roots": [
+        2739648,
+        10984320
+      ],
+      "cumulative_sampled_claim_edges": 1253823877,
+      "measured_training_min": 25.000424919401606,
+      "roots_by_player": [
+        896,
+        3712
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0030m",
+      "iteration": 4873,
+      "cumulative_roots": [
+        4088256,
+        16347840
+      ],
+      "cumulative_sampled_claim_edges": 1913147105,
+      "measured_training_min": 35.008495918506135,
+      "roots_by_player": [
+        1088,
+        4288
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0045m",
+      "iteration": 6623,
+      "cumulative_roots": [
+        6093312,
+        24356928
+      ],
+      "cumulative_sampled_claim_edges": 2914730985,
+      "measured_training_min": 50.005484371772035,
+      "roots_by_player": [
+        1216,
+        4928
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0060m",
+      "iteration": 8183,
+      "cumulative_roots": [
+        8107968,
+        32451072
+      ],
+      "cumulative_sampled_claim_edges": 3933245748,
+      "measured_training_min": 65.00300843321408,
+      "roots_by_player": [
+        1408,
+        5504
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0075m",
+      "iteration": 9721,
+      "cumulative_roots": [
+        10322240,
+        41306368
+      ],
+      "cumulative_sampled_claim_edges": 5058743788,
+      "measured_training_min": 80.0097368742184,
+      "roots_by_player": [
+        1472,
+        6016
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0090m",
+      "iteration": 11165,
+      "cumulative_roots": [
+        12604736,
+        50411008
+      ],
+      "cumulative_sampled_claim_edges": 6214044711,
+      "measured_training_min": 95.00185449199441,
+      "roots_by_player": [
+        1664,
+        6592
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0105m",
+      "iteration": 12536,
+      "cumulative_roots": [
+        14943936,
+        59771136
+      ],
+      "cumulative_sampled_claim_edges": 7415090811,
+      "measured_training_min": 110.01047058493519,
+      "roots_by_player": [
+        1792,
+        7040
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0120m",
+      "iteration": 13828,
+      "cumulative_roots": [
+        17304192,
+        69226560
+      ],
+      "cumulative_sampled_claim_edges": 8618395834,
+      "measured_training_min": 125.00410320361455,
+      "roots_by_player": [
+        1856,
+        7552
+      ],
+      "edge_controller": null
+    }
+  ],
+  "L10": [
+    {
+      "snapshot": "0010m",
+      "iteration": 2125,
+      "cumulative_roots": [
+        1514560,
+        6052928
+      ],
+      "cumulative_sampled_claim_edges": 722658769,
+      "measured_training_min": 15.001414811285212,
+      "roots_by_player": [
+        832,
+        3200
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0020m",
+      "iteration": 3511,
+      "cumulative_roots": [
+        2719040,
+        10898944
+      ],
+      "cumulative_sampled_claim_edges": 1312696499,
+      "measured_training_min": 25.002325074498852,
+      "roots_by_player": [
+        896,
+        3712
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0030m",
+      "iteration": 4845,
+      "cumulative_roots": [
+        4057792,
+        16227776
+      ],
+      "cumulative_sampled_claim_edges": 1976093208,
+      "measured_training_min": 35.007825475294766,
+      "roots_by_player": [
+        1088,
+        4288
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0045m",
+      "iteration": 6682,
+      "cumulative_roots": [
+        6165056,
+        24647680
+      ],
+      "cumulative_sampled_claim_edges": 3010887455,
+      "measured_training_min": 50.00523732018967,
+      "roots_by_player": [
+        1216,
+        4928
+      ],
+      "edge_controller": null
+    },
+    {
+      "snapshot": "0060m",
+      "iteration": 8298,
+      "cumulative_roots": [
+        8269888,
+        33084032
+      ],
+      "cumulative_sampled_claim_edges": 4057474709,
+      "measured_training_min": 65.00213857369187,
+      "roots_by_player": [
+        1408,
+        5504
+      ],
+      "edge_controller": null
+    }
+  ],
+  "E42": [
+    {
+      "snapshot": "0015m",
+      "iteration": 238,
+      "cumulative_roots": [
+        1939584,
+        7749888
+      ],
+      "cumulative_sampled_claim_edges": 1397329614,
+      "measured_training_min": 15.033299213834107,
+      "roots_by_player": [
+        11968,
+        47936
+      ],
+      "edge_controller": {
+        "block_edges": 159264965,
+        "block_iterations": 28,
+        "last_iteration_edges": 5641776,
+        "last_mean_edges": 5130120.74,
+        "last_roots": [
+          11968,
+          47936
+        ],
+        "limits": [],
+        "nominal_k": 19968,
+        "observations": 238,
+        "updates": 5
+      }
+    },
+    {
+      "snapshot": "0030m",
+      "iteration": 510,
+      "cumulative_roots": [
+        5438080,
+        21745280
+      ],
+      "cumulative_sampled_claim_edges": 3013492654,
+      "measured_training_min": 30.045537400975203,
+      "roots_by_player": [
+        13184,
+        52672
+      ],
+      "edge_controller": {
+        "block_edges": 0,
+        "block_iterations": 0,
+        "last_iteration_edges": 6136537,
+        "last_mean_edges": 6074394.52,
+        "last_roots": [
+          13184,
+          52672
+        ],
+        "limits": [],
+        "nominal_k": 21696,
+        "observations": 510,
+        "target_edges": 6000000,
+        "updates": 11
+      }
+    },
+    {
+      "snapshot": "0045m",
+      "iteration": 796,
+      "cumulative_roots": [
+        9109376,
+        36439168
+      ],
+      "cumulative_sampled_claim_edges": 4737532038,
+      "measured_training_min": 45.01597644019251,
+      "roots_by_player": [
+        12736,
+        51008
+      ],
+      "edge_controller": {
+        "block_edges": 218041208,
+        "block_iterations": 36,
+        "last_iteration_edges": 6125257,
+        "last_mean_edges": 6080101.86,
+        "last_roots": [
+          12736,
+          51008
+        ],
+        "limits": [],
+        "nominal_k": 21248,
+        "observations": 796,
+        "target_edges": 6000000,
+        "updates": 16
+      }
+    },
+    {
+      "snapshot": "0060m",
+      "iteration": 1089,
+      "cumulative_roots": [
+        12849280,
+        51410624
+      ],
+      "cumulative_sampled_claim_edges": 6492317070,
+      "measured_training_min": 60.009874800158045,
+      "roots_by_player": [
+        12800,
+        51136
+      ],
+      "edge_controller": {
+        "block_edges": 174674246,
+        "block_iterations": 29,
+        "last_iteration_edges": 6014529,
+        "last_mean_edges": 5976511.94,
+        "last_roots": [
+          12800,
+          51136
+        ],
+        "limits": [],
+        "nominal_k": 21312,
+        "observations": 1089,
+        "target_edges": 6000000,
+        "updates": 22
+      }
+    }
+  ],
+  "E82": [
+    {
+      "snapshot": "0015m",
+      "iteration": 313,
+      "cumulative_roots": [
+        1700160,
+        6810048
+      ],
+      "cumulative_sampled_claim_edges": 1574103117,
+      "measured_training_min": 15.00280392334486,
+      "roots_by_player": [
+        9920,
+        39616
+      ],
+      "edge_controller": {
+        "block_edges": 17044962,
+        "block_iterations": 3,
+        "last_iteration_edges": 5709451,
+        "last_mean_edges": 4831701.7,
+        "last_roots": [
+          9920,
+          39616
+        ],
+        "limits": [],
+        "nominal_k": 16512,
+        "observations": 313,
+        "updates": 7
+      }
+    },
+    {
+      "snapshot": "0030m",
+      "iteration": 621,
+      "cumulative_roots": [
+        4960256,
+        19839232
+      ],
+      "cumulative_sampled_claim_edges": 3406246343,
+      "measured_training_min": 30.03983873372587,
+      "roots_by_player": [
+        10496,
+        42112
+      ],
+      "edge_controller": {
+        "block_edges": 67269855,
+        "block_iterations": 11,
+        "last_iteration_edges": 6041028,
+        "last_mean_edges": 6043120.26,
+        "last_roots": [
+          10496,
+          42112
+        ],
+        "limits": [],
+        "nominal_k": 17536,
+        "observations": 621,
+        "target_edges": 6000000,
+        "updates": 13
+      }
+    },
+    {
+      "snapshot": "0045m",
+      "iteration": 941,
+      "cumulative_roots": [
+        8304192,
+        33206400
+      ],
+      "cumulative_sampled_claim_edges": 5329233376,
+      "measured_training_min": 45.014243154088035,
+      "roots_by_player": [
+        10432,
+        41600
+      ],
+      "edge_controller": {
+        "block_edges": 187166059,
+        "block_iterations": 31,
+        "last_iteration_edges": 6139288,
+        "last_mean_edges": 6022402.36,
+        "last_roots": [
+          10432,
+          41600
+        ],
+        "limits": [],
+        "nominal_k": 17344,
+        "observations": 941,
+        "target_edges": 6000000,
+        "updates": 19
+      }
+    },
+    {
+      "snapshot": "0060m",
+      "iteration": 1269,
+      "cumulative_roots": [
+        11652032,
+        46581376
+      ],
+      "cumulative_sampled_claim_edges": 7306447280,
+      "measured_training_min": 60.01595185077749,
+      "roots_by_player": [
+        10048,
+        40064
+      ],
+      "edge_controller": {
+        "block_edges": 54371503,
+        "block_iterations": 9,
+        "last_iteration_edges": 6010031,
+        "last_mean_edges": 6052069.16,
+        "last_roots": [
+          10048,
+          40064
+        ],
+        "limits": [],
+        "nominal_k": 16704,
+        "observations": 1269,
+        "target_edges": 6000000,
+        "updates": 26
+      }
+    }
+  ],
+  "E43": [
+    {
+      "snapshot": "0015m",
+      "iteration": 311,
+      "cumulative_roots": [
+        2143808,
+        8579200
+      ],
+      "cumulative_sampled_claim_edges": 1423078606,
+      "measured_training_min": 15.057478212751448,
+      "roots_by_player": [
+        12608,
+        50560
+      ],
+      "edge_controller": {
+        "block_edges": 5994044,
+        "block_iterations": 1,
+        "last_iteration_edges": 5994044,
+        "last_mean_edges": 4994581.58,
+        "last_roots": [
+          12608,
+          50560
+        ],
+        "limits": [],
+        "nominal_k": 21056,
+        "observations": 311,
+        "updates": 7
+      }
+    },
+    {
+      "snapshot": "0030m",
+      "iteration": 585,
+      "cumulative_roots": [
+        5654400,
+        22631040
+      ],
+      "cumulative_sampled_claim_edges": 3063278684,
+      "measured_training_min": 30.028518080571665,
+      "roots_by_player": [
+        12800,
+        51328
+      ],
+      "edge_controller": {
+        "block_edges": 150542809,
+        "block_iterations": 25,
+        "last_iteration_edges": 5958107,
+        "last_mean_edges": 6023321.66,
+        "last_roots": [
+          12800,
+          51328
+        ],
+        "limits": [],
+        "nominal_k": 21376,
+        "observations": 585,
+        "target_edges": 6000000,
+        "updates": 12
+      }
+    },
+    {
+      "snapshot": "0045m",
+      "iteration": 873,
+      "cumulative_roots": [
+        9343168,
+        37386944
+      ],
+      "cumulative_sampled_claim_edges": 4793181419,
+      "measured_training_min": 45.04603421102899,
+      "roots_by_player": [
+        12736,
+        51008
+      ],
+      "edge_controller": {
+        "block_edges": 78065422,
+        "block_iterations": 13,
+        "last_iteration_edges": 5911657,
+        "last_mean_edges": 6036849.4,
+        "last_roots": [
+          12736,
+          51008
+        ],
+        "limits": [],
+        "nominal_k": 21248,
+        "observations": 873,
+        "target_edges": 6000000,
+        "updates": 18
+      }
+    },
+    {
+      "snapshot": "0060m",
+      "iteration": 1156,
+      "cumulative_roots": [
+        12898304,
+        51613312
+      ],
+      "cumulative_sampled_claim_edges": 6503283900,
+      "measured_training_min": 60.03502166393834,
+      "roots_by_player": [
+        12224,
+        48832
+      ],
+      "edge_controller": {
+        "block_edges": 274269201,
+        "block_iterations": 46,
+        "last_iteration_edges": 5911539,
+        "last_mean_edges": 6104481.0,
+        "last_roots": [
+          12224,
+          48832
+        ],
+        "limits": [],
+        "nominal_k": 20352,
+        "observations": 1156,
+        "target_edges": 6000000,
+        "updates": 23
+      }
+    }
+  ],
+  "E20": [
+    {
+      "snapshot": "0015m",
+      "iteration": 331,
+      "cumulative_roots": [
+        425280,
+        1711488
+      ],
+      "cumulative_sampled_claim_edges": 967783901,
+      "measured_training_min": 15.006849069613963,
+      "roots_by_player": [
+        2240,
+        9088
+      ],
+      "edge_controller": {
+        "block_edges": 59042904,
+        "block_iterations": 21,
+        "last_iteration_edges": 2812606,
+        "last_mean_edges": 2335859.14,
+        "last_roots": [
+          2240,
+          9088
+        ],
+        "limits": [],
+        "nominal_k": 3776,
+        "observations": 331,
+        "target_edges": 6000000,
+        "updates": 7
+      }
+    },
+    {
+      "snapshot": "0030m",
+      "iteration": 533,
+      "cumulative_roots": [
+        1093696,
+        4387136
+      ],
+      "cumulative_sampled_claim_edges": 1792591337,
+      "measured_training_min": 30.100024262194832,
+      "roots_by_player": [
+        4672,
+        18752
+      ],
+      "edge_controller": {
+        "block_edges": 135992682,
+        "block_iterations": 23,
+        "last_iteration_edges": 5932723,
+        "last_mean_edges": 4835205.06,
+        "last_roots": [
+          4672,
+          18752
+        ],
+        "limits": [],
+        "nominal_k": 7808,
+        "observations": 533,
+        "target_edges": 6000000,
+        "updates": 11
+      }
+    },
+    {
+      "snapshot": "0045m",
+      "iteration": 677,
+      "cumulative_roots": [
+        1771776,
+        7104384
+      ],
+      "cumulative_sampled_claim_edges": 2667048005,
+      "measured_training_min": 45.00259677094097,
+      "roots_by_player": [
+        4608,
+        18432
+      ],
+      "edge_controller": {
+        "block_edges": 104626066,
+        "block_iterations": 17,
+        "last_iteration_edges": 6234617,
+        "last_mean_edges": 6143131.92,
+        "last_roots": [
+          4608,
+          18432
+        ],
+        "limits": [],
+        "nominal_k": 7680,
+        "observations": 677,
+        "target_edges": 6000000,
+        "updates": 14
+      }
+    },
+    {
+      "snapshot": "0060m",
+      "iteration": 826,
+      "cumulative_roots": [
+        2419328,
+        9696640
+      ],
+      "cumulative_sampled_claim_edges": 3605752042,
+      "measured_training_min": 60.0588994098672,
+      "roots_by_player": [
+        3968,
+        16000
+      ],
+      "edge_controller": {
+        "block_edges": 98407207,
+        "block_iterations": 16,
+        "last_iteration_edges": 6271645,
+        "last_mean_edges": 6419871.66,
+        "last_roots": [
+          3968,
+          16000
+        ],
+        "limits": [],
+        "nominal_k": 6656,
+        "observations": 826,
+        "target_edges": 6000000,
+        "updates": 17
+      }
+    }
+  ]
+}

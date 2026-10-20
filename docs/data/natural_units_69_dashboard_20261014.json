@@ -1,0 +1,3213 @@
+{
+  "arms": [
+    "E20",
+    "E42",
+    "E43",
+    "E82",
+    "L1",
+    "L10",
+    "L3",
+    "prefix"
+  ],
+  "training": {
+    "prefix": {
+      "cumulative_full_claim_edges": 1583352866,
+      "cumulative_roots": [
+        349440,
+        1392576
+      ],
+      "cumulative_sampled_claim_edges": 185732979,
+      "iteration": 546,
+      "measured_training_s": 300.012779568322,
+      "next_checkpoint_s": 3600,
+      "next_q_fit_s": 330.69329759292305,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 141.39279205258936,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        36.7828125,
+        17.62423780487805
+      ],
+      "status": "target_reached",
+      "updated_utc": "2026-10-13T15:08:48.592693+00:00"
+    },
+    "L1": {
+      "cumulative_full_claim_edges": 57174702907,
+      "cumulative_roots": [
+        19355840,
+        77402560
+      ],
+      "cumulative_sampled_claim_edges": 8472040975,
+      "fork_start_roots": [
+        349440,
+        1392576
+      ],
+      "fork_start_sampled_claim_edges": 185732979,
+      "fork_start_training_s": 300.012779568322,
+      "iteration": 14884,
+      "measured_training_s": 7500.46231125202,
+      "next_checkpoint_s": 11100.012779568322,
+      "next_q_fit_s": 7535.585476185195,
+      "next_snapshot_s": 8400.012779568322,
+      "o4_wall_s": 1403.4872725065798,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        28.501008064516128,
+        13.774625
+      ],
+      "snapshot_cadence_minutes": 15.0,
+      "snapshot_index": 5,
+      "status": "target_reached",
+      "updated_utc": "2026-10-13T21:21:35.492527+00:00"
+    },
+    "L3": {
+      "cumulative_full_claim_edges": 68382702120,
+      "cumulative_roots": [
+        17304192,
+        69226560
+      ],
+      "cumulative_sampled_claim_edges": 8618395834,
+      "fork_start_roots": [
+        349440,
+        1392576
+      ],
+      "fork_start_sampled_claim_edges": 185732979,
+      "fork_start_training_s": 300.012779568322,
+      "iteration": 13828,
+      "measured_training_s": 7500.246192216873,
+      "next_checkpoint_s": 11100.012779568322,
+      "next_q_fit_s": 7537.770294266753,
+      "next_snapshot_s": 8400.012779568322,
+      "o4_wall_s": 1356.9668046142906,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        31.247844827586206,
+        17.28654661016949
+      ],
+      "snapshot_cadence_minutes": 15.0,
+      "snapshot_index": 5,
+      "status": "target_reached",
+      "updated_utc": "2026-10-13T22:31:48.872455+00:00"
+    },
+    "L10": {
+      "cumulative_full_claim_edges": 32117090964,
+      "cumulative_roots": [
+        8269888,
+        33084032
+      ],
+      "cumulative_sampled_claim_edges": 4057474709,
+      "fork_start_roots": [
+        349440,
+        1392576
+      ],
+      "fork_start_sampled_claim_edges": 185732979,
+      "fork_start_training_s": 300.012779568322,
+      "iteration": 8298,
+      "measured_training_s": 3900.128314421512,
+      "next_checkpoint_s": 7500.012779568322,
+      "next_q_fit_s": 3932.992621543817,
+      "next_snapshot_s": 5700.012779568322,
+      "o4_wall_s": 800.8281190739945,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        26.302556818181817,
+        15.58484738372093
+      ],
+      "snapshot_index": 5,
+      "status": "target_reached",
+      "updated_utc": "2026-10-13T18:48:54.852348+00:00"
+    },
+    "E42": {
+      "cumulative_full_claim_edges": 40368706482,
+      "cumulative_roots": [
+        16228480,
+        64921856
+      ],
+      "cumulative_sampled_claim_edges": 8072755398,
+      "edge_controller": {
+        "block_edges": 254631345,
+        "block_iterations": 42,
+        "last_iteration_edges": 6412274,
+        "last_mean_edges": 6057640.46,
+        "last_roots": [
+          12800,
+          51328
+        ],
+        "limits": [],
+        "nominal_k": 21376,
+        "observations": 1352,
+        "target_edges": 6000000,
+        "updates": 27
+      },
+      "iteration": 1352,
+      "measured_training_s": 4404.940949201584,
+      "next_checkpoint_s": 7200,
+      "next_q_fit_s": 4570.17303390149,
+      "next_snapshot_s": 4500.0,
+      "o4_wall_s": 616.8877696236596,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        24.965390625,
+        9.72893937032419
+      ],
+      "snapshot_index": 4,
+      "status": "paused",
+      "updated_utc": "2026-10-14T05:38:25.260723+00:00"
+    },
+    "E82": {
+      "cumulative_full_claim_edges": 29775583612,
+      "cumulative_roots": [
+        11652032,
+        46581376
+      ],
+      "cumulative_sampled_claim_edges": 7306447280,
+      "edge_controller": {
+        "block_edges": 54371503,
+        "block_iterations": 9,
+        "last_iteration_edges": 6010031,
+        "last_mean_edges": 6052069.16,
+        "last_roots": [
+          10048,
+          40064
+        ],
+        "limits": [],
+        "nominal_k": 16704,
+        "observations": 1269,
+        "target_edges": 6000000,
+        "updates": 26
+      },
+      "iteration": 1269,
+      "measured_training_s": 3600.9571110466495,
+      "next_checkpoint_s": 7200,
+      "next_q_fit_s": 3656.006035399623,
+      "next_snapshot_s": 4500.0,
+      "o4_wall_s": 616.9327497305349,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        28.145501592356688,
+        7.475738817891374
+      ],
+      "snapshot_index": 4,
+      "status": "block_complete",
+      "updated_utc": "2026-10-14T04:46:12.921467+00:00"
+    },
+    "E43": {
+      "cumulative_full_claim_edges": 30844992089,
+      "cumulative_roots": [
+        12898304,
+        51613312
+      ],
+      "cumulative_sampled_claim_edges": 6503283900,
+      "edge_controller": {
+        "block_edges": 274269201,
+        "block_iterations": 46,
+        "last_iteration_edges": 5911539,
+        "last_mean_edges": 6104481.0,
+        "last_roots": [
+          12224,
+          48832
+        ],
+        "limits": [],
+        "nominal_k": 20352,
+        "observations": 1156,
+        "target_edges": 6000000,
+        "updates": 23
+      },
+      "iteration": 1156,
+      "measured_training_s": 3602.1012998363003,
+      "next_checkpoint_s": 7200,
+      "next_q_fit_s": 3660.1387557275593,
+      "next_snapshot_s": 4500.0,
+      "o4_wall_s": 582.7655969550833,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        22.30235602094241,
+        8.028485419397116
+      ],
+      "snapshot_index": 4,
+      "status": "block_complete",
+      "updated_utc": "2026-10-14T05:05:31.701479+00:00"
+    },
+    "E20": {
+      "cumulative_full_claim_edges": 9237879342,
+      "cumulative_roots": [
+        2419328,
+        9696640
+      ],
+      "cumulative_sampled_claim_edges": 3605752042,
+      "edge_controller": {
+        "block_edges": 98407207,
+        "block_iterations": 16,
+        "last_iteration_edges": 6271645,
+        "last_mean_edges": 6419871.66,
+        "last_roots": [
+          3968,
+          16000
+        ],
+        "limits": [],
+        "nominal_k": 6656,
+        "observations": 826,
+        "target_edges": 6000000,
+        "updates": 17
+      },
+      "iteration": 826,
+      "measured_training_s": 3603.533964592032,
+      "next_checkpoint_s": 7200,
+      "next_q_fit_s": 3665.289356258698,
+      "next_snapshot_s": 4500.0,
+      "o4_wall_s": 563.7941082147881,
+      "pending_snapshot": null,
+      "regret_records_per_root": [
+        56.749495967741936,
+        17.3814375
+      ],
+      "snapshot_index": 4,
+      "status": "block_complete",
+      "updated_utc": "2026-10-14T05:24:04.548953+00:00"
+    }
+  },
+  "matches": [
+    {
+      "arm": "E20",
+      "snapshot": "0015m",
+      "training_min": 15.006849069613963,
+      "iteration": 331,
+      "cumulative_sampled_claim_edges": 967783901,
+      "opponents": {
+        "J": {
+          "mean": 0.39155437040566116,
+          "low": 0.3912414951335517,
+          "high": 0.3918672456777706,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.38821463960474467,
+          "low": 0.38790152890021096,
+          "high": 0.3885277503092784,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.38988450500520294,
+        "low": 0.3896669936513592,
+        "high": 0.3901020163590467,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.05869526377440523,
+        "low": 0.05846973166479516,
+        "high": 0.0589207958840153,
+        "reps": 388
+      },
+      "depth1_call": {
+        "arm": "E20",
+        "exploitability_estimate": 0.5410217227881562,
+        "games_per_seat": 42800,
+        "high": 0.5437843833484226,
+        "iteration": 331,
+        "low": 0.5382590622278898,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7550035233856606,
+        "p_second": 0.7860181994024956,
+        "policy_sha256": "7907ede27acbc1bab704bf54283c26b6a17e36203b6fd592b98a4534f9649ac2",
+        "scoring_s": 461.29211644479074,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.006849069613963,
+        "updated_utc": "2026-10-15T15:46:30.595656+00:00"
+      }
+    },
+    {
+      "arm": "E20",
+      "snapshot": "0030m",
+      "training_min": 30.100024262194832,
+      "iteration": 533,
+      "cumulative_sampled_claim_edges": 1792591337,
+      "opponents": {
+        "J": {
+          "mean": 0.41476829233994195,
+          "low": 0.41446756335495266,
+          "high": 0.41506902132493123,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.42211826412232745,
+          "low": 0.4218276610389051,
+          "high": 0.42240886720574977,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4184432782311347,
+        "low": 0.4182329384766217,
+        "high": 0.4186536179856477,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.025155863203971326,
+        "low": 0.02498253428906833,
+        "high": 0.025329192118874324,
+        "reps": 388
+      },
+      "depth1_call": {
+        "arm": "E20",
+        "exploitability_estimate": 0.45386060083749324,
+        "games_per_seat": 42800,
+        "high": 0.45689762444176946,
+        "iteration": 533,
+        "low": 0.45082357723321703,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7018338228161539,
+        "p_second": 0.7520267780213392,
+        "policy_sha256": "2ef6f815eb2f1da03fc49a2135d0f0bf2de49d58e92298808ee5793454405c30",
+        "scoring_s": 431.2731021770742,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.100024262194832,
+        "updated_utc": "2026-10-15T14:40:46.232451+00:00"
+      }
+    },
+    {
+      "arm": "E20",
+      "snapshot": "0045m",
+      "training_min": 45.00259677094097,
+      "iteration": 677,
+      "cumulative_sampled_claim_edges": 2667048005,
+      "opponents": {
+        "J": {
+          "mean": 0.42501486198059635,
+          "low": 0.4247302617328361,
+          "high": 0.4252994622283566,
+          "reps": 370
+        },
+        "S": {
+          "mean": 0.4376964032796144,
+          "low": 0.4373882551753072,
+          "high": 0.4380045513839216,
+          "reps": 362
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4313616539312321,
+        "low": 0.4311520993380881,
+        "high": 0.4315712085243761,
+        "reps": 362
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.019818755191496815,
+        "low": 0.019651864379200922,
+        "high": 0.01998564600379271,
+        "reps": 362
+      },
+      "depth1_call": {
+        "arm": "E20",
+        "exploitability_estimate": 0.417016149569136,
+        "games_per_seat": 42800,
+        "high": 0.42009024289360997,
+        "iteration": 677,
+        "low": 0.41394205624466207,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6810207367416128,
+        "p_second": 0.7359954128275232,
+        "policy_sha256": "290d00d942c248b405b8de74563ad29581256439260e17ce9dabae9402eb476f",
+        "scoring_s": 423.50566101563163,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.00259677094097,
+        "updated_utc": "2026-10-15T14:40:15.918158+00:00"
+      }
+    },
+    {
+      "arm": "E20",
+      "snapshot": "0060m",
+      "training_min": 60.0588994098672,
+      "iteration": 826,
+      "cumulative_sampled_claim_edges": 3605752042,
+      "opponents": {
+        "J": {
+          "mean": 0.4309958776001924,
+          "low": 0.43057595653692327,
+          "high": 0.4314157986634616,
+          "reps": 142
+        },
+        "S": {
+          "mean": 0.4478986602759113,
+          "low": 0.447322155481325,
+          "high": 0.4484751650704976,
+          "reps": 88
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.43951859881095257,
+        "low": 0.4391233454400193,
+        "high": 0.43991385218188583,
+        "reps": 88
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.012555101646469734,
+        "low": 0.012254889666770819,
+        "high": 0.01285531362616865,
+        "reps": 88
+      },
+      "depth1_call": {
+        "arm": "E20",
+        "exploitability_estimate": 0.38649063352733615,
+        "games_per_seat": 42800,
+        "high": 0.3896740467324769,
+        "iteration": 826,
+        "low": 0.3833072203221954,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.663773914343674,
+        "p_second": 0.7227167191836622,
+        "policy_sha256": "33bdedfb69bc42026dbdaf49d4768499d6c259179ebf3f5c38e6c0f6c78bf5da",
+        "scoring_s": 417.18124701059423,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.0588994098672,
+        "updated_utc": "2026-10-15T14:39:44.972717+00:00"
+      }
+    },
+    {
+      "arm": "E42",
+      "snapshot": "0015m",
+      "training_min": 15.033299213834107,
+      "iteration": 238,
+      "cumulative_sampled_claim_edges": 1397329614,
+      "opponents": {
+        "J": {
+          "mean": 0.3446333417264058,
+          "low": 0.3443631737201629,
+          "high": 0.3449035097326487,
+          "reps": 444
+        },
+        "S": {
+          "mean": 0.3177255666131342,
+          "low": 0.3174447342221899,
+          "high": 0.31800639900407857,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.3311892412307977,
+        "low": 0.33099247102022983,
+        "high": 0.33138601144136554,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "E42",
+        "exploitability_estimate": 0.6950863803504772,
+        "games_per_seat": 42800,
+        "high": 0.6974895278908685,
+        "iteration": 238,
+        "low": 0.6926832328100859,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.8614786403856834,
+        "p_second": 0.8336077399647936,
+        "policy_sha256": "58be986554479777159c9cd7c81754ddcb042039bf6e2353eaa91b297ad4e61f",
+        "scoring_s": 554.1305918281432,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.033299213834107,
+        "updated_utc": "2026-10-15T15:46:35.223017+00:00"
+      }
+    },
+    {
+      "arm": "E42",
+      "snapshot": "0030m",
+      "training_min": 30.045537400975203,
+      "iteration": 510,
+      "cumulative_sampled_claim_edges": 3013492654,
+      "opponents": {
+        "J": {
+          "mean": 0.3950579938188709,
+          "low": 0.3947353186190785,
+          "high": 0.3953806690186633,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.39151683623545586,
+          "low": 0.3912002471873713,
+          "high": 0.3918334252835404,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.3932874150271634,
+        "low": 0.3930720446021533,
+        "high": 0.39350278545217354,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "E42",
+        "exploitability_estimate": 0.580149625113211,
+        "games_per_seat": 42800,
+        "high": 0.5828488588775982,
+        "iteration": 510,
+        "low": 0.5774503913488238,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7924326158411956,
+        "p_second": 0.7877170092720155,
+        "policy_sha256": "ad1ab86bfd7bd9c8a59de19af4d9680e17ea89487988b10a7ba6c385736df694",
+        "scoring_s": 454.4764752483461,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.045537400975203,
+        "updated_utc": "2026-10-15T14:40:50.468404+00:00"
+      }
+    },
+    {
+      "arm": "E42",
+      "snapshot": "0045m",
+      "training_min": 45.01597644019251,
+      "iteration": 796,
+      "cumulative_sampled_claim_edges": 4737532038,
+      "opponents": {
+        "J": {
+          "mean": 0.41023397588910726,
+          "low": 0.4099237190229063,
+          "high": 0.4105442327553082,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.41280557768856246,
+          "low": 0.4125036224979366,
+          "high": 0.41310753287918833,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.41151977678883483,
+        "low": 0.4113007799243091,
+        "high": 0.4117387736533606,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "E42",
+        "exploitability_estimate": 0.4881843264013441,
+        "games_per_seat": 42800,
+        "high": 0.4911025860231889,
+        "iteration": 796,
+        "low": 0.48526606677949935,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.730088120141046,
+        "p_second": 0.7580962062602981,
+        "policy_sha256": "a8f86853750d9f2de1a209727f5e3826b8909e61a984109e19245947d91365d7",
+        "scoring_s": 416.89609284559265,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.01597644019251,
+        "updated_utc": "2026-10-15T14:40:19.925117+00:00"
+      }
+    },
+    {
+      "arm": "E42",
+      "snapshot": "0060m",
+      "training_min": 60.009874800158045,
+      "iteration": 1089,
+      "cumulative_sampled_claim_edges": 6492317070,
+      "opponents": {
+        "J": {
+          "mean": 0.42258601730605433,
+          "low": 0.4222902175734999,
+          "high": 0.4228818170386088,
+          "reps": 364
+        },
+        "S": {
+          "mean": 0.431127694640985,
+          "low": 0.4308132356308427,
+          "high": 0.4314421536511273,
+          "reps": 344
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4268302614154306,
+        "low": 0.4266104159028228,
+        "high": 0.42705010692803846,
+        "reps": 344
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "E42",
+        "exploitability_estimate": 0.4238528382219471,
+        "games_per_seat": 42800,
+        "high": 0.42692544234769086,
+        "iteration": 1089,
+        "low": 0.4207802340962033,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6871753456778932,
+        "p_second": 0.7366774925440539,
+        "policy_sha256": "31e54b76aa6b6c069a16127e36f359c28825821b0da06c78cd235f219d1a5fec",
+        "scoring_s": 398.1249930183403,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.009874800158045,
+        "updated_utc": "2026-10-15T14:39:49.207813+00:00"
+      }
+    },
+    {
+      "arm": "E43",
+      "snapshot": "0015m",
+      "training_min": 15.057478212751448,
+      "iteration": 311,
+      "cumulative_sampled_claim_edges": 1423078606,
+      "opponents": {
+        "J": {
+          "mean": 0.38035597526447806,
+          "low": 0.38004039395047623,
+          "high": 0.3806715565784799,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.3707963884836653,
+          "low": 0.3705052662864027,
+          "high": 0.37108751068092793,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.37557618187407166,
+        "low": 0.37536060152877604,
+        "high": 0.3757917622193673,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.044386940643273996,
+        "low": 0.0441570225567947,
+        "high": 0.044616858729753295,
+        "reps": 388
+      },
+      "depth1_call": {
+        "arm": "E43",
+        "exploitability_estimate": 0.6149615012056484,
+        "games_per_seat": 42800,
+        "high": 0.6176288947866093,
+        "iteration": 311,
+        "low": 0.6122941076246875,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.8185804645469863,
+        "p_second": 0.7963810366586621,
+        "policy_sha256": "f72070181399d2f14724bdef394c11159f9aa53e6beeb62780d62fbe8b5574bc",
+        "scoring_s": 493.70349352573976,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.057478212751448,
+        "updated_utc": "2026-10-15T15:46:39.482461+00:00"
+      }
+    },
+    {
+      "arm": "E43",
+      "snapshot": "0030m",
+      "training_min": 30.028518080571665,
+      "iteration": 585,
+      "cumulative_sampled_claim_edges": 3063278684,
+      "opponents": {
+        "J": {
+          "mean": 0.4061964967434202,
+          "low": 0.40587221709538546,
+          "high": 0.4065207763914549,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.40739185774277425,
+          "low": 0.40708195079710074,
+          "high": 0.40770176468844777,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.40679417724309724,
+        "low": 0.40657204751674064,
+        "high": 0.40701630696945384,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.013506762215933828,
+        "low": 0.01336503232506369,
+        "high": 0.013648492106803967,
+        "reps": 388
+      },
+      "depth1_call": {
+        "arm": "E43",
+        "exploitability_estimate": 0.5160162575676117,
+        "games_per_seat": 42800,
+        "high": 0.5188761723606786,
+        "iteration": 585,
+        "low": 0.5131563427745448,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.751026776801946,
+        "p_second": 0.7649894807656656,
+        "policy_sha256": "f9d54e5ddc6882e1198f65e823b90740db9425df5cd585aa3a7267fdc129311d",
+        "scoring_s": 422.9046478495002,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.028518080571665,
+        "updated_utc": "2026-10-15T14:40:54.539379+00:00"
+      }
+    },
+    {
+      "arm": "E43",
+      "snapshot": "0045m",
+      "training_min": 45.04603421102899,
+      "iteration": 873,
+      "cumulative_sampled_claim_edges": 4793181419,
+      "opponents": {
+        "J": {
+          "mean": 0.41964507558561925,
+          "low": 0.41935117031707375,
+          "high": 0.41993898085416476,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.42574098432464,
+          "low": 0.42542511950144357,
+          "high": 0.4260568491478365,
+          "reps": 370
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.42270480903622654,
+        "low": 0.42248328058581675,
+        "high": 0.42292633748663633,
+        "reps": 370
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.011177891099130526,
+        "low": 0.011035622291586262,
+        "high": 0.011320159906674789,
+        "reps": 370
+      },
+      "depth1_call": {
+        "arm": "E43",
+        "exploitability_estimate": 0.4423655172914407,
+        "games_per_seat": 42800,
+        "high": 0.4454314595270462,
+        "iteration": 873,
+        "low": 0.43929957505583517,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6968198622843762,
+        "p_second": 0.7455456550070645,
+        "policy_sha256": "db122ec13888ded2f26c3deaea709a65a4541de4751aa6b53d68ff49a1101ba2",
+        "scoring_s": 399.2017178288661,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.04603421102899,
+        "updated_utc": "2026-10-15T14:40:23.970418+00:00"
+      }
+    },
+    {
+      "arm": "E43",
+      "snapshot": "0060m",
+      "training_min": 60.03502166393834,
+      "iteration": 1156,
+      "cumulative_sampled_claim_edges": 6503283900,
+      "opponents": {
+        "J": {
+          "mean": 0.4286130478940611,
+          "low": 0.42828146731868827,
+          "high": 0.428944628469434,
+          "reps": 298
+        },
+        "S": {
+          "mean": 0.4394686378768392,
+          "low": 0.4390542488812415,
+          "high": 0.4398830268724369,
+          "reps": 222
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.43400291451422,
+        "low": 0.4337180052381733,
+        "high": 0.43428782379026676,
+        "reps": 222
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.007163318905298728,
+        "low": 0.006989973904368952,
+        "high": 0.007336663906228503,
+        "reps": 222
+      },
+      "depth1_call": {
+        "arm": "E43",
+        "exploitability_estimate": 0.3977054668842914,
+        "games_per_seat": 42800,
+        "high": 0.4008698922422581,
+        "iteration": 1156,
+        "low": 0.39454104152632474,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.668642271791825,
+        "p_second": 0.7290631950924664,
+        "policy_sha256": "4d5850b2598b04c9e09aaae40353049e5ba06d6cd8532cf9b7634aad86025532",
+        "scoring_s": 394.43782966118306,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.03502166393834,
+        "updated_utc": "2026-10-15T14:39:53.284536+00:00"
+      }
+    },
+    {
+      "arm": "E82",
+      "snapshot": "0015m",
+      "training_min": 15.00280392334486,
+      "iteration": 313,
+      "cumulative_sampled_claim_edges": 1574103117,
+      "opponents": {
+        "J": {
+          "mean": 0.36659775363122027,
+          "low": 0.3662843649960115,
+          "high": 0.366911142266429,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.3464370667654781,
+          "low": 0.34613708210634003,
+          "high": 0.34673705142461614,
+          "reps": 386
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.3565163659037787,
+        "low": 0.3562945207090559,
+        "high": 0.35673821109850157,
+        "reps": 386
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.025321440172023205,
+        "low": 0.025092455777614587,
+        "high": 0.025550424566431824,
+        "reps": 386
+      },
+      "depth1_call": {
+        "arm": "E82",
+        "exploitability_estimate": 0.6482825964457779,
+        "games_per_seat": 42800,
+        "high": 0.6508475457985183,
+        "iteration": 313,
+        "low": 0.6457176470930375,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.8271887984803508,
+        "p_second": 0.8210937979654271,
+        "policy_sha256": "3f0a5eb9400fd22b730bc38c9c7df897d0f8854b42d48d93e81f4301a070d75d",
+        "scoring_s": 515.5077822175808,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.00280392334486,
+        "updated_utc": "2026-10-15T15:46:43.916810+00:00"
+      }
+    },
+    {
+      "arm": "E82",
+      "snapshot": "0030m",
+      "training_min": 30.03983873372587,
+      "iteration": 621,
+      "cumulative_sampled_claim_edges": 3406246343,
+      "opponents": {
+        "J": {
+          "mean": 0.4065388717478323,
+          "low": 0.406218880784553,
+          "high": 0.40685886271111166,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.40527215991285853,
+          "low": 0.40495734054253807,
+          "high": 0.405586979283179,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.40590551583034545,
+        "low": 0.4056846494710353,
+        "high": 0.40612638218965563,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.012618100803182044,
+        "low": 0.012489185521624164,
+        "high": 0.012747016084739923,
+        "reps": 388
+      },
+      "depth1_call": {
+        "arm": "E82",
+        "exploitability_estimate": 0.5244664117751745,
+        "games_per_seat": 42800,
+        "high": 0.5272915273824194,
+        "iteration": 621,
+        "low": 0.5216412961679296,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7492077710722286,
+        "p_second": 0.7752586407029459,
+        "policy_sha256": "1aa1173ef94ca41b070b44f921aed139b2251953f9b450bbff1cf42e0e514f5d",
+        "scoring_s": 427.1496848925017,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.03983873372587,
+        "updated_utc": "2026-10-15T14:40:58.735324+00:00"
+      }
+    },
+    {
+      "arm": "E82",
+      "snapshot": "0045m",
+      "training_min": 45.014243154088035,
+      "iteration": 941,
+      "cumulative_sampled_claim_edges": 5329233376,
+      "opponents": {
+        "J": {
+          "mean": 0.42104597675238353,
+          "low": 0.4207364355579835,
+          "high": 0.42135551794678355,
+          "reps": 388
+        },
+        "S": {
+          "mean": 0.42524617439125256,
+          "low": 0.42495462241140014,
+          "high": 0.425537726371105,
+          "reps": 388
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.42314607557181805,
+        "low": 0.4229368789071424,
+        "high": 0.4233552722364937,
+        "reps": 388
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.011626298782983203,
+        "low": 0.011499603815821836,
+        "high": 0.01175299375014457,
+        "reps": 388
+      },
+      "depth1_call": {
+        "arm": "E82",
+        "exploitability_estimate": 0.4467824405272176,
+        "games_per_seat": 42800,
+        "high": 0.449808341385326,
+        "iteration": 941,
+        "low": 0.4437565396691092,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6966891503517345,
+        "p_second": 0.750093290175483,
+        "policy_sha256": "dd7826bdbc282ff654abe6027510626081f208d4c7e347c32cbbc3e1d856c3bd",
+        "scoring_s": 398.2195147171151,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.014243154088035,
+        "updated_utc": "2026-10-15T14:40:27.999263+00:00"
+      }
+    },
+    {
+      "arm": "E82",
+      "snapshot": "0060m",
+      "training_min": 60.01595185077749,
+      "iteration": 1269,
+      "cumulative_sampled_claim_edges": 7306447280,
+      "opponents": {
+        "J": {
+          "mean": 0.43019204855534066,
+          "low": 0.4298717552938936,
+          "high": 0.4305123418167877,
+          "reps": 342
+        },
+        "S": {
+          "mean": 0.43903237942405327,
+          "low": 0.4386691328600085,
+          "high": 0.439395625988098,
+          "reps": 298
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4346697459585045,
+        "low": 0.4344143862584621,
+        "high": 0.43492510565854686,
+        "reps": 298
+      },
+      "reference_arm": "E42",
+      "delta_vs_L3": {
+        "mean": 0.007817417918517675,
+        "low": 0.0076736575557728995,
+        "high": 0.00796117828126245,
+        "reps": 298
+      },
+      "depth1_call": {
+        "arm": "E82",
+        "exploitability_estimate": 0.40513928687851397,
+        "games_per_seat": 42800,
+        "high": 0.40821112725174047,
+        "iteration": 1269,
+        "low": 0.4020674465052875,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.67094010641582,
+        "p_second": 0.7341991804626941,
+        "policy_sha256": "92b800c337b1e10a4196532469c567e38d49b187d23b5964194a1c02814f81ac",
+        "scoring_s": 388.38937555416487,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.01595185077749,
+        "updated_utc": "2026-10-15T14:39:57.281553+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0010m",
+      "training_min": 15.000885106250644,
+      "iteration": 2283,
+      "cumulative_sampled_claim_edges": 699361717,
+      "opponents": {
+        "J": {
+          "mean": 0.4124117999060546,
+          "low": 0.41214504629150944,
+          "high": 0.41267855352059973,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.41581859803238747,
+          "low": 0.41555653526427605,
+          "high": 0.4160806608004989,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.414115198969221,
+        "low": 0.4139317445745477,
+        "high": 0.4142986533638943,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.012842333262762825,
+        "low": 0.012688880491023732,
+        "high": 0.012995786034501917,
+        "reps": 516
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.4504642018957197,
+        "games_per_seat": 42800,
+        "high": 0.4536067495443047,
+        "iteration": 2283,
+        "low": 0.44732165424713466,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7035688117545419,
+        "p_second": 0.7468953901411778,
+        "policy_sha256": "d4cc5cce6a00acec18b2eb45d099f68fbf518d187442b4229662a19e9831e2c4",
+        "scoring_s": 547.9187361153308,
+        "snapshot": "0010m",
+        "source": "game_index_seeded",
+        "training_min": 15.000885106250644,
+        "updated_utc": "2026-10-15T15:46:48.076573+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0020m",
+      "training_min": 25.006133338995276,
+      "iteration": 3831,
+      "cumulative_sampled_claim_edges": 1264212207,
+      "opponents": {
+        "J": {
+          "mean": 0.43340267345241174,
+          "low": 0.4331405498196694,
+          "high": 0.4336647970851541,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.4554839689256253,
+          "low": 0.4552197528122048,
+          "high": 0.45574818503904585,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4444433211890185,
+        "low": 0.444259071402602,
+        "high": 0.44462757097543504,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.008403490996062,
+        "low": 0.00821901793515451,
+        "high": 0.00858796405696949,
+        "reps": 516
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.37482256570627204,
+        "games_per_seat": 42800,
+        "high": 0.3786961924029205,
+        "iteration": 3831,
+        "low": 0.37094893900962356,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6740188699188618,
+        "p_second": 0.7008036957874101,
+        "policy_sha256": "286ab7424b439c426f671fe60ec16267c973419db2a7eb11826808f3e62dbdee",
+        "scoring_s": 521.621384017868,
+        "snapshot": "0020m",
+        "source": "game_index_seeded",
+        "training_min": 25.006133338995276,
+        "updated_utc": "2026-10-15T15:46:17.075182+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0030m",
+      "training_min": 35.002585708365466,
+      "iteration": 5269,
+      "cumulative_sampled_claim_edges": 1887887443,
+      "opponents": {
+        "J": {
+          "mean": 0.44439492031211375,
+          "low": 0.4441129622684079,
+          "high": 0.4446768783558196,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.47938057652809035,
+          "low": 0.47911252542456867,
+          "high": 0.47964862763161203,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.46189059790703174,
+        "low": 0.461697082918127,
+        "high": 0.4620841128959365,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.009635591132785493,
+        "low": 0.009450061897039215,
+        "high": 0.009821120368531772,
+        "reps": 516
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.33294903216508365,
+        "games_per_seat": 42800,
+        "high": 0.33704905767232973,
+        "iteration": 5269,
+        "low": 0.32884900665783756,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.656049691275169,
+        "p_second": 0.6768993408899145,
+        "policy_sha256": "ca25b4d241b8063d16ee7274f0cf332c78c36ceb1efa5a27c422379941683983",
+        "scoring_s": 508.2809823520947,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 35.002585708365466,
+        "updated_utc": "2026-10-15T14:41:02.906693+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0045m",
+      "training_min": 50.00119783580303,
+      "iteration": 7151,
+      "cumulative_sampled_claim_edges": 2835778112,
+      "opponents": {
+        "J": {
+          "mean": 0.4534789560930559,
+          "low": 0.453180372290324,
+          "high": 0.4537775398957878,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.5008384899698689,
+          "low": 0.5005607563925722,
+          "high": 0.5011162235471656,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4771587230314624,
+        "low": 0.4769544151783857,
+        "high": 0.4773630308845391,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.012365304299739052,
+        "low": 0.012164728441595322,
+        "high": 0.012565880157882781,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.3139405147521488,
+        "games_per_seat": 42800,
+        "high": 0.31826646196970865,
+        "iteration": 7151,
+        "low": 0.30961456753458894,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6520634767805438,
+        "p_second": 0.661877037971605,
+        "policy_sha256": "27900caaa906a559708993ebb22bfc7ded31df0d34fad69ef7347d3f3c1b2066",
+        "scoring_s": 535.2813536862377,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 50.00119783580303,
+        "updated_utc": "2026-10-15T14:40:32.270810+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0060m",
+      "training_min": 65.00822174788142,
+      "iteration": 8853,
+      "cumulative_sampled_claim_edges": 3830100991,
+      "opponents": {
+        "J": {
+          "mean": 0.4583478119558209,
+          "low": 0.45805848894474355,
+          "high": 0.4586371349668983,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.5116507986032034,
+          "low": 0.511372786602884,
+          "high": 0.5119288106035228,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4849993052795122,
+        "low": 0.48479244410405326,
+        "high": 0.4852061664549711,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.012919798268432583,
+        "low": 0.012722222090140492,
+        "high": 0.013117374446724674,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.29470235862986693,
+        "games_per_seat": 42800,
+        "high": 0.29909007091388085,
+        "iteration": 8853,
+        "low": 0.290314646345853,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6387815479541932,
+        "p_second": 0.6559208106756738,
+        "policy_sha256": "1108ef8fb117d039611c19f22e19b4860cfcab2b1aad8ee70296279c75f049de",
+        "scoring_s": 554.6082845693454,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 65.00822174788142,
+        "updated_utc": "2026-10-15T14:40:01.782627+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0075m",
+      "training_min": 80.00798049958733,
+      "iteration": 10535,
+      "cumulative_sampled_claim_edges": 4930310880,
+      "opponents": {
+        "J": {
+          "mean": 0.4620238231652178,
+          "low": 0.46173887114785844,
+          "high": 0.4623087751825771,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.519706324163339,
+          "low": 0.5194313523749735,
+          "high": 0.5199812959517044,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4908650736642784,
+        "low": 0.4906652991217526,
+        "high": 0.4910648482068042,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.013488812893410505,
+        "low": 0.013301706699691999,
+        "high": 0.01367591908712901,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.28258557534165796,
+        "games_per_seat": 42800,
+        "high": 0.28706286971232337,
+        "iteration": 10535,
+        "low": 0.27810828097099255,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6319289561050231,
+        "p_second": 0.6506566192366349,
+        "policy_sha256": "de1209206dd484c123957d6342e0f1d7c90e170a710ff7696bcfe9c3f3d38495",
+        "scoring_s": 569.7647459264845,
+        "snapshot": "0075m",
+        "source": "game_index_seeded",
+        "training_min": 80.00798049958733,
+        "updated_utc": "2026-10-15T14:39:35.693250+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0090m",
+      "training_min": 95.00711816581898,
+      "iteration": 12080,
+      "cumulative_sampled_claim_edges": 6078964594,
+      "opponents": {
+        "J": {
+          "mean": 0.464672945227069,
+          "low": 0.4643935259070708,
+          "high": 0.4649523645470672,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.5243242932522248,
+          "low": 0.5240546320996041,
+          "high": 0.5245939544048456,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.49449861923964694,
+        "low": 0.49430521300397545,
+        "high": 0.49469202547531843,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.012869425338088486,
+        "low": 0.0126971449838821,
+        "high": 0.013041705692294873,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.27406969280780036,
+        "games_per_seat": 42800,
+        "high": 0.2785351493505178,
+        "iteration": 12080,
+        "low": 0.2696042362650829,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6267624804290166,
+        "p_second": 0.6473072123787839,
+        "policy_sha256": "93c08ce339d5e31c4a78059e358a1663627278830e317cede073ad5fea9a3632",
+        "scoring_s": 583.737219076138,
+        "snapshot": "0090m",
+        "source": "game_index_seeded",
+        "training_min": 95.00711816581898,
+        "updated_utc": "2026-10-15T14:39:26.098104+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0105m",
+      "training_min": 110.00290615996346,
+      "iteration": 13539,
+      "cumulative_sampled_claim_edges": 7270537075,
+      "opponents": {
+        "J": {
+          "mean": 0.4672514045119676,
+          "low": 0.46697704004123164,
+          "high": 0.4675257689827036,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.528147072502085,
+          "low": 0.5278804524868933,
+          "high": 0.5284136925172768,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4976992385070263,
+        "low": 0.49751356922343526,
+        "high": 0.49788490779061734,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.012738826712046828,
+        "low": 0.012563412255404883,
+        "high": 0.012914241168688773,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.2698331442456561,
+        "games_per_seat": 42800,
+        "high": 0.274258656377638,
+        "iteration": 13539,
+        "low": 0.26540763211367413,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6249465587973998,
+        "p_second": 0.6448865854482563,
+        "policy_sha256": "1bf07c52247c9390b4598cf044066b309acccd0aab87160935e6ae88587bb5c4",
+        "scoring_s": 600.0613650083542,
+        "snapshot": "0105m",
+        "source": "game_index_seeded",
+        "training_min": 110.00290615996346,
+        "updated_utc": "2026-10-15T14:39:16.965136+00:00"
+      }
+    },
+    {
+      "arm": "L1",
+      "snapshot": "0120m",
+      "training_min": 125.00770518753367,
+      "iteration": 14884,
+      "cumulative_sampled_claim_edges": 8472040975,
+      "opponents": {
+        "J": {
+          "mean": 0.4688412472872942,
+          "low": 0.4685751649450779,
+          "high": 0.4691073296295105,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.5306406414447411,
+          "low": 0.5303679254226309,
+          "high": 0.5309133574668513,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4997409443660177,
+        "low": 0.4995522057177816,
+        "high": 0.4999296830142538,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": 0.010950964325834703,
+        "low": 0.010782258790987157,
+        "high": 0.01111966986068225,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L1",
+        "exploitability_estimate": 0.2655729654895329,
+        "games_per_seat": 42800,
+        "high": 0.27003897225283724,
+        "iteration": 14884,
+        "low": 0.2611069587262286,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6236027561642549,
+        "p_second": 0.641970209325278,
+        "policy_sha256": "d626dcc8edd90f3226fed0bba834112792f2d40b8a70d4f6b6e9bcda062752d9",
+        "scoring_s": 609.028401788557,
+        "snapshot": "0120m",
+        "source": "game_index_seeded",
+        "training_min": 125.00770518753367,
+        "updated_utc": "2026-10-15T14:39:07.821969+00:00"
+      }
+    },
+    {
+      "arm": "L10",
+      "snapshot": "0010m",
+      "training_min": 15.001414811285212,
+      "iteration": 2125,
+      "cumulative_sampled_claim_edges": 722658769,
+      "opponents": {
+        "J": {
+          "mean": 0.39157529230109756,
+          "low": 0.3913216193912731,
+          "high": 0.39182896521092203,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.3899212720886584,
+          "low": 0.38966260009934733,
+          "high": 0.39017994407796946,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.39074828219487795,
+        "low": 0.39057060016149775,
+        "high": 0.39092596422825815,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": -0.010524583511580225,
+        "low": -0.010690561537720739,
+        "high": -0.010358605485439711,
+        "reps": 516
+      },
+      "depth1_call": {
+        "arm": "L10",
+        "exploitability_estimate": 0.49884912834955086,
+        "games_per_seat": 42800,
+        "high": 0.5015558485308492,
+        "iteration": 2125,
+        "low": 0.49614240816825245,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7436574921662898,
+        "p_second": 0.7551916361832609,
+        "policy_sha256": "820d9c67753343e1aed33607ec1b3a69218d9f98aced7047d599d82f752eb7c2",
+        "scoring_s": 630.0608287663199,
+        "snapshot": "0010m",
+        "source": "game_index_seeded",
+        "training_min": 15.001414811285212,
+        "updated_utc": "2026-10-15T15:46:52.805458+00:00"
+      }
+    },
+    {
+      "arm": "L10",
+      "snapshot": "0020m",
+      "training_min": 25.002325074498852,
+      "iteration": 3511,
+      "cumulative_sampled_claim_edges": 1312696499,
+      "opponents": {
+        "J": {
+          "mean": 0.4182921773961828,
+          "low": 0.41803162810542066,
+          "high": 0.41855272668694493,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.4380741696245443,
+          "low": 0.43782868547573545,
+          "high": 0.4383196537733532,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.42818317351036356,
+        "low": 0.42799835486981846,
+        "high": 0.42836799215090865,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": -0.007856656682592975,
+        "low": -0.008045034412315527,
+        "high": -0.007668278952870424,
+        "reps": 516
+      },
+      "depth1_call": {
+        "arm": "L10",
+        "exploitability_estimate": 0.430448702015364,
+        "games_per_seat": 42800,
+        "high": 0.4334565326296079,
+        "iteration": 3511,
+        "low": 0.4274408714011201,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7158261055252916,
+        "p_second": 0.7146225964900724,
+        "policy_sha256": "77e38c018a16019861b54f8b5ce497c7f44dd2d0489529f973692407534e1621",
+        "scoring_s": 684.827232869342,
+        "snapshot": "0020m",
+        "source": "game_index_seeded",
+        "training_min": 25.002325074498852,
+        "updated_utc": "2026-10-15T15:46:21.843448+00:00"
+      }
+    },
+    {
+      "arm": "L10",
+      "snapshot": "0030m",
+      "training_min": 35.007825475294766,
+      "iteration": 4845,
+      "cumulative_sampled_claim_edges": 1976093208,
+      "opponents": {
+        "J": {
+          "mean": 0.42947866346762337,
+          "low": 0.42921865681207205,
+          "high": 0.4297386701231747,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.4579636179800203,
+          "low": 0.4577016547031399,
+          "high": 0.45822558125690066,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4437211407238218,
+        "low": 0.4435353274359104,
+        "high": 0.4439069540117332,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": -0.008533866050424454,
+        "low": -0.008701798942741746,
+        "high": -0.008365933158107162,
+        "reps": 516
+      },
+      "depth1_call": {
+        "arm": "L10",
+        "exploitability_estimate": 0.38902067207513635,
+        "games_per_seat": 42800,
+        "high": 0.39232146594663253,
+        "iteration": 4845,
+        "low": 0.3857198782036402,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6911546874034806,
+        "p_second": 0.6978659846716557,
+        "policy_sha256": "1f540534e0373f0b091203d010c92f69c18dace01fdd2ed90ec39f4228fde6b5",
+        "scoring_s": 693.1044176132418,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 35.007825475294766,
+        "updated_utc": "2026-10-15T15:46:08.416567+00:00"
+      }
+    },
+    {
+      "arm": "L10",
+      "snapshot": "0045m",
+      "training_min": 50.00523732018967,
+      "iteration": 6682,
+      "cumulative_sampled_claim_edges": 3010887455,
+      "opponents": {
+        "J": {
+          "mean": 0.44150473423512554,
+          "low": 0.44125239549855233,
+          "high": 0.44175707297169875,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.47645257393322715,
+          "low": 0.4761969670264076,
+          "high": 0.4767081808400467,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4589786540841764,
+        "low": 0.4587974198241629,
+        "high": 0.45915988834418986,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": -0.005814764647546979,
+        "low": -0.005991295059972203,
+        "high": -0.005638234235121754,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L10",
+        "exploitability_estimate": 0.35016426536778855,
+        "games_per_seat": 42800,
+        "high": 0.35369103145811304,
+        "iteration": 6682,
+        "low": 0.34663749927746407,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6661188447011784,
+        "p_second": 0.68404542066661,
+        "policy_sha256": "6378953a9e78ce85b655663add3bdd9cb067ff012050e8097f23c22beb5e2488",
+        "scoring_s": 687.9725516536273,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 50.00523732018967,
+        "updated_utc": "2026-10-15T14:40:37.211221+00:00"
+      }
+    },
+    {
+      "arm": "L10",
+      "snapshot": "0060m",
+      "training_min": 65.00213857369187,
+      "iteration": 8298,
+      "cumulative_sampled_claim_edges": 4057474709,
+      "opponents": {
+        "J": {
+          "mean": 0.4473963981860512,
+          "low": 0.44714042657238634,
+          "high": 0.44765236979971607,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.49137607759276636,
+          "low": 0.4911153925335973,
+          "high": 0.4916367626519354,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4693862378894088,
+        "low": 0.4692011834717864,
+        "high": 0.4695712923070312,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": {
+        "mean": -0.002693269121670793,
+        "low": -0.002863427371632113,
+        "high": -0.002523110871709473,
+        "reps": 518
+      },
+      "depth1_call": {
+        "arm": "L10",
+        "exploitability_estimate": 0.3363276506073638,
+        "games_per_seat": 42800,
+        "high": 0.3401483763427409,
+        "iteration": 8298,
+        "low": 0.3325069248719867,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6639892912899044,
+        "p_second": 0.6723383593174596,
+        "policy_sha256": "813e2e1b7b9fa0b3807297e2c1f1963bcf3b94e5ba69420dfe1a67b63689e60a",
+        "scoring_s": 700.6904202392325,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 65.00213857369187,
+        "updated_utc": "2026-10-15T14:40:06.862277+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0010m",
+      "training_min": 15.00052871176352,
+      "iteration": 2085,
+      "cumulative_sampled_claim_edges": 663924594,
+      "opponents": {
+        "J": {
+          "mean": 0.39861302003918614,
+          "low": 0.3983418336331451,
+          "high": 0.39888420644522715,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.4039327113737302,
+          "low": 0.4036683523488418,
+          "high": 0.40419707039861863,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4012728657064582,
+        "low": 0.40108561605135773,
+        "high": 0.4014601153615587,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.44908233788114815,
+        "games_per_seat": 42800,
+        "high": 0.4520330906477754,
+        "iteration": 2085,
+        "low": 0.4461315851145209,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7024251155342669,
+        "p_second": 0.7466572223468814,
+        "policy_sha256": "819dbd97d7456532192f2654acf5f39f6c55d7a6a1782688d7162f396222e970",
+        "scoring_s": 580.5399459197652,
+        "snapshot": "0010m",
+        "source": "game_index_seeded",
+        "training_min": 15.00052871176352,
+        "updated_utc": "2026-10-15T15:46:57.219702+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0020m",
+      "training_min": 25.000424919401606,
+      "iteration": 3534,
+      "cumulative_sampled_claim_edges": 1253823877,
+      "opponents": {
+        "J": {
+          "mean": 0.4241154484632648,
+          "low": 0.4238524755015261,
+          "high": 0.42437842142500354,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.4479642119226482,
+          "low": 0.4477185965987845,
+          "high": 0.44820982724651187,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4360398301929565,
+        "low": 0.4358599372771125,
+        "high": 0.43621972310880053,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.3564429980842927,
+        "games_per_seat": 42800,
+        "high": 0.3598347016276797,
+        "iteration": 3534,
+        "low": 0.35305129454090567,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6611011338830993,
+        "p_second": 0.6953418642011934,
+        "policy_sha256": "74eb0a77cba1e4effe8c0c5e93ed9917c6d14b063d9baa5e48d1d38c3552b6eb",
+        "scoring_s": 592.1296071123797,
+        "snapshot": "0020m",
+        "source": "game_index_seeded",
+        "training_min": 25.000424919401606,
+        "updated_utc": "2026-10-15T15:46:26.399478+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0030m",
+      "training_min": 35.008495918506135,
+      "iteration": 4873,
+      "cumulative_sampled_claim_edges": 1913147105,
+      "opponents": {
+        "J": {
+          "mean": 0.4345632115498346,
+          "low": 0.43429709555725765,
+          "high": 0.4348293275424116,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.4699468019986579,
+          "low": 0.4696959180829352,
+          "high": 0.4701976859143806,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.45225500677424624,
+        "low": 0.452076847325024,
+        "high": 0.45243316622346846,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.3416411836680071,
+        "games_per_seat": 42800,
+        "high": 0.3452976128227382,
+        "iteration": 4873,
+        "low": 0.33798475451327603,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.656715161932516,
+        "p_second": 0.6849260217354911,
+        "policy_sha256": "7ccefb40908bb4a160bb3b2034e7fb9bf73227d6ecebd9517ca27868245a5c7e",
+        "scoring_s": 633.424896695884,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 35.008495918506135,
+        "updated_utc": "2026-10-15T15:46:12.957741+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0045m",
+      "training_min": 50.005484371772035,
+      "iteration": 6623,
+      "cumulative_sampled_claim_edges": 2914730985,
+      "opponents": {
+        "J": {
+          "mean": 0.4433582684869485,
+          "low": 0.4430946946489386,
+          "high": 0.4436218423249584,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.4862285689764982,
+          "low": 0.4859692062327817,
+          "high": 0.48648793172021465,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4647934187317233,
+        "low": 0.46461183775776793,
+        "high": 0.4649749997056787,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.3123877243325903,
+        "games_per_seat": 42800,
+        "high": 0.3163415329176609,
+        "iteration": 6623,
+        "low": 0.30843391574751977,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6379045633753714,
+        "p_second": 0.6744831609572189,
+        "policy_sha256": "0bd109b060606738ee2f3bd6693bf49a97ade09f8a7850ed2d1dde2ca918b8be",
+        "scoring_s": 652.8245182048995,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 50.005484371772035,
+        "updated_utc": "2026-10-15T14:40:42.042939+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0060m",
+      "training_min": 65.00300843321408,
+      "iteration": 8183,
+      "cumulative_sampled_claim_edges": 3933245748,
+      "opponents": {
+        "J": {
+          "mean": 0.4490134381166632,
+          "low": 0.4487448698461248,
+          "high": 0.4492820063872016,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.4951455759054959,
+          "low": 0.49488746082242974,
+          "high": 0.4954036909885621,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4720795070110796,
+        "low": 0.4718920640208984,
+        "high": 0.4722669500012608,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.2965952401225951,
+        "games_per_seat": 42800,
+        "high": 0.3004905797395994,
+        "iteration": 8183,
+        "low": 0.29269990050559075,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6292419680609742,
+        "p_second": 0.667353272061621,
+        "policy_sha256": "062e14519d1fd80a3b78b2c2c682ea7c4768e0ba3f870a755eb4e945180dac52",
+        "scoring_s": 662.635687352391,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 65.00300843321408,
+        "updated_utc": "2026-10-15T14:40:11.833338+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0075m",
+      "training_min": 80.0097368742184,
+      "iteration": 9721,
+      "cumulative_sampled_claim_edges": 5058743788,
+      "opponents": {
+        "J": {
+          "mean": 0.4533070005546823,
+          "low": 0.45304339332115107,
+          "high": 0.45357060778821356,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.5014455209870534,
+          "low": 0.5011851618943589,
+          "high": 0.5017058800797479,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.47737626077086787,
+        "low": 0.47718893610320035,
+        "high": 0.4775635854385354,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.28090231693637424,
+        "games_per_seat": 42800,
+        "high": 0.28488697281755987,
+        "iteration": 9721,
+        "low": 0.2769176610551886,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.620566387994078,
+        "p_second": 0.6603359289422963,
+        "policy_sha256": "d36d46a366713e46db88618a60778a59f0546694e71d38cf1d49cecdf2d1f7b6",
+        "scoring_s": 661.4467986209784,
+        "snapshot": "0075m",
+        "source": "game_index_seeded",
+        "training_min": 80.0097368742184,
+        "updated_utc": "2026-10-15T14:39:40.774193+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0090m",
+      "training_min": 95.00185449199441,
+      "iteration": 11165,
+      "cumulative_sampled_claim_edges": 6214044711,
+      "opponents": {
+        "J": {
+          "mean": 0.45710598599996227,
+          "low": 0.4568361501100718,
+          "high": 0.45737582188985276,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.5061524018031547,
+          "low": 0.5058937750064857,
+          "high": 0.5064110285998237,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.48162919390155845,
+        "low": 0.4814428986512749,
+        "high": 0.481815489151842,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.2714819069912333,
+        "games_per_seat": 42800,
+        "high": 0.27557665262824516,
+        "iteration": 11165,
+        "low": 0.26738716135422147,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6186215683161562,
+        "p_second": 0.652860338675077,
+        "policy_sha256": "6b1ed66edbd7d93c8800ba2297902f0cbe548db6da7b6ab42eba97971e8f52a3",
+        "scoring_s": 681.5190255190246,
+        "snapshot": "0090m",
+        "source": "game_index_seeded",
+        "training_min": 95.00185449199441,
+        "updated_utc": "2026-10-15T14:39:31.196090+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0105m",
+      "training_min": 110.01047058493519,
+      "iteration": 12536,
+      "cumulative_sampled_claim_edges": 7415090811,
+      "opponents": {
+        "J": {
+          "mean": 0.45987093383737493,
+          "low": 0.4596070260799889,
+          "high": 0.460134841594761,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.510049889752584,
+          "low": 0.5097890250613633,
+          "high": 0.5103107544438048,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.4849604117949795,
+        "low": 0.48477401917977886,
+        "high": 0.48514680441018015,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.2669812093133572,
+        "games_per_seat": 42800,
+        "high": 0.27115932726841435,
+        "iteration": 12536,
+        "low": 0.2628030913583001,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6195988811051824,
+        "p_second": 0.6473823282081749,
+        "policy_sha256": "db4156fbcd1d7af2afbd587f223a8b4a3d6d46fec09af8fb78028713194c9bba",
+        "scoring_s": 684.6835762432311,
+        "snapshot": "0105m",
+        "source": "game_index_seeded",
+        "training_min": 110.01047058493519,
+        "updated_utc": "2026-10-15T14:39:21.512251+00:00"
+      }
+    },
+    {
+      "arm": "L3",
+      "snapshot": "0120m",
+      "training_min": 125.00410320361455,
+      "iteration": 13828,
+      "cumulative_sampled_claim_edges": 8618395834,
+      "opponents": {
+        "J": {
+          "mean": 0.46269968238861087,
+          "low": 0.4624349737141454,
+          "high": 0.46296439106307635,
+          "reps": 518
+        },
+        "S": {
+          "mean": 0.514880277691755,
+          "low": 0.514630639818512,
+          "high": 0.5151299155649981,
+          "reps": 518
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.488789980040183,
+        "low": 0.48860750118397067,
+        "high": 0.4889724588963953,
+        "reps": 518
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "L3",
+        "exploitability_estimate": 0.2645096632337607,
+        "games_per_seat": 42800,
+        "high": 0.26883899082252444,
+        "iteration": 13828,
+        "low": 0.26018033564499693,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6220434429190621,
+        "p_second": 0.6424662203146987,
+        "policy_sha256": "74e3da05a9b3950c434b8a577f2c3f358e993495acd9594c6b6200cc88d740d2",
+        "scoring_s": 703.4278092714958,
+        "snapshot": "0120m",
+        "source": "game_index_seeded",
+        "training_min": 125.00410320361455,
+        "updated_utc": "2026-10-15T14:39:12.582892+00:00"
+      }
+    },
+    {
+      "arm": "prefix",
+      "snapshot": "0005m",
+      "training_min": 5.000212992805367,
+      "iteration": 546,
+      "cumulative_sampled_claim_edges": null,
+      "opponents": {
+        "J": {
+          "mean": 0.2337565631169823,
+          "low": 0.23354130218576621,
+          "high": 0.2339718240481984,
+          "reps": 516
+        },
+        "S": {
+          "mean": 0.20969301311385874,
+          "low": 0.20945986559917365,
+          "high": 0.20992616062854383,
+          "reps": 516
+        },
+        "H": null
+      },
+      "panel": {
+        "mean": 0.22172478811542054,
+        "low": 0.2215645707929131,
+        "high": 0.22188500543792797,
+        "reps": 516
+      },
+      "reference_arm": "L3",
+      "delta_vs_L3": null,
+      "depth1_call": {
+        "arm": "prefix",
+        "exploitability_estimate": 0.7700530127891452,
+        "games_per_seat": 42800,
+        "high": 0.772153322082613,
+        "iteration": 546,
+        "low": 0.7679527034956773,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.856908474021908,
+        "p_second": 0.9131445387672373,
+        "policy_sha256": "25ab7856ab917157a51e82931df71706aa694c42fb34dd068630d205827c6264",
+        "scoring_s": 520.6565470902715,
+        "snapshot": "0005m",
+        "source": "game_index_seeded",
+        "training_min": 5.000212992805367,
+        "updated_utc": "2026-10-15T15:47:01.771326+00:00"
+      }
+    }
+  ],
+  "evaluator": {
+    "status": "running",
+    "started_utc": "2026-10-13T14:52:47.860041+00:00",
+    "updated_utc": "2026-10-14T05:39:45.753916+00:00",
+    "active": [
+      {
+        "arm": "E20",
+        "snapshot": "0060m",
+        "opponent": "S",
+        "start": 88,
+        "count": 2
+      },
+      {
+        "arm": "E20",
+        "snapshot": "0060m",
+        "opponent": "J",
+        "start": 142,
+        "count": 2
+      },
+      {
+        "arm": "E43",
+        "snapshot": "0060m",
+        "opponent": "S",
+        "start": 222,
+        "count": 2
+      },
+      {
+        "arm": "E43",
+        "snapshot": "0060m",
+        "opponent": "J",
+        "start": 298,
+        "count": 2
+      }
+    ],
+    "completed_batches": 18114,
+    "errors": {},
+    "queued_candidates": 40,
+    "age_s": 1.050322
+  },
+  "continuation": {
+    "status": "complete",
+    "selected_arms": [
+      "L1",
+      "L3"
+    ],
+    "selection_scores": {
+      "L1": {
+        "panel_mean": 0.4849082378705397,
+        "replicates": 324,
+        "J_mean": 0.4583541963929983,
+        "S_mean": 0.5114622793480812
+      },
+      "L3": {
+        "panel_mean": 0.47213227660118795,
+        "replicates": 296,
+        "J_mean": 0.44916216988422086,
+        "S_mean": 0.49510238331815515
+      },
+      "L10": {
+        "panel_mean": 0.4693364349266553,
+        "replicates": 22,
+        "J_mean": 0.44716393937947996,
+        "S_mean": 0.4915089304738306
+      }
+    },
+    "continuation_target_min": 120,
+    "snapshot_cadence_minutes": 15,
+    "selection_rule": "Top two paired J/S panel means at 0060m; at least 20 common replicates per arm.",
+    "active_arm": null,
+    "completed_arms": [
+      "L1",
+      "L3"
+    ],
+    "updated_utc": "2026-10-13T22:32:07.203095+00:00"
+  },
+  "colors": {
+    "L1": "#505050",
+    "L3": "#b18a00",
+    "L10": "#cc79a7",
+    "E42": "#0072b2",
+    "E82": "#d55e00",
+    "E43": "#009e73",
+    "E20": "#9b59b6"
+  },
+  "edge_allocation": {
+    "active_arm": null,
+    "arms": {
+      "E20": {
+        "batch": 128,
+        "fraction": 0.5,
+        "initial_k": 1216,
+        "schedule": [
+          69,
+          20,
+          10,
+          2
+        ]
+      },
+      "E42": {
+        "batch": 1024,
+        "fraction": 0.8,
+        "initial_k": 8192,
+        "schedule": [
+          69,
+          4,
+          2
+        ]
+      },
+      "E43": {
+        "batch": 1024,
+        "fraction": 0.8,
+        "initial_k": 5888,
+        "schedule": [
+          69,
+          4,
+          3
+        ]
+      },
+      "E82": {
+        "batch": 1024,
+        "fraction": 0.8,
+        "initial_k": 4800,
+        "schedule": [
+          69,
+          8,
+          2
+        ]
+      }
+    },
+    "edge_target": 6000000,
+    "status": "paused",
+    "target_min_per_arm": 120,
+    "updated_utc": "2026-10-14T05:38:27.960301+00:00"
+  },
+  "value_pilot": {
+    "elapsed_s": 423.5225432559382,
+    "fit_wall_s": 300.45814199303277,
+    "games_per_seat": 2000,
+    "gpu_peak_gib": 0.37387704849243164,
+    "process_peak_rss_mib": 4826.8984375,
+    "projected_evaluation_s": 423.5225432559382,
+    "scores": {
+      "call": {
+        "exploitability_estimate": 0.26349038351217646,
+        "games_per_seat": 2000,
+        "high": 0.2848816333498111,
+        "low": 0.24209913367454183,
+        "p_first": 0.6312575538532925,
+        "p_second": 0.6322328296588839
+      },
+      "fitted": {
+        "exploitability_estimate": 0.21720090117085622,
+        "games_per_seat": 2000,
+        "high": 0.23820958458007754,
+        "low": 0.1961922177616349,
+        "p_first": 0.6074722669525313,
+        "p_second": 0.609728634218325
+      },
+      "value": {
+        "exploitability_estimate": 0.2632529789470426,
+        "games_per_seat": 2000,
+        "high": 0.28477772409015284,
+        "low": 0.24172823380393232,
+        "p_first": 0.6244889635396401,
+        "p_second": 0.6387640154074026
+      }
+    },
+    "search_metrics": {
+      "call": {
+        "network_queries": 1155,
+        "network_query_s": 2.6539418501779437,
+        "network_rows": 5328792,
+        "plan_nodes": 0,
+        "search_branches": 3530219
+      },
+      "fitted": {
+        "network_queries": 1067,
+        "network_query_s": 0.6949283399153501,
+        "network_rows": 134442,
+        "plan_nodes": 0,
+        "search_branches": 0
+      },
+      "value": {
+        "network_queries": 2787,
+        "network_query_s": 7.6099148648791015,
+        "network_rows": 14656824,
+        "plan_nodes": 0,
+        "search_branches": 5799179
+      }
+    },
+    "status": "complete",
+    "timing_s": {
+      "call": 13.602099211188033,
+      "fitted": 5.511201726505533,
+      "value": 391.07803404773585
+    },
+    "updated_utc": "2026-10-13T21:42:58.694413+00:00",
+    "value_minus_call": {
+      "high": 0.020714479780259025,
+      "low": -0.02118928891052546,
+      "mean": -0.00023740456513321982
+    },
+    "value_minus_fitted": {
+      "high": 0.06889396356055452,
+      "low": 0.023210191991822414,
+      "mean": 0.04605207777618847
+    }
+  },
+  "depth1_call": {
+    "status": {
+      "status": "waiting",
+      "updated_utc": "2026-10-14T05:39:44.153665+00:00"
+    },
+    "results": [
+      {
+        "arm": "J",
+        "exploitability_estimate": 0.25047484377686224,
+        "games_per_seat": 42800,
+        "high": 0.2550674507916704,
+        "iteration": null,
+        "low": 0.24588223676205404,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6262133752037531,
+        "p_second": 0.624261468573109,
+        "policy_sha256": "a01db22dbe793a90c829749ffde68c82e2411826fed443e7bf376791d3115ad9",
+        "scoring_s": 488.8752877099905,
+        "snapshot": "0240m",
+        "source": "reused_J_pilot_then_independent_extensions",
+        "training_min": null,
+        "updated_utc": "2026-10-15T14:39:03.409713+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.2655729654895329,
+        "games_per_seat": 42800,
+        "high": 0.27003897225283724,
+        "iteration": 14884,
+        "low": 0.2611069587262286,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6236027561642549,
+        "p_second": 0.641970209325278,
+        "policy_sha256": "d626dcc8edd90f3226fed0bba834112792f2d40b8a70d4f6b6e9bcda062752d9",
+        "scoring_s": 609.028401788557,
+        "snapshot": "0120m",
+        "source": "game_index_seeded",
+        "training_min": 125.00770518753367,
+        "updated_utc": "2026-10-15T14:39:07.821969+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.2698331442456561,
+        "games_per_seat": 42800,
+        "high": 0.274258656377638,
+        "iteration": 13539,
+        "low": 0.26540763211367413,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6249465587973998,
+        "p_second": 0.6448865854482563,
+        "policy_sha256": "1bf07c52247c9390b4598cf044066b309acccd0aab87160935e6ae88587bb5c4",
+        "scoring_s": 600.0613650083542,
+        "snapshot": "0105m",
+        "source": "game_index_seeded",
+        "training_min": 110.00290615996346,
+        "updated_utc": "2026-10-15T14:39:16.965136+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.27406969280780036,
+        "games_per_seat": 42800,
+        "high": 0.2785351493505178,
+        "iteration": 12080,
+        "low": 0.2696042362650829,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6267624804290166,
+        "p_second": 0.6473072123787839,
+        "policy_sha256": "93c08ce339d5e31c4a78059e358a1663627278830e317cede073ad5fea9a3632",
+        "scoring_s": 583.737219076138,
+        "snapshot": "0090m",
+        "source": "game_index_seeded",
+        "training_min": 95.00711816581898,
+        "updated_utc": "2026-10-15T14:39:26.098104+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.28258557534165796,
+        "games_per_seat": 42800,
+        "high": 0.28706286971232337,
+        "iteration": 10535,
+        "low": 0.27810828097099255,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6319289561050231,
+        "p_second": 0.6506566192366349,
+        "policy_sha256": "de1209206dd484c123957d6342e0f1d7c90e170a710ff7696bcfe9c3f3d38495",
+        "scoring_s": 569.7647459264845,
+        "snapshot": "0075m",
+        "source": "game_index_seeded",
+        "training_min": 80.00798049958733,
+        "updated_utc": "2026-10-15T14:39:35.693250+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.29470235862986693,
+        "games_per_seat": 42800,
+        "high": 0.29909007091388085,
+        "iteration": 8853,
+        "low": 0.290314646345853,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6387815479541932,
+        "p_second": 0.6559208106756738,
+        "policy_sha256": "1108ef8fb117d039611c19f22e19b4860cfcab2b1aad8ee70296279c75f049de",
+        "scoring_s": 554.6082845693454,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 65.00822174788142,
+        "updated_utc": "2026-10-15T14:40:01.782627+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.3139405147521488,
+        "games_per_seat": 42800,
+        "high": 0.31826646196970865,
+        "iteration": 7151,
+        "low": 0.30961456753458894,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6520634767805438,
+        "p_second": 0.661877037971605,
+        "policy_sha256": "27900caaa906a559708993ebb22bfc7ded31df0d34fad69ef7347d3f3c1b2066",
+        "scoring_s": 535.2813536862377,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 50.00119783580303,
+        "updated_utc": "2026-10-15T14:40:32.270810+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.33294903216508365,
+        "games_per_seat": 42800,
+        "high": 0.33704905767232973,
+        "iteration": 5269,
+        "low": 0.32884900665783756,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.656049691275169,
+        "p_second": 0.6768993408899145,
+        "policy_sha256": "ca25b4d241b8063d16ee7274f0cf332c78c36ceb1efa5a27c422379941683983",
+        "scoring_s": 508.2809823520947,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 35.002585708365466,
+        "updated_utc": "2026-10-15T14:41:02.906693+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.37482256570627204,
+        "games_per_seat": 42800,
+        "high": 0.3786961924029205,
+        "iteration": 3831,
+        "low": 0.37094893900962356,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6740188699188618,
+        "p_second": 0.7008036957874101,
+        "policy_sha256": "286ab7424b439c426f671fe60ec16267c973419db2a7eb11826808f3e62dbdee",
+        "scoring_s": 521.621384017868,
+        "snapshot": "0020m",
+        "source": "game_index_seeded",
+        "training_min": 25.006133338995276,
+        "updated_utc": "2026-10-15T15:46:17.075182+00:00"
+      },
+      {
+        "arm": "L1",
+        "exploitability_estimate": 0.4504642018957197,
+        "games_per_seat": 42800,
+        "high": 0.4536067495443047,
+        "iteration": 2283,
+        "low": 0.44732165424713466,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7035688117545419,
+        "p_second": 0.7468953901411778,
+        "policy_sha256": "d4cc5cce6a00acec18b2eb45d099f68fbf518d187442b4229662a19e9831e2c4",
+        "scoring_s": 547.9187361153308,
+        "snapshot": "0010m",
+        "source": "game_index_seeded",
+        "training_min": 15.000885106250644,
+        "updated_utc": "2026-10-15T15:46:48.076573+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.2645096632337607,
+        "games_per_seat": 42800,
+        "high": 0.26883899082252444,
+        "iteration": 13828,
+        "low": 0.26018033564499693,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6220434429190621,
+        "p_second": 0.6424662203146987,
+        "policy_sha256": "74e3da05a9b3950c434b8a577f2c3f358e993495acd9594c6b6200cc88d740d2",
+        "scoring_s": 703.4278092714958,
+        "snapshot": "0120m",
+        "source": "game_index_seeded",
+        "training_min": 125.00410320361455,
+        "updated_utc": "2026-10-15T14:39:12.582892+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.2669812093133572,
+        "games_per_seat": 42800,
+        "high": 0.27115932726841435,
+        "iteration": 12536,
+        "low": 0.2628030913583001,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6195988811051824,
+        "p_second": 0.6473823282081749,
+        "policy_sha256": "db4156fbcd1d7af2afbd587f223a8b4a3d6d46fec09af8fb78028713194c9bba",
+        "scoring_s": 684.6835762432311,
+        "snapshot": "0105m",
+        "source": "game_index_seeded",
+        "training_min": 110.01047058493519,
+        "updated_utc": "2026-10-15T14:39:21.512251+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.2714819069912333,
+        "games_per_seat": 42800,
+        "high": 0.27557665262824516,
+        "iteration": 11165,
+        "low": 0.26738716135422147,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6186215683161562,
+        "p_second": 0.652860338675077,
+        "policy_sha256": "6b1ed66edbd7d93c8800ba2297902f0cbe548db6da7b6ab42eba97971e8f52a3",
+        "scoring_s": 681.5190255190246,
+        "snapshot": "0090m",
+        "source": "game_index_seeded",
+        "training_min": 95.00185449199441,
+        "updated_utc": "2026-10-15T14:39:31.196090+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.28090231693637424,
+        "games_per_seat": 42800,
+        "high": 0.28488697281755987,
+        "iteration": 9721,
+        "low": 0.2769176610551886,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.620566387994078,
+        "p_second": 0.6603359289422963,
+        "policy_sha256": "d36d46a366713e46db88618a60778a59f0546694e71d38cf1d49cecdf2d1f7b6",
+        "scoring_s": 661.4467986209784,
+        "snapshot": "0075m",
+        "source": "game_index_seeded",
+        "training_min": 80.0097368742184,
+        "updated_utc": "2026-10-15T14:39:40.774193+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.2965952401225951,
+        "games_per_seat": 42800,
+        "high": 0.3004905797395994,
+        "iteration": 8183,
+        "low": 0.29269990050559075,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6292419680609742,
+        "p_second": 0.667353272061621,
+        "policy_sha256": "062e14519d1fd80a3b78b2c2c682ea7c4768e0ba3f870a755eb4e945180dac52",
+        "scoring_s": 662.635687352391,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 65.00300843321408,
+        "updated_utc": "2026-10-15T14:40:11.833338+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.3123877243325903,
+        "games_per_seat": 42800,
+        "high": 0.3163415329176609,
+        "iteration": 6623,
+        "low": 0.30843391574751977,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6379045633753714,
+        "p_second": 0.6744831609572189,
+        "policy_sha256": "0bd109b060606738ee2f3bd6693bf49a97ade09f8a7850ed2d1dde2ca918b8be",
+        "scoring_s": 652.8245182048995,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 50.005484371772035,
+        "updated_utc": "2026-10-15T14:40:42.042939+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.3416411836680071,
+        "games_per_seat": 42800,
+        "high": 0.3452976128227382,
+        "iteration": 4873,
+        "low": 0.33798475451327603,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.656715161932516,
+        "p_second": 0.6849260217354911,
+        "policy_sha256": "7ccefb40908bb4a160bb3b2034e7fb9bf73227d6ecebd9517ca27868245a5c7e",
+        "scoring_s": 633.424896695884,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 35.008495918506135,
+        "updated_utc": "2026-10-15T15:46:12.957741+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.3564429980842927,
+        "games_per_seat": 42800,
+        "high": 0.3598347016276797,
+        "iteration": 3534,
+        "low": 0.35305129454090567,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6611011338830993,
+        "p_second": 0.6953418642011934,
+        "policy_sha256": "74eb0a77cba1e4effe8c0c5e93ed9917c6d14b063d9baa5e48d1d38c3552b6eb",
+        "scoring_s": 592.1296071123797,
+        "snapshot": "0020m",
+        "source": "game_index_seeded",
+        "training_min": 25.000424919401606,
+        "updated_utc": "2026-10-15T15:46:26.399478+00:00"
+      },
+      {
+        "arm": "L3",
+        "exploitability_estimate": 0.44908233788114815,
+        "games_per_seat": 42800,
+        "high": 0.4520330906477754,
+        "iteration": 2085,
+        "low": 0.4461315851145209,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7024251155342669,
+        "p_second": 0.7466572223468814,
+        "policy_sha256": "819dbd97d7456532192f2654acf5f39f6c55d7a6a1782688d7162f396222e970",
+        "scoring_s": 580.5399459197652,
+        "snapshot": "0010m",
+        "source": "game_index_seeded",
+        "training_min": 15.00052871176352,
+        "updated_utc": "2026-10-15T15:46:57.219702+00:00"
+      },
+      {
+        "arm": "L10",
+        "exploitability_estimate": 0.3363276506073638,
+        "games_per_seat": 42800,
+        "high": 0.3401483763427409,
+        "iteration": 8298,
+        "low": 0.3325069248719867,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6639892912899044,
+        "p_second": 0.6723383593174596,
+        "policy_sha256": "813e2e1b7b9fa0b3807297e2c1f1963bcf3b94e5ba69420dfe1a67b63689e60a",
+        "scoring_s": 700.6904202392325,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 65.00213857369187,
+        "updated_utc": "2026-10-15T14:40:06.862277+00:00"
+      },
+      {
+        "arm": "L10",
+        "exploitability_estimate": 0.35016426536778855,
+        "games_per_seat": 42800,
+        "high": 0.35369103145811304,
+        "iteration": 6682,
+        "low": 0.34663749927746407,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6661188447011784,
+        "p_second": 0.68404542066661,
+        "policy_sha256": "6378953a9e78ce85b655663add3bdd9cb067ff012050e8097f23c22beb5e2488",
+        "scoring_s": 687.9725516536273,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 50.00523732018967,
+        "updated_utc": "2026-10-15T14:40:37.211221+00:00"
+      },
+      {
+        "arm": "L10",
+        "exploitability_estimate": 0.38902067207513635,
+        "games_per_seat": 42800,
+        "high": 0.39232146594663253,
+        "iteration": 4845,
+        "low": 0.3857198782036402,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6911546874034806,
+        "p_second": 0.6978659846716557,
+        "policy_sha256": "1f540534e0373f0b091203d010c92f69c18dace01fdd2ed90ec39f4228fde6b5",
+        "scoring_s": 693.1044176132418,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 35.007825475294766,
+        "updated_utc": "2026-10-15T15:46:08.416567+00:00"
+      },
+      {
+        "arm": "L10",
+        "exploitability_estimate": 0.430448702015364,
+        "games_per_seat": 42800,
+        "high": 0.4334565326296079,
+        "iteration": 3511,
+        "low": 0.4274408714011201,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7158261055252916,
+        "p_second": 0.7146225964900724,
+        "policy_sha256": "77e38c018a16019861b54f8b5ce497c7f44dd2d0489529f973692407534e1621",
+        "scoring_s": 684.827232869342,
+        "snapshot": "0020m",
+        "source": "game_index_seeded",
+        "training_min": 25.002325074498852,
+        "updated_utc": "2026-10-15T15:46:21.843448+00:00"
+      },
+      {
+        "arm": "L10",
+        "exploitability_estimate": 0.49884912834955086,
+        "games_per_seat": 42800,
+        "high": 0.5015558485308492,
+        "iteration": 2125,
+        "low": 0.49614240816825245,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7436574921662898,
+        "p_second": 0.7551916361832609,
+        "policy_sha256": "820d9c67753343e1aed33607ec1b3a69218d9f98aced7047d599d82f752eb7c2",
+        "scoring_s": 630.0608287663199,
+        "snapshot": "0010m",
+        "source": "game_index_seeded",
+        "training_min": 15.001414811285212,
+        "updated_utc": "2026-10-15T15:46:52.805458+00:00"
+      },
+      {
+        "arm": "S",
+        "exploitability_estimate": 0.33314898685351824,
+        "games_per_seat": 42800,
+        "high": 0.3374531278880313,
+        "iteration": null,
+        "low": 0.3288448458190052,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6487769869768181,
+        "p_second": 0.6843719998767002,
+        "policy_sha256": "81064a40a6da280ffcf7a47377331444f04bab69ae1c51c8b22ad7b6dc11d4f7",
+        "scoring_s": 407.9061975425575,
+        "snapshot": "0420m",
+        "source": "game_index_seeded",
+        "training_min": null,
+        "updated_utc": "2026-10-15T14:38:59.199817+00:00"
+      },
+      {
+        "arm": "prefix",
+        "exploitability_estimate": 0.7700530127891452,
+        "games_per_seat": 42800,
+        "high": 0.772153322082613,
+        "iteration": 546,
+        "low": 0.7679527034956773,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.856908474021908,
+        "p_second": 0.9131445387672373,
+        "policy_sha256": "25ab7856ab917157a51e82931df71706aa694c42fb34dd068630d205827c6264",
+        "scoring_s": 520.6565470902715,
+        "snapshot": "0005m",
+        "source": "game_index_seeded",
+        "training_min": 5.000212992805367,
+        "updated_utc": "2026-10-15T15:47:01.771326+00:00"
+      },
+      {
+        "arm": "E42",
+        "exploitability_estimate": 0.6950863803504772,
+        "games_per_seat": 42800,
+        "high": 0.6974895278908685,
+        "iteration": 238,
+        "low": 0.6926832328100859,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.8614786403856834,
+        "p_second": 0.8336077399647936,
+        "policy_sha256": "58be986554479777159c9cd7c81754ddcb042039bf6e2353eaa91b297ad4e61f",
+        "scoring_s": 554.1305918281432,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.033299213834107,
+        "updated_utc": "2026-10-15T15:46:35.223017+00:00"
+      },
+      {
+        "arm": "E42",
+        "exploitability_estimate": 0.580149625113211,
+        "games_per_seat": 42800,
+        "high": 0.5828488588775982,
+        "iteration": 510,
+        "low": 0.5774503913488238,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7924326158411956,
+        "p_second": 0.7877170092720155,
+        "policy_sha256": "ad1ab86bfd7bd9c8a59de19af4d9680e17ea89487988b10a7ba6c385736df694",
+        "scoring_s": 454.4764752483461,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.045537400975203,
+        "updated_utc": "2026-10-15T14:40:50.468404+00:00"
+      },
+      {
+        "arm": "E42",
+        "exploitability_estimate": 0.4881843264013441,
+        "games_per_seat": 42800,
+        "high": 0.4911025860231889,
+        "iteration": 796,
+        "low": 0.48526606677949935,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.730088120141046,
+        "p_second": 0.7580962062602981,
+        "policy_sha256": "a8f86853750d9f2de1a209727f5e3826b8909e61a984109e19245947d91365d7",
+        "scoring_s": 416.89609284559265,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.01597644019251,
+        "updated_utc": "2026-10-15T14:40:19.925117+00:00"
+      },
+      {
+        "arm": "E42",
+        "exploitability_estimate": 0.4238528382219471,
+        "games_per_seat": 42800,
+        "high": 0.42692544234769086,
+        "iteration": 1089,
+        "low": 0.4207802340962033,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6871753456778932,
+        "p_second": 0.7366774925440539,
+        "policy_sha256": "31e54b76aa6b6c069a16127e36f359c28825821b0da06c78cd235f219d1a5fec",
+        "scoring_s": 398.1249930183403,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.009874800158045,
+        "updated_utc": "2026-10-15T14:39:49.207813+00:00"
+      },
+      {
+        "arm": "E82",
+        "exploitability_estimate": 0.6482825964457779,
+        "games_per_seat": 42800,
+        "high": 0.6508475457985183,
+        "iteration": 313,
+        "low": 0.6457176470930375,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.8271887984803508,
+        "p_second": 0.8210937979654271,
+        "policy_sha256": "3f0a5eb9400fd22b730bc38c9c7df897d0f8854b42d48d93e81f4301a070d75d",
+        "scoring_s": 515.5077822175808,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.00280392334486,
+        "updated_utc": "2026-10-15T15:46:43.916810+00:00"
+      },
+      {
+        "arm": "E82",
+        "exploitability_estimate": 0.5244664117751745,
+        "games_per_seat": 42800,
+        "high": 0.5272915273824194,
+        "iteration": 621,
+        "low": 0.5216412961679296,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7492077710722286,
+        "p_second": 0.7752586407029459,
+        "policy_sha256": "1aa1173ef94ca41b070b44f921aed139b2251953f9b450bbff1cf42e0e514f5d",
+        "scoring_s": 427.1496848925017,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.03983873372587,
+        "updated_utc": "2026-10-15T14:40:58.735324+00:00"
+      },
+      {
+        "arm": "E82",
+        "exploitability_estimate": 0.4467824405272176,
+        "games_per_seat": 42800,
+        "high": 0.449808341385326,
+        "iteration": 941,
+        "low": 0.4437565396691092,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6966891503517345,
+        "p_second": 0.750093290175483,
+        "policy_sha256": "dd7826bdbc282ff654abe6027510626081f208d4c7e347c32cbbc3e1d856c3bd",
+        "scoring_s": 398.2195147171151,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.014243154088035,
+        "updated_utc": "2026-10-15T14:40:27.999263+00:00"
+      },
+      {
+        "arm": "E82",
+        "exploitability_estimate": 0.40513928687851397,
+        "games_per_seat": 42800,
+        "high": 0.40821112725174047,
+        "iteration": 1269,
+        "low": 0.4020674465052875,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.67094010641582,
+        "p_second": 0.7341991804626941,
+        "policy_sha256": "92b800c337b1e10a4196532469c567e38d49b187d23b5964194a1c02814f81ac",
+        "scoring_s": 388.38937555416487,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.01595185077749,
+        "updated_utc": "2026-10-15T14:39:57.281553+00:00"
+      },
+      {
+        "arm": "E43",
+        "exploitability_estimate": 0.6149615012056484,
+        "games_per_seat": 42800,
+        "high": 0.6176288947866093,
+        "iteration": 311,
+        "low": 0.6122941076246875,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.8185804645469863,
+        "p_second": 0.7963810366586621,
+        "policy_sha256": "f72070181399d2f14724bdef394c11159f9aa53e6beeb62780d62fbe8b5574bc",
+        "scoring_s": 493.70349352573976,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.057478212751448,
+        "updated_utc": "2026-10-15T15:46:39.482461+00:00"
+      },
+      {
+        "arm": "E43",
+        "exploitability_estimate": 0.5160162575676117,
+        "games_per_seat": 42800,
+        "high": 0.5188761723606786,
+        "iteration": 585,
+        "low": 0.5131563427745448,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.751026776801946,
+        "p_second": 0.7649894807656656,
+        "policy_sha256": "f9d54e5ddc6882e1198f65e823b90740db9425df5cd585aa3a7267fdc129311d",
+        "scoring_s": 422.9046478495002,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.028518080571665,
+        "updated_utc": "2026-10-15T14:40:54.539379+00:00"
+      },
+      {
+        "arm": "E43",
+        "exploitability_estimate": 0.4423655172914407,
+        "games_per_seat": 42800,
+        "high": 0.4454314595270462,
+        "iteration": 873,
+        "low": 0.43929957505583517,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6968198622843762,
+        "p_second": 0.7455456550070645,
+        "policy_sha256": "db122ec13888ded2f26c3deaea709a65a4541de4751aa6b53d68ff49a1101ba2",
+        "scoring_s": 399.2017178288661,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.04603421102899,
+        "updated_utc": "2026-10-15T14:40:23.970418+00:00"
+      },
+      {
+        "arm": "E43",
+        "exploitability_estimate": 0.3977054668842914,
+        "games_per_seat": 42800,
+        "high": 0.4008698922422581,
+        "iteration": 1156,
+        "low": 0.39454104152632474,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.668642271791825,
+        "p_second": 0.7290631950924664,
+        "policy_sha256": "4d5850b2598b04c9e09aaae40353049e5ba06d6cd8532cf9b7634aad86025532",
+        "scoring_s": 394.43782966118306,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.03502166393834,
+        "updated_utc": "2026-10-15T14:39:53.284536+00:00"
+      },
+      {
+        "arm": "E20",
+        "exploitability_estimate": 0.5410217227881562,
+        "games_per_seat": 42800,
+        "high": 0.5437843833484226,
+        "iteration": 331,
+        "low": 0.5382590622278898,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7550035233856606,
+        "p_second": 0.7860181994024956,
+        "policy_sha256": "7907ede27acbc1bab704bf54283c26b6a17e36203b6fd592b98a4534f9649ac2",
+        "scoring_s": 461.29211644479074,
+        "snapshot": "0015m",
+        "source": "game_index_seeded",
+        "training_min": 15.006849069613963,
+        "updated_utc": "2026-10-15T15:46:30.595656+00:00"
+      },
+      {
+        "arm": "E20",
+        "exploitability_estimate": 0.45386060083749324,
+        "games_per_seat": 42800,
+        "high": 0.45689762444176946,
+        "iteration": 533,
+        "low": 0.45082357723321703,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.7018338228161539,
+        "p_second": 0.7520267780213392,
+        "policy_sha256": "2ef6f815eb2f1da03fc49a2135d0f0bf2de49d58e92298808ee5793454405c30",
+        "scoring_s": 431.2731021770742,
+        "snapshot": "0030m",
+        "source": "game_index_seeded",
+        "training_min": 30.100024262194832,
+        "updated_utc": "2026-10-15T14:40:46.232451+00:00"
+      },
+      {
+        "arm": "E20",
+        "exploitability_estimate": 0.417016149569136,
+        "games_per_seat": 42800,
+        "high": 0.42009024289360997,
+        "iteration": 677,
+        "low": 0.41394205624466207,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.6810207367416128,
+        "p_second": 0.7359954128275232,
+        "policy_sha256": "290d00d942c248b405b8de74563ad29581256439260e17ce9dabae9402eb476f",
+        "scoring_s": 423.50566101563163,
+        "snapshot": "0045m",
+        "source": "game_index_seeded",
+        "training_min": 45.00259677094097,
+        "updated_utc": "2026-10-15T14:40:15.918158+00:00"
+      },
+      {
+        "arm": "E20",
+        "exploitability_estimate": 0.38649063352733615,
+        "games_per_seat": 42800,
+        "high": 0.3896740467324769,
+        "iteration": 826,
+        "low": 0.3833072203221954,
+        "method": "depth1_call_posterior_scoring_v1",
+        "p_first": 0.663773914343674,
+        "p_second": 0.7227167191836622,
+        "policy_sha256": "33bdedfb69bc42026dbdaf49d4768499d6c259179ebf3f5c38e6c0f6c78bf5da",
+        "scoring_s": 417.18124701059423,
+        "snapshot": "0060m",
+        "source": "game_index_seeded",
+        "training_min": 60.0588994098672,
+        "updated_utc": "2026-10-15T14:39:44.972717+00:00"
+      }
+    ]
+  },
+  "depth1_rescored_utc": "2026-10-15T21:12:07+00:00",
+  "depth1_rescored_note": "depth1_call rows replaced read-only from the trainer's depth1_results.json (42,800 games per seat instead of 10,000); dashboard fields otherwise unchanged from 14 October"
+}

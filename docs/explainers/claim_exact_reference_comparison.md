@@ -1,5 +1,7 @@
 # 18-claim CFR+: exact full-tree reference against sampled K=4,096 runs
 
+This note's log-log y-axis is **exact** 18-claim exploitability. For the analogous 30-claim question, see [recursive Q by cumulative roots and claim edges](30_claim_recursive_q_work_comparison.md). That plot uses a depth-two discovered lower bound rather than exact exploitability, and the historical full-expansion run has no saved edge count.
+
 ## Question
 
 How do our best sampled 18-claim runs compare, iteration for iteration, with exact full-tree CFR+ on the same game? Earlier notes said sampled tabular regrets with 4,096 roots and an exact average "match exact CFR+ per iteration". This note checks that claim against the actual curves and adds two neural-regret runs on the same axes: the run with O4 refits, and the earlier cumulative conditional run with its online average (shown on the 8765 monitor).

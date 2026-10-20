@@ -37,6 +37,11 @@ _CUDA_AGGREGATE_30_SPEC = GameSpec(
     claim_kinds=("RankHigh", "Pair", "TwoPair", "Trips", "Quads"),
     suit_symmetry=True,
 )
+_CUDA_AGGREGATE_69_SPEC = GameSpec(
+    ranks=6, suits=4, hand_size=4,
+    claim_kinds=("RankHigh", "Pair", "TwoPair", "Trips", "FullHouse", "Quads"),
+    suit_symmetry=True,
+)
 
 
 class RecentBuffer:
@@ -403,16 +408,20 @@ class DeepCFRPlusTrainer:
         strategy_weighting: str = "linear",
         regret_positive_weight: float = 0.5,
         regret_target_mode: str = "clip_each_record",
+        regret_record_weighting: str = "inverse_path",
         regret_increment_reach_mode: str = "none",
         regret_accumulation_mode: str = "normalized",
+        track_regret_fit_metrics: bool = False,
         validation_fraction: float = 0.0,
         validation_buffer_capacity: int = 10_000,
         traversal_backend: str = "recursive",
         traversal_batch_size: int = 256,
         traverser_action_sample_count: int | None = None,
         traverser_action_sample_fraction: float | None = None,
+        traverser_action_min_sample_count: int = 1,
         traverser_action_full_first: bool = False,
         traverser_action_sample_schedule: Sequence[int] | None = None,
+        traverser_suffix_repeats: int = 1,
         traverser_action_priority_count: int = 0,
         traverser_action_baseline: str = "none",
         action_value_model_path: str | None = None,
@@ -425,16 +434,28 @@ class DeepCFRPlusTrainer:
         traversal_record_flush_size: int = 131_072,
         device_replay: bool = False,
         strategy_replay_device: str | None = None,
+        strategy_reservoir_sampler: str | None = None,
         claim_probability_features: bool = False,
         call_averaging: bool = False,
+        call_averaging_opportunities: int | None = None,
+        call_averaging_row_cap: int = 65_536,
+        call_averaging_cache_size: int = 0,
         fused_optimizer: bool | None = None,
         amp_dtype: str | None = None,
+        inference_amp_dtype: str | None = None,
         compile_models: bool = False,
     ) -> None:
         self.spec = spec
         self.rules = rules_for_spec(spec)
         self.encoder = InfosetEncoder(spec, claim_probability_features=claim_probability_features)
         self.call_averaging = bool(call_averaging)
+        if call_averaging_opportunities is not None and call_averaging_opportunities <= 0:
+            raise ValueError("CALL averaging opportunities must be positive")
+        if call_averaging_row_cap <= 0 or call_averaging_cache_size < 0:
+            raise ValueError("CALL averaging row cap and cache size are invalid")
+        self.call_averaging_opportunities = call_averaging_opportunities
+        self.call_averaging_row_cap = call_averaging_row_cap
+        self.call_averaging_cache_size = call_averaging_cache_size
         shared_hidden_sizes = (
             (256, 256)
             if hidden_sizes is None
@@ -484,12 +505,19 @@ class DeepCFRPlusTrainer:
         self.strategy_weighting = strategy_weighting
         self.regret_positive_weight = float(regret_positive_weight)
         self.regret_target_mode = regret_target_mode
+        if regret_record_weighting not in {"inverse_path", "unit", "sqrt"}:
+            raise ValueError("Unknown regret_record_weighting.")
+        self.regret_record_weighting = regret_record_weighting
         if regret_increment_reach_mode not in {"none", "visit_fraction", "visit_count"}:
             raise ValueError("Unknown regret_increment_reach_mode.")
         self.regret_increment_reach_mode = regret_increment_reach_mode
         if regret_accumulation_mode not in {"normalized", "cumulative"}:
             raise ValueError("Unknown regret_accumulation_mode.")
         self.regret_accumulation_mode = regret_accumulation_mode
+        self.track_regret_fit_metrics = bool(track_regret_fit_metrics)
+        self._last_regret_fit_metrics = [None, None]
+        if self.track_regret_fit_metrics and regret_target_mode != "aggregate_then_clip":
+            raise ValueError("Regret fit metrics require aggregate_then_clip targets")
         self.validation_fraction = float(validation_fraction)
         self.validation_buffer_capacity = int(validation_buffer_capacity)
         if traversal_backend not in {"recursive", "gpu_native"}:
@@ -528,11 +556,17 @@ class DeepCFRPlusTrainer:
                 "traverser_action_sample_fraction, not both."
             )
         self.traverser_action_full_first = bool(traverser_action_full_first)
+        self.traverser_action_min_sample_count = int(traverser_action_min_sample_count)
+        if self.traverser_action_min_sample_count < 1:
+            raise ValueError("traverser_action_min_sample_count must be positive.")
         self.traverser_action_sample_schedule = (
             None
             if traverser_action_sample_schedule is None
             else tuple(int(count) for count in traverser_action_sample_schedule)
         )
+        self.traverser_suffix_repeats = int(traverser_suffix_repeats)
+        if self.traverser_suffix_repeats not in (1, 2):
+            raise ValueError("traverser_suffix_repeats must be 1 or 2")
         if self.traverser_action_sample_schedule is not None:
             if not self.traverser_action_sample_schedule:
                 raise ValueError("traverser_action_sample_schedule cannot be empty.")
@@ -557,10 +591,11 @@ class DeepCFRPlusTrainer:
             self.traverser_action_priority_count
             and self.traverser_action_sample_count is None
             and self.traverser_action_sample_schedule is None
+            and self.traverser_action_sample_fraction is None
         ):
             raise ValueError(
                 "Priority sampling requires traverser_action_sample_count "
-                "or traverser_action_sample_schedule."
+                "or traverser_action_sample_schedule or traverser_action_sample_fraction."
             )
         if (
             self.traverser_action_sample_count is not None
@@ -665,6 +700,11 @@ class DeepCFRPlusTrainer:
         if amp_dtype is not None and self.device.type != "cuda":
             amp_dtype = None
         self.amp_dtype = amp_dtype
+        if inference_amp_dtype not in {None, "float16", "bfloat16"}:
+            raise ValueError("inference_amp_dtype must be None, 'float16', or 'bfloat16'.")
+        if inference_amp_dtype is not None and self.device.type != "cuda":
+            inference_amp_dtype = None
+        self.inference_amp_dtype = inference_amp_dtype
         self.compile_models = bool(compile_models)
         self.iteration = 0
         self._compiled_forwards: Dict[int, object] = {}
@@ -729,6 +769,16 @@ class DeepCFRPlusTrainer:
                 "aggregate_then_clip", "aggregate_then_clip_on_read"
             }
         self.strategy_buffer_capacity = int(strategy_buffer_capacity)
+        if strategy_reservoir_sampler is None:
+            strategy_reservoir_sampler = (
+                "skip_ahead" if self.device_replay and reservoir_args[0].type == "cpu"
+                else "current"
+            )
+        if strategy_reservoir_sampler not in {"current", "skip_ahead"}:
+            raise ValueError("Unknown strategy reservoir sampler")
+        if strategy_reservoir_sampler == "skip_ahead" and not self.device_replay:
+            raise ValueError("Skip-ahead requires device replay")
+        self.strategy_reservoir_sampler = strategy_reservoir_sampler
         self.strategy_buffers = (
             [
                 reservoir_cls(
@@ -736,8 +786,11 @@ class DeepCFRPlusTrainer:
                     self.encoder.base_input_dim,
                     self.encoder.action_dim,
                     *reservoir_args,
+                    **({"sampler": strategy_reservoir_sampler,
+                        "sampler_seed": self.seed + 1_000_019 + player}
+                       if self.device_replay else {}),
                 )
-                for _ in range(2)
+                for player in range(2)
             ]
             if self.use_strategy_network else []
         )
@@ -773,7 +826,9 @@ class DeepCFRPlusTrainer:
             raise ValueError(f"{mode} requires regret_positive_weight=0 (plain MSE).")
         cuda_aggregate_supported = (
             self.device.type == "cuda"
-            and self.spec in {_CUDA_AGGREGATE_SPEC, _CUDA_AGGREGATE_30_SPEC}
+            and self.spec in {
+                _CUDA_AGGREGATE_SPEC, _CUDA_AGGREGATE_30_SPEC, _CUDA_AGGREGATE_69_SPEC,
+            }
         )
         if mode in {"aggregate_then_clip", "aggregate_then_clip_on_read"} and (
             self.traversal_backend != "gpu_native"
@@ -781,7 +836,7 @@ class DeepCFRPlusTrainer:
         ):
             raise ValueError(
                 "aggregate_then_clip requires gpu_native traversal on CPU "
-                "or CUDA with a validated 18- or 30-claim spec."
+                "or CUDA with a validated 18-, 30-, or 69-claim spec."
             )
         if self.regret_increment_reach_mode in {"visit_fraction", "visit_count"} and (
             mode != "aggregate_then_clip" or self.validation_fraction != 0.0
@@ -822,6 +877,13 @@ class DeepCFRPlusTrainer:
         if self.amp_dtype is None:
             return nullcontext()
         dtype = torch.float16 if self.amp_dtype == "float16" else torch.bfloat16
+        return torch.autocast(device_type=self.device.type, dtype=dtype)
+
+    def _inference_autocast(self):
+        dtype_name = self.inference_amp_dtype or self.amp_dtype
+        if dtype_name is None:
+            return nullcontext()
+        dtype = torch.float16 if dtype_name == "float16" else torch.bfloat16
         return torch.autocast(device_type=self.device.type, dtype=dtype)
 
     def _forward(self, model: NeuralMLP, x: torch.Tensor) -> torch.Tensor:
@@ -875,7 +937,7 @@ class DeepCFRPlusTrainer:
     def _regret_values_from_features(self, pid: int, features: np.ndarray) -> np.ndarray:
         x = torch.from_numpy(features).to(self.device)
         with torch.inference_mode():
-            with self._autocast():
+            with self._inference_autocast():
                 values = self.regret_values_tensor(pid, x)
             values = values.float().cpu().numpy()
         return values.astype(np.float32, copy=False)
@@ -974,7 +1036,7 @@ class DeepCFRPlusTrainer:
                     x = torch.from_numpy(
                         features.reshape(-1, input_dim)
                     ).to(self.device)
-                    with self._autocast():
+                    with self._inference_autocast():
                         values = self.regret_values_tensor(pid, x)
                     values = values.float().reshape(
                         len(hids),
@@ -1005,7 +1067,7 @@ class DeepCFRPlusTrainer:
         legal = self.rules.legal_actions_for(infoset)
         x = torch.from_numpy(self.encoder.encode(infoset.hand, infoset.history)).to(self.device)
         with torch.inference_mode():
-            with self._autocast():
+            with self._inference_autocast():
                 values = self.regret_values_tensor(infoset.pid, x)
             values = values.float().cpu().numpy()
         return {action: float(values[self._action_col(action)]) for action in legal}
@@ -1246,9 +1308,10 @@ class DeepCFRPlusTrainer:
         return self._traverse(history + (action,), p1_hand, p2_hand, traverser)
 
     def _train_regret(self, pid: int, traversals_per_player: int) -> float:
+        groups = None
         if self.regret_target_mode in {"aggregate_then_clip", "aggregate_then_clip_on_read"}:
             reach_weighted = self.regret_increment_reach_mode in {"visit_fraction", "visit_count"}
-            self._aggregate_regret_targets(
+            groups = self._aggregate_regret_targets(
                 self.regret_buffers[pid],
                 model=self.regret_nets[pid] if reach_weighted else None,
                 iteration=self.iteration,
@@ -1256,19 +1319,63 @@ class DeepCFRPlusTrainer:
                 accumulation_mode=self.regret_accumulation_mode,
                 reach_mode=self.regret_increment_reach_mode,
                 clip_result=self.regret_target_mode == "aggregate_then_clip",
+                return_groups=self.track_regret_fit_metrics,
             )
             if not reach_weighted:
                 self._aggregate_regret_targets(
                     self.regret_validation_buffers[pid],
                     clip_result=self.regret_target_mode == "aggregate_then_clip",
                 )
-        return self._train_model(
+        before = self._regret_group_predictions(pid, groups[0]) if groups is not None else None
+        loss = self._train_model(
             self.regret_nets[pid],
             self.regret_optimizers[pid],
             self.regret_buffers[pid],
             self.regret_train_steps,
             strategy_loss=False,
         )
+        if groups is not None:
+            after = self._regret_group_predictions(pid, groups[0])
+            self._last_regret_fit_metrics[pid] = self._regret_group_fit_metrics(
+                before, after, groups[1], groups[2], groups[3]
+            )
+        return loss
+
+    def _regret_group_predictions(self, pid: int, features: torch.Tensor) -> torch.Tensor:
+        with torch.inference_mode():
+            predictions = []
+            for chunk in features.split(8192):
+                with self._inference_autocast():
+                    values = self._forward(self.regret_nets[pid], chunk.to(self.device))
+                predictions.append(values.float().to(features.device))
+            return torch.cat(predictions)
+
+    @staticmethod
+    def _regret_group_fit_metrics(
+        before: torch.Tensor,
+        after: torch.Tensor,
+        targets: torch.Tensor,
+        masks: torch.Tensor,
+        counts: torch.Tensor,
+    ) -> dict[str, float | int | None]:
+        weights = counts.double()[:, None] * masks.double()
+        scale = (targets.double().abs() * weights).sum()
+        needed = ((targets.double() - before.double()).abs() * weights).sum()
+        movement = ((after.double() - before.double()).abs() * weights).sum()
+        error = ((targets.double() - after.double()).abs() * weights).sum()
+        values = torch.stack((scale, needed, movement, error))
+        if not torch.isfinite(values).all().item():
+            raise FloatingPointError("Non-finite regret fit metrics")
+        denominator = max(float(scale.item()), 1e-12)
+        needed_sum = float(needed.item())
+        return {
+            "n": needed_sum / denominator,
+            "m": float(movement.item()) / denominator,
+            "e": float(error.item()) / denominator,
+            "r": float(movement.item()) / needed_sum if needed_sum > 1e-12 else None,
+            "visited_infosets": int(len(counts)),
+            "visits": int(counts.sum().item()),
+        }
 
     @staticmethod
     def _aggregate_regret_targets(
@@ -1280,7 +1387,8 @@ class DeepCFRPlusTrainer:
         accumulation_mode: str = "normalized",
         reach_mode: str = "visit_fraction",
         clip_result: bool = True,
-    ) -> None:
+        return_groups: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None:
         """Mean raw updates per infoset; optionally scale fresh regret by visits or visits/K.
 
         Repeating the aggregate target on every visit keeps the production
@@ -1332,6 +1440,13 @@ class DeepCFRPlusTrainer:
                 grouped_raw = previous_scale * old + visit_multiplier[:, None] * fresh
         grouped = torch.relu(grouped_raw) if clip_result else grouped_raw
         buffer.targets[:n] = grouped.index_select(0, inverse).float() * buffer.legal_masks[:n]
+        if not return_groups:
+            return None
+        last = torch.zeros(groups, dtype=torch.long, device=buffer.device)
+        last.scatter_(0, inverse, torch.arange(n, device=buffer.device))
+        masks = buffer.legal_masks.index_select(0, last)
+        counts = torch.bincount(inverse, minlength=groups)
+        return unique, grouped.float(), masks, counts
 
     def _train_strategy(self, pid: int) -> float:
         if not self.use_strategy_network:
@@ -1447,7 +1562,7 @@ class DeepCFRPlusTrainer:
         weights = weights / weights.mean().clamp_min(1e-8)
 
         with torch.inference_mode():
-            with self._autocast():
+            with self._inference_autocast():
                 pred = self._forward(model, x)
             pred = pred.float()
             if strategy_targets:
@@ -1500,12 +1615,18 @@ class DeepCFRPlusTrainer:
             ]
         return result
 
-    def run_iteration(self, *, traversals_per_player: int | tuple[int, int] = 100) -> Dict[str, object]:
+    def run_iteration(self, *, traversals_per_player: int | tuple[int, int] = 100,
+                      traversal_batch_sizes: tuple[int, int] | None = None,
+                      q_record_baseline: tuple[int, int] | None = None) -> Dict[str, object]:
         roots_by_player = ((int(traversals_per_player),) * 2 if isinstance(traversals_per_player, int)
                            else tuple(int(v) for v in traversals_per_player))
         if len(roots_by_player) != 2 or min(roots_by_player) <= 0:
             raise ValueError("Need positive traversal counts for both players")
+        if traversal_batch_sizes is not None and (len(traversal_batch_sizes) != 2
+                                                  or min(traversal_batch_sizes) <= 0):
+            raise ValueError("Need positive traversal batches for both players")
         self.iteration += 1
+        self._last_regret_fit_metrics = [None, None]
         strategy_seen_before = (
             [buffer.seen for buffer in self.strategy_buffers]
             if self.use_strategy_network else []
@@ -1526,6 +1647,10 @@ class DeepCFRPlusTrainer:
             "streamed_edge_chunks": 0,
             "streamed_row_splits": 0,
         }
+        sampled_claim_edges_by_player = [0, 0]
+        traversal_batch_metrics = [[], []]
+        traversal_s_by_player = [0.0, 0.0]
+        base_q_limit = self.action_value_record_limit_per_layer if q_record_baseline else None
         for traverser in (0, 1):
             roots = roots_by_player[traverser]
             self.regret_buffers[traverser].clear()
@@ -1535,17 +1660,38 @@ class DeepCFRPlusTrainer:
             if self.traversal_backend == "gpu_native":
                 from liars_poker.algo.neural_cfr_plus_gpu import (
                     GPUDeepCFRPlusTraverser,
+                    action_value_limit_for_batch,
                 )
 
                 if self._gpu_traverser is None:
                     self._gpu_traverser = GPUDeepCFRPlusTraverser(self)
+                if self.call_averaging:
+                    self._gpu_traverser.clear_call_averaging_cache()
                 remaining = roots
                 while remaining > 0:
-                    batch = min(self.traversal_batch_size, remaining)
+                    batch = min((traversal_batch_sizes or (self.traversal_batch_size,) * 2)[traverser], remaining)
+                    if q_record_baseline is not None:
+                        baseline_limit, baseline_batch = q_record_baseline
+                        self.action_value_record_limit_per_layer = action_value_limit_for_batch(
+                            baseline_limit, baseline_batch, roots, batch,
+                            max(1, self.action_value_record_reference_batch),
+                        )
+                    if traversal_batch_sizes is not None and self.device.type == "cuda":
+                        base_bytes = torch.cuda.memory_allocated(self.device)
+                        torch.cuda.reset_peak_memory_stats(self.device)
                     traversal_stats = self._gpu_traverser.run_traversals(
                         traverser,
                         batch,
+                        suffix_repeats=self.traverser_suffix_repeats,
                     )
+                    if traversal_batch_sizes is not None and self.device.type == "cuda":
+                        traversal_batch_metrics[traverser].append({
+                            "roots": batch,
+                            "base_bytes": base_bytes,
+                            "peak_bytes": torch.cuda.max_memory_allocated(self.device),
+                            "frontier_rows": traversal_stats.get("peak_frontier_rows", 0),
+                        })
+                    sampled_claim_edges_by_player[traverser] += traversal_stats.get("sampled_claim_edges", 0)
                     for key in (
                         "full_claim_edges",
                         "sampled_claim_edges",
@@ -1563,12 +1709,15 @@ class DeepCFRPlusTrainer:
                         traversal_stats.get("max_regret_weight", 0.0),
                     )
                     remaining -= batch
+                if base_q_limit is not None:
+                    self.action_value_record_limit_per_layer = base_q_limit
             else:
                 for _ in range(roots):
                     p1_hand, p2_hand = self._deal()
                     self._traverse((), p1_hand, p2_hand, traverser)
             self._synchronize()
             traversal_s += time.perf_counter() - start
+            traversal_s_by_player[traverser] = time.perf_counter() - start
 
             start = time.perf_counter()
             regret_losses[traverser] = self._train_regret(traverser, roots)
@@ -1616,6 +1765,7 @@ class DeepCFRPlusTrainer:
         return {
             "iteration": self.iteration,
             "regret_loss": regret_losses,
+            "regret_fit_metrics": list(self._last_regret_fit_metrics),
             "strategy_loss": strategy_losses,
             "regret_buffer_sizes": [buffer.size for buffer in self.regret_buffers],
             "strategy_buffer_sizes": [buffer.size for buffer in self.strategy_buffers],
@@ -1628,6 +1778,9 @@ class DeepCFRPlusTrainer:
                 after - before for before, after in zip(strategy_seen_before, strategy_seen)
             ],
             "action_sampling": sampling_diagnostics,
+            "sampled_claim_edges_by_player": sampled_claim_edges_by_player,
+            "traversal_batch_metrics": traversal_batch_metrics,
+            "traversal_s_by_player": traversal_s_by_player,
             "timing": {
                 "traversal_s": traversal_s,
                 "regret_training_s": regret_training_s,
@@ -1673,16 +1826,20 @@ class DeepCFRPlusTrainer:
                 "strategy_weighting": self.strategy_weighting,
                 "regret_positive_weight": self.regret_positive_weight,
                 "regret_target_mode": self.regret_target_mode,
+                "regret_record_weighting": self.regret_record_weighting,
                 "regret_increment_reach_mode": self.regret_increment_reach_mode,
                 "regret_accumulation_mode": self.regret_accumulation_mode,
+                "track_regret_fit_metrics": self.track_regret_fit_metrics,
                 "validation_fraction": self.validation_fraction,
                 "validation_buffer_capacity": self.validation_buffer_capacity,
                 "traversal_backend": self.traversal_backend,
                 "traversal_batch_size": self.traversal_batch_size,
                 "traverser_action_sample_count": self.traverser_action_sample_count,
                 "traverser_action_sample_fraction": self.traverser_action_sample_fraction,
+                "traverser_action_min_sample_count": self.traverser_action_min_sample_count,
                 "traverser_action_full_first": self.traverser_action_full_first,
                 "traverser_action_sample_schedule": self.traverser_action_sample_schedule,
+                "traverser_suffix_repeats": self.traverser_suffix_repeats,
                 "traverser_action_priority_count": self.traverser_action_priority_count,
                 "traverser_action_baseline": self.traverser_action_baseline,
                 "action_value_model_path": self.action_value_model_path,
@@ -1695,10 +1852,15 @@ class DeepCFRPlusTrainer:
                 "traversal_record_flush_size": self.traversal_record_flush_size,
                 "device_replay": self.device_replay,
                 "strategy_replay_device": self.strategy_replay_device,
+                "strategy_reservoir_sampler": self.strategy_reservoir_sampler,
                 "claim_probability_features": self.encoder.claim_probability_features,
                 "call_averaging": self.call_averaging,
+                "call_averaging_opportunities": self.call_averaging_opportunities,
+                "call_averaging_row_cap": self.call_averaging_row_cap,
+                "call_averaging_cache_size": self.call_averaging_cache_size,
                 "fused_optimizer": self.fused_optimizer,
                 "amp_dtype": self.amp_dtype,
+                "inference_amp_dtype": self.inference_amp_dtype,
                 "compile_models": self.compile_models,
             },
             "iteration": self.iteration,
@@ -1750,13 +1912,17 @@ class DeepCFRPlusTrainer:
             config.pop("hidden_sizes", None)
         config.setdefault("traversal_backend", "recursive")
         config.setdefault("regret_target_mode", "clip_each_record")
+        config.setdefault("regret_record_weighting", "inverse_path")
         config.setdefault("regret_increment_reach_mode", "none")
         config.setdefault("regret_accumulation_mode", "normalized")
+        config.setdefault("track_regret_fit_metrics", False)
         config.setdefault("traversal_batch_size", 256)
         config.setdefault("traverser_action_sample_count", None)
         config.setdefault("traverser_action_sample_fraction", None)
+        config.setdefault("traverser_action_min_sample_count", 1)
         config.setdefault("traverser_action_full_first", False)
         config.setdefault("traverser_action_sample_schedule", None)
+        config.setdefault("traverser_suffix_repeats", 1)
         config.setdefault("traverser_action_priority_count", 0)
         config.setdefault("traverser_action_baseline", "none")
         config.setdefault("action_value_model_path", None)
@@ -1769,10 +1935,15 @@ class DeepCFRPlusTrainer:
         config.setdefault("traversal_record_flush_size", 131_072)
         config.setdefault("device_replay", False)
         config.setdefault("strategy_replay_device", None)
+        config.setdefault("strategy_reservoir_sampler", "current")
         config.setdefault("claim_probability_features", False)
         config.setdefault("call_averaging", False)
+        config.setdefault("call_averaging_opportunities", None)
+        config.setdefault("call_averaging_row_cap", 65_536)
+        config.setdefault("call_averaging_cache_size", 0)
         config.setdefault("fused_optimizer", None)
         config.setdefault("amp_dtype", None)
+        config.setdefault("inference_amp_dtype", None)
         config.setdefault("compile_models", False)
         config.setdefault("use_regret_network", True)
         config.setdefault("use_strategy_network", True)
@@ -1814,6 +1985,11 @@ class DeepCFRPlusTrainer:
                             destination[start:end].copy_(source[start:end])
                     existing.size = size
                     existing.seen = int(saved["seen"])
+                    saved_sampler = saved.get("sampler", "current")
+                    if saved_sampler != existing.sampler:
+                        raise ValueError("Reservoir sampler differs from checkpoint")
+                    if "sampler_rng_state" in saved:
+                        existing.sampler_rng.setstate(saved["sampler_rng_state"])
                     return existing
                 return ReservoirBuffer.from_state_dict(saved)
 

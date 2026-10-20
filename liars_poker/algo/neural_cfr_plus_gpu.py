@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections import OrderedDict
+import math
 import time
 from typing import Dict, List
 
@@ -15,6 +17,22 @@ from liars_poker.algo.action_risk import (
 from liars_poker.algo.packed_history import PackedHistory
 from liars_poker.core import card_rank, generate_deck, possible_starting_hands
 from liars_poker.infoset import CALL
+
+
+def action_value_record_budget(limit: int, roots: int, reference_batch: int = 0) -> int:
+    if reference_batch <= 0:
+        return limit
+    return limit * max(1, (roots + reference_batch - 1) // reference_batch)
+
+
+def action_value_limit_for_batch(base_limit: int, base_batch: int, roots: int,
+                                 batch: int, reference_batch: int) -> int:
+    if min(base_limit, base_batch, roots, batch, reference_batch) <= 0:
+        raise ValueError("Q record budget inputs must be positive")
+    effective_base = min(base_batch, roots)
+    baseline_budget = action_value_record_budget(base_limit, effective_base, reference_batch)
+    groups = max(1, math.ceil(batch / reference_batch))
+    return max(1, math.ceil(baseline_budget * batch / effective_base / groups))
 
 
 class _DeviceRecordAccumulator:
@@ -104,9 +122,11 @@ class GPUDeepCFRPlusTraverser:
         self.ranks = self.spec.ranks
         self.action_sample_count = trainer.traverser_action_sample_count
         self.action_sample_fraction = trainer.traverser_action_sample_fraction
+        self.action_min_sample_count = trainer.traverser_action_min_sample_count
         self.action_full_first = trainer.traverser_action_full_first
         self.action_sample_schedule = trainer.traverser_action_sample_schedule
         self.action_priority_count = trainer.traverser_action_priority_count
+        self.q_priority_count = getattr(trainer, "traverser_action_q_priority_count", 0)
         self.action_baseline = trainer.traverser_action_baseline
         self.opponent_action_value_baseline = trainer.opponent_action_value_baseline
         self.action_sample_mode = trainer.traverser_action_sample_mode
@@ -115,7 +135,9 @@ class GPUDeepCFRPlusTraverser:
         self.action_risk_model = getattr(trainer, "action_risk_model", None)
         self.action_risk_selection_mode = getattr(trainer, "action_risk_selection_mode", "residual")
         self.action_risk_generator = getattr(trainer, "action_risk_generator", None)
-        if self.action_baseline == "learned":
+        if self.action_baseline == "learned" or (
+            self.opponent_action_value_baseline and trainer.action_value_model_path is not None
+        ):
             payload = torch.load(
                 trainer.action_value_model_path, map_location="cpu", weights_only=True
             )
@@ -132,6 +154,11 @@ class GPUDeepCFRPlusTraverser:
             self.action_value_model.load_state_dict(payload["state_dict"])
             self.action_value_model.eval()
         self.call_averaging = getattr(trainer, "call_averaging", False)
+        self.call_averaging_max_depth = getattr(trainer, "call_averaging_max_depth", None)
+        self.call_averaging_opportunities = getattr(trainer, "call_averaging_opportunities", None)
+        self.call_averaging_row_cap = getattr(trainer, "call_averaging_row_cap", 65_536)
+        self.call_averaging_cache_size = getattr(trainer, "call_averaging_cache_size", 0)
+        self.call_averaging_cache = OrderedDict()
         self.history = PackedHistory(self.k, self.device)
         if self.call_averaging:
             if trainer.traversal_streaming:
@@ -351,10 +378,74 @@ class GPUDeepCFRPlusTraverser:
     def _opponent_action_likelihoods(self, actor: int, histories: torch.Tensor,
                                      last_claim: torch.Tensor,
                                      sampled_cols: torch.Tensor) -> torch.Tensor:
+        if not self.call_averaging_cache_size or not sampled_cols.numel():
+            probabilities = self._all_hand_probabilities(actor, histories, last_claim)
+            return probabilities.gather(
+                2, sampled_cols[:, None, None].expand(-1, probabilities.shape[1], 1)
+            ).squeeze(2)
+        shallow = self.history.features(histories).sum(dim=1) <= 2
+        shallow_rows = shallow.nonzero(as_tuple=False).squeeze(1)
+        deep_rows = (~shallow).nonzero(as_tuple=False).squeeze(1)
+        output = torch.empty(
+            (len(sampled_cols), self.opponent_hand_counts.shape[0]),
+            device=self.device, dtype=torch.float32,
+        )
+        if deep_rows.numel():
+            probabilities = self._all_hand_probabilities(
+                actor, self.history.select(histories, deep_rows),
+                last_claim.index_select(0, deep_rows),
+            )
+            actions = sampled_cols.index_select(0, deep_rows)
+            output.index_copy_(0, deep_rows, probabilities.gather(
+                2, actions[:, None, None].expand(-1, probabilities.shape[1], 1)
+            ).squeeze(2))
+        if shallow_rows.numel():
+            selected = self.history.select(histories, shallow_rows)
+            packed = selected[:, None] if selected.ndim == 1 else selected
+            rows = torch.cat((packed, last_claim.index_select(0, shallow_rows)[:, None]), dim=1)
+            unique, inverse = torch.unique(rows, dim=0, return_inverse=True)
+            keys = [(actor, *row) for row in unique.cpu().tolist()]
+            values = [None] * len(keys)
+            missing = []
+            for index, key in enumerate(keys):
+                cached = self.call_averaging_cache.get(key)
+                if cached is None:
+                    missing.append(index)
+                else:
+                    values[index] = cached
+                    self.call_averaging_cache.move_to_end(key)
+            if missing:
+                missing_rows = unique.index_select(
+                    0, torch.tensor(missing, dtype=torch.long, device=self.device)
+                )
+                new_probabilities = self._all_hand_probabilities(
+                    actor,
+                    missing_rows[:, :-1].squeeze(1) if self.history.scalar else missing_rows[:, :-1],
+                    missing_rows[:, -1],
+                )
+                for position, index in enumerate(missing):
+                    value = new_probabilities[position].clone()
+                    values[index] = value
+                    if len(self.call_averaging_cache) >= self.call_averaging_cache_size:
+                        self.call_averaging_cache.popitem(last=False)
+                    self.call_averaging_cache[keys[index]] = value
+            probabilities = torch.stack(values).index_select(0, inverse)
+            actions = sampled_cols.index_select(0, shallow_rows)
+            output.index_copy_(0, shallow_rows, probabilities.gather(
+                2, actions[:, None, None].expand(-1, probabilities.shape[1], 1)
+            ).squeeze(2))
+        return output
+
+    def clear_call_averaging_cache(self) -> None:
+        self.call_averaging_cache.clear()
+
+    def _all_hand_probabilities(self, actor: int, histories: torch.Tensor,
+                                last_claim: torch.Tensor) -> torch.Tensor:
         n = self.opponent_hand_counts.shape[0]
         output = []
-        for start in range(0, len(sampled_cols), 4096):
-            end = min(start + 4096, len(sampled_cols))
+        histories_per_batch = max(1, self.call_averaging_row_cap // n)
+        for start in range(0, len(last_claim), histories_per_batch):
+            end = min(start + histories_per_batch, len(last_claim))
             history = self.history.features(self.history.select(histories, torch.arange(start, end, device=self.device)))
             base = torch.cat((self.opponent_hand_counts[None, :, :].expand(end - start, -1, -1),
                               history[:, None, :].expand(-1, n, -1)), dim=2)
@@ -363,8 +454,7 @@ class GPUDeepCFRPlusTraverser:
             _, probabilities = self._regrets_and_strategy(actor, features,
                 mask[:, None, :].expand(-1, n, -1).reshape(-1, self.action_dim))
             probabilities = probabilities.reshape(end - start, n, self.action_dim)
-            cols = sampled_cols[start:end, None, None].expand(-1, n, 1)
-            output.append(probabilities.gather(2, cols).squeeze(2))
+            output.append(probabilities)
         return torch.cat(output, dim=0)
 
     def _regrets_and_strategy(
@@ -374,7 +464,7 @@ class GPUDeepCFRPlusTraverser:
         legal_mask: torch.Tensor,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         with torch.inference_mode():
-            with self.trainer._autocast():
+            with self.trainer._inference_autocast():
                 values = self.trainer.regret_values_tensor(actor, features)
             values = values.float()
             positive = torch.relu(values) * legal_mask
@@ -461,7 +551,7 @@ class GPUDeepCFRPlusTraverser:
                 scheduled_sample_count,
             )
         sample_counts = torch.minimum(
-            sample_counts.clamp_min(1),
+            sample_counts.clamp_min(self.action_min_sample_count if self.action_sample_fraction is not None else 1),
             legal_counts,
         )
 
@@ -486,6 +576,21 @@ class GPUDeepCFRPlusTraverser:
                 priority_rank < priority_counts[:, None]
             )
 
+            if self.q_priority_count and self.action_value_model is not None:
+                if deal_idx is None or p1_counts is None or p2_counts is None:
+                    raise ValueError("Q-guided expansion requires dealt hands")
+                q_scores = self._learned_action_values(
+                    deal_idx, histories, p1_counts, p2_counts,
+                )[:, 1:].masked_fill(~(claim_legal & ~priority_mask), -torch.inf)
+                q_order = q_scores.argsort(dim=1, descending=True)
+                q_rank = q_order.argsort(dim=1)
+                q_counts = torch.minimum(
+                    torch.full_like(legal_counts, self.q_priority_count),
+                    sample_counts - priority_counts,
+                )
+                priority_mask |= claim_legal & ~priority_mask & (q_rank < q_counts[:, None])
+                priority_counts += q_counts
+
             random_counts = sample_counts - priority_counts
             random_eligible = claim_legal & ~priority_mask
             if self.action_risk_model is not None:
@@ -498,7 +603,7 @@ class GPUDeepCFRPlusTraverser:
                 ), dim=1)
                 with torch.inference_mode():
                     risks = torch.nn.functional.softplus(self.action_risk_model(risk_inputs).float()[:, 1:])
-                    if self.action_risk_selection_mode == "decision":
+                    if self.action_risk_selection_mode in {"decision", "frontier"}:
                         if self.action_value_model is None:
                             raise ValueError("Decision-aware risk selection requires Q")
                         if call_values is None:
@@ -514,10 +619,11 @@ class GPUDeepCFRPlusTraverser:
                             call_value,
                         )
                         gap = best_value[:, None] - action_values[:, 1:]
-                        random_counts = decision_aware_optional_counts(
-                            random_counts, random_eligible, gap, risks,
-                            traverser_decision,
-                        )
+                        if self.action_risk_selection_mode == "decision":
+                            random_counts = decision_aware_optional_counts(
+                                random_counts, random_eligible, gap, risks,
+                                traverser_decision,
+                            )
                         risks = decision_aware_risk(
                             risks, action_values[:, 1:], claim_legal, call_value,
                         )
@@ -1039,8 +1145,15 @@ class GPUDeepCFRPlusTraverser:
         *,
         profile: bool = False,
         commit_records: bool = True,
+        suffix_repeats: int = 1,
     ) -> Dict[str, object]:
+        if suffix_repeats not in (1, 2):
+            raise ValueError("suffix_repeats must be 1 or 2")
+        if self.call_averaging_opportunities is not None:
+            self.call_averaging_max_depth = 2 * self.call_averaging_opportunities - traverser
         if self.trainer.traversal_streaming:
+            if suffix_repeats != 1:
+                raise ValueError("suffix repeats require nonstreamed traversal")
             return self._run_traversals_streaming(
                 traverser,
                 batch_size,
@@ -1072,6 +1185,10 @@ class GPUDeepCFRPlusTraverser:
             dtype=torch.float32,
             device=self.device,
         )
+        record_rows = (
+            torch.ones(batch_size, dtype=torch.bool, device=self.device)
+            if suffix_repeats == 2 else None
+        )
         if self.call_averaging:
             own_counts = p1_counts if traverser == 0 else p2_counts
             current_posterior = self.opponent_prior.index_select(0, self._hand_ids(own_counts))
@@ -1093,10 +1210,15 @@ class GPUDeepCFRPlusTraverser:
         )
         opponent_full_edges = torch.zeros((), dtype=torch.long, device=self.device)
         opponent_expanded_edges = torch.zeros((), dtype=torch.long, device=self.device)
+        peak_frontier_rows = batch_size
+        total_frontier_rows = 0
 
         for depth in range(self.k + 1):
-            if self.history.rows(current_history) == 0:
+            frontier_rows = self.history.rows(current_history)
+            if frontier_rows == 0:
                 break
+            peak_frontier_rows = max(peak_frontier_rows, frontier_rows)
+            total_frontier_rows += frontier_rows
 
             forward_start = None
             forward_end = None
@@ -1143,7 +1265,8 @@ class GPUDeepCFRPlusTraverser:
                 traverser=traverser,
                 total_counts=total_counts,
             )
-            if self.call_averaging and actor == traverser:
+            if (self.call_averaging and actor == traverser and
+                    (self.call_averaging_max_depth is None or depth <= self.call_averaging_max_depth)):
                 terminal_values = self._averaged_call_values(
                     traverser, actor, current_last, current_deal, own_counts, current_posterior
                 )
@@ -1167,11 +1290,28 @@ class GPUDeepCFRPlusTraverser:
                 )
                 full_claim_edges += layer_full_edges
                 sampled_claim_edges += layer_sampled_edges
+                original_edge_count = parent_rows.numel()
+                if suffix_repeats == 2 and parent_rows.numel():
+                    extra_edges = record_rows.index_select(0, parent_rows).nonzero(as_tuple=False).squeeze(1)
+                    extra_parents = parent_rows.index_select(0, extra_edges)
+                    extra_claims = claim_ids.index_select(0, extra_edges)
+                    extra_inclusion = child_inclusion.index_select(0, extra_edges)
+                    primary_child = torch.cat((record_rows.index_select(0, parent_rows),
+                                               torch.zeros_like(extra_edges, dtype=torch.bool)))
+                    parent_rows = torch.cat((parent_rows, extra_parents))
+                    claim_ids = torch.cat((claim_ids, extra_claims))
+                    child_inclusion = torch.cat((child_inclusion, extra_inclusion))
+                    sampled_claim_edges += extra_edges.numel()
+                else:
+                    primary_child = None
                 action_value_record = None
                 if getattr(self.trainer, "_action_value_records", None) is not None and parent_rows.numel():
                     record_count = min(
                         int(parent_rows.numel()),
-                        int(getattr(self.trainer, "action_value_record_limit_per_layer", 512)),
+                        action_value_record_budget(
+                            int(getattr(self.trainer, "action_value_record_limit_per_layer", 512)),
+                            batch_size, int(getattr(self.trainer, "action_value_record_reference_batch", 0)),
+                        ),
                     )
                     record_edges = torch.randint(
                         parent_rows.numel(), (record_count,), device=self.device
@@ -1214,6 +1354,9 @@ class GPUDeepCFRPlusTraverser:
                         "child_inclusion": child_inclusion,
                         "action_value_record": action_value_record,
                         "path_probability": current_path_probability,
+                        "record_rows": record_rows,
+                        "suffix_repeats": suffix_repeats,
+                        "original_edge_count": original_edge_count,
                     }
                 )
                 if profile_row is not None:
@@ -1226,8 +1369,11 @@ class GPUDeepCFRPlusTraverser:
                     profile_row["regret_records"] = int(features.shape[0])
 
                 current_deal = current_deal.index_select(0, parent_rows)
-                if self.call_averaging:
+                if (self.call_averaging and
+                        (self.call_averaging_max_depth is None or depth < self.call_averaging_max_depth)):
                     current_posterior = current_posterior.index_select(0, parent_rows)
+                elif self.call_averaging:
+                    current_posterior = None
                 current_history = self.history.append(
                     self.history.select(current_history, parent_rows),
                     claim_ids,
@@ -1237,6 +1383,8 @@ class GPUDeepCFRPlusTraverser:
                     current_path_probability.index_select(0, parent_rows)
                     * child_inclusion
                 )
+                if suffix_repeats == 2:
+                    record_rows = primary_child
                 if profile_row is not None:
                     profile_row["active_rows_out"] = self.history.rows(
                         current_history
@@ -1262,10 +1410,13 @@ class GPUDeepCFRPlusTraverser:
                 continue
 
             if self.trainer.use_strategy_network:
-                strategy_features.append(features)
-                strategy_targets.append(strategy)
-                strategy_masks.append(legal_mask)
-                strategy_path_probabilities.append(current_path_probability)
+                strategy_features.append(features if record_rows is None else features[record_rows])
+                strategy_targets.append(strategy if record_rows is None else strategy[record_rows])
+                strategy_masks.append(legal_mask if record_rows is None else legal_mask[record_rows])
+                strategy_path_probabilities.append(
+                    current_path_probability if record_rows is None
+                    else current_path_probability[record_rows]
+                )
             opponent_full_edges += legal_mask.sum()
 
             if self.opponent_action_mode in {"top_one_plus_tail", "sample_two"}:
@@ -1328,6 +1479,8 @@ class GPUDeepCFRPlusTraverser:
                     current_path_probability.index_select(0, child_parents)
                     / child_weights
                 )
+                if record_rows is not None:
+                    record_rows = record_rows.index_select(0, child_parents)
                 if profile_row is not None:
                     profile_row["active_rows_out"] = self.history.rows(current_history)
                     profile_row["allocated_bytes"] = (
@@ -1349,17 +1502,33 @@ class GPUDeepCFRPlusTraverser:
 
             sampled_cols = torch.multinomial(strategy, 1).squeeze(1)
             opponent_expanded_edges += sampled_cols.numel()
-            if self.call_averaging:
-                likelihoods = self._opponent_action_likelihoods(
-                    actor, current_history, current_last, sampled_cols
-                )
-                observed_posterior = current_posterior * likelihoods
-                observed_posterior = observed_posterior / observed_posterior.sum(
-                    dim=1, keepdim=True
-                ).clamp_min(1e-30)
-                terminal_values = self._averaged_call_values(
-                    traverser, actor, current_last, current_deal, own_counts, observed_posterior
-                )
+            if (self.call_averaging and
+                    (self.call_averaging_max_depth is None or depth < self.call_averaging_max_depth)):
+                if self.call_averaging_max_depth is None:
+                    likelihoods = self._opponent_action_likelihoods(
+                        actor, current_history, current_last, sampled_cols
+                    )
+                    observed_posterior = current_posterior * likelihoods
+                    observed_posterior = observed_posterior / observed_posterior.sum(
+                        dim=1, keepdim=True
+                    ).clamp_min(1e-30)
+                    terminal_values = self._averaged_call_values(
+                        traverser, actor, current_last, current_deal, own_counts, observed_posterior
+                    )
+                else:
+                    continuation_rows = (sampled_cols > 0).nonzero(as_tuple=False).squeeze(1)
+                    observed_posterior = current_posterior.index_select(0, continuation_rows)
+                    if continuation_rows.numel():
+                        likelihoods = self._opponent_action_likelihoods(
+                            actor,
+                            self.history.select(current_history, continuation_rows),
+                            current_last.index_select(0, continuation_rows),
+                            sampled_cols.index_select(0, continuation_rows),
+                        )
+                        observed_posterior = observed_posterior * likelihoods
+                        observed_posterior = observed_posterior / observed_posterior.sum(
+                            dim=1, keepdim=True
+                        ).clamp_min(1e-30)
             opponent_expected_baseline = None
             opponent_sampled_baseline = None
             if self.opponent_action_value_baseline and self.action_value_model is not None:
@@ -1403,8 +1572,12 @@ class GPUDeepCFRPlusTraverser:
 
             claim_ids = sampled_cols.index_select(0, parent_rows) - 1
             current_deal = current_deal.index_select(0, parent_rows)
-            if self.call_averaging:
-                current_posterior = observed_posterior.index_select(0, parent_rows)
+            if (self.call_averaging and
+                    (self.call_averaging_max_depth is None or depth < self.call_averaging_max_depth)):
+                current_posterior = (observed_posterior.index_select(0, parent_rows)
+                                     if self.call_averaging_max_depth is None else observed_posterior)
+            elif self.call_averaging:
+                current_posterior = None
             current_history = self.history.append(
                 self.history.select(current_history, parent_rows),
                 claim_ids,
@@ -1414,6 +1587,8 @@ class GPUDeepCFRPlusTraverser:
                 0,
                 parent_rows,
             )
+            if record_rows is not None:
+                record_rows = record_rows.index_select(0, parent_rows)
             if profile_row is not None:
                 profile_row["active_rows_out"] = self.history.rows(
                     current_history
@@ -1516,12 +1691,24 @@ class GPUDeepCFRPlusTraverser:
                 child_baselines = baseline_values[
                     child_parent_rows, layer["child_cols"]
                 ]
-                action_values[
-                    child_parent_rows,
-                    layer["child_cols"],
-                ] = child_baselines + (
-                    next_values - child_baselines
-                ) / layer["child_inclusion"]
+                if layer["suffix_repeats"] == 1:
+                    action_values[
+                        child_parent_rows,
+                        layer["child_cols"],
+                    ] = child_baselines + (
+                        next_values - child_baselines
+                    ) / layer["child_inclusion"]
+                else:
+                    corrections = (next_values - child_baselines) / layer["child_inclusion"]
+                    correction_weights = torch.ones_like(corrections)
+                    original_edge_count = layer["original_edge_count"]
+                    repeated = layer["record_rows"].index_select(0, child_parent_rows[:original_edge_count])
+                    correction_weights[:original_edge_count] = torch.where(
+                        repeated, 0.5, 1.0
+                    )
+                    correction_weights[original_edge_count:] = 0.5
+                    flat_indices = child_parent_rows * action_values.shape[1] + layer["child_cols"]
+                    action_values.view(-1).index_add_(0, flat_indices, corrections * correction_weights)
 
             node_values = (strategy * action_values).sum(dim=1)
             instant_regret = (action_values - node_values[:, None]) * legal_mask
@@ -1536,16 +1723,22 @@ class GPUDeepCFRPlusTraverser:
             targets = self.trainer.make_regret_record(
                 layer["regret_values"], instant_regret, legal_mask
             )
-            regret_features.append(layer["features"])
-            regret_targets.append(targets)
-            regret_masks.append(legal_mask)
+            selected_rows = layer["record_rows"]
+            regret_features.append(
+                layer["features"] if selected_rows is None else layer["features"][selected_rows]
+            )
+            regret_targets.append(targets if selected_rows is None else targets[selected_rows])
+            regret_masks.append(legal_mask if selected_rows is None else legal_mask[selected_rows])
             # Deeper infosets exist in the sampled traversal only when every
             # preceding traverser action was selected. Inverse path reach
             # restores their contribution to the full-expansion regression
             # objective.
-            regret_weights.append(
-                layer["path_probability"].clamp_min(1e-12).reciprocal()
-            )
+            path_weights = layer["path_probability"].clamp_min(1e-12).reciprocal()
+            if self.trainer.regret_record_weighting == "unit":
+                path_weights = torch.ones_like(path_weights)
+            elif self.trainer.regret_record_weighting == "sqrt":
+                path_weights = path_weights.sqrt()
+            regret_weights.append(path_weights if selected_rows is None else path_weights[selected_rows])
             next_values = node_values
             if profile:
                 row = profile_by_depth[int(layer["depth"])]
@@ -1607,6 +1800,8 @@ class GPUDeepCFRPlusTraverser:
             "sampled_claim_edges": int(sampled_claim_edges.item()),
             "opponent_full_edges": int(opponent_full_edges.item()),
             "opponent_expanded_edges": int(opponent_expanded_edges.item()),
+            "peak_frontier_rows": peak_frontier_rows,
+            "total_frontier_rows": total_frontier_rows,
             "regret_weight_sum": regret_weight_sum,
             "regret_weight_square_sum": regret_weight_square_sum,
             "regret_weight_count": regret_count,

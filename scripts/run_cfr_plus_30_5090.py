@@ -36,7 +36,7 @@ def settings(args):
         "regret_train_steps": 24 if not args.smoke else 1,
         "strategy_train_steps": 6 if not args.smoke else 1,
         "regret_batch_size": 4096 if not args.smoke else 32,
-        "regret_buffer_capacity": 2_000_000 if not args.smoke else 4096,
+        "regret_buffer_capacity": args.regret_buffer_capacity if not args.smoke else 4096,
         "strategy_buffer_capacity": 8_000_000 if not args.smoke else 4096,
         "traversal_batch_size": args.traversal_batch_size,
         "k_start": args.k_start, "k_end": args.k_end,
@@ -66,6 +66,7 @@ def make_trainer(config):
         strategy_weighting="linear", traversal_backend="gpu_native",
         traversal_batch_size=config["traversal_batch_size"],
         device_replay=True, strategy_replay_device="cpu", fused_optimizer=True,
+        strategy_reservoir_sampler=config.get("strategy_reservoir_sampler"),
         validation_fraction=0.0, call_averaging=False,
     )
     for buffer in trainer.regret_buffers:
@@ -272,6 +273,7 @@ def main():
     parser.add_argument("--k-start", type=int, default=1024)
     parser.add_argument("--k-end", type=int, default=16384)
     parser.add_argument("--traversal-batch-size", type=int, default=1024)
+    parser.add_argument("--regret-buffer-capacity", type=int, default=2_000_000)
     parser.add_argument("--lr-warmup-iterations", type=int, default=1000)
     parser.add_argument("--lr-floor", type=float, default=3e-5)
     parser.add_argument("--regret-lr-constant", type=float)
@@ -285,7 +287,8 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     if min(args.snapshot_minutes, args.ramp_hours, args.k_start, args.k_end,
-           args.traversal_batch_size, args.lr_warmup_iterations, args.lr_floor,
+           args.traversal_batch_size, args.regret_buffer_capacity,
+           args.lr_warmup_iterations, args.lr_floor,
            args.o4_steps, args.o4_batch, args.keep_recent_checkpoints,
            args.archive_checkpoint_minutes) <= 0:
         parser.error("All schedule and fit parameters must be positive")

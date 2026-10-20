@@ -1,0 +1,16 @@
+{
+  "trainer_instance": 55757575,
+  "deployed_gpu_file_sha256": "9975d5bc6f803aac0fc13843ad95e026f49e7c9ca58639de1021fe2e3d40e4ad",
+  "deployed_runner_sha256": "faf32ceda2cc9a62390e0218ead920b8b52c9558d9569fb61f9b8e29ef8c4475",
+  "deployed_gpu_matches_local": true,
+  "verified_lr_manifest": "artifacts/cfr69_lr_screen_20261013/L1/manifest.json",
+  "stored_schedule": [4, 2],
+  "full_first_override": true,
+  "effective_own_claim_caps": ["full", 2, 2, 2, 2],
+  "index_expression": "(depth - traverser) // 2",
+  "last_entry_repeats": true,
+  "archived_69_overnight_schedule": [4, 2],
+  "archived_30_sparse_selector_schedule": [30, 4, 2],
+  "archived_30_sparse_selector_effective_caps": ["full", 4, 2, 2, 2],
+  "raw_manifests_modified": false
+}

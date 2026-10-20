@@ -94,7 +94,8 @@ def p1_win_prob(first, second, tables, reps, seed, chunk=1 << 15):
             alive[live[stop]] = 0
             go = np.flatnonzero(~stop)
             cum = np.cumsum(raise_probs[go] / total[go, None], axis=1)
-            pick = (cum < rng.random(go.size)[:, None]).sum(axis=1).clip(max=k - 1)
+            draws = rng.random(n)
+            pick = (cum < draws[live[go], None]).sum(axis=1).clip(max=k - 1)
             rows = live[go]
             hist[rows, pick] = 1
             last[rows] = pick

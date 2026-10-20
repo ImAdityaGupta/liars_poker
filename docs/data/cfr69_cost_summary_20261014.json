@@ -1,0 +1,184 @@
+{
+  "L1": {
+    "iterations": [
+      14785,
+      14884
+    ],
+    "training_min": [
+      123.86995462264555,
+      125.00770518753367
+    ],
+    "traversal_batch_size": 1024,
+    "median": {
+      "roots": 9984.0,
+      "edges": 930292.0,
+      "traversal_s": 0.472198283765465,
+      "fitting_s": 0.2164323846809566,
+      "traversal_us_per_edge": 0.507634977458302,
+      "traversal_fit_ratio": 2.18518507678655,
+      "traversal_batches": 10.0,
+      "opponent_rows_per_own_edge": 1.0085944665525282,
+      "regret_rows_per_own_edge": 0.1762975857697838,
+      "p1_regret_rows": 56210.0,
+      "p2_regret_rows": 107864.0
+    },
+    "total_traversal_s": 47.272693337872624,
+    "total_edges": 92921239
+  },
+  "L3": {
+    "iterations": [
+      13729,
+      13828
+    ],
+    "training_min": [
+      123.84339577993379,
+      125.00410320361455
+    ],
+    "traversal_batch_size": 1024,
+    "median": {
+      "roots": 9408.0,
+      "edges": 959917.5,
+      "traversal_s": 0.4973033843562007,
+      "fitting_s": 0.20473829610273242,
+      "traversal_us_per_edge": 0.5174101682328528,
+      "traversal_fit_ratio": 2.398256581874861,
+      "traversal_batches": 10.0,
+      "opponent_rows_per_own_edge": 1.0078673428966607,
+      "regret_rows_per_own_edge": 0.20355878057195642,
+      "p1_regret_rows": 59899.0,
+      "p2_regret_rows": 135280.5
+    },
+    "total_traversal_s": 49.69589020777494,
+    "total_edges": 96144860
+  },
+  "L10": {
+    "iterations": [
+      8199,
+      8298
+    ],
+    "training_min": [
+      64.03990758260092,
+      65.00213857369187
+    ],
+    "traversal_batch_size": 1024,
+    "median": {
+      "roots": 6912.0,
+      "edges": 666687.0,
+      "traversal_s": 0.3741910457611084,
+      "fitting_s": 0.20763131463900208,
+      "traversal_us_per_edge": 0.5606358180363769,
+      "traversal_fit_ratio": 1.8083404965377488,
+      "traversal_batches": 8.0,
+      "opponent_rows_per_own_edge": 1.0082557488492045,
+      "regret_rows_per_own_edge": 0.18251259452662028,
+      "p1_regret_rows": 36556.5,
+      "p2_regret_rows": 84996.0
+    },
+    "total_traversal_s": 37.507711643353105,
+    "total_edges": 66761412
+  },
+  "E42": {
+    "iterations": [
+      1253,
+      1352
+    ],
+    "training_min": [
+      68.35867096002524,
+      73.41568248669306
+    ],
+    "traversal_batch_size": 1024,
+    "median": {
+      "roots": 64608.0,
+      "edges": 6050863.0,
+      "traversal_s": 2.751523483078927,
+      "fitting_s": 0.3129096203483641,
+      "traversal_us_per_edge": 0.4538170618141021,
+      "traversal_fit_ratio": 8.796118298511665,
+      "traversal_batches": 64.0,
+      "opponent_rows_per_own_edge": 1.0085062761542385,
+      "regret_rows_per_own_edge": 0.11405800388018822,
+      "p1_regret_rows": 301292.5,
+      "p2_regret_rows": 389294.0
+    },
+    "total_traversal_s": 275.2513250093907,
+    "total_edges": 605930484
+  },
+  "E82": {
+    "iterations": [
+      1170,
+      1269
+    ],
+    "training_min": [
+      55.524902042280885,
+      60.01595185077749
+    ],
+    "traversal_batch_size": 1024,
+    "median": {
+      "roots": 50496.0,
+      "edges": 6031701.5,
+      "traversal_s": 2.4165101828984916,
+      "fitting_s": 0.30363380815833807,
+      "traversal_us_per_edge": 0.40064881094937943,
+      "traversal_fit_ratio": 7.95040331610271,
+      "traversal_batches": 50.0,
+      "opponent_rows_per_own_edge": 1.006703740248354,
+      "regret_rows_per_own_edge": 0.09430812862288732,
+      "p1_regret_rows": 269763.0,
+      "p2_regret_rows": 300072.5
+    },
+    "total_traversal_s": 241.78693294152617,
+    "total_edges": 603638431
+  },
+  "E43": {
+    "iterations": [
+      1057,
+      1156
+    ],
+    "training_min": [
+      54.896557567237565,
+      60.03502166393834
+    ],
+    "traversal_batch_size": 1024,
+    "median": {
+      "roots": 62208.0,
+      "edges": 6039574.0,
+      "traversal_s": 2.803897164296359,
+      "fitting_s": 0.31911233393475413,
+      "traversal_us_per_edge": 0.46315635786332443,
+      "traversal_fit_ratio": 8.754965736213158,
+      "traversal_batches": 62.0,
+      "opponent_rows_per_own_edge": 1.008180108952387,
+      "regret_rows_per_own_edge": 0.11377658855595053,
+      "p1_regret_rows": 285992.0,
+      "p2_regret_rows": 396310.0
+    },
+    "total_traversal_s": 279.6713773831725,
+    "total_edges": 603889860
+  },
+  "E20": {
+    "iterations": [
+      727,
+      826
+    ],
+    "training_min": [
+      50.3297126255619,
+      60.0588994098672
+    ],
+    "traversal_batch_size": 128,
+    "median": {
+      "roots": 21312.0,
+      "edges": 6294230.0,
+      "traversal_s": 5.601343515329063,
+      "fitting_s": 0.33178771985694766,
+      "traversal_us_per_edge": 0.874508842582481,
+      "traversal_fit_ratio": 16.735778702382376,
+      "traversal_batches": 167.0,
+      "opponent_rows_per_own_edge": 1.0026773384969139,
+      "regret_rows_per_own_edge": 0.07486433013131569,
+      "p1_regret_rows": 228293.5,
+      "p2_regret_rows": 241123.5
+    },
+    "total_traversal_s": 556.3974807402119,
+    "total_edges": 630322411
+  }
+}

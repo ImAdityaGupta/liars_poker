@@ -1,0 +1,701 @@
+{
+ "fetched_utc": "2026-10-15T23:18:02+00:00",
+ "source": "trainer run dirs (snapshots.jsonl, training.jsonl) and both runs' depth1_results.json (most games per snapshot)",
+ "arms": {
+  "W1-8": {
+   "run": "cfr69_regret_weight_stage_a_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 97201793,
+     "measured_training_min": 3.37,
+     "score": 0.29858149766256403,
+     "low": 0.29452723854208746,
+     "high": 0.3026357567830406,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 1000,
+     "cumulative_edges": 197238668,
+     "measured_training_min": 6.15,
+     "score": 0.2309985964178669,
+     "low": 0.22691789538561807,
+     "high": 0.23507929745011574,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 1500,
+     "cumulative_edges": 297250809,
+     "measured_training_min": 8.91,
+     "score": 0.2152008508953609,
+     "low": 0.21089987971647764,
+     "high": 0.21950182207424415,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 2000,
+     "cumulative_edges": 397229159,
+     "measured_training_min": 11.64,
+     "score": 0.20143718949655698,
+     "low": 0.1969259301780146,
+     "high": 0.20594844881509936,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 497206011,
+     "measured_training_min": 14.35,
+     "score": 0.19997117913535023,
+     "low": 0.1954049150727963,
+     "high": 0.20453744319790415,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 997242910,
+     "measured_training_min": 27.04,
+     "score": 0.1763536253735256,
+     "low": 0.1717962757587497,
+     "high": 0.18091097498830153,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 7500,
+     "cumulative_edges": 1497305164,
+     "measured_training_min": 39.86,
+     "score": 0.1556416793495008,
+     "low": 0.15119008681738821,
+     "high": 0.16009327188161337,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 10000,
+     "cumulative_edges": 1997406433,
+     "measured_training_min": 52.16,
+     "score": 0.1465112657722969,
+     "low": 0.14205653183818898,
+     "high": 0.1509659997064048,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "Wsqrt-8": {
+   "run": "cfr69_regret_weight_stage_a_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 97429886,
+     "measured_training_min": 3.57,
+     "score": 0.31534168383374084,
+     "low": 0.3114228560705495,
+     "high": 0.3192605115969322,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 1000,
+     "cumulative_edges": 197427190,
+     "measured_training_min": 6.65,
+     "score": 0.24703016147868695,
+     "low": 0.2429703487551248,
+     "high": 0.2510899742022491,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 1500,
+     "cumulative_edges": 297477278,
+     "measured_training_min": 9.42,
+     "score": 0.2244680685396343,
+     "low": 0.22016787433740467,
+     "high": 0.22876826274186393,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 2000,
+     "cumulative_edges": 397463710,
+     "measured_training_min": 12.27,
+     "score": 0.20906568628817634,
+     "low": 0.20463353819720867,
+     "high": 0.21349783437914402,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 497462810,
+     "measured_training_min": 14.9,
+     "score": 0.20297634813424903,
+     "low": 0.1984678198092055,
+     "high": 0.20748487645929256,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 997485755,
+     "measured_training_min": 27.43,
+     "score": 0.17952777538805798,
+     "low": 0.17481874207231424,
+     "high": 0.1842368087038017,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 7500,
+     "cumulative_edges": 1497518355,
+     "measured_training_min": 39.44,
+     "score": 0.16756124669006178,
+     "low": 0.16296148099148747,
+     "high": 0.1721610123886361,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "W1-42": {
+   "run": "cfr69_regret_weight_stage_a_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 98704733,
+     "measured_training_min": 3.73,
+     "score": 0.5720040326002653,
+     "low": 0.569891394055065,
+     "high": 0.5741166711454657,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 1000,
+     "cumulative_edges": 198652545,
+     "measured_training_min": 6.47,
+     "score": 0.42650579062843175,
+     "low": 0.42405300088001935,
+     "high": 0.42895858037684415,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 1500,
+     "cumulative_edges": 298707564,
+     "measured_training_min": 8.98,
+     "score": 0.31496917276898273,
+     "low": 0.31205323722621026,
+     "high": 0.3178851083117552,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 2000,
+     "cumulative_edges": 398757610,
+     "measured_training_min": 11.51,
+     "score": 0.26450728863235184,
+     "low": 0.2614901548566678,
+     "high": 0.26752442240803587,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 498810647,
+     "measured_training_min": 14.13,
+     "score": 0.24372516568799885,
+     "low": 0.24063154040239312,
+     "high": 0.24681879097360457,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 998840781,
+     "measured_training_min": 26.98,
+     "score": 0.18765547133845706,
+     "low": 0.18421040621708748,
+     "high": 0.19110053645982664,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 7500,
+     "cumulative_edges": 1498912985,
+     "measured_training_min": 39.51,
+     "score": 0.17220468537939548,
+     "low": 0.1688707727033164,
+     "high": 0.17553859805547456,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 10000,
+     "cumulative_edges": 1998968138,
+     "measured_training_min": 51.13,
+     "score": 0.1596681260605779,
+     "low": 0.15621808275491983,
+     "high": 0.16311816936623597,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 12500,
+     "cumulative_edges": 2498978981,
+     "measured_training_min": 62.47,
+     "score": 0.14626105695635916,
+     "low": 0.14286139205614212,
+     "high": 0.1496607218565762,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 15000,
+     "cumulative_edges": 2998967994,
+     "measured_training_min": 73.87,
+     "score": 0.14291286886038312,
+     "low": 0.13965976810995986,
+     "high": 0.14616596961080638,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 17500,
+     "cumulative_edges": 3498957150,
+     "measured_training_min": 84.87,
+     "score": 0.14654738481746898,
+     "low": 0.14321244939004926,
+     "high": 0.1498823202448887,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 20000,
+     "cumulative_edges": 3998958924,
+     "measured_training_min": 96.68,
+     "score": 0.1424821065069679,
+     "low": 0.1391819131594611,
+     "high": 0.14578229985447472,
+     "games_per_seat": 69200
+    }
+   ]
+  },
+  "A9_E1M_F48": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 100,
+     "cumulative_edges": 85586441,
+     "measured_training_min": 2.07,
+     "score": 0.5384993795927369,
+     "low": 0.5357038261289998,
+     "high": 0.5412949330564739,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 500,
+     "cumulative_edges": 485482701,
+     "measured_training_min": 7.08,
+     "score": 0.24957244886191932,
+     "low": 0.24559345071398062,
+     "high": 0.25355144700985804,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 1000,
+     "cumulative_edges": 985612789,
+     "measured_training_min": 12.54,
+     "score": 0.20008673753135975,
+     "low": 0.19575051773788005,
+     "high": 0.20442295732483945,
+     "games_per_seat": 42800
+    }
+   ]
+  },
+  "A8_Q2": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 97372083,
+     "measured_training_min": 3.5,
+     "score": 0.3112623157698313,
+     "low": 0.3074204161093865,
+     "high": 0.31510421543027617,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 497414786,
+     "measured_training_min": 15.08,
+     "score": 0.19956915649350737,
+     "low": 0.1951788044851138,
+     "high": 0.20395950850190095,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 997402938,
+     "measured_training_min": 28.01,
+     "score": 0.17088619361289137,
+     "low": 0.1663165205923193,
+     "high": 0.17545586663346344,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "A7_12_12": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 91616272,
+     "measured_training_min": 27.18,
+     "score": 0.27565920951341694,
+     "low": 0.2714595186085566,
+     "high": 0.27985890041827727,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 491659965,
+     "measured_training_min": 139.43,
+     "score": 0.19819191320818907,
+     "low": 0.19360128942758983,
+     "high": 0.20278253698878831,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 991730586,
+     "measured_training_min": 279.27,
+     "score": 0.1790075078904929,
+     "low": 0.1743167751218329,
+     "high": 0.1836982406591529,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "A6_8_4": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 98125567,
+     "measured_training_min": 3.18,
+     "score": 0.3377934362849868,
+     "low": 0.33420680392602914,
+     "high": 0.3413800686439445,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 498178180,
+     "measured_training_min": 13.67,
+     "score": 0.19827589587229077,
+     "low": 0.19410808143205086,
+     "high": 0.2024437103125307,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 998219233,
+     "measured_training_min": 25.69,
+     "score": 0.17746264722908633,
+     "low": 0.17302648170148083,
+     "high": 0.18189881275669184,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "A5_L6_F48": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 96750579,
+     "measured_training_min": 4.34,
+     "score": 0.2616153584577321,
+     "low": 0.25762732524339366,
+     "high": 0.26560339167207053,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 496818161,
+     "measured_training_min": 19.28,
+     "score": 0.18656298005006122,
+     "low": 0.18209131159702732,
+     "high": 0.19103464850309512,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 996792510,
+     "measured_training_min": 36.77,
+     "score": 0.16775397318827245,
+     "low": 0.1631105164520958,
+     "high": 0.17239742992444912,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "A4_F96": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 96731951,
+     "measured_training_min": 6.53,
+     "score": 0.2606737726243291,
+     "low": 0.2568274937528336,
+     "high": 0.26452005149582464,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 496785654,
+     "measured_training_min": 29.76,
+     "score": 0.190155041193107,
+     "low": 0.18573461483160114,
+     "high": 0.19457546755461286,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 996834778,
+     "measured_training_min": 58.59,
+     "score": 0.15417503200943705,
+     "low": 0.14960295872567428,
+     "high": 0.15874710529319982,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "A3_F48": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 96871360,
+     "measured_training_min": 3.98,
+     "score": 0.2705408741986828,
+     "low": 0.26741494087237605,
+     "high": 0.2736668075249895,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 496937230,
+     "measured_training_min": 17.51,
+     "score": 0.1835160850408506,
+     "low": 0.1799322924586511,
+     "high": 0.18709987762305008,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 996889874,
+     "measured_training_min": 33.33,
+     "score": 0.1516210518519081,
+     "low": 0.14800711455576387,
+     "high": 0.15523498914805234,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 7500,
+     "cumulative_edges": 1496930557,
+     "measured_training_min": 49.21,
+     "score": 0.14813440597610317,
+     "low": 0.14441765913579122,
+     "high": 0.15185115281641512,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 10000,
+     "cumulative_edges": 1996898796,
+     "measured_training_min": 65.54,
+     "score": 0.15060575794255282,
+     "low": 0.14681470668346985,
+     "high": 0.1543968092016358,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 12500,
+     "cumulative_edges": 2496987200,
+     "measured_training_min": 81.02,
+     "score": 0.1434013606027249,
+     "low": 0.13961279258524809,
+     "high": 0.14718992862020172,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 15000,
+     "cumulative_edges": 2996907392,
+     "measured_training_min": 96.46,
+     "score": 0.1362144953697919,
+     "low": 0.13243475979228866,
+     "high": 0.13999423094729516,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 17500,
+     "cumulative_edges": 3496961858,
+     "measured_training_min": 112.34,
+     "score": 0.1309154252567768,
+     "low": 0.12713119865634875,
+     "high": 0.13469965185720484,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 20000,
+     "cumulative_edges": 3997008291,
+     "measured_training_min": 128.29,
+     "score": 0.13258403991641243,
+     "low": 0.12880900321261213,
+     "high": 0.13635907662021274,
+     "games_per_seat": 65000
+    }
+   ]
+  },
+  "A2_L10": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 97049927,
+     "measured_training_min": 2.93,
+     "score": 0.26825602889116884,
+     "low": 0.26502779331532744,
+     "high": 0.27148426446701024,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 497098134,
+     "measured_training_min": 12.02,
+     "score": 0.18011638250080853,
+     "low": 0.17646116513608553,
+     "high": 0.18377159986553152,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 997063284,
+     "measured_training_min": 22.89,
+     "score": 0.15917192026843296,
+     "low": 0.15549412797893808,
+     "high": 0.16284971255792785,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 7500,
+     "cumulative_edges": 1497101222,
+     "measured_training_min": 34.47,
+     "score": 0.15482817925993597,
+     "low": 0.15105755438645704,
+     "high": 0.1585988041334149,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 10000,
+     "cumulative_edges": 1997181431,
+     "measured_training_min": 45.98,
+     "score": 0.14247023527984726,
+     "low": 0.13874575292782065,
+     "high": 0.14619471763187386,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 12500,
+     "cumulative_edges": 2497154649,
+     "measured_training_min": 56.76,
+     "score": 0.13461076665201088,
+     "low": 0.13090663146770995,
+     "high": 0.13831490183631182,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 15000,
+     "cumulative_edges": 2997173587,
+     "measured_training_min": 67.39,
+     "score": 0.131313431660933,
+     "low": 0.1275120283454445,
+     "high": 0.13511483497642152,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 17500,
+     "cumulative_edges": 3497212031,
+     "measured_training_min": 79.03,
+     "score": 0.13640928600955204,
+     "low": 0.13259793017325705,
+     "high": 0.14022064184584704,
+     "games_per_seat": 64800
+    },
+    {
+     "iteration": 20000,
+     "cumulative_edges": 3997292181,
+     "measured_training_min": 90.69,
+     "score": 0.1360407906642631,
+     "low": 0.13218198882201437,
+     "high": 0.13989959250651185,
+     "games_per_seat": 65000
+    }
+   ]
+  },
+  "A1_L6": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 500,
+     "cumulative_edges": 97128215,
+     "measured_training_min": 2.95,
+     "score": 0.2797545491277722,
+     "low": 0.27582090148711946,
+     "high": 0.28368819676842494,
+     "games_per_seat": 42800
+    },
+    {
+     "iteration": 2500,
+     "cumulative_edges": 497140570,
+     "measured_training_min": 12.57,
+     "score": 0.18444686304698177,
+     "low": 0.17990351484222086,
+     "high": 0.18899021125174267,
+     "games_per_seat": 43000
+    },
+    {
+     "iteration": 5000,
+     "cumulative_edges": 997188312,
+     "measured_training_min": 23.68,
+     "score": 0.16427631524372988,
+     "low": 0.15977751876542412,
+     "high": 0.16877511172203563,
+     "games_per_seat": 43000
+    }
+   ]
+  },
+  "A2_L3_FORK": {
+   "run": "cfr69_unit_weight_overnight_20261015",
+   "snapshots": [
+    {
+     "iteration": 22500,
+     "cumulative_edges": 4497361305,
+     "measured_training_min": 101.29,
+     "score": 0.12989000329334033,
+     "low": 0.12618097439210682,
+     "high": 0.13359903219457384,
+     "games_per_seat": 69200
+    },
+    {
+     "iteration": 25000,
+     "cumulative_edges": 4997403384,
+     "measured_training_min": 112.22,
+     "score": 0.13146008196768744,
+     "low": 0.12767058707104031,
+     "high": 0.13524957686433456,
+     "games_per_seat": 69220
+    },
+    {
+     "iteration": 27500,
+     "cumulative_edges": 5497472730,
+     "measured_training_min": 123.14,
+     "score": 0.1310349368010173,
+     "low": 0.12729892541189128,
+     "high": 0.13477094819014332,
+     "games_per_seat": 69400
+    },
+    {
+     "iteration": 30000,
+     "cumulative_edges": 5997492564,
+     "measured_training_min": 134.05,
+     "score": 0.12996154843535157,
+     "low": 0.12622096944975916,
+     "high": 0.13370212742094398,
+     "games_per_seat": 69400
+    }
+   ]
+  }
+ }
+}

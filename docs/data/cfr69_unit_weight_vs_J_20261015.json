@@ -1,0 +1,85 @@
+{
+ "opponent": "J: June overnight run, 240-minute snapshot",
+ "opponent_path": "artifacts/cfr_plus_69_claim_overnight/r6_s4_h4_hp2ptfhq_ss___20260626-025517/policy_snapshots/0240m",
+ "script": "scripts/play_policies_head_to_head.py --reps 200 --threads 12",
+ "results": [
+  {
+   "arm": "W1-8",
+   "iteration": 2500,
+   "trainer_run": "cfr69_regret_weight_stage_a_20261015",
+   "blobs_sha256": "4b6655d048ff97faae0925403091a499d4a0753d4ecd32d46b9ce841851b4db0",
+   "trajectories": 5664000,
+   "win_rate": 0.48957322654061614,
+   "low": 0.48914465270264307,
+   "high": 0.4900018003785892,
+   "as_first": 0.4901872562983675,
+   "as_second": 0.4889591967828646,
+   "seconds": 623.2
+  },
+  {
+   "arm": "W1-8",
+   "iteration": 5000,
+   "trainer_run": "cfr69_regret_weight_stage_a_20261015",
+   "blobs_sha256": "e00523e34e5e70fa1c6c5ebdccb957714985c9e4eb57ec379796edc1800eb80c",
+   "trajectories": 5664000,
+   "win_rate": 0.5063295170313159,
+   "low": 0.5058784041148159,
+   "high": 0.5067806299478159,
+   "as_first": 0.5054484222219883,
+   "as_second": 0.5072106118406435,
+   "seconds": 636.4
+  },
+  {
+   "arm": "W1-8",
+   "iteration": 7500,
+   "trainer_run": "cfr69_regret_weight_stage_a_20261015",
+   "blobs_sha256": "6a653af26a5522469e16c12e0a37d6b2c22f89e71c9745345722e99f03b82ca5",
+   "trajectories": 5664000,
+   "win_rate": 0.5125167987361992,
+   "low": 0.5120769085401975,
+   "high": 0.5129566889322008,
+   "as_first": 0.5104132682985167,
+   "as_second": 0.5146203291738816,
+   "seconds": 693.3
+  },
+  {
+   "arm": "A2_L10",
+   "iteration": 12500,
+   "trainer_run": "cfr69_unit_weight_overnight_20261015",
+   "blobs_sha256": "6ea8df2501855ce9d61374dfed27a8f99b6d836b7c333575d6498ab6975fd796",
+   "trajectories": 5664000,
+   "win_rate": 0.5203345431878732,
+   "low": 0.5199005812528196,
+   "high": 0.5207685051229268,
+   "as_first": 0.5170233451542261,
+   "as_second": 0.5236457412215203,
+   "seconds": 801.1
+  },
+  {
+   "arm": "A2_L10",
+   "iteration": 15000,
+   "trainer_run": "cfr69_unit_weight_overnight_20261015",
+   "blobs_sha256": "6e2f8b257973f5a5db17a6f46238b8e5fb4d65b0670e40138cadfddfa06e8f63",
+   "trajectories": 5664000,
+   "win_rate": 0.5212533351932431,
+   "low": 0.5207961642495679,
+   "high": 0.5217105061369184,
+   "as_first": 0.5177160989023002,
+   "as_second": 0.5247905714841862,
+   "seconds": 907.4
+  },
+  {
+   "arm": "A2_L10",
+   "iteration": 20000,
+   "trainer_run": "cfr69_unit_weight_overnight_20261015",
+   "blobs_sha256": "c61e4fad3253b77fa809e97fc193e0e842fbb667f53f082f1c77d30c064f3010",
+   "trajectories": 5664000,
+   "win_rate": 0.5232437993774518,
+   "low": 0.5228241080503971,
+   "high": 0.5236634907045065,
+   "as_first": 0.5201550937321323,
+   "as_second": 0.5263325050227712,
+   "seconds": 824.0
+  }
+ ]
+}

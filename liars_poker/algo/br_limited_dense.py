@@ -26,8 +26,10 @@ class LimitedBestResponse:
     def __init__(self, opponent: Policy, depth: int = 1, epsilon: float = 0.0):
         if depth < 1 or epsilon < 0:
             raise ValueError("depth must be positive and epsilon nonnegative")
-        if not isinstance(opponent, (DenseTabularPolicy, NeuralPolicy, NeuralRegretMatchingPolicy)):
-            raise TypeError("Expected a dense, neural-average, or neural-regret policy")
+        custom_probs = callable(getattr(opponent, "probabilities_for_hid", None))
+        if not (isinstance(opponent, (DenseTabularPolicy, NeuralPolicy,
+                                     NeuralRegretMatchingPolicy)) or custom_probs):
+            raise TypeError("Expected a dense, neural, or public-history probability policy")
         self.opponent = opponent
         self.spec = opponent.spec
         self.rules = rules_for_spec(self.spec)
@@ -82,6 +84,14 @@ class LimitedBestResponse:
         """One policy query for every opponent hand at this public history."""
         if isinstance(self.opponent, DenseTabularPolicy):
             return self.opponent.S[hid]
+        custom_probs = getattr(self.opponent, "probabilities_for_hid", None)
+        if callable(custom_probs):
+            row = np.asarray(custom_probs(hid), dtype=np.float64)
+            if row.shape != (self.n, self.k + 1):
+                raise ValueError("Custom policy returned an invalid probability table")
+            if np.any(row < -1e-8) or not np.all(np.isfinite(row)):
+                raise ValueError("Custom policy returned invalid probabilities")
+            return row
         start = time.perf_counter()
         policy = self.opponent
         history = tuple(i for i in range(self.k) if (hid >> i) & 1)

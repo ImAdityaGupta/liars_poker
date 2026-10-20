@@ -28,6 +28,8 @@ Recursive Q reached **0.01963 at 540 minutes** (90 shards; individual 95% half-w
 
 Own-only stopped at 120 minutes, so there is **no matched late control** and no basis to attribute the later gain specifically to recursive correction rather than continued training. At 120 minutes the paired arm difference excludes zero; at 60 and 90 it does not. The recursive Q validation MSE at 540 minutes was 0.02899 versus a zero-predictor MSE of 0.94762, but predictive MSE alone does not establish reduced regret-target variance or stronger policies. The previously selected 30-claim policy scored 0.01245 against this style of depth-two responder at 1,110 minutes, and 0.01720 against an exact BR; the new policy is not yet the best measured 30-claim policy. Their recipes and compute budgets differ, so that is context, not a controlled comparison.
 
+For the later risk-guided version of this same `30/12/6` recursive-Q recipe, the [work-axis comparison](../../explainers/30_claim_recursive_q_work_comparison.md) shows how much of full traverser claim expansion remains and why the historical full-expansion run cannot be compared at equal logged claim edges.
+
 ### Q cost and replay turnover
 
 The periodic Q **optimizer fitting** is small: 107 logged refreshes averaged 0.447 seconds each, totaling 47.83 seconds, plus about 0.86 seconds for the fork fit. Against 540 measured training minutes, that is about 0.15% additional time. Measured training minutes exclude refresh and policy-snapshot work. Q **inference and replay collection occur inside traversal**, so their cost is not in that 47.83-second figure.
@@ -51,7 +53,7 @@ One **unsaved** iteration from the completed 540-minute checkpoint generated 10,
 
 Does applying our learned action-value baseline at *opponent* nodes, then backing up the corrected values recursively, make the `30/12/6` partially expanded neural CFR+ recipe learn a better average policy per hour?
 
-The [first 30-claim Q fork](2026-10-09_30_claim_first_decision_full_q_fork.md) uses Q at traverser nodes only. The capped traversal saved about 33% of traversal time in an early profile, but the resulting policies were behind the older full-expansion run at similar iteration counts. At 60 measured minutes, the own-only Q fork scored 0.03630 against depth two versus 0.03709 for its zero-baseline control; the paired interval for their difference included zero. Better prediction of selected-edge returns did not establish a policy improvement.
+The [first 30-claim Q fork](2026-10-09_18-14-10_30_claim_first_decision_full_q_fork.md) uses Q at traverser nodes only. The capped traversal saved about 33% of traversal time in an early profile, but the resulting policies were behind the older full-expansion run at similar iteration counts. At 60 measured minutes, the own-only Q fork scored 0.03630 against depth two versus 0.03709 for its zero-baseline control; the paired interval for their difference included zero. Better prediction of selected-edge returns did not establish a policy improvement.
 
 ## Why the existing Q can be reused
 

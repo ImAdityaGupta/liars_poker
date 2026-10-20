@@ -1,0 +1,5 @@
+{
+  "W1-8": {"schedule": [69, 8, 8], "lr": 0.0003, "steps": 24, "regret_record_weighting": "unit", "calibration_arm": "B8", "microbatch": 512, "adaptive_batch": true, "checkpoint_format": "zstd"},
+  "Wsqrt-8": {"schedule": [69, 8, 8], "lr": 0.0003, "steps": 24, "regret_record_weighting": "sqrt", "calibration_arm": "B8", "microbatch": 512, "adaptive_batch": true, "checkpoint_format": "zstd"},
+  "W1-42": {"schedule": [69, 4, 2], "lr": 0.0003, "steps": 24, "regret_record_weighting": "unit", "calibration_arm": "A4", "microbatch": 1024, "adaptive_batch": true, "checkpoint_format": "zstd"}
+}

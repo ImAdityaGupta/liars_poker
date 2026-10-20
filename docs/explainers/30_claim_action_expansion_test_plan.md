@@ -1,6 +1,6 @@
 # Testing action expansion at 30 claims
 
-**Status: broader design, superseded for the first run by the [focused adaptive-expansion experiment](../experiments/30_claim/2026-10-09_30_claim_adaptive_expansion_and_value_baseline.md).** The staged controls below are possible follow-ups, not prerequisites for its short operational pilot. The aim is to find a traversal that yields a less exploitable *average policy per GPU-hour* while retaining a credible path to 69 claims. Historical 30-claim curves are context, not an equal-time control across GPUs and recipes.
+**Status: broader design, superseded for the first run by the [focused adaptive-expansion experiment](../experiments/30_claim/2026-10-09_17-09-58_30_claim_adaptive_expansion_and_value_baseline.md).** The staged controls below are possible follow-ups, not prerequisites for its short operational pilot. The aim is to find a traversal that yields a less exploitable *average policy per GPU-hour* while retaining a credible path to 69 claims. Historical 30-claim curves are context, not an equal-time control across GPUs and recipes.
 
 ## What changes when an action is expanded?
 

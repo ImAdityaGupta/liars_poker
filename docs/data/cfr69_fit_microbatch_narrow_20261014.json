@@ -1,0 +1,493 @@
+{
+  "elapsed_s": 87.9248066577129,
+  "late_source": "N8Ref_L3",
+  "note": "Cold stress uses 256/1024 roots. Late uses frozen source weights/Q with each schedule, not its own fitted policy. No fits or training-state updates.",
+  "rows": [
+    {
+      "arm": "N8Ref_L3",
+      "batch": 128,
+      "edges": 955575,
+      "peak_allocated_gib": 12.14158296585083,
+      "peak_reserved_gib": 12.25,
+      "q_record_limit": 128,
+      "q_records": 3775,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 2.1554873981513083,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N8Ref_L3",
+      "batch": 256,
+      "edges": 938065,
+      "peak_allocated_gib": 12.14158296585083,
+      "peak_reserved_gib": 12.25,
+      "q_record_limit": 128,
+      "q_records": 3670,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.727715936023742,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N8Ref_L3",
+      "batch": 512,
+      "edges": 938065,
+      "peak_allocated_gib": 12.14158296585083,
+      "peak_reserved_gib": 12.25,
+      "q_record_limit": 128,
+      "q_records": 3670,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.7049701372161508,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 16,
+      "edges": 2090808,
+      "peak_allocated_gib": 11.348960876464844,
+      "peak_reserved_gib": 11.427734375,
+      "q_record_limit": 128,
+      "q_records": 24438,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 7.5651565650478005,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 32,
+      "edges": 2274215,
+      "peak_allocated_gib": 12.867125511169434,
+      "peak_reserved_gib": 12.970703125,
+      "q_record_limit": 128,
+      "q_records": 12961,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 5.8960724151693285,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 64,
+      "edges": 2264244,
+      "peak_allocated_gib": 15.654526710510254,
+      "peak_reserved_gib": 15.84375,
+      "q_record_limit": 256,
+      "q_records": 12511,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 4.252604756038636,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 128,
+      "edges": 2183547,
+      "peak_allocated_gib": 15.654935836791992,
+      "peak_reserved_gib": 15.84765625,
+      "q_record_limit": 512,
+      "q_records": 15276,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 3.7130670389160514,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 256,
+      "edges": 2255372,
+      "peak_allocated_gib": 15.654935836791992,
+      "peak_reserved_gib": 15.84375,
+      "q_record_limit": 512,
+      "q_records": 15482,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 3.5433577499352396,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 512,
+      "edges": 2255372,
+      "peak_allocated_gib": 15.654935836791992,
+      "peak_reserved_gib": 15.84375,
+      "q_record_limit": 512,
+      "q_records": 15482,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 3.621626026928425,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 16,
+      "edges": 409267,
+      "peak_allocated_gib": 10.105939865112305,
+      "peak_reserved_gib": 10.15625,
+      "q_record_limit": 128,
+      "q_records": 20934,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 5.230750299990177,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 32,
+      "edges": 371368,
+      "peak_allocated_gib": 10.328879356384277,
+      "peak_reserved_gib": 10.373046875,
+      "q_record_limit": 128,
+      "q_records": 11044,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 2.8194021438248456,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 64,
+      "edges": 400650,
+      "peak_allocated_gib": 10.830869197845459,
+      "peak_reserved_gib": 10.892578125,
+      "q_record_limit": 256,
+      "q_records": 11088,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.6647975449450314,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 128,
+      "edges": 392432,
+      "peak_allocated_gib": 10.831197261810303,
+      "peak_reserved_gib": 10.8984375,
+      "q_record_limit": 512,
+      "q_records": 13406,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.1876818747259676,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 256,
+      "edges": 382858,
+      "peak_allocated_gib": 10.831197261810303,
+      "peak_reserved_gib": 10.892578125,
+      "q_record_limit": 512,
+      "q_records": 13580,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.010890209581703,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 512,
+      "edges": 382858,
+      "peak_allocated_gib": 10.831197261810303,
+      "peak_reserved_gib": 10.892578125,
+      "q_record_limit": 512,
+      "q_records": 13580,
+      "roots": [
+        64,
+        256
+      ],
+      "seconds": 1.0134548428468406,
+      "status": "complete",
+      "workload": "cold_stress"
+    },
+    {
+      "arm": "N8Ref_L3",
+      "batch": 128,
+      "edges": 204665,
+      "peak_allocated_gib": 10.165539741516113,
+      "peak_reserved_gib": 10.205078125,
+      "q_record_limit": 128,
+      "q_records": 5414,
+      "roots": [
+        181,
+        724
+      ],
+      "seconds": 1.3690025890246034,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N8Ref_L3",
+      "batch": 256,
+      "edges": 203892,
+      "peak_allocated_gib": 10.280182361602783,
+      "peak_reserved_gib": 10.326171875,
+      "q_record_limit": 128,
+      "q_records": 5468,
+      "roots": [
+        181,
+        724
+      ],
+      "seconds": 0.7764410739764571,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N8Ref_L3",
+      "batch": 512,
+      "edges": 201661,
+      "peak_allocated_gib": 10.431725978851318,
+      "peak_reserved_gib": 10.482421875,
+      "q_record_limit": 128,
+      "q_records": 5562,
+      "roots": [
+        181,
+        724
+      ],
+      "seconds": 0.6419749474152923,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 16,
+      "edges": 199438,
+      "peak_allocated_gib": 9.93946886062622,
+      "peak_reserved_gib": 9.96484375,
+      "q_record_limit": 128,
+      "q_records": 22981,
+      "roots": [
+        114,
+        456
+      ],
+      "seconds": 5.639657614286989,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 32,
+      "edges": 202326,
+      "peak_allocated_gib": 10.022607326507568,
+      "peak_reserved_gib": 10.04296875,
+      "q_record_limit": 128,
+      "q_records": 12466,
+      "roots": [
+        114,
+        456
+      ],
+      "seconds": 3.1368922772817314,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 64,
+      "edges": 214312,
+      "peak_allocated_gib": 10.156197547912598,
+      "peak_reserved_gib": 10.18359375,
+      "q_record_limit": 256,
+      "q_records": 13348,
+      "roots": [
+        114,
+        456
+      ],
+      "seconds": 1.6993009899742901,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 128,
+      "edges": 213155,
+      "peak_allocated_gib": 10.375322818756104,
+      "peak_reserved_gib": 10.42578125,
+      "q_record_limit": 512,
+      "q_records": 13656,
+      "roots": [
+        114,
+        456
+      ],
+      "seconds": 0.9725519996136427,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 256,
+      "edges": 211637,
+      "peak_allocated_gib": 10.375322818756104,
+      "peak_reserved_gib": 10.42578125,
+      "q_record_limit": 512,
+      "q_records": 13892,
+      "roots": [
+        114,
+        456
+      ],
+      "seconds": 0.6498512141406536,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "N12_L3",
+      "batch": 512,
+      "edges": 212313,
+      "peak_allocated_gib": 10.604852676391602,
+      "peak_reserved_gib": 10.640625,
+      "q_record_limit": 512,
+      "q_records": 13834,
+      "roots": [
+        114,
+        456
+      ],
+      "seconds": 0.5524513651616871,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 16,
+      "edges": 158073,
+      "peak_allocated_gib": 9.94021987915039,
+      "peak_reserved_gib": 9.96484375,
+      "q_record_limit": 128,
+      "q_records": 18744,
+      "roots": [
+        100,
+        400
+      ],
+      "seconds": 4.831073923967779,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 32,
+      "edges": 152865,
+      "peak_allocated_gib": 10.015991687774658,
+      "peak_reserved_gib": 10.04296875,
+      "q_record_limit": 128,
+      "q_records": 10543,
+      "roots": [
+        100,
+        400
+      ],
+      "seconds": 2.6762610501609743,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 64,
+      "edges": 154476,
+      "peak_allocated_gib": 10.145235061645508,
+      "peak_reserved_gib": 10.18359375,
+      "q_record_limit": 256,
+      "q_records": 10982,
+      "roots": [
+        100,
+        400
+      ],
+      "seconds": 1.4738431409932673,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 128,
+      "edges": 155713,
+      "peak_allocated_gib": 10.304778099060059,
+      "peak_reserved_gib": 10.345703125,
+      "q_record_limit": 512,
+      "q_records": 11910,
+      "roots": [
+        100,
+        400
+      ],
+      "seconds": 0.9002049639821053,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 256,
+      "edges": 157534,
+      "peak_allocated_gib": 10.304778099060059,
+      "peak_reserved_gib": 10.345703125,
+      "q_record_limit": 512,
+      "q_records": 12127,
+      "roots": [
+        100,
+        400
+      ],
+      "seconds": 0.6242796429432929,
+      "status": "complete",
+      "workload": "late_proxy"
+    },
+    {
+      "arm": "NP25_L3",
+      "batch": 512,
+      "edges": 156191,
+      "peak_allocated_gib": 10.419165134429932,
+      "peak_reserved_gib": 10.46484375,
+      "q_record_limit": 512,
+      "q_records": 12119,
+      "roots": [
+        100,
+        400
+      ],
+      "seconds": 0.46171772899106145,
+      "status": "complete",
+      "workload": "late_proxy"
+    }
+  ],
+  "selected": {
+    "N12_L3": 256,
+    "N8Ref_L3": 512,
+    "NP25_L3": 512
+  },
+  "status": "complete"
+}

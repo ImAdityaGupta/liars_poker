@@ -1,0 +1,144 @@
+{
+  "games_per_seat": 20000,
+  "trigger_count": 716,
+  "games_with_nonzero_delta": 546,
+  "delta_mean": 7.169480484714472e-05,
+  "delta_ci95_normal": [
+    -4.712567484746558e-05,
+    0.00019051528454175503
+  ],
+  "delta_ci95_bootstrap_percentile": [
+    -4.8783296789590513e-05,
+    0.00019244534810140015
+  ],
+  "delta_as_first": 1.7686101376349135e-05,
+  "delta_as_second": 0.0001257035083179403,
+  "est_modified_win_rate_vs_j": 0.5344083834118253,
+  "baseline_win_rate_vs_j": 0.5343366886069781,
+  "by_block": {
+    "seat0_full_house_60_62": {
+      "triggers": 136,
+      "mean_conditional_delta": 0.0026584141468788025,
+      "contribution_to_both_seat_win_rate": 9.03860809938793e-06
+    },
+    "seat0_quads_63_68": {
+      "triggers": 229,
+      "mean_conditional_delta": -3.41584997752598e-05,
+      "contribution_to_both_seat_win_rate": -1.9555741121336235e-07
+    },
+    "seat1_full_house_60_62": {
+      "triggers": 116,
+      "mean_conditional_delta": 0.02161660818278309,
+      "contribution_to_both_seat_win_rate": 6.268816373007096e-05
+    },
+    "seat1_quads_63_68": {
+      "triggers": 235,
+      "mean_conditional_delta": 2.7845179387096352e-05,
+      "contribution_to_both_seat_win_rate": 1.6359042889919108e-07
+    }
+  },
+  "largest_losses": [
+    {
+      "game": 8548,
+      "seat": 1,
+      "history": 4755801208717839616,
+      "last_claim": 62,
+      "candidate_win_delta": -0.9913387028337762,
+      "baseline_tail_value": 0.9921261823428602,
+      "resolved_tail_value": 0.0007874795090840266,
+      "new_root_solve": true
+    },
+    {
+      "game": 3124,
+      "seat": 0,
+      "history": 4611686018494498848,
+      "last_claim": 62,
+      "candidate_win_delta": -0.9005615617075688,
+      "baseline_tail_value": 0.9770369209857994,
+      "resolved_tail_value": 0.07647535927823053,
+      "new_root_solve": true
+    },
+    {
+      "game": 19446,
+      "seat": 1,
+      "history": 1152921504623642880,
+      "last_claim": 60,
+      "candidate_win_delta": -0.7584813503880435,
+      "baseline_tail_value": 0.7600207258731868,
+      "resolved_tail_value": 0.0015393754851432805,
+      "new_root_solve": true
+    },
+    {
+      "game": 11234,
+      "seat": 1,
+      "history": 1152921508952147968,
+      "last_claim": 60,
+      "candidate_win_delta": -0.11673389496480212,
+      "baseline_tail_value": 0.11680337142030127,
+      "resolved_tail_value": 6.947645549915322e-05,
+      "new_root_solve": true
+    },
+    {
+      "game": 19330,
+      "seat": 0,
+      "history": 4611686022856574976,
+      "last_claim": 62,
+      "candidate_win_delta": -0.09318600883328912,
+      "baseline_tail_value": 0.09327393991587037,
+      "resolved_tail_value": 8.793108258124562e-05,
+      "new_root_solve": true
+    }
+  ],
+  "largest_gains": [
+    {
+      "game": 8895,
+      "seat": 1,
+      "history": 1152921508901947400,
+      "last_claim": 60,
+      "candidate_win_delta": 0.9926302119326548,
+      "baseline_tail_value": 0.006909546063930275,
+      "resolved_tail_value": 0.999539757996585,
+      "new_root_solve": true
+    },
+    {
+      "game": 16204,
+      "seat": 1,
+      "history": 1152921508901814280,
+      "last_claim": 60,
+      "candidate_win_delta": 0.9718328069467159,
+      "baseline_tail_value": 0.027546641837745755,
+      "resolved_tail_value": 0.9993794487844617,
+      "new_root_solve": true
+    },
+    {
+      "game": 6746,
+      "seat": 1,
+      "history": 4611686024869841940,
+      "last_claim": 62,
+      "candidate_win_delta": 0.7653883389764238,
+      "baseline_tail_value": 0.23434904707319137,
+      "resolved_tail_value": 0.9997373860496152,
+      "new_root_solve": true
+    },
+    {
+      "game": 8799,
+      "seat": 1,
+      "history": 2305843014582405124,
+      "last_claim": 61,
+      "candidate_win_delta": 0.7476826289034405,
+      "baseline_tail_value": 0.2519760083705006,
+      "resolved_tail_value": 0.9996586372739411,
+      "new_root_solve": false
+    },
+    {
+      "game": 8708,
+      "seat": 0,
+      "history": 2305843013508679680,
+      "last_claim": 61,
+      "candidate_win_delta": 0.3781354240701176,
+      "baseline_tail_value": 0.6216648985774174,
+      "resolved_tail_value": 0.9998003226475349,
+      "new_root_solve": true
+    }
+  ]
+}

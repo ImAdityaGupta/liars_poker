@@ -20,6 +20,20 @@ class ActionRiskTests(unittest.TestCase):
         self.assertTrue(torch.all(probabilities >= 0.25))
         self.assertAlmostEqual(float(probabilities.sum()), 2.0)
 
+    def test_frontier_weighting_preserves_uniform_floor_and_fixed_budget(self) -> None:
+        eligible = torch.tensor([[True, True, True, True, False]])
+        risk = torch.tensor([[1.0, 1.0, 1.0, 1.0, 10.0]])
+        values = torch.tensor([[0.5, 0.4, -0.8, -0.9, 5.0]])
+        call = torch.tensor([0.6])
+        adjusted = decision_aware_risk(risk, values, eligible, call)
+        probabilities = risk_inclusion_probabilities(
+            adjusted, eligible, torch.tensor([2]),
+        )
+        self.assertGreater(probabilities[0, 0], probabilities[0, 3])
+        self.assertTrue(torch.all(probabilities[0, :4] >= 0.25))
+        self.assertEqual(float(probabilities[0, 4]), 0.0)
+        self.assertAlmostEqual(float(probabilities.sum()), 2.0)
+
     def test_confidence_gate_reduces_only_later_clear_cases(self) -> None:
         eligible = torch.ones((2, 3), dtype=torch.bool)
         gap = torch.tensor([[1.0, 1.0, 1.0], [1.0, 0.1, 1.0]])
