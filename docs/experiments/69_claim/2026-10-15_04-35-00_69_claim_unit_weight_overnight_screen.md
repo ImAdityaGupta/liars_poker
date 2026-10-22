@@ -1,6 +1,8 @@
 # 69-claim unit-weight overnight screen
 
-**Status (15 October):** A2, A3, and W1-42 reached 4B nominal edges each. An independent A2 fork is training from iteration 20,000 to 30,000 with regret LR lowered to `3e-4`. Evaluation continues on the other VM. Dashboard: `http://127.0.0.1:18783/`, selecting **Unit-weight overnight arms** for A2/A3/the fork or **Regret-weight Stage A** for W1-42. From Windows, use `./scripts/tunnel_cfr69_unit_overnight.ps1` if the tunnel is not already open.
+**Status (22 October):** This screen is complete. A2, A3 and W1-42 each reached 4B nominal edges. The subsequent A2 LR-drop fork reached iteration 30,000 and remained near 0.130; see the [A2 continuation](2026-10-15_18-31-48_69_claim_a2_lr1e3_extension.md). Later large-update continuations are reported in the [plateau forks](2026-10-16_11-36-06_69_claim_plateau_forks_first_results.md), not in this screen.
+
+**Archive status:** The ten VM rolling checkpoints for this screen were removed on 22 October after completion; these arms are no longer resumable from their final state. All ten arms' training logs and their per-snapshot evaluator summaries are on the laptop in `artifacts/cfr69_mainline_logs_20261022/`. The A2 final and W1-8 reference O4 policies already existed locally; the A3 final, A2 LR-drop final, and W1-42 final are SHA-256-verified in `artifacts/cfr69_early_reference_policies_20261022/`. The VM snapshots and small per-arm files were not deleted.
 
 ## Question and design
 
@@ -48,7 +50,7 @@ Depth-one CALL-leaf discovered exploitability (lower is better; about 65,000 gam
 
 Both improved substantially after 1B, then became approximately flat near 0.13 by 3–4B. A3 finished slightly lower at equal nominal edges, but the 4B difference (0.0035) is smaller than the width of either policy's 95% scoring interval (approximately ±0.0038). Its best point, 0.1309 at 3.5B, is likewise close to A2's best, 0.1313 at 3B. The continuation does not establish that 48 steps has a lower asymptotic floor, nor that A2's higher LR alone caused its plateau: the two arms also differ in steps, and both switched Q-fit cadence on resume. A2 took 90.7 measured training minutes to 4B versus A3's 128.3, excluding O4 and checkpoint time. Thus A2 was the more efficient of these two on measured training time. These scores are lower bounds from the depth-one CALL-leaf responder, not exact exploitabilities.
 
-W1-42 had reached 1.5B before the follow-up; its 4B result is pending. Its queued handoff initially assumed a 2,500-iteration checkpoint and the Stage A pause marker remained set. The launcher now accepts the actual 7,500-iteration checkpoint and clears that marker before training. Do not interpret that operational gap as a learning result.
+W1-42 reached iteration 20,000 (4B nominal edges). The evaluator scored its final O4 policy at **0.14349 [0.14055, 0.14642]** from 87,400 games per seat. It remained above A2's 0.1360 and A3's 0.1326 at 4B. This is one seed and a restricted-responder score, not proof that full/4/2 has a worse asymptotic limit. The queued handoff had initially assumed a 2,500-iteration checkpoint when the actual source was at 7,500, and the Stage A pause marker remained set; that operational gap was resolved before the follow-up and is not a learning result.
 
 ## A2 regret-LR drop from 4B
 

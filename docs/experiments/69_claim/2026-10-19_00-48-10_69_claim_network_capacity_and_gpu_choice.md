@@ -10,6 +10,7 @@ Several recipe changes have not moved the 69-claim floor:
 - a higher LR (L6);
 - two suffixes per expanded claim, with fewer roots (S8X2) and with about D8M's roots (K24 early). Neither got below D8M's best window; see the [target-accuracy note](2026-10-18_13-08-27_69_claim_target_accuracy_and_variance_sources.md).
 - a 16,384-row regret batch, a lower regret LR, or both ([late batch and LR forks](2026-10-19_18-00-00_69_claim_late_regret_batch_lr_forks.md)). The larger batch alone gained about 0.0007 against its control, which only brings it level with D8M's best window.
+- exact CALL averaging at the first two CALL opportunities ([CALL2](2026-10-19_03-00-00_69_claim_two_opportunity_call_averaging_fork.md)): about 0.0008 better than its control per iteration, at 2.15 times the time per iteration, and still 0.0017 above D8M's best window.
 
 All of them kept the same three networks:
 

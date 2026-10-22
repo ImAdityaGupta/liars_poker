@@ -1,0 +1,122 @@
+# 69 claims: persistent responder choices and first-response root coverage
+
+**Measured:** 20 October 2026 on Vast `55757575` (RTX 5090).  
+**Status:** cost and reach measurements only; no resolved first-response policy or game score.
+
+## What was actually slow
+
+At a public P2 information set `(history, h2)`, a frozen depth-one responder's choice is deterministic. P1's reach vector depends on the public history and the pinned P1 source policy; card blockers then depend on `h2`. The existing responder caches reach vectors, blueprint probability rows, and choices **inside one process**, and batches choices across histories. The first-response benchmark already had that batching enabled. The expensive cold work consists largely of generating previously unseen suffix choices and querying B after their candidate P2 raises. One 131,072-row `(11,12)` trial generated 17,941 unique choices and queried B on 10.43 million neural rows.
+
+We added a **source-hash-checked, persistent choice cache** to the benchmark. On identical 131,072 sampled leaf rows:
+
+| Trial | Rollout time | New responder choices | New B neural rows |
+| --- | ---: | ---: | ---: |
+| Cold; save choices | 11.76 s | 17,941 | 10.43 million |
+| Separate process; load saved choices | **0.69 s** | 0 | 0 |
+| Separate process; independent rollout draw | 5.95 s | 5,865 | 7.90 million |
+
+The cold and same-draw cached passes produced the same mean payoff, `-0.73567575`. Cache loading itself took 0.014 s; the JSON choice cache was 673 KiB after the independent draw. Repeating the same rows inside one process took 13.30 s then **0.14 s**, showing the warm computation floor before new-process GPU startup. A frozen opponent option should therefore keep a persistent `(public history, P2 hand) -> action` cache across rollout batches and meta iterations, with the cache keyed by the source P1 policy. New independent draws still encounter new histories, so this does not make a newly generated responder free.
+
+Increasing the responder's history group from 32 to 128 was a clear regression on the same 131,072 rows: **85.91 s** and 12.15 GiB reserved GPU memory, versus roughly 12–14 s at 32. A group of 16 took 13.08 s. The 128 run queried the *same* 10.43 million B rows in fewer, much larger calls but spent 70.42 s in those queries. Keep 32 as the current setting; larger neural batches are not automatically more efficient here.
+
+## How many roots matter in games against R22?
+
+We computed the **exact deal-and-P22-opening weighted distribution** of P2's first action under the frozen R22 depth-one responder, with all 126 possible P2 hands. P2 calls on 17.07% of games and raises on 82.93%. Among all 2,346 legal `(c,r)` roots, 904 receive positive mass under this frozen responder. Ranked by game mass:
+
+| Resolved roots | Mass of all games reaching one | Fraction of R22 raised games | Fraction of exhaustive raised-leaf rows |
+| ---: | ---: | ---: | ---: |
+| 25 | 37.47% | 45.19% | 2.59% |
+| 50 | 55.18% | 66.54% | 5.02% |
+| 100 | **71.83%** | **86.62%** | **9.58%** |
+| 200 | 79.82% | 96.25% | 18.54% |
+
+The row denominator is 723,961,134 raised-leaf/hand-pair entries across every legal root, after excluding P22-zero P1 hands. This is a work proxy, not a measured runtime ratio; early roots and depth-one choice cache misses differ in cost. The table above is **for P22 against R22 only**. A newly generated responder to a changed P1 policy may choose different raises.
+
+We also measured exact first-response mass against fixed B and J. The **R22-only top 100** roots cover just 52.32% of B games and 51.84% of J games. An equal-weight panel ranked by mean root mass under B, J, and R22 is a better first pilot:
+
+| Balanced panel | B game mass | J game mass | R22 game mass | Fraction of full leaf rows |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 roots | 59.75% | 55.28% | 45.27% | 5.29% |
+| 100 roots | **73.79%** | **69.50%** | **63.44%** | **10.47%** |
+| 200 roots | 78.93% | 76.74% | 78.56% | 19.46% |
+
+### Which first-response roots would the next 100 add?
+
+![First-response root reach for the balanced 100-to-200 expansion](../../figures/cfr69_first_response_panel_100_to_200_reach.png)
+
+The upper chart shows the 20 highest-ranked roots in positions 101–200 of the
+balanced panel; each bar is the exact fraction of **all games** reaching that
+public `(P1 opening claim, P2 raise)` under the named fixed P2 opponent. A
+root can matter mainly against one opponent: `(1,12)` is reached in 0.607% of
+R22 games but only 0.0027% of B games. The lower chart separates the current
+100 roots, the proposed next 100, other raises, and P2 opening calls. The
+second hundred adds 5.14 percentage points of game coverage against B, 7.24
+against J, and 15.12 against R22. It adds exactly 65,127,330 raised-leaf /
+hand-pair entries, 8.996% of the full enumeration. These distributions use
+the frozen B, J, and R22 P2 opening policies; a fresh responder to the
+extended P1 policy can redistribute mass. The graph is generated by
+[`plot_cfr69_panel_extension_reach.py`](../../../scripts/plot_cfr69_panel_extension_reach.py)
+from the saved exact root-mass reports and balanced panel JSON.
+
+This is a preregistered *coverage choice*, not an estimate of improvement. B and J have positive but often tiny mass on all 2,346 roots. The complete overlay still returns B at every unresolved root, allowing a fresh depth-one responder to compare all legal raises against the actual policy. Its new root distribution must be reported and can guide a later panel expansion.
+
+## Cost-conscious next policy experiment
+
+Define a complete response overlay by resolving the saved **balanced 100-root panel** and playing B at every other `(c,r)`. This has cheap answers to every counterfactual raise in a fresh depth-one audit; no full-root Monte Carlo table is needed. Build full R22 continuation values with a persistent choice cache and use the measured float64 GPU CFR+ solver. Evaluate whole games and generate a **fresh** responder to this complete overlay. Expand the panel toward roots that the new responder actually uses and that have plausible improvement, while reporting covered game mass and fallback frequency. The panel is an explicit policy design choice, not a claim of unrestricted resolving or formal safety.
+
+Scaling the prior eight-replicate `(11,12)` full-R22 timing by raised-row count gives **around 2.6 hours for the balanced 100-root panel for one cold new option**, before differences in root depth and cache reuse. This is a rough projection, not a measured panel time or upper bound. Frozen columns should be much cheaper on reuse. The fresh responder and strategic quality still need to be measured end to end.
+
+The benchmark uses [persistent choice-cache support](../../../scripts/benchmark_cfr69_first_response_leaves.py), the [exact root mass script](../../../scripts/measure_cfr69_first_response_roots.py), and the [panel selector](../../../scripts/select_cfr69_first_response_panel.py). Local ignored raw data: `artifacts/cfr69_first_response_bench_20261020/r22_disk_cache_{cold,warm,new_rng}.json`, `r22_c11r12_131k_choices.json`, `top_c11_r12_r22_{h16,h128}_131k.json`, `top_c11_r12_r22_warm_cache_131k.json`, `p22_{B,J,R22}_first_response_root_mass.json`, and `balanced_first_response_panels.json` (including every root in each panel and source-report hashes). The current cache prototype is keyed to P22+B; a generated responder to a composite P1 policy must include that whole source policy in its cache key. The VM remains running; the opening meta supervisor remains stopped after P26.
+
+## 21 October follow-up: cost of extending the LP to roots 101–200
+
+The [small VM probe](../../../scripts/benchmark_cfr69_panel_extension.py) used
+the existing RTX 5090, without collecting complete columns or solving any new
+root. The saved source response tables for R1, R2, and R3 contain only the
+first 100 panel roots. P1 opens with the same P22 and uses B at each of the
+proposed next 100 roots and thereafter under all four responder source
+policies. Consequently, at a *fixed new root and leaf*, full R0, R1, and R2
+have the same depth-one continuation policy. R3 is first-only: it makes the
+same first P2 choice, then follows B. This does **not** say that different
+public roots have the same continuation.
+
+We checked the implementation with identical deals, actions, and random draws:
+
+| New root | Rows | Full R0 time | R1/R2 versus R0 | First-only R3 time | R3 versus first-only R0 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `(1,12)` | 1,024 | 4.07 s | exact payoff match | 0.45 s | — |
+| `(10,24)` | 1,024 | 0.40 s | exact payoff match | 0.35 s | — |
+| `(8,29)` | 1,024 | 0.32 s | exact payoff match | 0.63 s | — |
+| `(1,12)` | 8,192 | 17.94 s | — | 3.32 s | exact payoff match |
+| `(10,24)` | 8,192 | 2.84 s | — | 1.52 s | exact payoff match |
+
+The 1,024-row and 8,192-row reports are saved in local ignored `artifacts/`
+as `cfr69_first_response_bench_20261020/panel_extension_probe_20261021.json`
+and `panel_extension_probe_8192_20261021.json`. Timings include cold choice
+discovery and neural queries, so these few roots do not give a reliable
+linear throughput for all 100. The exact-match checks plus the source-policy
+structure justify storing only **two distinct responder columns** at each new
+root: full R0 and first-only R0/R3. B and J require their own columns; calls
+are exact. The seven-option LP can still be written with R0, R1, R2, R3 names,
+with R1/R2 sharing the full column and R3 using the first-only column. This
+does not change the finite-menu LP mathematically; it removes duplicate
+rollout work and independent Monte Carlo noise for identical policies.
+
+The second hundred has 65,127,330 raised-leaf/hand-pair entries. Eight draws
+mean roughly 521 million continuation rows **per distinct option**. On the
+first 100 roots, one full responder column took about two hours and a
+first-only column about 22–25 minutes. Scaling by row count (0.86 times the
+original panel), then allowing for different root depths and cold choices,
+gives the following **5090 wall-time planning ranges**, including value
+collection, guarded LP solves, and a basic whole-game evaluation:
+
+| New-root menu | Distinct responder columns | Planning range |
+| --- | --- | ---: |
+| Original seven named options, deduplicated | One full depth-one; one first-only | **2–4 hours** |
+| Cheap menu | One first-only; omit full depth-one | **45–90 minutes** |
+
+The cheap menu changes the local game and its guard; it is not a direct
+seven-option extension. Both estimates exclude code-preparation time and a
+second meta iteration. A fresh whole-game P2 responder is required to assess
+either resulting 200-root policy, and its opening-root distribution may differ
+from the frozen B/J/R22 reach chart above.

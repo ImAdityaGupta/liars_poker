@@ -23,7 +23,7 @@ At each included traverser CALL, it computes the posterior over all 126 opponent
 
 The cache stores shallow public-history policy probabilities, capped at 2,048 histories, and batches no more than 65,536 hand-history inputs. It is cleared before each player's traversal, after the other player's regret network may have changed. This mirrors the frozen profile implementation.
 
-## Readout
+## What to compare
 
 Compare O4 depth-one CALL discovered exploitability against cumulative own-claim edges and training time. Also compare traversal seconds per iteration, realized roots per iteration, and the actual wall time of each queue turn. The frozen profile suggests first-two averaging lowered root-return SD from 0.464/0.588 to 0.388/0.520 for P1/P2 at about 2.27x traversal cost; this is a noisy traversal diagnostic, not evidence of improved regret targets or trained policies.
 
@@ -65,3 +65,42 @@ improves the late-stage policy enough to pay for its roughly 2.3x traversal
 cost. It does not test whether the same estimator helps earlier in training or
 at another game size. The policy comparison also cannot diagnose variance in
 regret targets away from CALL.
+
+## Final result (22 October; Claude)
+
+![Main line; bottom: the D8M forks, including K24 early and CALL2, by edges and by training time](../../figures/cfr69_plateau_main_line.png)
+
+Both arms stopped on 19 October:
+- **CALL2** stopped at iteration 43,478. Its last snapshot is at 43,456: 110B edges, 899 measured minutes.
+- **K24 early** stopped at 44,672: 139B edges, 894 minutes.
+
+Every CALL2 snapshot now has at least 407k games per seat. Scores were fetched from the evaluator at 02:13 UTC on 22 October. The figure's bottom panels show CALL2 in orange against K24 early in teal.
+
+**Cost.** These are means over training iterations after the fork, from each arm's `training.jsonl`:
+
+| Arm | Seconds/iteration | Traversal s | Roots P1 / P2 | Requested change n, P1 / P2 | Fit error e/n |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| K24 early | 6.73 | 5.69 | 4,786 / 19,144 | 0.0104 / 0.0099 | 1.06 / 1.11 |
+| CALL2 | 14.49 | 13.41 | 4,768 / 19,074 | 0.0094 / 0.0090 | 1.07 / 1.12 |
+
+- CALL2 cost 2.15 times as much per iteration (2.36 times the traversal), close to the 2.27 times the frozen profile predicted.
+- Roots and regret rows are unchanged.
+- The regret update each iteration asks for is about 9% smaller. That fits less noisy CALL values. The fit closes no more of the gap than before.
+
+**Scores.** These are paired differences on common seed-417 games: CALL2 minus the other policy, so negative favours CALL2. Windows are per-game means over the listed snapshots.
+
+| Comparison | Difference [95% interval] | Paired games |
+| --- | ---: | ---: |
+| Same iterations (matched edges): CALL2 − K24 early, 42,496–43,392, 8 snapshots each | **−0.0008 [−0.0012, −0.0005]** | 425k |
+| Matched training time: CALL2 all 17 (653–899 min) − K24 early 42,496–44,544 (650–880 min, 17) | −0.0006 [−0.0010, −0.0002] | 407k |
+| Same, including K24 early's last snapshot (only 156k games) | −0.0001 [−0.0007, +0.0005] | 156k |
+| Last 5 of each: CALL2 43,200–43,456 − K24 early 44,032–44,544 | −0.0001 [−0.0007, +0.0006] | 407k |
+| CALL2, all 17 − D8M's best window (42,496–43,008) | **+0.0017 [+0.0008, +0.0025]** | 230k |
+
+**Reading.**
+- **Per iteration, CALL2 is slightly better.** Over the same iterations it gains about 0.0008, similar in size to B16's gain over its control in the [late batch and LR forks](2026-10-19_18-00-00_69_claim_late_regret_batch_lr_forks.md).
+- **Per minute it gains little or nothing.** The whole-window comparison favours CALL2 by 0.0006. Adding K24 early's last, lightly scored snapshot, or comparing only the last five snapshots, removes the difference.
+- **Neither arm gets near the floor's low point.** CALL2 sits 0.0017 above D8M's best window.
+- **Caveats.** These are single training seeds, and windows within one arm move by up to 0.002. A gain of under 0.001 is at the edge of what this evaluator can separate from training drift.
+
+Exact CALL averaging at two opportunities is therefore another change that improves the targets a little without lowering the 0.086–0.088 floor. It does not pay for its doubled traversal time at this stage.

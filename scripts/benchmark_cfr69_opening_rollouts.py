@@ -116,6 +116,8 @@ class BatchedOpeningRollout:
         self.later_choice_s = 0.0
         self.later_visits = 0
         self.later_unique = 0
+        self.p1_third_overlay = None
+        self.p1_first_overlay = None
 
     def _response_actions(self, history: torch.Tensor, last: torch.Tensor,
                           hand: torch.Tensor, depth: int) -> torch.Tensor:
@@ -174,8 +176,16 @@ class BatchedOpeningRollout:
 
     @torch.inference_mode()
     def run(self, h0: np.ndarray, h1: np.ndarray, opening: np.ndarray,
-            uniforms: np.ndarray) -> np.ndarray:
+            uniforms: np.ndarray,
+            p1_response_rows: dict[int, np.ndarray] | None = None,
+            p1_first_overlay=None,
+            p1_third_overlay=None,
+            third_root_mass: dict[tuple[int, ...], float] | None = None) -> np.ndarray:
         device = self.device
+        third = p1_third_overlay if p1_third_overlay is not None else self.p1_third_overlay
+        first = p1_first_overlay if p1_first_overlay is not None else self.p1_first_overlay
+        if third_root_mass is not None and third is None:
+            raise ValueError("Third-root discovery requires a sparse overlay")
         h0_t = torch.as_tensor(h0.astype(np.int64), device=device)
         h1_t = torch.as_tensor(h1.astype(np.int64), device=device)
         last = torch.as_tensor(opening.astype(np.int64), device=device)
@@ -200,6 +210,41 @@ class BatchedOpeningRollout:
                 legal = self.claim_indices[None, :] > last[:, None]
                 logits[:, 1:].masked_fill_(~legal, -torch.inf)
                 probs = torch.softmax(logits, dim=1)
+                # Optional full-policy overlay at P1's first response after
+                # P2's opening raise. The public history selects the row; the
+                # private P1 hand indexes it. All later P1 play remains B.
+                if actor == 0 and depth == 1 and first is not None:
+                    probs = first.apply(history, h0_t)
+                elif actor == 0 and depth == 1 and p1_response_rows:
+                    packed = np.packbits(history.to(dtype=torch.uint8).cpu().numpy(),
+                                         axis=1, bitorder="little")
+                    hids = [int.from_bytes(row.tobytes(), "little") for row in packed]
+                    h0_cpu = h0_t.cpu().numpy()
+                    groups = {}
+                    for index, hid in enumerate(hids):
+                        groups.setdefault(hid, []).append(index)
+                    for hid, grouped_indices in groups.items():
+                        row = p1_response_rows.get(hid)
+                        if row is None:
+                            continue
+                        indices = np.asarray(grouped_indices, dtype=np.int64)
+                        probs[indices] = torch.as_tensor(
+                            row[h0_cpu[indices]], dtype=probs.dtype, device=device)
+                if actor == 0 and depth == 3 and third is not None:
+                    if third_root_mass is not None:
+                        ranks, claims = third.rank_history(history)
+                        unique, first, inverse = np.unique(
+                            ranks.cpu().numpy(), return_index=True,
+                            return_inverse=True)
+                        weights = np.bincount(inverse,
+                                              weights=mass.cpu().numpy(),
+                                              minlength=len(unique))
+                        roots = claims[torch.as_tensor(first, device=device)].cpu().numpy()
+                        for root, weight in zip(roots, weights):
+                            key = tuple(int(c) for c in root)
+                            third_root_mass[key] = (third_root_mass.get(key, 0.0)
+                                                    + float(weight))
+                    probs = third.apply(history, h0_t, probs)
                 call = probs[:, 0]
             claim_true = self.truth[last, h0_t, h1_t]
             # P1 wins if P2 calls a true claim, or P1 calls a false claim.

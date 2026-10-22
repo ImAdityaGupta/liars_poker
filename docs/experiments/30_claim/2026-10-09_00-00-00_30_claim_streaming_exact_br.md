@@ -39,4 +39,16 @@ All 10,752 boundary tasks per seat completed, covering all `2^30` public histori
 
 The point estimates differ by about 0.00475 for this policy: encouragingly small in absolute terms, though about 28% of its exact exploitability. Both seat estimates are below their exact counterparts, as they should be in expectation. The depth-2 confidence interval covers sampling noise around its *own* expected score, so the precise expected depth-2 gap is uncertain; the 1110-minute policy was also selected after viewing the depth-2 snapshot curve. We cannot infer how well depth-2 approximates BR for other policies from this one comparison.
 
+## Depth-one follow-up (22 October)
+
+The same saved policy was scored with a depth-one responder: it plans one of its own decisions, assumes it calls at its next opportunity when planning, and is then evaluated through complete games. The scorer uses the same 99 shard IDs, 58 hand-weighted sweeps per shard and seat, and terminal opponent-hand averaging as the depth-two screen. Results and individual shards are in `artifacts/cfr30_depth1_1110m/`; the reproducible runner is `scripts/evaluate_cfr_plus_30_depth_one.py`.
+
+| Responder | Discovered exploitability | 95% Monte Carlo half-width |
+| --- | ---: | ---: |
+| Depth one | **0.007691** | 0.002463 |
+| Depth two | 0.012447 | 0.002847 |
+| Exact BR | 0.017200 | None |
+
+Depth one minus depth two is **-0.004755 +/- 0.002921** on the paired sweeps. Depth two therefore found substantially more exploitation on this policy; depth one recovered about 45% of the exact score versus about 72% for depth two. These intervals measure game-sampling noise, not how far either depth-limited responder is from an exact best response.
+
 The completed arrays, manifest, worker logs, and result were copied to the laptop and SHA-256 checked against the VM. Recombining the copied arrays independently on the laptop CPU reproduces both seat values within `2e-9` of the GPU-side result. The small difference comes from CPU/GPU evaluation of the neural policy at the top of the tree.

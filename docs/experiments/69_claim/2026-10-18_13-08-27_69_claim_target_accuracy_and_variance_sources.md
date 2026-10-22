@@ -1,6 +1,6 @@
 # 69 claims: where can more accurate regret targets come from?
 
-**Status:** the 8M-edge fork and both 24M-edge forks have stopped (results at the end). The late-source 24M-edge arm was also the control for the [late regret batch and LR forks](2026-10-19_18-00-00_69_claim_late_regret_batch_lr_forks.md). This is the target-quality counterpart to the [early-versus-late frozen fitting audit](2026-10-18_13-05-13_69_claim_early_vs_late_frozen_regret_fit.md). That audit asks whether we can learn the labels we already make; this one asks whether making better labels would change the decisions we learn.
+**Status:** the 8M-edge fork and both 24M-edge forks have stopped (results at the end). The late-source 24M-edge arm was also the control for the [late regret batch and LR forks](2026-10-19_18-00-00_69_claim_late_regret_batch_lr_forks.md). K24 early was the control for [two-opportunity CALL averaging (CALL2)](2026-10-19_03-00-00_69_claim_two_opportunity_call_averaging_fork.md), which is now in the main-line figure. This is the target-quality counterpart to the [early-versus-late frozen fitting audit](2026-10-18_13-05-13_69_claim_early_vs_late_frozen_regret_fit.md). That audit asks whether we can learn the labels we already make; this one asks whether making better labels would change the decisions we learn.
 
 ## The distinction that matters
 
@@ -115,7 +115,7 @@ After five 64-iteration snapshots, the early arm's O4 and checkpoint/restart bou
 
 ![Main line by total edges; bottom: the D8M forks, including S8X2 and both 24M-edge forks, by edges and by training time](../../figures/cfr69_plateau_main_line.png)
 
-**Short version:** neither arm gets below D8M's best window. S8X2 ended at 128.7B edges and K24 early is at 135.8B and still running. Both have sat level at about 0.086–0.087 for tens of billions of edges, the same floor as D8M, W16, F480 and L6. Averaging two continuations per claim did not move it, either with fewer roots (S8X2) or with D8M's roots (K24 early).
+**Short version:** neither arm gets below D8M's best window. S8X2 ended at 128.7B edges and K24 early stopped at 138.9B. Both sat near 0.086–0.087 for tens of billions of edges, the same floor as D8M, W16, F480 and L6. Averaging two continuations per claim did not move it, either with fewer roots (S8X2) or with D8M's roots (K24 early).
 
 **What K24 early actually changed.** At 24M edges per iteration, the two-continuation recipe uses almost the same roots and regret rows per iteration as D8M at 8M:
 

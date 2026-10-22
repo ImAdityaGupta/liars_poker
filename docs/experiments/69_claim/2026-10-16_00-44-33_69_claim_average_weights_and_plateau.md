@@ -1,6 +1,6 @@
 # 69 claims: averaging weights and the late-training plateau
 
-**Status (16 October):** Experiment 1 is complete. Experiment 2 is running as a seven-arm cyclic continuation; no global training defaults were changed.
+**Status (22 October):** Experiment 1 is complete. Experiment 2 and its larger-update continuations are complete or paused, not running in the original seven-arm cycle. The results through D8M, W16, F480 and L6 are in the [plateau-fork report](2026-10-16_11-36-06_69_claim_plateau_forks_first_results.md); the later suffix/CALL and batch/LR tests are linked from the [69-claim neural CFR+ recipe](../../explainers/69_claim_neural_cfr_plus_recipe_and_lessons.md). The sections below preserve the original hypotheses and launch plan.
 
 **Experiment 2 results (17 October, updated 12:07 UTC):** D (1M edges, 120 steps) reached 0.115 after 3B extra edges against the control's 0.127; LR and fitting-step changes did nothing measurable. Larger-update forks kept improving in steps: D4M (4M edges) reached 0.091 at 33B extra edges, and D8M (8M) matches it per edge at lower cost. The root-normalisation question above matters now: with t barely changing late in training, the O4 average is close to a plain average over all edges; the last 1B holds about 3% of it. See [plateau forks](2026-10-16_11-36-06_69_claim_plateau_forks_first_results.md#7-overnight-the-levels-break-again).
 

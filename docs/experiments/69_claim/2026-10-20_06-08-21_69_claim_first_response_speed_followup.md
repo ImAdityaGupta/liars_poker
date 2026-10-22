@@ -1,0 +1,26 @@
+# 69 claims: removing the avoidable first-response costs
+
+**Measured:** 20 October 2026, Vast `55757575` (RTX 5090).  
+**Status:** timing pilot only; no new response policy or game score.
+
+**Later finding:** [persistent full-R22 choice caching and root coverage](2026-10-20_06-45-30_69_claim_responder_cache_and_root_coverage.md) provide a practical way to keep full R22 in the menu while limiting the first policy pilot's cost.
+
+The [initial timing report](2026-10-20_05-54-06_69_claim_first_response_value_benchmark.md) projected a full meta iteration at roughly one to three days by extrapolating **full hand-pair enumeration, repeated full-game depth-one P2 continuations, and separate CPU CFR+ solves at every public root**. That is a description of the expensive prototype, not a requirement of the method. P22 supports every opening claim, and the current full depth-one audit asks for all 2,346 `(c,r)` response roots, so we do need a cheap way to define P1's response at all of them. We need not run an exhaustive local Monte Carlo solve at each root to define that policy.
+
+## New measurements
+
+At common root `(11,12)` the original full R22 continuation took 29–77 s on a cold enumerated pass over 781,200 raised-leaf/hand-pair rows, and 97 s for eight rollout replicates in one run. Reducing it to **4,096 sampled rows** still took **3.37 s** cold: nested responder choice generation has substantial fixed cost, so row sampling alone does not scale linearly.
+
+A new **one-step R22 option** uses R22 for P2's first decision immediately after P1's raised leaf, then uses B for all later P2 decisions. This changes the continuation policy and must be tested strategically before replacing full R22 in a menu. On the same 781,200 rows it took **4.66 s** cold, then **0.66 s** for each of two further independent rollouts. It generated only 7,056 unique depth-one choices and 197,820 neural-query rows, versus 59,075 choices and 30.3 million network rows over three full-R22 rollouts. A sampled scalar comparison gave maximum absolute error `4.2e-8`. The current implementation still spends roughly four seconds in Python choice handling on the cold pass; a direct `(a,h2)` choice array could remove much of that overhead.
+
+The existing local tabular CFR+ arithmetic was also moved into a **GPU timing prototype** without changing the update rule. For four options and 500 iterations on the same synthetic `(11,12)` game, the CPU comparison took **8.49 s** and float64 GPU took **0.169 s**. Their final policy differed by at most `1.4e-15` and their objective values matched. Eight and sixteen options took 0.172 and 0.184 s on GPU. Float32 was no faster and differed more in a few action rows, so float64 is the sensible starting point. These figures exclude generating the value tensor, guard construction, and end-to-end policy evaluation.
+
+## Revised cost picture
+
+The complete root set has about 927 times the raised-leaf/hand-pair rows of `(11,12)`, after filtering P22-zero hands. Naively scaling the **one-step** eight-replicate cost gives about **2.4 hours per new option** for all roots; full R22 was roughly **25 hours per option** by the same calculation. The measured GPU CFR+ arithmetic scales to **minutes per solve arm**, although per-root setup, data movement, and a guard have not been profiled. This removes the CPU-solver hours from the previous estimate. A full all-root, two-new-option iteration is still plausibly **several hours** with one-step opponents, rather than days. That is an extrapolation, and it has changed the opponent menu.
+
+To reach a **minutes-to-one-hour meta loop**, the main remaining change is algorithmic: learn one cheap P1 response function over `(c,r,h1)` from **sampled local roots and deals**, then use that function to answer all counterfactual raises in a fresh full-game depth-one audit. Keep B as the explicit fallback while coverage is incomplete. An especially clean formulation is one shallow global game: fix P22's opening, include P2's first `CALL` or raise, P1's first response, and P2's multivalued continuation choice. Train/solve it by sampled traversals rather than 2,346 independent exhaustive tensors. This also places P2's first raise inside the optimization, instead of attaching a separate root gadget to each observed raise. With a restricted menu and sampled values this is an approximate robust policy, not a formal safety guarantee. A full depth-one responder to the resulting cheap response function remains the independent vulnerability check and source of new opponent options.
+
+Before claiming a speed or strategic gain for that redesign, compare full R22 against one-step R22 on held-out local leaves and actual games; benchmark a small sampled-root global update; and check the fresh responder's score against P22+B. The fastest continuation is useful only if it still exposes the relevant weaknesses. The next run should measure total wall time and policy quality together.
+
+Raw reports are under `artifacts/cfr69_first_response_bench_20261020/`: `top_c11_r12_r22_sampled_4k.json`, `top_c11_r12_r22_first_only_enumerated_3reps.json`, and `solve_gpu_menu_scaling.json`. Scripts are [leaf timing](../../../scripts/benchmark_cfr69_first_response_leaves.py) and [GPU solve timing](../../../scripts/benchmark_cfr69_first_response_solve_gpu.py).

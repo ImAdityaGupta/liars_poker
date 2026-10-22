@@ -32,7 +32,7 @@ Compare matched snapshots by **additional edges since iteration 46,593**, not ra
 
 Training and evaluation launched 19 October 2026 on the existing trainer and evaluator VMs. The four-arm rotation uses `scripts/cfr69_suffix_repeat_24m_arms.json`; the trainer dashboard remains on port 18783.
 
-**Status (20 October; Claude):** all four arms stopped at iteration 47,232: ten O4 snapshots each, about 15.4B extra edges. Scores were taken from the evaluator at 23:37 UTC on 19 October, with 180k–470k games per seat per snapshot. The last snapshots were still being scored.
+**Status (22 October):** the matched four-arm comparison ended at iteration 47,232: ten evaluated O4 snapshots per arm, about 15.4B extra intended edges. The control alone also completed and published iteration 47,296 during the graceful pause; that extra policy was **not evaluated** and is excluded from the graphs and comparisons below. Scores were taken from the evaluator at 23:37 UTC on 19 October, with 180k–470k games per seat per compared snapshot. Trainer checkpoints remain on the VM.
 
 ![Late batch and LR forks: score by extra edges, by training time, and paired differences from the control](../../figures/cfr69_late_regret_batch_lr_forks.png)
 

@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-10-19T23:37:49+00:00",
+ "fetched_utc": "2026-10-22T02:13:08+00:00",
  "source": "evaluator incoming/<arm>/<snapshot>/READY.json and depth1_call/<arm>/<snapshot>/summary.json",
  "fork_from": "A2_L3_FORK iteration 30000 (C, F, L, LF, M, D, DL); D iteration 33000 (D24, D10, D2M); D2M iteration 36500 (D4M); D4M iteration 38500 (D8M); D8M iteration 40576 (D8M_W16, D8M_F480); D8M iteration 43648 (D8M_L6); D8M iteration 46336 (S8X2); D8M iteration 46336 (S8X2_K24); D8M iteration 40576 (S8X2_K24_EARLY); S8X2_K24 iteration 46593 (S8X2_K24_B16, S8X2_K24_L1, S8X2_K24_B16_L1)",
  "arms": {
@@ -276,10 +276,10 @@
     "measured_training_min": 143.54,
     "o4_fit_s": 120.6,
     "snapshot_utc": "2026-10-16T03:04:43.077865+00:00",
-    "score": 0.12981800053591463,
-    "low": 0.1266874803862974,
-    "high": 0.13294852068553187,
-    "games_per_seat": 96800,
+    "score": 0.12972289764339617,
+    "low": 0.12747039038061833,
+    "high": 0.13197540490617402,
+    "games_per_seat": 186800,
     "policy_sha256": "27bbab6623741aa367dd3dd7f5094307f96553467860c71f6eab441a60c26a79"
    },
    {
@@ -292,10 +292,10 @@
     "measured_training_min": 152.51,
     "o4_fit_s": 108.5,
     "snapshot_utc": "2026-10-16T03:16:17.269176+00:00",
-    "score": 0.12740843722325756,
-    "low": 0.12424720056817994,
-    "high": 0.13056967387833518,
-    "games_per_seat": 96800,
+    "score": 0.12756065555814056,
+    "low": 0.12528560894292134,
+    "high": 0.12983570217335977,
+    "games_per_seat": 186800,
     "policy_sha256": "50ac849f7fd4d3c89c727fc2e193b627bcc32eb73df631132ceea47d703e1ce4"
    },
    {
@@ -308,10 +308,10 @@
     "measured_training_min": 161.66,
     "o4_fit_s": 109.7,
     "snapshot_utc": "2026-10-16T06:35:31.442289+00:00",
-    "score": 0.12277142764254756,
-    "low": 0.11957545895692126,
-    "high": 0.12596739632817386,
-    "games_per_seat": 93400,
+    "score": 0.12314140504296844,
+    "low": 0.12086111676474127,
+    "high": 0.1254216933211956,
+    "games_per_seat": 183400,
     "policy_sha256": "1803c84aef5755768efbc47c5bd1b7c7e54068fa4acb9f0b07a6afb60471c5f6"
    },
    {
@@ -324,10 +324,10 @@
     "measured_training_min": 170.61,
     "o4_fit_s": 113.5,
     "snapshot_utc": "2026-10-16T06:47:12.113964+00:00",
-    "score": 0.11989530207694843,
-    "low": 0.11675628009818625,
-    "high": 0.1230343240557106,
-    "games_per_seat": 93400,
+    "score": 0.12048930947557102,
+    "low": 0.11824938753516609,
+    "high": 0.12272923141597594,
+    "games_per_seat": 183400,
     "policy_sha256": "e71e41f08597704ca9ffb0c03a64d122f108d2701a95e685d044828f42074a8d"
    },
    {
@@ -340,10 +340,10 @@
     "measured_training_min": 179.88,
     "o4_fit_s": 120.7,
     "snapshot_utc": "2026-10-16T10:05:36.149875+00:00",
-    "score": 0.11571003435982741,
-    "low": 0.11263090494422542,
-    "high": 0.11878916377542939,
-    "games_per_seat": 96000,
+    "score": 0.11610587644973602,
+    "low": 0.11389406019514325,
+    "high": 0.11831769270432879,
+    "games_per_seat": 186000,
     "policy_sha256": "476e57bc81f0c141f8e9654b797174b4d22f58d0ea8e20c7411dac196b3d8cae"
    },
    {
@@ -356,10 +356,10 @@
     "measured_training_min": 188.7,
     "o4_fit_s": 115.4,
     "snapshot_utc": "2026-10-16T10:17:08.120235+00:00",
-    "score": 0.11493950330435432,
-    "low": 0.11180524950368469,
-    "high": 0.11807375710502395,
-    "games_per_seat": 94200,
+    "score": 0.11500833524873921,
+    "low": 0.11276820794811321,
+    "high": 0.11724846254936522,
+    "games_per_seat": 184200,
     "policy_sha256": "b851959b9606c89db984c90d546436c8066d1a08d7eea8a8dd997f778a469c29"
    },
    {
@@ -372,10 +372,10 @@
     "measured_training_min": 197.81,
     "o4_fit_s": 125.2,
     "snapshot_utc": "2026-10-16T12:49:51.120302+00:00",
-    "score": 0.11359694672063059,
-    "low": 0.11045648364694051,
-    "high": 0.11673740979432067,
-    "games_per_seat": 94200,
+    "score": 0.11387105184952517,
+    "low": 0.11162516061312969,
+    "high": 0.11611694308592066,
+    "games_per_seat": 184200,
     "policy_sha256": "ba719a656257c6fe0ed1880763fdd8023d9fb25b863400ab4af421952c35f5f8"
    },
    {
@@ -388,10 +388,10 @@
     "measured_training_min": 206.94,
     "o4_fit_s": 121.8,
     "snapshot_utc": "2026-10-16T13:01:48.471501+00:00",
-    "score": 0.11313237764108086,
-    "low": 0.11016206723843912,
-    "high": 0.1161026880437226,
-    "games_per_seat": 106400,
+    "score": 0.1138992679312627,
+    "low": 0.11165571626361011,
+    "high": 0.1161428195989153,
+    "games_per_seat": 186400,
     "policy_sha256": "9627896a533daa38138054bcf15baa7e77e175c991abac403c130f43fee1669e"
    },
    {
@@ -404,10 +404,10 @@
     "measured_training_min": 216.11,
     "o4_fit_s": 115.1,
     "snapshot_utc": "2026-10-16T14:09:58.366619+00:00",
-    "score": 0.11391556279077131,
-    "low": 0.11151696408983085,
-    "high": 0.11631416149171177,
-    "games_per_seat": 160000,
+    "score": 0.11416128790351587,
+    "low": 0.11192985280119094,
+    "high": 0.1163927230058408,
+    "games_per_seat": 185000,
     "policy_sha256": "fca643a32666660670b4782e8d236879d0d11d44d7cc692a7253cb189e1fc477"
    },
    {
@@ -596,10 +596,10 @@
     "measured_training_min": 325.81,
     "o4_fit_s": 113.3,
     "snapshot_utc": "2026-10-16T22:51:17.636895+00:00",
-    "score": 0.10563560140095873,
-    "low": 0.10383006882365194,
-    "high": 0.10744113397826553,
-    "games_per_seat": 279000,
+    "score": 0.10498068297415042,
+    "low": 0.10369376327845017,
+    "high": 0.10626760266985066,
+    "games_per_seat": 549000,
     "policy_sha256": "ebb190becfec55541d544dd5a8e877dedde134c5bcd7371b6210b99ea94a0216"
    },
    {
@@ -612,10 +612,10 @@
     "measured_training_min": 334.91,
     "o4_fit_s": 121.3,
     "snapshot_utc": "2026-10-16T23:03:16.284235+00:00",
-    "score": 0.10681884783466433,
-    "low": 0.10501172139508563,
-    "high": 0.10862597427424303,
-    "games_per_seat": 279000,
+    "score": 0.10655847182864653,
+    "low": 0.10544472670221709,
+    "high": 0.10767221695507596,
+    "games_per_seat": 734000,
     "policy_sha256": "6404338b9cf5e019f9cb3f3609133ae0b96ee8935ae79c8a636e4a6dcb14d9f3"
    }
   ],
@@ -958,10 +958,10 @@
     "measured_training_min": 192.68,
     "o4_fit_s": 120.6,
     "snapshot_utc": "2026-10-16T11:48:16.216339+00:00",
-    "score": 0.11312260718979483,
-    "low": 0.10997910101496837,
-    "high": 0.1162661133646213,
-    "games_per_seat": 94200,
+    "score": 0.11237339538008806,
+    "low": 0.11012635504050254,
+    "high": 0.11462043571967358,
+    "games_per_seat": 184200,
     "policy_sha256": "da6e808a2b564dd40180658c5a7025fd49171191c060253e8910b9a12ef15ba1"
    },
    {
@@ -974,10 +974,10 @@
     "measured_training_min": 196.68,
     "o4_fit_s": 111.4,
     "snapshot_utc": "2026-10-16T11:54:57.809397+00:00",
-    "score": 0.1131829672188549,
-    "low": 0.11002369853095445,
-    "high": 0.11634223590675535,
-    "games_per_seat": 94200,
+    "score": 0.11307653077417434,
+    "low": 0.1108181146818592,
+    "high": 0.11533494686648949,
+    "games_per_seat": 184200,
     "policy_sha256": "1606c5e42ccf1b6f0adcc6bd324db4b51d4ff3487952563e064da0f0ecf19deb"
    },
    {
@@ -990,10 +990,10 @@
     "measured_training_min": 200.7,
     "o4_fit_s": 113.4,
     "snapshot_utc": "2026-10-16T13:09:11.061430+00:00",
-    "score": 0.11335589168378579,
-    "low": 0.11031467921751578,
-    "high": 0.1163971041500558,
-    "games_per_seat": 96400,
+    "score": 0.11307213209247458,
+    "low": 0.11088659239342169,
+    "high": 0.11525767179152746,
+    "games_per_seat": 186400,
     "policy_sha256": "11c98468a774aa5fc03f0254425179f188b57f387d1e6236b196b1827fa15f03"
    },
    {
@@ -1006,10 +1006,10 @@
     "measured_training_min": 204.7,
     "o4_fit_s": 111.7,
     "snapshot_utc": "2026-10-16T13:15:55.498412+00:00",
-    "score": 0.11109160292851206,
-    "low": 0.10837091962298964,
-    "high": 0.11381228623403447,
-    "games_per_seat": 121600,
+    "score": 0.1117538433728491,
+    "low": 0.10955974130367666,
+    "high": 0.11394794544202155,
+    "games_per_seat": 186600,
     "policy_sha256": "cadf05f1cc3b0c2b42b22b7247b8abeb9fb0faedf6ce1d401c2e3a64498244e7"
    },
    {
@@ -1166,10 +1166,10 @@
     "measured_training_min": 244.64,
     "o4_fit_s": 134.2,
     "snapshot_utc": "2026-10-16T19:57:00.350607+00:00",
-    "score": 0.10600983725660651,
-    "low": 0.10429858759494891,
-    "high": 0.10772108691826411,
-    "games_per_seat": 307000,
+    "score": 0.1059293468568776,
+    "low": 0.10436376905705462,
+    "high": 0.10749492465670059,
+    "games_per_seat": 367000,
     "policy_sha256": "a6fc6ae2b332753bc61336930c8e8cf2592dae96c23a695959045d22f1afb05e"
    },
    {
@@ -1182,10 +1182,10 @@
     "measured_training_min": 248.78,
     "o4_fit_s": 115.6,
     "snapshot_utc": "2026-10-16T21:31:17.193891+00:00",
-    "score": 0.1062182784283432,
-    "low": 0.10460289399460546,
-    "high": 0.10783366286208093,
-    "games_per_seat": 345000,
+    "score": 0.10516533151090801,
+    "low": 0.1038864511516771,
+    "high": 0.10644421187013892,
+    "games_per_seat": 550000,
     "policy_sha256": "b89da652be971b235b32d5a73c80ca440fc1257d46afd43ac17c26fa515c97ff"
    },
    {
@@ -1198,10 +1198,10 @@
     "measured_training_min": 252.96,
     "o4_fit_s": 121.0,
     "snapshot_utc": "2026-10-16T21:56:53.156902+00:00",
-    "score": 0.10667211454915781,
-    "low": 0.10511877667228639,
-    "high": 0.10822545242602924,
-    "games_per_seat": 374000,
+    "score": 0.10639388386542392,
+    "low": 0.10528563090532309,
+    "high": 0.10750213682552476,
+    "games_per_seat": 734000,
     "policy_sha256": "5d6ad8a6ac8df724f052bc85fed3f0e201cdbb6a4129e17d6e49449fbd73e51c"
    }
   ],
@@ -1216,10 +1216,10 @@
     "measured_training_min": 197.76,
     "o4_fit_s": 109.9,
     "snapshot_utc": "2026-10-16T12:07:53.985814+00:00",
-    "score": 0.11460486051081942,
-    "low": 0.11196038387379062,
-    "high": 0.11724933714784821,
-    "games_per_seat": 135200,
+    "score": 0.11503418287739287,
+    "low": 0.11277508784851716,
+    "high": 0.11729327790626858,
+    "games_per_seat": 185200,
     "policy_sha256": "fbd525d43b9236ca075da7e5df6d59da2ee1e2fb98f69ea05f8a7027cdbc485e"
    },
    {
@@ -1232,10 +1232,10 @@
     "measured_training_min": 206.8,
     "o4_fit_s": 110.6,
     "snapshot_utc": "2026-10-16T12:19:35.092419+00:00",
-    "score": 0.11345149255488485,
-    "low": 0.1107613894920001,
-    "high": 0.1161415956177696,
-    "games_per_seat": 134200,
+    "score": 0.11382937612545785,
+    "low": 0.11153424133695669,
+    "high": 0.116124510913959,
+    "games_per_seat": 184200,
     "policy_sha256": "2eb8b450eb13886430ad402fcfc6ce36f14d3c337d3db4c83dcc75ebe4bfbbf5"
    },
    {
@@ -1248,10 +1248,10 @@
     "measured_training_min": 215.8,
     "o4_fit_s": 116.6,
     "snapshot_utc": "2026-10-16T13:28:26.568279+00:00",
-    "score": 0.1117893113781081,
-    "low": 0.1090885626444831,
-    "high": 0.1144900601117331,
-    "games_per_seat": 132600,
+    "score": 0.11213533458411273,
+    "low": 0.10986538045179026,
+    "high": 0.11440528871643521,
+    "games_per_seat": 187600,
     "policy_sha256": "9fa255b5eefb843f5f152deba51c3726a088d4f5c1993a7b90827bfc0d224f62"
    },
    {
@@ -1264,10 +1264,10 @@
     "measured_training_min": 224.84,
     "o4_fit_s": 126.8,
     "snapshot_utc": "2026-10-16T13:40:24.618615+00:00",
-    "score": 0.11134108903788897,
-    "low": 0.10870872176225284,
-    "high": 0.11397345631352511,
-    "games_per_seat": 138200,
+    "score": 0.11178229597364542,
+    "low": 0.10949704330284797,
+    "high": 0.11406754864444286,
+    "games_per_seat": 183200,
     "policy_sha256": "1f37334e03c3dab712743960aabd0e33c56d26c74e08debce2e41d2b4e825213"
    },
    {
@@ -1424,10 +1424,10 @@
     "measured_training_min": 316.3,
     "o4_fit_s": 114.1,
     "snapshot_utc": "2026-10-16T20:22:49.307193+00:00",
-    "score": 0.10344061404725524,
-    "low": 0.10184088368655571,
-    "high": 0.10504034440795477,
-    "games_per_seat": 347000,
+    "score": 0.10290907819031236,
+    "low": 0.1013531407011631,
+    "high": 0.10446501567946163,
+    "games_per_seat": 367000,
     "policy_sha256": "c9fcd756757992b5f263ff8b14b2a59eaf5d7ec7116214b00b6a4be510bda85b"
    },
    {
@@ -1440,10 +1440,10 @@
     "measured_training_min": 325.44,
     "o4_fit_s": 115.5,
     "snapshot_utc": "2026-10-16T22:09:26.154137+00:00",
-    "score": 0.10385782842280067,
-    "low": 0.10231929119316384,
-    "high": 0.1053963656524375,
-    "games_per_seat": 395000,
+    "score": 0.10324601258111099,
+    "low": 0.1019422859566544,
+    "high": 0.10454973920556758,
+    "games_per_seat": 550000,
     "policy_sha256": "ecc1e060a7f5db9051dcf312f6e1512f4942d47b98145d487e3f9925c3a48b10"
    },
    {
@@ -1456,10 +1456,10 @@
     "measured_training_min": 334.31,
     "o4_fit_s": 117.2,
     "snapshot_utc": "2026-10-16T22:21:05.192175+00:00",
-    "score": 0.10146065849210473,
-    "low": 0.10014097096536267,
-    "high": 0.10278034601884678,
-    "games_per_seat": 531000,
+    "score": 0.10146066484502447,
+    "low": 0.10033612133059114,
+    "high": 0.10258520835945781,
+    "games_per_seat": 731000,
     "policy_sha256": "e470451fbec4845687e12a865e749cc41c13833a85ccf61a4027cfc123e4ed16"
    }
   ],
@@ -1474,10 +1474,10 @@
     "measured_training_min": 194.12,
     "o4_fit_s": 112.5,
     "snapshot_utc": "2026-10-16T12:28:53.924973+00:00",
-    "score": 0.11399627462618245,
-    "low": 0.11143220166838443,
-    "high": 0.11656034758398047,
-    "games_per_seat": 142000,
+    "score": 0.11424291048495361,
+    "low": 0.11200799140514803,
+    "high": 0.11647782956475919,
+    "games_per_seat": 187000,
     "policy_sha256": "7393ca6561323d94d28b18935700b50f41109fd8c27634229236befe049146b5"
    },
    {
@@ -1490,10 +1490,10 @@
     "measured_training_min": 199.52,
     "o4_fit_s": 109.2,
     "snapshot_utc": "2026-10-16T12:36:53.111298+00:00",
-    "score": 0.11187823689193133,
-    "low": 0.10931374450160078,
-    "high": 0.11444272928226187,
-    "games_per_seat": 142000,
+    "score": 0.11188467073751784,
+    "low": 0.10965025799120885,
+    "high": 0.11411908348382684,
+    "games_per_seat": 187000,
     "policy_sha256": "1cfd5eb093712aaa4d11d13bab1bb335d79839856e2b2686a7b6f8a523514657"
    },
    {
@@ -1506,10 +1506,10 @@
     "measured_training_min": 205.06,
     "o4_fit_s": 118.8,
     "snapshot_utc": "2026-10-16T13:49:16.116575+00:00",
-    "score": 0.1120546398279838,
-    "low": 0.10946737875158945,
-    "high": 0.11464190090437816,
-    "games_per_seat": 140691,
+    "score": 0.11256380314183412,
+    "low": 0.110312542517579,
+    "high": 0.11481506376608924,
+    "games_per_seat": 185691,
     "policy_sha256": "af3aabd65493de7844f2a0e49b4a282d2942abd75d1e78775d903bf58fe5c9f5"
    },
    {
@@ -1522,10 +1522,10 @@
     "measured_training_min": 210.5,
     "o4_fit_s": 117.1,
     "snapshot_utc": "2026-10-16T13:57:25.510183+00:00",
-    "score": 0.11154607506738867,
-    "low": 0.10914935952851809,
-    "high": 0.11394279060625925,
-    "games_per_seat": 163000,
+    "score": 0.11174825049859183,
+    "low": 0.10948551207123944,
+    "high": 0.11401098892594422,
+    "games_per_seat": 183000,
     "policy_sha256": "00bdfaf3fa1dd1f1702438b094b92ab27baacbebf3d61625c588754efdfff2e7"
    },
    {
@@ -2130,10 +2130,10 @@
     "measured_training_min": 488.7,
     "o4_fit_s": 107.1,
     "snapshot_utc": "2026-10-17T11:35:03.731584+00:00",
-    "score": 0.09423515508046032,
-    "low": 0.09253281427230528,
-    "high": 0.09593749588861536,
-    "games_per_seat": 311000,
+    "score": 0.09416650930820136,
+    "low": 0.09259713797311922,
+    "high": 0.0957358806432835,
+    "games_per_seat": 366000,
     "policy_sha256": "5c9e3f87359ebd0a4b5243a373901238f99529fefad0f47755527f43faef2c3c"
    },
    {
@@ -2146,10 +2146,10 @@
     "measured_training_min": 499.56,
     "o4_fit_s": 109.9,
     "snapshot_utc": "2026-10-17T12:10:28.725744+00:00",
-    "score": 0.09342548656404892,
-    "low": 0.09167681673217347,
-    "high": 0.09517415639592437,
-    "games_per_seat": 303000,
+    "score": 0.09323152655581701,
+    "low": 0.09193606731568255,
+    "high": 0.09452698579595148,
+    "games_per_seat": 552000,
     "policy_sha256": "0ac21b78cfbfda9265f417f766e22c4dbbd9577448e0f35db9309fba3f302c77"
    },
    {
@@ -2162,10 +2162,10 @@
     "measured_training_min": 510.54,
     "o4_fit_s": 109.1,
     "snapshot_utc": "2026-10-17T12:45:57.782029+00:00",
-    "score": 0.09396134031788606,
-    "low": 0.09217270395725286,
-    "high": 0.09574997667851926,
-    "games_per_seat": 285000,
+    "score": 0.09309086631166585,
+    "low": 0.09197749130888498,
+    "high": 0.09420424131444673,
+    "games_per_seat": 735000,
     "policy_sha256": "9014de377fd56f8805c987452017be514f5b9c54d7e3de5ec69e27811302e8cb"
    }
   ],
@@ -7032,15 +7032,289 @@
     "measured_training_min": 837.61,
     "o4_fit_s": 120.4,
     "snapshot_utc": "2026-10-19T23:28:03.502254+00:00",
-    "score": 0.08444416220789086,
-    "low": 0.08204251187905075,
-    "high": 0.08684581253673097,
-    "games_per_seat": 179000,
+    "score": 0.08508146908097691,
+    "low": 0.08271953483321327,
+    "high": 0.08744340332874055,
+    "games_per_seat": 185000,
     "policy_sha256": "597b11628e1229a460d8c52a6fc526d5bc42c25a1964416aa9d31e178a0a6c2d"
+   }
+  ],
+  "S8X2_K24_CALL2": [
+   {
+    "iteration": 42432,
+    "cumulative_edges": 85134315688,
+    "cumulative_roots": [
+     38846274,
+     155385096
+    ],
+    "measured_training_min": 653.31,
+    "o4_fit_s": 116.8,
+    "snapshot_utc": "2026-10-19T04:43:41.019188+00:00",
+    "score": 0.08582069486560062,
+    "low": 0.08461311515644934,
+    "high": 0.0870282745747519,
+    "games_per_seat": 650000,
+    "policy_sha256": "1fddc77f33dd076bd67f158ac4c354bac8d6376eee56aba9cd1cefce8cf8d23b"
+   },
+   {
+    "iteration": 42496,
+    "cumulative_edges": 86671455685,
+    "cumulative_roots": [
+     39154094,
+     156616376
+    ],
+    "measured_training_min": 668.6,
+    "o4_fit_s": 121.9,
+    "snapshot_utc": "2026-10-19T05:20:36.207063+00:00",
+    "score": 0.08747198434477044,
+    "low": 0.086285565506497,
+    "high": 0.08865840318304387,
+    "games_per_seat": 650000,
+    "policy_sha256": "ebd114598de19e4d68a8a8336bedd30a5b72275a95dd549603f57ab9fab61a40"
+   },
+   {
+    "iteration": 42560,
+    "cumulative_edges": 88207597275,
+    "cumulative_roots": [
+     39460794,
+     157843176
+    ],
+    "measured_training_min": 683.95,
+    "o4_fit_s": 110.0,
+    "snapshot_utc": "2026-10-19T05:58:10.015113+00:00",
+    "score": 0.08742224855061487,
+    "low": 0.08618244862535522,
+    "high": 0.08866204847587451,
+    "games_per_seat": 592000,
+    "policy_sha256": "b21c6ade4865c5477cf367aa4b0fbefa5b85a87490612bc5239d516a3887b71b"
+   },
+   {
+    "iteration": 42624,
+    "cumulative_edges": 89743493141,
+    "cumulative_roots": [
+     39766154,
+     159064616
+    ],
+    "measured_training_min": 699.2,
+    "o4_fit_s": 109.1,
+    "snapshot_utc": "2026-10-19T06:35:02.143121+00:00",
+    "score": 0.0875421471772373,
+    "low": 0.08626779757788677,
+    "high": 0.08881649677658782,
+    "games_per_seat": 580000,
+    "policy_sha256": "1620ab3bc2652882331f5de3c2fed2b4b1d05e3af8488b4828d81ea94d5f8dd4"
+   },
+   {
+    "iteration": 42688,
+    "cumulative_edges": 91280018478,
+    "cumulative_roots": [
+     40070952,
+     160283808
+    ],
+    "measured_training_min": 714.93,
+    "o4_fit_s": 115.1,
+    "snapshot_utc": "2026-10-19T07:12:34.916661+00:00",
+    "score": 0.08726477882244832,
+    "low": 0.08597176245596827,
+    "high": 0.08855779518892837,
+    "games_per_seat": 560000,
+    "policy_sha256": "c967fb346c20f2db4c3bc28d7d94231bf055ea6cf2f7e874eaac15716688d76c"
+   },
+   {
+    "iteration": 42752,
+    "cumulative_edges": 92816141246,
+    "cumulative_roots": [
+     40375220,
+     161500880
+    ],
+    "measured_training_min": 730.18,
+    "o4_fit_s": 119.5,
+    "snapshot_utc": "2026-10-19T07:50:10.341034+00:00",
+    "score": 0.08700358475858794,
+    "low": 0.08567893915217868,
+    "high": 0.08832823036499719,
+    "games_per_seat": 524000,
+    "policy_sha256": "d965ffabfd453d6f600c6996a2b5fa58dbcf054f0419f24e774e6d8ae4be079d"
+   },
+   {
+    "iteration": 42816,
+    "cumulative_edges": 94352796187,
+    "cumulative_roots": [
+     40678404,
+     162713616
+    ],
+    "measured_training_min": 745.45,
+    "o4_fit_s": 117.6,
+    "snapshot_utc": "2026-10-19T08:27:47.953503+00:00",
+    "score": 0.08643666556696727,
+    "low": 0.08511376672694283,
+    "high": 0.08775956440699172,
+    "games_per_seat": 537000,
+    "policy_sha256": "7f47d6ffbd90ce34973c954268b0c41aac95b5132607757f714f015ff54653cc"
+   },
+   {
+    "iteration": 42880,
+    "cumulative_edges": 95888460524,
+    "cumulative_roots": [
+     40981345,
+     163925380
+    ],
+    "measured_training_min": 760.65,
+    "o4_fit_s": 154.7,
+    "snapshot_utc": "2026-10-19T09:09:05.567254+00:00",
+    "score": 0.08688955524122499,
+    "low": 0.08556289082417533,
+    "high": 0.08821621965827466,
+    "games_per_seat": 529000,
+    "policy_sha256": "293ab0dbec0637263c86a211a1aa266132274c7365796b5bcff0ad498d547113"
+   },
+   {
+    "iteration": 42944,
+    "cumulative_edges": 97424342359,
+    "cumulative_roots": [
+     41284566,
+     165138264
+    ],
+    "measured_training_min": 775.92,
+    "o4_fit_s": 122.7,
+    "snapshot_utc": "2026-10-19T09:48:52.417376+00:00",
+    "score": 0.08709827571697337,
+    "low": 0.08574174289564376,
+    "high": 0.08845480853830298,
+    "games_per_seat": 502000,
+    "policy_sha256": "2f38792f78ceb6bcb185390532054e21881acbf6bfb6cb79ebc094904f6bbe57"
+   },
+   {
+    "iteration": 43008,
+    "cumulative_edges": 98960304350,
+    "cumulative_roots": [
+     41588036,
+     166352144
+    ],
+    "measured_training_min": 791.22,
+    "o4_fit_s": 118.0,
+    "snapshot_utc": "2026-10-19T10:27:51.643572+00:00",
+    "score": 0.08726296155618263,
+    "low": 0.08586648672891745,
+    "high": 0.08865943638344781,
+    "games_per_seat": 477000,
+    "policy_sha256": "ec1fdd77975f78ffce7fd7d11908e52b0cbdbdb940a62e26e9926a75e699475c"
+   },
+   {
+    "iteration": 43072,
+    "cumulative_edges": 100496169742,
+    "cumulative_roots": [
+     41892085,
+     167568340
+    ],
+    "measured_training_min": 806.51,
+    "o4_fit_s": 114.9,
+    "snapshot_utc": "2026-10-19T11:05:10.207112+00:00",
+    "score": 0.08805838339304439,
+    "low": 0.08660846792453526,
+    "high": 0.08950829886155352,
+    "games_per_seat": 460000,
+    "policy_sha256": "c796ba77d4f5c61a07a198e75d6ff7d2b7d0f8a437d836666d3a42b3b6233c18"
+   },
+   {
+    "iteration": 43136,
+    "cumulative_edges": 102031938490,
+    "cumulative_roots": [
+     42197219,
+     168788876
+    ],
+    "measured_training_min": 821.75,
+    "o4_fit_s": 113.7,
+    "snapshot_utc": "2026-10-19T11:42:19.890406+00:00",
+    "score": 0.0862989935411016,
+    "low": 0.0848733675457016,
+    "high": 0.0877246195365016,
+    "games_per_seat": 465000,
+    "policy_sha256": "6bde3052a7a8825af0c3d95da661d3a3220135a9a5c4847cf265869be365ff03"
+   },
+   {
+    "iteration": 43200,
+    "cumulative_edges": 103568020989,
+    "cumulative_roots": [
+     42502418,
+     170009672
+    ],
+    "measured_training_min": 837.09,
+    "o4_fit_s": 114.5,
+    "snapshot_utc": "2026-10-19T12:19:47.047319+00:00",
+    "score": 0.08697980025346608,
+    "low": 0.08550911182155516,
+    "high": 0.088450488685377,
+    "games_per_seat": 432000,
+    "policy_sha256": "ab8cf91966a6b79d2257d205e52d26584ad0487be674a23930fe95dc03fc668e"
+   },
+   {
+    "iteration": 43264,
+    "cumulative_edges": 105103686630,
+    "cumulative_roots": [
+     42807628,
+     171230512
+    ],
+    "measured_training_min": 852.41,
+    "o4_fit_s": 117.5,
+    "snapshot_utc": "2026-10-19T12:56:48.733533+00:00",
+    "score": 0.08759791766530389,
+    "low": 0.08612144979426416,
+    "high": 0.08907438553634363,
+    "games_per_seat": 436000,
+    "policy_sha256": "5655fa484e4578214eb5f7da331847fafdb5acdf5490f618c5b74f477ac4471c"
+   },
+   {
+    "iteration": 43328,
+    "cumulative_edges": 106639608627,
+    "cumulative_roots": [
+     43113384,
+     172453536
+    ],
+    "measured_training_min": 867.72,
+    "o4_fit_s": 136.4,
+    "snapshot_utc": "2026-10-19T13:34:18.238942+00:00",
+    "score": 0.08657505507460628,
+    "low": 0.08510373843025901,
+    "high": 0.08804637171895355,
+    "games_per_seat": 438000,
+    "policy_sha256": "eab3787dbe39b4381dce3414d8c745a325a2d63a9f63113200e1797f6b986898"
+   },
+   {
+    "iteration": 43392,
+    "cumulative_edges": 108175881043,
+    "cumulative_roots": [
+     43418924,
+     173675696
+    ],
+    "measured_training_min": 883.09,
+    "o4_fit_s": 136.9,
+    "snapshot_utc": "2026-10-19T14:12:51.191460+00:00",
+    "score": 0.08673188488024208,
+    "low": 0.08523887506635362,
+    "high": 0.08822489469413054,
+    "games_per_seat": 425000,
+    "policy_sha256": "b7608449e10c30d6f05b034059d5439ed450be1c4756793b7feea894046a7f23"
+   },
+   {
+    "iteration": 43456,
+    "cumulative_edges": 109711629427,
+    "cumulative_roots": [
+     43724454,
+     174897816
+    ],
+    "measured_training_min": 898.51,
+    "o4_fit_s": 123.8,
+    "snapshot_utc": "2026-10-19T14:50:22.346693+00:00",
+    "score": 0.08679823413315457,
+    "low": 0.08525975952415822,
+    "high": 0.08833670874215092,
+    "games_per_seat": 407000,
+    "policy_sha256": "39529510051b37125ef0155a267ab470c2f9911da5f828d41fed50261f4fb156"
    }
   ]
  },
- "note": "Depth-one CALL-leaf scores from the evaluator VM (seed-indexed games; lower is better). A2_L3_FORK rows are the shared source run, scored by the same evaluator. cumulative_edges are actual sampled own-claim edges; measured_training_min excludes O4 fitting and checkpoints. D24, D10 and D2M resume D's iteration-33,000 checkpoint (artifacts/cfr69_plateau_D_33000_source); D4M resumes D2M's iteration-36,500 checkpoint (artifacts/cfr69_plateau_D2M_36500_source); D8M resumes D4M's iteration-38,500 checkpoint (artifacts/cfr69_plateau_D4M_38500_source); D8M_W16 and D8M_F480 resume D8M's iteration-40,576 checkpoint (artifacts/cfr69_plateau_D8M_40576_source); D8M_L6 resumes D8M's iteration-43,648 checkpoint (artifacts/cfr69_plateau_D8M_43648_source). Earlier D24/D10 starts from the wrong checkpoint, and an earlier D4M start from D2M's iteration 35,000, were quarantined by Codex and are not included. S8X2 resumes D8M's last rolling checkpoint at iteration 46,336 (artifacts/cfr69_plateau_forks_20261016/D8M) with two sampled continuations per expanded claim at regret-record-producing nodes, averaged before the clip; it runs from artifacts/cfr69_suffix_repeat_fork_20261018. S8X2_K24 and S8X2_K24_EARLY keep S8X2's two-suffix recipe but target 24M sampled edges per iteration with Q refitted every 4 iterations; S8X2_K24 resumes D8M at 46,336 (paused at 46,593), S8X2_K24_EARLY resumes the pinned D8M checkpoint at 40,576 (artifacts/cfr69_plateau_D8M_40576_source), with snapshots every 64 iterations up to 41,088 and every 128 after. S8X2_K24_B16, S8X2_K24_L1 and S8X2_K24_B16_L1 resume S8X2_K24's pinned iteration-46,593 checkpoint (artifacts/cfr69_suffix_repeat_24m_20261018/S8X2_K24_SOURCE_46593) with regret batch 16,384, regret LR 1e-4, or both; S8X2_K24 itself was resumed from the same checkpoint as their control, and all four rotated one 64-iteration block at a time on one GPU to iteration 47,232.",
+ "note": "Depth-one CALL-leaf scores from the evaluator VM (seed-indexed games; lower is better). A2_L3_FORK rows are the shared source run, scored by the same evaluator. cumulative_edges are actual sampled own-claim edges; measured_training_min excludes O4 fitting and checkpoints. D24, D10 and D2M resume D's iteration-33,000 checkpoint (artifacts/cfr69_plateau_D_33000_source); D4M resumes D2M's iteration-36,500 checkpoint (artifacts/cfr69_plateau_D2M_36500_source); D8M resumes D4M's iteration-38,500 checkpoint (artifacts/cfr69_plateau_D4M_38500_source); D8M_W16 and D8M_F480 resume D8M's iteration-40,576 checkpoint (artifacts/cfr69_plateau_D8M_40576_source); D8M_L6 resumes D8M's iteration-43,648 checkpoint (artifacts/cfr69_plateau_D8M_43648_source). Earlier D24/D10 starts from the wrong checkpoint, and an earlier D4M start from D2M's iteration 35,000, were quarantined by Codex and are not included. S8X2 resumes D8M's last rolling checkpoint at iteration 46,336 (artifacts/cfr69_plateau_forks_20261016/D8M) with two sampled continuations per expanded claim at regret-record-producing nodes, averaged before the clip; it runs from artifacts/cfr69_suffix_repeat_fork_20261018. S8X2_K24 and S8X2_K24_EARLY keep S8X2's two-suffix recipe but target 24M sampled edges per iteration with Q refitted every 4 iterations; S8X2_K24 resumes D8M at 46,336 (paused at 46,593), S8X2_K24_EARLY resumes the pinned D8M checkpoint at 40,576 (artifacts/cfr69_plateau_D8M_40576_source), with snapshots every 64 iterations up to 41,088 and every 128 after. S8X2_K24_B16, S8X2_K24_L1 and S8X2_K24_B16_L1 resume S8X2_K24's pinned iteration-46,593 checkpoint (artifacts/cfr69_suffix_repeat_24m_20261018/S8X2_K24_SOURCE_46593) with regret batch 16,384, regret LR 1e-4, or both; S8X2_K24 itself was resumed from the same checkpoint as their control, and all four rotated one 64-iteration block at a time on one GPU to iteration 47,232. S8X2_K24_CALL2 resumes S8X2_K24_EARLY's iteration-42,368 checkpoint with the same recipe, but averages the terminal CALL payoff over the posterior opponent hand at each seat's first two traverser CALL opportunities; it runs 64-iteration blocks against the control's 128 so both get similar wall-clock time, and stopped at 43,456.",
  "recipes": {
   "C": {
    "schedule": [
@@ -7480,6 +7754,31 @@
    "checkpoint_format": "zstd",
    "regret_record_weighting": "unit",
    "fork_from": "artifacts/cfr69_suffix_repeat_24m_20261018/S8X2_K24_SOURCE_46593"
+  },
+  "S8X2_K24_CALL2": {
+   "schedule": [
+    69,
+    8,
+    8
+   ],
+   "suffix_repeats": 2,
+   "lr": 0.0003,
+   "steps": 120,
+   "strategy_steps": 30,
+   "edge_target": 24000000,
+   "block_iterations": 64,
+   "snapshot_iterations": 64,
+   "q_fit_iterations": 4,
+   "start_iteration": 42368,
+   "initial_roots": 65,
+   "microbatch": 128,
+   "adaptive_batch": true,
+   "checkpoint_format": "zstd",
+   "regret_record_weighting": "unit",
+   "call_averaging_opportunities": 2,
+   "call_averaging_row_cap": 65536,
+   "call_averaging_cache_size": 2048,
+   "fork_from": "artifacts/cfr69_suffix_repeat_early_24m_20261018/S8X2_K24_EARLY"
   }
  },
  "paired_differences": {
@@ -9347,6 +9646,78 @@
     "lo": -0.00092,
     "hi": -0.00033,
     "note": "matched measured training minutes (759-820 against 758-823)"
+   },
+   {
+    "a": "S8X2_K24_CALL2@[42432..43456]x17",
+    "b": "S8X2_K24_EARLY@[42496..44672]x18",
+    "games": 156000,
+    "diff": -9e-05,
+    "lo": -0.00072,
+    "hi": 0.00054,
+    "note": "matched measured training minutes (653-899 against 650-894)"
+   },
+   {
+    "a": "S8X2_K24_CALL2@[42496..43392]x8",
+    "b": "S8X2_K24_EARLY@[42496..43392]x8",
+    "games": 425000,
+    "diff": -0.00082,
+    "lo": -0.00116,
+    "hi": -0.00047,
+    "note": "same iterations, so matched edges"
+   },
+   {
+    "a": "S8X2_K24_CALL2@[43200..43456]x5",
+    "b": "S8X2_K24_EARLY@[44160..44672]x5",
+    "games": 156000,
+    "diff": 0.00101,
+    "lo": -8e-05,
+    "hi": 0.00209,
+    "note": "last 5 snapshots of each"
+   },
+   {
+    "a": "S8X2_K24_CALL2@[42432..43456]x17",
+    "b": "D8M@[42496..43008]x5",
+    "games": 230000,
+    "diff": 0.00166,
+    "lo": 0.0008,
+    "hi": 0.00252,
+    "note": "D8M's best 5-snapshot window"
+   },
+   {
+    "a": "S8X2_K24_EARLY@[42496..44672]x18",
+    "b": "S8X2_K24_EARLY@[41216..42368]x10",
+    "games": 156000,
+    "diff": -0.00084,
+    "lo": -0.00175,
+    "hi": 6e-05,
+    "note": "K24 early after the CALL2 fork minus before it"
+   },
+   {
+    "a": "S8X2_K24_CALL2@[42432..43456]x17",
+    "b": "S8X2_K24_EARLY@[42496..44544]x17",
+    "games": 407000,
+    "diff": -0.0006,
+    "lo": -0.00099,
+    "hi": -0.00021,
+    "note": "matched measured training minutes (653-899 against 650-880), K24 early without its 156k-game last snapshot"
+   },
+   {
+    "a": "S8X2_K24_CALL2@[43200..43456]x5",
+    "b": "S8X2_K24_EARLY@[44032..44544]x5",
+    "games": 407000,
+    "diff": -5e-05,
+    "lo": -0.0007,
+    "hi": 0.00059,
+    "note": "last 5 snapshots of each, K24 early without its last snapshot"
+   },
+   {
+    "a": "S8X2_K24_EARLY@[42496..44544]x17",
+    "b": "S8X2_K24_EARLY@[41216..42368]x10",
+    "games": 425000,
+    "diff": -0.0004,
+    "lo": -0.00095,
+    "hi": 0.00014,
+    "note": "K24 early after the CALL2 fork minus before it"
    }
   ]
  },

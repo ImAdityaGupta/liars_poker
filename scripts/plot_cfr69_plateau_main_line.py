@@ -1,6 +1,6 @@
 """The plateau-forks main line on its own: A2 fork -> D -> D2M -> D4M -> D8M by total edges, with smoothed levels and the
 J results, plus the forks from D8M checkpoints (W16, F480 and the 24M-edge two-suffix K24 early at 40,576; L6 at
-43,648; S8X2 and K24 at 46,336) by edges and by training minutes.
+43,648; S8X2 and K24 at 46,336) and CALL2 (from K24 early at 42,368) by edges and by training minutes.
 
 Reads the same frozen files as ``plot_cfr69_plateau_forks.py``. Nothing here trains or evaluates.
 """
@@ -19,7 +19,7 @@ from plot_cfr69_screen_allocation import FIGURES  # noqa: E402
 
 # Main line: (arm, source arm, source iteration). D is drawn up to 41,000 even though D2M leaves it at 33,000.
 MAIN = (("D", "A2_L3_FORK", 30000), ("D2M", "D", 33000), ("D4M", "D2M", 36500), ("D8M", "D4M", 38500))
-# Forks from D8M checkpoints, in the dashboard colours: (label, colour, D8M iteration they resume).
+# Forks in the dashboard colours: (label, colour, iteration they resume[, source arm if not D8M]).
 NEW_FORKS = {
     "D8M": ("D8M: reference", "#c77605", 40576),
     "D8M_W16": ("W16 (ended)", "#174a8b", 40576),
@@ -28,6 +28,7 @@ NEW_FORKS = {
     "S8X2": ("S8X2: 8M edges (stopped)", "#d1495b", 46336),
     "S8X2_K24": ("K24: 24M edges (stopped)", "#6c3ab2", 46336),
     "S8X2_K24_EARLY": ("K24 early: 24M edges (stopped)", "#008577", 40576),
+    "S8X2_K24_CALL2": ("CALL2: exact CALL (stopped)", "#e69f00", 42368, "S8X2_K24_EARLY"),
 }
 # Forks that have ended are drawn faded so the others stand out.
 STOPPED = {"D8M_W16", "D8M_F480", "D8M_L6"}
@@ -144,10 +145,11 @@ def main():
                       fmt="o--", color=SOURCE[2], ecolor=SOURCE[2], elinewidth=.8, capsize=2, markersize=4.5,
                       linewidth=1.3, markerfacecolor="white")
         ends = []
-        for arm, (text, color, source_iteration) in NEW_FORKS.items():
+        for arm, (text, color, source_iteration, *source) in NEW_FORKS.items():
             if not arms.get(arm):
                 continue
-            rows = [row_at("D8M", source_iteration)] + [row for row in arms[arm] if row["iteration"] > source_iteration]
+            rows = [row_at(source[0] if source else "D8M", source_iteration)] + [
+                row for row in arms[arm] if row["iteration"] > source_iteration]
             x, y = coords(rows), [row["score"] for row in rows]
             # Single snapshots stay faint behind the smoothed line, which carries the trend.
             faded = arm in STOPPED
@@ -181,7 +183,8 @@ def main():
                 "snapshots (1B edges apart from D2M on, 0.5B for D). Open circles and dotted lines: fork points. "
                 "Diamonds: policies played against J, with their win rate.\nGrey dashed: the A2 source run (top) and D8M before the "
                 "fork (bottom). Bottom: lines are the same centred mean; faint points are single snapshots "
-                "with 95% scoring intervals; faded lines, earlier forks that have ended. S8X2 and K24 use two continuations per claim.\n"
+                "with 95% scoring intervals; faded lines, earlier forks that have ended. S8X2 and K24 use two continuations per claim;\n"
+                "CALL2 resumes K24 early at 42,368 and averages CALL exactly over the opponent's hand at its first two opportunities.\n"
                 f"K24's batch and LR forks are in cfr69_late_regret_batch_lr_forks.png. Scores: evaluator VM, {fetched} UTC. "
                 "Minutes exclude O4 fitting and checkpoints.",
                 ha="center", fontsize=9, color="#536175")

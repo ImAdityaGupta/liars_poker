@@ -8,6 +8,7 @@ Each entry gives the note's purpose and how current it is. Notes written before 
 
 | Note | What it covers | Currency |
 | --- | --- | --- |
+| [69-claim neural CFR+ recipe and lessons](69_claim_neural_cfr_plus_recipe_and_lessons.md) | Tested large-run lineage, the best late reference recipe, negative results, and what remains uncertain. | Retrospective through 22 October; depth-one scores are not exact exploitability. |
 | [69-claim overnight plateau review](69_claim_overnight_plateau_review_20261018.md) | Paired results through about 82B edges, the higher-LR regression, wider-tree and fitting comparisons, and lessons from 18/30 claims for the next diagnostic. | 18 October; analysis only, running recipes unchanged. |
 | [69-claim plateau diagnosis and next tests](69_claim_plateau_diagnosis_and_next_tests.md) | What the late 2M/4M/8M forks establish, corrections to fitting-coverage and loss interpretation, and a focused plan to separate average history, optimization and target noise. | Historical 17 October plan; several follow-ups are assessed in the overnight review above. |
 | [Best policies by spec](best_policies_by_spec.md) | **Master index:** for every spec with exact exploitability, the best tabular and best neural policy, with paths, exploitability and the method that made them. Also an 18-claim detail table and how each method works. | **Current (5 October).** Update when the 18-claim runs finish. |
