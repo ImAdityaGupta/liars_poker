@@ -43,6 +43,10 @@ class FrozenP2:
         self.responders = {}
         self.responder_rows = {}
         self.triple_index = None
+        if name == 'FIRST_B':
+            self.first = np.load(export/'p2_first.npy', mmap_mode='r')
+            if self.first.shape != (self.k, self.n, self.k+1):
+                raise ValueError('P2 first-reply export has wrong shape')
         if name == 'M03':
             self.first = np.load(export/'p2_first.npy', mmap_mode='r')
             self.menu = np.load(export/'p2_menu.npy', mmap_mode='r')
@@ -120,6 +124,10 @@ class FrozenP2:
     @lru_cache(maxsize=10000)
     def probabilities_for_hid(self, hid: int) -> np.ndarray:
         claims = [i for i in range(self.k) if (hid >> i) & 1]
+        if self.name == 'FIRST_B':
+            if len(claims) == 1:
+                return np.asarray(self.first[claims[0]])
+            return self.option_rows('B', hid)
         if self.name != 'M03':
             return self.option_rows(self.name, hid)
         if len(claims) == 1:
@@ -234,25 +242,102 @@ def score(policy: FrozenP2, games: int, batch: int, seed: int,
             'p2_policy_cache': policy.probabilities_for_hid.cache_info()._asdict()}
 
 
+def score_first_b_batched(blueprint: Path, snapshot: Path, games: int,
+                          batch: int, seed: int,
+                          progress_path: Path | None = None,
+                          responder_snapshot: Path | None = None) -> dict:
+    """GPU whole-game rollout; P1 re-plans, P2 uses its saved reply then B."""
+    from scripts.build_cfr69_p2_p1_d1_column import FirstReplyBPolicy
+
+    opponent = FirstReplyBPolicy(
+        blueprint, responder_snapshot or snapshot, prefetch_histories=128)
+    responder = CustomBatchedBR(opponent, depth=1, cache_size=8000)
+    engine = opponent.engine
+    engine.responder = responder
+    engine.batch_responder = True
+    engine.responder_history_batch_size = 32
+    first_table = torch.as_tensor(
+        np.array(np.load(snapshot / 'p2_first.npy', mmap_mode='r')), device='cuda')
+    opening_choices = responder.depth_one_choices_many(
+        [0] * opponent.n, np.arange(opponent.n), 0, history_batch_size=32)
+    if np.any(opening_choices < 0):
+        raise AssertionError('P1 opening responder produced a CALL')
+    pairs, weights = deal_distribution(opponent.spec, responder.hands)
+    rng = np.random.default_rng(seed)
+    results = []
+    started = time.perf_counter()
+    for at in range(0, games, batch):
+        count = min(batch, games-at)
+        sampled = pairs[rng.choice(len(pairs), size=count, p=weights)]
+        h0 = sampled[:, 0].astype(np.uint8)
+        h1 = sampled[:, 1].astype(np.uint8)
+        draws = rng.random((count, opponent.k), dtype=np.float32)
+        # The legacy whole-game simulator numbers P1's opening as depth zero;
+        # engine.run starts immediately after that opening. Preserve its
+        # random stream so the two evaluators can be compared game by game.
+        draws[:, :-1] = draws[:, 1:]
+        opening = opening_choices[h0].astype(np.uint8)
+        returns = engine.run(h0, h1, opening, draws,
+                             responder_seat=0, p2_first_table=first_table)
+        results.append(returns)
+        if progress_path is not None:
+            partial = np.concatenate(results)
+            win = float((1 + partial.mean()) / 2)
+            se = float(partial.std(ddof=1) / (2*np.sqrt(len(partial))))
+            progress_path.write_text(json.dumps({
+                'policy': 'FIRST_B', 'games': at+count,
+                'target_games': games, 'p1_win': win,
+                'p1_win_ci95': [win-1.96*se, win+1.96*se],
+                'elapsed_seconds': time.perf_counter()-started,
+                'p2_policy_prefetch_queries': opponent.prefetch_queries,
+                'p2_policy_network_rows': opponent.prefetch_network_rows,
+                'responder_choice_seconds': engine.later_choice_s},
+                indent=2), encoding='utf-8')
+        if at % (batch*4) == 0:
+            print(json.dumps({'policy': 'FIRST_B', 'games': at+count,
+                              'total': games, 'seconds': time.perf_counter()-started,
+                              'p2_policy_network_rows': opponent.prefetch_network_rows}),
+                  flush=True)
+    values = np.concatenate(results)
+    win = float((1+values.mean())/2)
+    se = float(values.std(ddof=1)/(2*np.sqrt(len(values))))
+    return {'p1_win': win, 'p1_win_ci95': [win-1.96*se, win+1.96*se],
+            'games': games, 'elapsed_seconds': time.perf_counter()-started,
+            'method': 'gpu_batched',
+            'p2_policy_prefetch_queries': opponent.prefetch_queries,
+            'p2_policy_network_rows': opponent.prefetch_network_rows,
+            'responder_choice_seconds': engine.later_choice_s,
+            'responder_unique_choices': engine.later_unique}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--blueprint', type=Path, required=True)
     ap.add_argument('--j-policy', type=Path, required=True)
     ap.add_argument('--p2-export', type=Path, required=True)
+    ap.add_argument('--responder-export', type=Path,
+                    help='Build the frozen P1 depth-one attacker against this P2 export')
     ap.add_argument('--run-root', type=Path, required=True)
     ap.add_argument('--output', type=Path, required=True)
-    ap.add_argument('--policies', nargs='+', choices=('B', 'J', 'M03'), default=['B', 'J', 'M03'])
+    ap.add_argument('--policies', nargs='+', choices=('B', 'J', 'M03', 'FIRST_B'), default=['B', 'J', 'M03'])
     ap.add_argument('--games', type=int, default=8192)
-    ap.add_argument('--batch', type=int, default=256)
+    ap.add_argument('--batch', type=int, default=2048)
+    ap.add_argument('--method', choices=('legacy', 'batched'), default='batched')
     ap.add_argument('--seed', type=int, default=20261026)
     args = ap.parse_args()
+    torch.set_num_threads(1)
     args.output.mkdir(parents=True, exist_ok=True)
     results = {}
     for name in args.policies:
-        policy = FrozenP2(args.blueprint, args.j_policy, name,
-                          args.p2_export, args.run_root)
-        results[name] = score(policy, args.games, args.batch, args.seed,
-                              args.output/'progress.json')
+        if name == 'FIRST_B' and args.method == 'batched':
+            results[name] = score_first_b_batched(
+                args.blueprint, args.p2_export, args.games, args.batch,
+                args.seed, args.output/'progress.json', args.responder_export)
+        else:
+            policy = FrozenP2(args.blueprint, args.j_policy, name,
+                              args.p2_export, args.run_root)
+            results[name] = score(policy, args.games, args.batch, args.seed,
+                                  args.output/'progress.json')
         (args.output/'metrics.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
         print(json.dumps({'complete_policy': name, 'result': results[name]}), flush=True)
 

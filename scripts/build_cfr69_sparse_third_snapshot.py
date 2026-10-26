@@ -25,6 +25,19 @@ def digest(path: Path) -> str:
     return hasher.hexdigest()
 
 
+def normalize_saved_rows(rows: np.ndarray, artifact: Path,
+                         max_drift: float = .002) -> tuple[np.ndarray, float]:
+    """Repair small float32 mass drift, but reject materially invalid policies."""
+    rows = np.asarray(rows, dtype=np.float32)
+    if not np.all(np.isfinite(rows)) or np.any(rows < -1e-7):
+        raise ValueError(f"Invalid response probabilities: {artifact}")
+    sums = rows.sum(axis=1, keepdims=True)
+    drift = float(np.max(np.abs(sums - 1)))
+    if np.any(sums <= 0) or drift > max_drift:
+        raise ValueError(f"Response row mass drift {drift:.6g}: {artifact}")
+    return np.maximum(rows, 0) / sums, drift
+
+
 def build(snapshot: Path, local_artifacts: list[Path], output: Path,
           device: str = "cpu") -> dict:
     opening = np.load(snapshot / "opening.npy", mmap_mode="r")
@@ -41,10 +54,12 @@ def build(snapshot: Path, local_artifacts: list[Path], output: Path,
         local = np.load(artifact / "response.npy")
         if local.shape[0] != n:
             raise ValueError(f"P1 hand count differs: {artifact}")
+        local, drift = normalize_saved_rows(local, artifact)
         roots.append(root)
         rows.append(expand_local_response(root, summary["actions"], local, k))
         sources.append({"artifact": str(artifact), "root": list(root),
                         "response_sha256": digest(artifact / "response.npy"),
+                        "max_row_mass_drift": drift,
                         "audit_passed": summary.get("audit_passed"),
                         "saved_response_candidate":
                         summary.get("saved_response_candidate")})

@@ -1,0 +1,888 @@
+<title>Hybrid CFR+ at 69 Claims</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How the 69-claim hybrid run combines frozen M10 tables, tabular CFR+ for P2's first two decisions and neural CFR+ for everything later, compared with exact, sampled-root tabular and neural CFR+.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: the same field manual as the neural CFR+ explainer. Sticky section index, a 68ch reading column, figures that use the full column. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #141821;
+  --ink-2: #454b58;
+  --muted: #6f7683;
+  --rule: #dfe2e8;
+  --soft: #eceef2;
+  --accent: #2a78d6;
+  --callout: #e9f1fb;
+  --warn: #fbeee6;
+  --code-bg: #eef0f4;
+  /* how a decision is made */
+  --m-frozen: #8d94a0;   /* fixed table, sampled like chance */
+  --m-exact: #6a4fc4;    /* exact dense table */
+  --m-table: #e0702f;    /* sampled tabular CFR+ */
+  --m-neural: #2a78d6;   /* neural CFR+ */
+  --m-leaf: #b9bec8;     /* frozen continuation values */
+  --m-frozen-bg: #e3e5ea;
+  --m-exact-bg: #ebe6fa;
+  --m-table-bg: #fbe7da;
+  --m-neural-bg: #dfeafa;
+  --m-leaf-bg: #eef0f3;
+  /* opponents in the result charts (dashboard colours) */
+  --s-b: #68788b;
+  --s-j: #b07a1a;
+  --s-ref: #1f9a6a;
+  --s-d1: #c43c6b;
+  --p1: #1f9a80;
+  --p2: #3a7fd0;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --surface: #181b21; --ink: #eceef2; --ink-2: #b8bdc8; --muted: #8b919d;
+    --rule: #2b2f38; --soft: #20242c; --accent: #4a93ea; --callout: #16223a; --warn: #2e1f17; --code-bg: #1f232b;
+    --m-frozen: #8a909c; --m-exact: #9b84ec; --m-table: #ef8a4c; --m-neural: #4a93ea; --m-leaf: #5c626e;
+    --m-frozen-bg: #262a32; --m-exact-bg: #2a2440; --m-table-bg: #3a261a; --m-neural-bg: #172a42; --m-leaf-bg: #1e2128;
+    --s-b: #8c9bb0; --s-j: #d39b3a; --s-ref: #3cc28f; --s-d1: #e3638f; --p1: #67dcc0; --p2: #78b7ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #181b21; --ink: #eceef2; --ink-2: #b8bdc8; --muted: #8b919d;
+  --rule: #2b2f38; --soft: #20242c; --accent: #4a93ea; --callout: #16223a; --warn: #2e1f17; --code-bg: #1f232b;
+  --m-frozen: #8a909c; --m-exact: #9b84ec; --m-table: #ef8a4c; --m-neural: #4a93ea; --m-leaf: #5c626e;
+  --m-frozen-bg: #262a32; --m-exact-bg: #2a2440; --m-table-bg: #3a261a; --m-neural-bg: #172a42; --m-leaf-bg: #1e2128;
+  --s-b: #8c9bb0; --s-j: #d39b3a; --s-ref: #3cc28f; --s-d1: #e3638f; --p1: #67dcc0; --p2: #78b7ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 17px; line-height: 1.6; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; padding-block: 40px 96px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-family: var(--font-display); font-size: 13px; }
+nav.toc .label { text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+nav.toc li { counter-increment: toc; }
+nav.toc a { display: grid; grid-template-columns: 22px 1fr; color: var(--ink-2); text-decoration: none; padding: 5px 8px; border-radius: 6px; line-height: 1.35; }
+nav.toc a::before { content: counter(toc); color: var(--muted); font-family: var(--font-mono); font-size: 11px; padding-top: 1px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--soft); color: var(--ink); outline: none; }
+main { min-width: 0; }
+header.hero { margin-bottom: 40px; }
+.eyebrow { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; font-weight: 600; color: var(--muted); }
+h1 { font-family: var(--font-display); font-stretch: 85%; font-weight: 750; font-size: clamp(34px, 5vw, 52px); line-height: 1.04; margin: 8px 0 16px; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: 28px; line-height: 1.15; margin: 64px 0 12px; text-wrap: balance; scroll-margin-top: 24px; }
+h3 { font-family: var(--font-display); font-weight: 650; font-size: 19px; margin: 32px 0 8px; text-wrap: balance; }
+p, ul, ol.body { max-width: 68ch; }
+p { margin: 0 0 14px; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 62ch; }
+code, .mono { font-family: var(--font-mono); font-size: .84em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-family: var(--font-display); font-size: 13px; color: var(--muted); }
+.status b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+figure { margin: 26px 0 30px; }
+figcaption { font-family: var(--font-display); font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 80ch; line-height: 1.45; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; }
+.scroll { overflow-x: auto; }
+.callout { background: var(--callout); border-radius: 8px; padding: 14px 18px; margin: 18px 0; max-width: 72ch; }
+.callout.warn { background: var(--warn); }
+.callout p:last-child { margin-bottom: 0; }
+.callout .k { font-family: var(--font-display); font-weight: 650; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; display: block; margin-bottom: 4px; color: var(--ink-2); }
+.eq { font-family: var(--font-mono); font-size: 14.5px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; margin: 14px 0 18px; max-width: 72ch; overflow-x: auto; line-height: 1.75; white-space: pre; }
+.eq .c { color: var(--muted); }
+sub, sup { font-size: .72em; }
+
+/* legend chips */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--font-display); font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1.5px solid; flex: none; }
+.sw.frozen { background: var(--m-frozen-bg); border-color: var(--m-frozen); background-image: repeating-linear-gradient(45deg, transparent 0 3px, var(--m-frozen) 3px 4px); }
+.sw.exact { background: var(--m-exact-bg); border-color: var(--m-exact); }
+.sw.table { background: var(--m-table-bg); border-color: var(--m-table); }
+.sw.neural { background: var(--m-neural-bg); border-color: var(--m-neural); }
+.sw.leaf { background: var(--m-leaf-bg); border-color: var(--m-leaf); background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--m-leaf) 3px 4px); }
+
+/* depth strips */
+.strips { display: grid; grid-template-columns: minmax(150px, 190px) repeat(7, minmax(78px, 1fr)); gap: 4px; min-width: 760px; font-family: var(--font-display); }
+.strips .hd { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 0 6px 4px; font-weight: 600; }
+.strips .hd small { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11px; }
+.strips .name { font-weight: 650; font-size: 14px; padding: 8px 6px; line-height: 1.25; align-self: center; }
+.strips .name small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.cell { border-radius: 6px; border: 1.5px solid; padding: 7px 8px; font-size: 12px; line-height: 1.3; min-height: 54px; position: relative; }
+.cell b { display: block; font-size: 12.5px; }
+.cell.frozen { background: var(--m-frozen-bg); border-color: var(--m-frozen); border-style: dashed; }
+.cell.exact { background: var(--m-exact-bg); border-color: var(--m-exact); }
+.cell.table { background: var(--m-table-bg); border-color: var(--m-table); }
+.cell.neural { background: var(--m-neural-bg); border-color: var(--m-neural); }
+.cell.leaf { background: var(--m-leaf-bg); border-color: var(--m-leaf); border-style: dashed; }
+.cell.span2 { grid-column: span 2; }
+.cell.span3 { grid-column: span 3; }
+.cell.span4 { grid-column: span 4; }
+.cell.span7 { grid-column: span 7; }
+.strips .sep { grid-column: 1 / -1; height: 6px; }
+.strips.hl .row-hybrid { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* comparison table */
+table.cmp { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 860px; font-family: var(--font-display); font-size: 13.5px; line-height: 1.42; }
+table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+table.cmp thead th { font-size: 14px; position: sticky; top: 0; background: var(--surface); border-bottom: 2px solid var(--ink); }
+table.cmp thead th .bar { display: block; height: 4px; border-radius: 2px; margin-bottom: 7px; }
+table.cmp tbody th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; width: 130px; }
+table.cmp td.hy { background: color-mix(in srgb, var(--m-table-bg) 45%, var(--m-neural-bg)); }
+
+/* tree panels */
+.trees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.trees .panel { padding: 12px 12px 14px; }
+.trees h4 { font-family: var(--font-display); margin: 0 0 2px; font-size: 15px; }
+.trees p { font-family: var(--font-display); font-size: 12.5px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.4; }
+.trees svg { width: 100%; height: auto; display: block; }
+
+/* routing matrix */
+.route { display: grid; grid-template-columns: 150px minmax(0,1fr) minmax(0,1fr); gap: 4px; min-width: 760px; font-family: var(--font-display); font-size: 13px; line-height: 1.38; }
+.route .hd { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; padding: 2px 8px 6px; }
+.route .dep { padding: 9px 8px; border-radius: 6px; border: 1.5px solid; }
+.route .dep b { display: block; font-size: 14px; }
+.route .dep span { color: var(--ink-2); font-size: 12px; }
+.route .act { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 10px; }
+.chip { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1.5px solid; margin-top: 5px; white-space: nowrap; }
+.chip.table { border-color: var(--m-table); background: var(--m-table-bg); }
+.chip.neural { border-color: var(--m-neural); background: var(--m-neural-bg); }
+.chip.none { border-color: var(--rule); color: var(--muted); }
+
+/* timeline */
+.tl { display: flex; height: 46px; border-radius: 6px; overflow: hidden; gap: 2px; font-family: var(--font-display); font-size: 12px; }
+.tl div { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; min-width: 4px; }
+.tl-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 18px; margin-top: 10px; font-family: var(--font-display); font-size: 13px; }
+.tl-key span { display: flex; gap: 8px; align-items: baseline; }
+.tl-key i { width: 12px; height: 12px; border-radius: 3px; flex: none; transform: translateY(1px); }
+.tl-key b { font-variant-numeric: tabular-nums; margin-left: auto; }
+
+/* interactive demos */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 22px; align-items: start; }
+.controls { display: grid; gap: 14px; font-family: var(--font-display); font-size: 14px; }
+.controls label { display: grid; gap: 4px; }
+.controls .lv { display: flex; justify-content: space-between; }
+.controls output { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button.step { font-family: var(--font-display); font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 6px; border: 1.5px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+button.step[aria-pressed="true"] { border-color: var(--ink); background: var(--soft); }
+button.step:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bars { display: grid; gap: 10px; font-family: var(--font-display); font-size: 13px; }
+.bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 68px; gap: 10px; align-items: center; }
+.bar-row .track { height: 18px; background: var(--soft); border-radius: 4px; position: relative; overflow: hidden; }
+.bar-row .fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; transition: width .25s ease; }
+.bar-row .val { font-family: var(--font-mono); font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .bar-row .fill { transition: none; } }
+.small { font-family: var(--font-display); font-size: 13px; color: var(--ink-2); }
+table.mini { border-collapse: collapse; font-family: var(--font-display); font-size: 13.5px; font-variant-numeric: tabular-nums; width: 100%; }
+table.mini th, table.mini td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; }
+table.mini th:first-child, table.mini td:first-child { text-align: left; }
+table.mini thead th { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+/* charts */
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: var(--font-display); fill: var(--muted); font-size: 11px; }
+.chart .ttl { fill: var(--ink); font-size: 13px; font-weight: 650; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { stroke: var(--muted); stroke-width: 1; }
+.charts2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-size: 12.5px; line-height: 1.4; padding: 7px 10px; border-radius: 6px; z-index: 20; max-width: 260px; font-variant-numeric: tabular-nums; }
+.series-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-display); font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+.series-key span { display: inline-flex; align-items: center; gap: 7px; }
+.series-key i { width: 18px; height: 0; border-top: 2.5px solid; display: inline-block; }
+.series-key i.dash { border-top-style: dashed; }
+details.table-view { margin-top: 10px; font-family: var(--font-display); font-size: 13px; }
+details.table-view summary { cursor: pointer; color: var(--accent); }
+details.table-view .scroll { max-height: 320px; overflow: auto; margin-top: 8px; }
+
+.runs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.run { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; font-family: var(--font-display); font-size: 13.5px; line-height: 1.45; display: grid; gap: 10px; align-content: start; }
+.run h4 { margin: 0; font-size: 15.5px; }
+.run .when { color: var(--muted); font-size: 12px; }
+.run .mini-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.run .mini-strip div { height: 26px; border-radius: 4px; border: 1.5px solid; font-size: 10.5px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--ink-2); }
+.run .mini-strip .frozen { background: var(--m-frozen-bg); border-color: var(--m-frozen); border-style: dashed; }
+.run .mini-strip .table { background: var(--m-table-bg); border-color: var(--m-table); }
+.run .mini-strip .neural { background: var(--m-neural-bg); border-color: var(--m-neural); }
+.run .verdict { border-top: 1px solid var(--rule); padding-top: 8px; color: var(--ink-2); }
+
+@media (max-width: 980px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav.toc { position: static; margin-bottom: 24px; }
+  nav.toc ol { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .trees, .runs { grid-template-columns: minmax(0, 1fr); }
+  .demo, .charts2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .bar-row { grid-template-columns: 104px minmax(0, 1fr) 58px; }
+  .eq { font-size: 12.5px; }
+}
+</style>
+
+<div class="page">
+<nav class="toc" aria-label="Sections">
+  <div class="label">Sections</div>
+  <ol>
+    <li><a href="#overview">Who decides where</a></li>
+    <li><a href="#size">Why mix tables and nets</a></li>
+    <li><a href="#core">The CFR+ core</a></li>
+    <li><a href="#three">Exact, sampled, neural</a></li>
+    <li><a href="#hybrid">The hybrid, step by step</a></li>
+    <li><a href="#tables">P2's regret tables</a></li>
+    <li><a href="#average">One average policy</a></li>
+    <li><a href="#compare">Side by side</a></li>
+    <li><a href="#frozen">What freezing does</a></li>
+    <li><a href="#results">Results so far</a></li>
+    <li><a href="#open">Open questions</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">69-claim Liar's Poker · explainer · 26 October 2026</div>
+  <h1>Hybrid CFR+ at 69 Claims</h1>
+  <p class="lede">The current run mixes three ways of making a decision. P1's first two decisions are M10's frozen tables. P2's first two decisions are learned in full-size regret tables. Every decision from the fifth claim onward is learned by neural networks. One sampled CFR+ loop updates the tables and the networks together.</p>
+  <div class="status" aria-label="Run status">
+    <span>Run <b>cfr69_hybrid_p2_20261026</b></span>
+    <span>Update <b>2,526</b> at the last status read</span>
+    <span><b>20.0B</b> sampled claim edges</span>
+    <span><b>101</b> measured training minutes</span>
+    <span>Latest published average <b>2,475</b></span>
+  </div>
+</header>
+
+<section id="overview">
+<h2>Who decides at each depth</h2>
+<p>Every public history in this game is an increasing list of claims. Depth 0 is P1's opening; depth 1 is P2's first reply; the players then alternate. Each solver below answers the same question at every depth: <em>what should the player to act do with this hand, given this history?</em> They differ in where that answer is stored and how it is updated.</p>
+<figure>
+  <div class="panel scroll">
+    <div class="strips" role="table" aria-label="Decision treatment by depth for four solvers">
+      <div class="hd" role="columnheader">Solver</div>
+      <div class="hd" role="columnheader">Depth 0<small>P1 opening</small></div>
+      <div class="hd" role="columnheader">Depth 1<small>P2 first reply</small></div>
+      <div class="hd" role="columnheader">Depth 2<small>P1 response</small></div>
+      <div class="hd" role="columnheader">Depth 3<small>P2 second</small></div>
+      <div class="hd" role="columnheader">Depth 4<small>P1 third</small></div>
+      <div class="hd" role="columnheader">Depth 5<small>P2 third</small></div>
+      <div class="hd" role="columnheader">Depth 6+<small>until CALL</small></div>
+
+      <div class="name">Exact CFR+<small>small specs only</small></div>
+      <div class="cell exact span7"><b>Dense regret and average tables for every history × hand × action</b>Values for the whole tree every iteration, with exact opponent-reach vectors and card blockers.</div>
+
+      <div class="sep"></div>
+      <div class="name">Tabular CFR+ with roots<small>R series; M and Q are variants</small></div>
+      <div class="cell table"><b>P1 table</b>learned inside CFR+</div>
+      <div class="cell table"><b>P2 table</b>saved as R's first reply</div>
+      <div class="cell table"><b>P1 table</b>learned inside CFR+</div>
+      <div class="cell table"><b>P2 table</b>saved as R's second decision</div>
+      <div class="cell table"><b>P1 menu choice</b>per hand</div>
+      <div class="cell leaf span2"><b>Frozen continuation values</b>B, always-CALL and earlier D1(R) columns, built by Monte Carlo rollouts. P2 follows B.</div>
+
+      <div class="sep"></div>
+      <div class="name">Neural CFR+<small>D8M, which became B</small></div>
+      <div class="cell neural span7"><b>Two regret networks and two average-strategy networks for every decision</b>Sampled GPU traversals produce records; networks are fitted to them each update. The O4 refit publishes the average.</div>
+
+      <div class="sep"></div>
+      <div class="name">Hybrid<small>running now</small></div>
+      <div class="cell frozen"><b>M10 opening</b>frozen, sampled like chance</div>
+      <div class="cell table"><b>P2 table</b>8,694 rows, seeded by R06</div>
+      <div class="cell frozen"><b>M10 response</b>frozen</div>
+      <div class="cell table"><b>P2 table</b>6.6M rows, seeded by R06</div>
+      <div class="cell neural span3"><b>Neural regret and average networks, both players</b>Start from B's behaviour, with zero regrets and empty replay. Traversals run to the end of the game.</div>
+    </div>
+    <div class="legend">
+      <span><i class="sw frozen"></i>Fixed policy, sampled like chance</span>
+      <span><i class="sw exact"></i>Exact dense table</span>
+      <span><i class="sw table"></i>Sampled tabular CFR+</span>
+      <span><i class="sw neural"></i>Neural CFR+</span>
+      <span><i class="sw leaf"></i>Frozen continuation values</span>
+    </div>
+  </div>
+  <figcaption>The hybrid row combines pieces that exist in the other three: frozen early play from the M series, P2 tables from the R series, and the late recipe that produced B. Unlike the R series, nothing is cut off at depth 4. Every traversal plays to a terminal CALL.</figcaption>
+</figure>
+</section>
+
+<section id="size">
+<h2>Why mix tables and networks</h2>
+<p>A public history is any subset of the 69 claims, so there are 2<sup>69</sup> ≈ 5.9 × 10<sup>20</sup> of them. Each player has 126 possible hands. The number of histories at depth <i>d</i> is C(69, <i>d</i>). It is tiny at the start and astronomically large in the middle.</p>
+<figure>
+  <div class="panel chart" id="sizeChart" role="img" aria-label="Number of information-set rows by depth, on a log scale"></div>
+  <figcaption>Information-set rows (histories × 126 hands) at each depth, on a log scale. Depths 1 and 3 fit in GPU memory as exact tables: 8,694 and 6,601,644 rows. Depth 4 alone has 864,501 histories (109 million rows), and the middle depths have about 10<sup>22</sup>. Beyond depth 3 only a function approximator can generalise between histories. Hover a bar for its count.</figcaption>
+</figure>
+<p>The early decisions are also the ones that matter most. Every game passes through depth 0 and 1. In the hybrid run, P1 reaches its third decision only about 8.5% of the time. A table gives these few, heavily visited rows an exact answer with no fitting error. The network then spends its capacity on the long tail.</p>
+</section>
+
+<section id="core">
+<h2>The CFR+ core that all four share</h2>
+<p>At one information set <i>I</i> with current strategy σ, let <i>v(I,a)</i> be the counterfactual value of taking action <i>a</i> and then following the current strategies. "Counterfactual" means each hidden history is weighted by chance and by the <em>opponent's</em> reach, never by the acting player's own reach.</p>
+<div class="eq">v(I)           = Σ<sub>a</sub> σ<sub>t</sub>(I,a) · v(I,a)
+r<sub>t</sub>(I,a)        = v(I,a) − v(I)                       <span class="c">instantaneous regret</span>
+R<sup>+</sup><sub>t</sub>(I,a)       = max(0, R<sup>+</sup><sub>t−1</sub>(I,a) + r<sub>t</sub>(I,a))         <span class="c">clip the running sum</span>
+σ<sub>t+1</sub>(I,a)      = R<sup>+</sup><sub>t</sub>(I,a) / Σ<sub>b</sub> R<sup>+</sup><sub>t</sub>(I,b)              <span class="c">regret matching</span>
+S(I,a)        += t · own_reach<sub>t</sub>(I) · σ<sub>t</sub>(I,a)            <span class="c">linear-weighted average</span></div>
+<p>The played policy is the normalised average <i>S</i>, not the last σ. The current strategy can oscillate; the average is what approaches equilibrium in a two-player zero-sum game.</p>
+<figure>
+  <div class="panel">
+    <div class="demo">
+      <div class="controls">
+        <div class="small">The worked example from the neural explainer: one information set with CALL and RAISE. Step through two iterations.</div>
+        <div class="btns" role="group" aria-label="Iteration">
+          <button class="step" id="it0" type="button" aria-pressed="true">Start</button>
+          <button class="step" id="it1" type="button" aria-pressed="false">After iteration 1</button>
+          <button class="step" id="it2" type="button" aria-pressed="false">After iteration 2</button>
+        </div>
+        <table class="mini" aria-label="Worked CFR+ iterations">
+          <thead><tr><th>Iteration</th><th>σ (CALL, RAISE)</th><th>Values</th><th>Regrets</th><th>R⁺ after clip</th></tr></thead>
+          <tbody>
+            <tr id="row1"><td>1</td><td>(0.5, 0.5)</td><td>(0.6, −0.2)</td><td>(0.4, −0.4)</td><td>(0.4, 0)</td></tr>
+            <tr id="row2"><td>2</td><td>(1, 0)</td><td>(−0.2, 0.6)</td><td>(0, 0.8)</td><td>(0.4, 0.8)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bars" id="coreBars" aria-live="polite"></div>
+    </div>
+  </div>
+  <figcaption>In iteration 2 the current strategy never plays RAISE, but CFR+ still values it and gains regret for it. That is why the traverser's own alternatives must be explored, and why the next strategy becomes (⅓, ⅔).</figcaption>
+</figure>
+<p>The four solvers keep these equations. What changes is which histories get a value each iteration, where <i>R</i> and <i>S</i> live, what increment gets added, and what happens past the region being learned.</p>
+</section>
+
+<section id="three">
+<h2>Exact, sampled, neural: the same tree, read three ways</h2>
+<figure>
+  <div class="trees" id="trees"></div>
+  <div class="legend">
+    <span><i class="sw exact"></i>Exact table row</span>
+    <span><i class="sw table"></i>Table row updated by sampled visits</span>
+    <span><i class="sw neural"></i>Visited row, becomes a network record</span>
+  </div>
+  <figcaption>A toy tree with a chance deal, then P1 (traverser) and P2 decisions. Solid coloured edges are evaluated this iteration. In the sampled panels, P2's moves are sampled and P1's are expanded. The same six roots are used in both, so the difference is only in what a visit does.</figcaption>
+</figure>
+
+<h3>Exact CFR+</h3>
+<p><code>cfr_plus_dense.py</code> stores arrays indexed by public history × private hand × action. Each iteration it computes values over the whole tree, using opponent-reach vectors over all hands and card-blocker matrices. It updates P1's regrets, then P2's, and adds reach-weighted strategies to the averages. An exact best response (<code>br_exact_dense_to_dense.py</code>) then measures the true exploitability. This is the reference implementation, but its work grows like 2<sup>claims</sup>. It is used on small specs; at 30 claims we evaluated one policy exactly, and 69 claims is far out of reach.</p>
+
+<h3>Tabular CFR+ with sampled roots (M, Q and R series)</h3>
+<p>The table covers only the first four claims. Each update samples deals (2 × 32,768 per player traversal, rising to 3 × 32,768), expands the updating player's actions, and samples the opponent's. At a cut after four claims, P1 picks one option per hand from a menu of <strong>frozen continuations</strong>: B, always-CALL and every earlier D1(R) responder. Their values come from precomputed Monte Carlo columns over all 864,501 four-claim histories, 16 rollouts per compatible hand pair. A visit to information set <i>I</i> adds to the table, and every root that misses <i>I</i> counts as a zero:</p>
+<div class="eq">R<sub>t</sub>(I,a) = max(0, R<sub>t−1</sub>(I,a) + (1/K) Σ<sub>k</sub> Z<sub>k</sub>(I) · G<sub>k</sub>(I,a))
+<span class="c">K roots this update · Z_k = 1 if root k visits I · G_k = its sampled advantage</span></div>
+<p>The sum estimates the exact counterfactual increment <i>q</i>·<i>g</i>, where <i>q</i> is the reach of <i>I</i>. It solves a <em>restricted</em> game whose late play is fixed by the menu, so the result is only as good as that menu and the rollout values.</p>
+
+<h3>Neural CFR+ (the D8M recipe)</h3>
+<p>The GPU traverser samples roots the same way, but a visited row becomes a training record rather than a table entry. Its target adds the fresh advantage to the old network prediction. The 69-claim recipe uses the cumulative mode, so nothing is divided by <i>t</i>. Records for the same information set are averaged before clipping (<code>aggregate_then_clip</code>), and every record has weight 1:</p>
+<div class="eq">target(I,a) = max(0, R̂<sub>t−1</sub>(I,a) + mean<sub>visits</sub>[G(I,a)])
+<span class="c">fit 120 steps × 4,096 rows, LR 3e-4, 2,048 × 2,048 regret network per player</span></div>
+<p>The fresh term is the <em>conditional</em> advantage <i>g</i>, not <i>q</i>·<i>g</i>. Ten visits give ten records with the same target, and the network's optimum is still <i>g</i>. Rarely visited rows get fewer gradient steps, but not a smaller target. Average-strategy records go to an 8M-row reservoir and are refitted by O4 (5,000 steps, batch 16,384) when a snapshot is published.</p>
+<figure>
+  <div class="panel">
+    <div class="demo">
+      <div class="controls">
+        <label for="visits"><span class="lv">Roots that visit <i>I</i>, out of K = 100 <output id="visitsOut">10</output></span>
+          <input type="range" id="visits" min="1" max="100" value="10"></label>
+        <label for="adv"><span class="lv">Sampled advantage G at each visit <output id="advOut">+1.0</output></span>
+          <input type="range" id="adv" min="-20" max="20" value="10"></label>
+        <div class="small" id="visitsNote"></div>
+      </div>
+      <div class="bars" id="visitBars" aria-live="polite"></div>
+    </div>
+  </div>
+  <figcaption>The same visits read by a table and by a network. The table's increment shrinks with reach. The network's fresh target does not; more visits only give it more records. In the hybrid, P2's first two decisions use the table rule and all later decisions use the network rule.</figcaption>
+</figure>
+</section>
+
+<section id="hybrid">
+<h2>The hybrid, step by step</h2>
+<p>The trainer is the neural runner (<code>run_cfr69_neural_suffix.py</code>) with a <code>HybridP2</code> object attached (<code>liars_poker/training/hybrid_p2.py</code>). At depths 1 and 3 the GPU traverser asks the tables for P2's strategy and sends P2's records to them; everywhere else it uses the networks. M10's decisions are table lookups that are sampled like chance and never learn.</p>
+
+<h3>What one traversal does at each depth</h3>
+<figure>
+  <div class="panel scroll">
+    <div class="route" id="route">
+      <div class="hd">Depth and policy</div>
+      <div class="hd">P1 traversal (P1 learns)</div>
+      <div class="hd">P2 traversal (P2 learns)</div>
+
+      <div class="dep" style="background:var(--surface);border-color:var(--rule)"><b>Deal</b><span>exact joint hand distribution, card removal, sampled without replacement</span></div>
+      <div class="act">Sample a deal (x, y).</div>
+      <div class="act">Sample a deal (x, y).</div>
+
+      <div class="dep" style="background:var(--m-frozen-bg);border-color:var(--m-frozen);border-style:dashed"><b>0 · P1 opening</b><span>M10 table, frozen</span></div>
+      <div class="act">Sample c ~ M10(·|x). No regret, no record.<br><span class="chip none">nothing stored</span></div>
+      <div class="act">Sample c ~ M10(·|x), as if chance.<br><span class="chip none">nothing stored</span></div>
+
+      <div class="dep" style="background:var(--m-table-bg);border-color:var(--m-table)"><b>1 · P2 first reply</b><span>P2 regret table</span></div>
+      <div class="act">Read P2's row, regret-match, sample r (CALL ends the game). Record the strategy for P2's average.<br><span class="chip table">table average S₁ += t·σ/(p·K<sub>P1</sub>)</span></div>
+      <div class="act"><b>Expand every legal action.</b> CALL is valued exactly. Advantages go to the pending table.<br><span class="chip table">pending Δ₁ += G/p</span></div>
+
+      <div class="dep" style="background:var(--m-frozen-bg);border-color:var(--m-frozen);border-style:dashed"><b>2 · P1 response</b><span>M10 table, frozen</span></div>
+      <div class="act">Sample a ~ M10(·|c,r,x).<br><span class="chip none">nothing stored</span></div>
+      <div class="act">Sample a ~ M10(·|c,r,x).<br><span class="chip none">nothing stored</span></div>
+
+      <div class="dep" style="background:var(--m-table-bg);border-color:var(--m-table)"><b>3 · P2 second</b><span>P2 regret table, packed rows</span></div>
+      <div class="act">Read the packed row, sample b. Record the strategy.<br><span class="chip table">table average S₃ += t·σ/(p·K<sub>P1</sub>)</span></div>
+      <div class="act">Expand <b>8 raises</b> (the top-regret one plus 7 random) with inclusion correction; CALL exact.<br><span class="chip table">pending Δ₃ += G/p</span></div>
+
+      <div class="dep" style="background:var(--m-neural-bg);border-color:var(--m-neural)"><b>4 · P1 third</b><span>P1 regret network</span></div>
+      <div class="act"><b>P1's first learned decision: expand every legal action.</b><br><span class="chip neural">P1 regret record</span></div>
+      <div class="act">Sample from P1's current network policy. Record it for P1's average.<br><span class="chip neural">P1 strategy reservoir, weight t/(p·K<sub>P2</sub>)</span></div>
+
+      <div class="dep" style="background:var(--m-neural-bg);border-color:var(--m-neural)"><b>5+ · both</b><span>regret networks to the end</span></div>
+      <div class="act">P1: 8 sampled raises plus exact CALL, giving regret records. P2: sampled, giving strategy records.<br><span class="chip neural">P1 regret</span> <span class="chip neural">P2 strategy</span></div>
+      <div class="act">P2: 8 sampled raises plus exact CALL, giving regret records. P1: sampled, giving strategy records.<br><span class="chip neural">P2 regret</span> <span class="chip neural">P1 strategy</span></div>
+    </div>
+  </div>
+  <figcaption>Strategy records always come from the <em>other</em> player's traversal. They sample the acting player's own actions, so own reach is already in how often a row appears. <i>p</i> is the probability that the traverser's own sampled-raise path was included; at fully expanded decisions it is 1. Values back up from real terminal payoffs. The Q network is only a variance-reducing baseline, never a leaf value.</figcaption>
+</figure>
+
+<h3>One update, in order</h3>
+<figure>
+  <div class="panel">
+    <div class="tl" id="timeline" aria-label="Time spent in each phase of one update"></div>
+    <div class="tl-key" id="timelineKey"></div>
+    <ol class="body small" style="margin:14px 0 0;padding-left:20px;max-width:none">
+      <li><b>P1 traversal.</b> 1,793,440 roots. P2 plays from the current tables; strategy observations go to the table averages.</li>
+      <li><b>Fit P1's regret network</b> on that update's 303,746 records (125,815 distinct information sets).</li>
+      <li><b>P2 traversal.</b> 20,006 roots, using P1's freshly fitted network. Advantages at depths 1 and 3 accumulate in a pending buffer; the tables are not changed mid-collection.</li>
+      <li><b>Apply the tables once:</b> R ← max(0, R + Δ / K<sub>P2</sub>). This takes 3 ms on the GPU.</li>
+      <li><b>Fit P2's regret network</b> on 107,567 records (87,520 information sets).</li>
+      <li><b>Online average fits:</b> 30 steps per player on the 8M-row strategy reservoirs.</li>
+    </ol>
+  </div>
+  <figcaption>Measured at update 2,583 (2.38 s in all). The phases run in the order shown. Only the combined time of the two regret fits is logged, so the bar draws them as two equal halves. Root counts differ by about 90×. A P1 root usually ends in a CALL before P1's learned suffix and costs about 2.2 claim edges. A P2 root expands its first reply fully and costs about 200. The controller balances edge work, about 4M per seat, not roots.</figcaption>
+</figure>
+</section>
+
+<section id="tables">
+<h2>P2's regret tables</h2>
+<p>The depth-1 table is indexed by (opening <i>c</i>, P2 hand, action): 69 × 126 rows × 70 columns. The depth-3 table is indexed by (<i>c</i>, <i>r</i>, <i>a</i>, P2 hand) and stores only CALL and the legal raises above <i>a</i>. There are 52,394 public triples, 6,601,644 hand rows and 115,528,770 entries, about 441 MiB in float32. Regrets, pending increments, average sums and the R06 seed all stay on the GPU. No Python loop runs over rows.</p>
+<h3>The update rule</h3>
+<div class="eq">Δ(I,a)  = Σ<sub>visits by P2 roots</sub> G(I,a) / p          <span class="c">collected during the P2 traversal</span>
+R(I,a)  ← max(0, R(I,a) + Δ(I,a) / K<sub>P2</sub>)           <span class="c">clip once, after aggregation</span>
+σ(I,a)  = R(I,a) / Σ<sub>b</sub> R(I,b)    (uniform over legal actions if all are 0)</div>
+<p>This is the sampled-table rule from the R series, applied inside a traversal that continues to terminal play. Opposing increments within one update cancel before clipping. The check script confirms that the tables stay fixed during collection.</p>
+<h3>Seeding from R06 without imposing a fake history</h3>
+<p>R06 gives probabilities, not genuine cumulative regrets. The hybrid turns them into initial positive regrets, scaled by each row's exact counterfactual mass under M10 and the deal distribution:</p>
+<div class="eq">mass<sub>1</sub>(c, y)       = Σ<sub>x</sub> Pr(x, y) · M10(c | x)
+mass<sub>3</sub>(c, r, a, y) = Σ<sub>x</sub> Pr(x, y) · M10(c | x) · M10(a | c, r, x)
+R<sub>0</sub>(I, a)          = mass(I) · R06(I, a) · 1 utility unit</div>
+<p>P2's own probability of choosing <i>r</i> is deliberately left out, as counterfactual reach requires. Without this scaling, a rarely reached row would hold the same prior as a common one. Every update then divides by K<sub>P2</sub>, so the rare row's prior would be overwritten far more slowly in relative terms. The prior is added once and is not repeated.</p>
+<figure>
+  <div class="panel">
+    <div class="bars" id="coverageBars"></div>
+  </div>
+  <figcaption>How much of each table P2 actually reaches, measured as rows with at least one average-strategy observation by update 2,583. Rows never observed fall back to R06's probabilities when the policy is published. A snapshot stores only the observed depth-3 rows and refers to R06 for the rest. The first sparse export was 1.7 MiB rather than 381 MiB.</figcaption>
+</figure>
+</section>
+
+<section id="average">
+<h2>Forming one average policy</h2>
+<p>The table averages and the network reservoirs have to target the same weighting, or the published policy would mix two different averages. Both follow these rules:</p>
+<ul>
+  <li><b>Linear iteration weight</b> <i>t</i>, as in CFR+.</li>
+  <li><b>Inverse path inclusion</b> 1/<i>p</i>, which corrects for the traverser's own sampled raises.</li>
+  <li><b>Divide by the source traversal's root count</b> K. This is new in the hybrid. Without it, an update that ran more roots would count more in the average simply because it generated more records.</li>
+  <li><b>No extra own-reach factor.</b> The acting player's own earlier actions already decide how often its rows are visited. Multiplying by own reach again would count it twice.</li>
+</ul>
+<figure>
+  <div class="panel">
+    <div class="demo">
+      <div class="controls">
+        <div class="small">Iteration 1 plays CALL at <i>I</i>; iteration 2 plays RAISE. Iteration weights are 1 and 2. Set how often P2's own earlier play reaches <i>I</i> in each iteration.</div>
+        <label for="reach1"><span class="lv">Own reach in iteration 1 <output id="r1Out">0.9</output></span><input type="range" id="reach1" min="1" max="100" value="90"></label>
+        <label for="reach2"><span class="lv">Own reach in iteration 2 <output id="r2Out">0.1</output></span><input type="range" id="reach2" min="1" max="100" value="10"></label>
+      </div>
+      <div class="bars" id="avgBars" aria-live="polite"></div>
+    </div>
+  </div>
+  <figcaption>With reaches 0.9 and 0.1 the correct weights are 9 : 2. Visits already happen in proportion to own reach, so a weight of t per visit gives exactly this. Ignoring reach would give 1 : 2. Multiplying visits by reach again would give 81 : 2.</figcaption>
+</figure>
+<div class="callout">
+  <span class="k">Two kinds of regret in one solver</span>
+  <p>The table rows add <i>q</i>·<i>g</i> (sum over visits ÷ K), as exact CFR+ does. The network rows learn the conditional <i>g</i> with unit weights, as in the D8M recipe. They are different information sets, and regret matching normalises within each row, so a constant scale factor does not change a strategy. Where it can matter is how a row combines evidence from updates with very different reach. On that question the tables follow the exact rule more closely than the networks do.</p>
+</div>
+</section>
+
+<section id="compare">
+<h2>Side by side</h2>
+<figure>
+  <div class="panel scroll" style="padding:0">
+    <table class="cmp">
+      <thead><tr>
+        <th></th>
+        <th><span class="bar" style="background:var(--m-exact)"></span>Exact CFR+</th>
+        <th><span class="bar" style="background:var(--m-table)"></span>Tabular CFR+ with roots</th>
+        <th><span class="bar" style="background:var(--m-neural)"></span>Neural CFR+</th>
+        <th><span class="bar" style="background:linear-gradient(90deg,var(--m-frozen) 0 25%,var(--m-table) 25% 55%,var(--m-neural) 55%)"></span>Hybrid</th>
+      </tr></thead>
+      <tbody>
+        <tr><th>Example</th><td>Dense solver, small specs</td><td>R series, with M and Q as variants (R06 is the hybrid's P2 seed)</td><td>D8M at 42,752 updates (policy B)</td><td class="hy">cfr69_hybrid_p2_20261026</td></tr>
+        <tr><th>Learned region</th><td>Whole game</td><td>First four claims; P1 picks a frozen continuation at the cut</td><td>Whole game</td><td class="hy">P2 at depths 1 and 3 (tables); both players at depth 4+ (networks)</td></tr>
+        <tr><th>Frozen parts</th><td>None</td><td>Everything after the cut: menu columns, P2 follows B</td><td>None</td><td class="hy">M10's opening and response, sampled like chance</td></tr>
+        <tr><th>Values from</th><td>Exact backward pass over every history and hand</td><td>Sampled deals and opponent actions; Monte Carlo leaf columns</td><td>Sampled traversal to terminal, Q baseline</td><td class="hy">Sampled traversal to terminal, Q baseline; no leaf table</td></tr>
+        <tr><th>Regret storage</th><td>Tables</td><td>Tables (P2 second decision packed, about 0.43 GiB)</td><td>2,048 × 2,048 network per player</td><td class="hy">P2 tables of 8,694 and 6.6M rows; networks for depth 4+</td></tr>
+        <tr><th>Increment</th><td>Exact counterfactual <i>q</i>·<i>g</i></td><td>Σ visits G ÷ K (estimates <i>q</i>·<i>g</i>)</td><td>Old prediction + mean of the visits' G (conditional <i>g</i>); no division by t; unit weights</td><td class="hy">Tables: Σ G ÷ K<sub>P2</sub>. Networks: as neural</td></tr>
+        <tr><th>Clipping</th><td>Running sum per entry</td><td>Once per update after aggregation</td><td>Per information set, after aggregating that update's records</td><td class="hy">Both: once per update after aggregation</td></tr>
+        <tr><th>Average policy</th><td>Exact own-reach-weighted sums</td><td>Visit counts × t per row</td><td>Reservoir with weights t/p; O4 refit</td><td class="hy">Tables: t/(p·K<sub>P1</sub>). Reservoir: t/(p·K). O4 refit at publication</td></tr>
+        <tr><th>Fitting error</th><td>None</td><td>None in the table; noise in leaf columns</td><td>Regret and average fits never close the gap exactly</td><td class="hy">None for P2's early rows; same as neural later</td></tr>
+        <tr><th>Cost per update</th><td>Grows like 2<sup>claims</sup></td><td>About 0.7–0.9 s, plus hours of column building per menu round</td><td>About 3 s per 8M-edge update (6.3 training minutes per billion edges)</td><td class="hy">About 2.4 s at 8M edges</td></tr>
+        <tr><th>What it promises</th><td>Average → Nash of the full game</td><td>Approximately an equilibrium of the restricted game with that menu</td><td>No guarantee; checked empirically</td><td class="hy">No guarantee. At best, a good P2 and suffix <em>against M10's openings</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>Costs are measured per-update times from the respective experiment docs, not matched comparisons. The R series' CFR+ figure excludes continuation-column building, which dominated that loop.</figcaption>
+</figure>
+</section>
+
+<section id="frozen">
+<h2>What freezing does</h2>
+<p>Freezing M10 means its moves enter the traversal the way chance does. Their probabilities shape which hands and histories P2 and the suffix see. They carry no regret, and nothing in training can exploit a deviation from them. The result is CFR+ in a <strong>restricted game</strong>. An opponent who is not bound to M10 can open differently and reach hands and histories that training rarely sampled. Three runs in two days tested how much freezing to keep:</p>
+<div class="runs">
+  <div class="run">
+    <div><h4>A · M10 and R06 frozen</h4><div class="when">25 October · paused at 1,267</div></div>
+    <div class="mini-strip" aria-label="Depths 0 to 5"><div class="frozen">M10</div><div class="frozen">R06</div><div class="frozen">M10</div><div class="frozen">R06</div><div class="neural">net</div><div class="neural">net</div></div>
+    <div>Both players' first two decisions fixed; neural suffix from depth 4.</div>
+    <div class="verdict">P1 improved against a D1 attacker that kept the training openings, but got worse against an unrestricted one.</div>
+  </div>
+  <div class="run">
+    <div><h4>B · M10 frozen, P2 all neural</h4><div class="when">25–26 October · paused at 4,157</div></div>
+    <div class="mini-strip"><div class="frozen">M10</div><div class="neural">net</div><div class="frozen">M10</div><div class="neural">net</div><div class="neural">net</div><div class="neural">net</div></div>
+    <div>P2 free to adapt its early ranges, but its early decisions learned only by the network.</div>
+    <div class="verdict">Replaced by C, which keeps P2's early rows exact instead of approximating them.</div>
+  </div>
+  <div class="run">
+    <div><h4>C · Hybrid</h4><div class="when">26 October · running</div></div>
+    <div class="mini-strip"><div class="frozen">M10</div><div class="table">table</div><div class="frozen">M10</div><div class="table">table</div><div class="neural">net</div><div class="neural">net</div></div>
+    <div>P2's early decisions in exact tables seeded from R06; one CFR+ loop with the neural suffix.</div>
+    <div class="verdict">P1's suffix beats B against the learned P2. P2 is now specialised to M10.</div>
+  </div>
+</div>
+</section>
+
+<section id="results">
+<h2>Results so far</h2>
+<p>Each published average is played in 65,536 paired games per matchup against B, J, the other seat's frozen reference (R06+B for P1, M10+B for P2), and a fresh depth-one attacker built against that snapshot (D1). D1 scores are lower bounds on exploitability, not exact values.</p>
+<figure>
+  <div class="series-key" id="seriesKey"></div>
+  <div class="charts2">
+    <div class="panel chart" id="trajP1" role="img" aria-label="P1 win rate over hybrid updates"></div>
+    <div class="panel chart" id="trajP2" role="img" aria-label="P2 win rate over hybrid updates"></div>
+  </div>
+  <details class="table-view"><summary>Show the numbers</summary><div class="scroll" id="trajTable"></div></details>
+  <figcaption>Win percentage for the named seat, by hybrid update; update 0 is the starting point (M10+B for P1, R06+B for P2). Note the different y-axes. P1's score against D1 is flat. P2 improves against its training opponent, M10+B, but drops sharply against B, J and especially its own D1 attacker.</figcaption>
+</figure>
+<div class="callout warn">
+  <span class="k">The P2 specialisation</span>
+  <p>At update 2,475 the hybrid P2 wins <b>50.33%</b> against M10+B, up 1.05 points [0.79, 1.32] from R06+B. Against B it wins 45.33%, 4.29 points lower. Its own D1 attacker holds it to <b>22.2%</b>, against 48.2% for R06+B. That is what training against one frozen P1 can produce, and the run was set up with P1's suffix as the objective. The likely mechanism is that a free attacker steers into openings and later histories P2 never trained on. This page has not tested that.</p>
+</div>
+<h3>Paired suffix comparisons</h3>
+<figure>
+  <div class="panel chart" id="forest" role="img" aria-label="Paired changes with 95% confidence intervals"></div>
+  <figcaption>Paired whole-game change in the evaluated seat's win percentage, with 95% intervals. The first four rows are from run A at update 1,100, comparing its suffix with B's. The last three are from the hybrid at checkpoint 2,365, against that checkpoint's current P2, using 524,288 paired deals. Under the training openings, the learned suffix is better than B. P1 reaches its third decision only 8.5% of the time, so a 1.34-point gain there shows up as about 0.11 points overall.</figcaption>
+</figure>
+</section>
+
+<section id="open">
+<h2>Open questions</h2>
+<ul>
+  <li><b>Exposure beyond one opening.</b> Run A showed that P1 gains under the training openings and loses against free ones. The hybrid's P2 shows the same effect from the other side. A suffix that sees several opening policies, including attacker-induced ones, is the obvious next variant.</li>
+  <li><b>Averaging lag.</b> At 2,365 the current regret-matching suffix beat both the online average and O4 against the same opponents. It is not yet known whether a longer O4 fit or weight-proportional sampling closes that gap. The P1 reservoir's weight effective sample size is only 16.6% of its 8M rows.</li>
+  <li><b>Regret-fit fidelity.</b> After fitting, the residual target gap is about 1.05–1.09 times the gap before fitting, as in the D8M era. This calls for a controlled fork with a larger regret batch or a different LR schedule, changing one factor at a time.</li>
+  <li><b>Edge budget.</b> 8M sampled edges per update was the strongest lever historically. 16M against 8M has not been tested for this restricted game.</li>
+</ul>
+<p class="small">Sources: <code>docs/experiments/69_claim/2026-10-26_00-37-15_69_claim_hybrid_tabular_p2_neural_suffix.md</code>, <code>…_hybrid_crossplay_and_recipe_audit.md</code>, <code>2026-10-25_15-52-00_69_claim_m10_r06_neural_suffix_cfr.md</code>, <code>2026-10-24_16-57-57_69_claim_r_two_decision_meta_loop.md</code>, <code>docs/explainers/cfr_plus_reach_sampling_and_neural_targets.md</code>. Code: <code>liars_poker/training/hybrid_p2.py</code>, <code>liars_poker/algo/neural_cfr_plus_gpu.py</code>, <code>liars_poker/algo/deep_cfr_plus.py</code>. Live run values were read from the 5090's <code>status.json</code>, <code>training.jsonl</code> and <code>evaluations.jsonl</code> on 26 October.</p>
+</section>
+</main>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip = $('tip');
+function showTip(e, html){ tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+function moveTip(e){ const pad = 14; let x = e.clientX + pad, y = e.clientY + pad; const r = tip.getBoundingClientRect(); if (x + r.width > innerWidth - 8) x = e.clientX - r.width - pad; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+function hideTip(){ tip.hidden = true; }
+const fmt = (v, d=1) => v.toLocaleString('en-GB', {minimumFractionDigits:d, maximumFractionDigits:d});
+const big = v => { if (v < 1e6) return Math.round(v).toLocaleString('en-GB'); const e = Math.floor(Math.log10(v)); return (v/Math.pow(10,e)).toFixed(2) + ' × 10^' + e; };
+
+/* ---------- bars helper ---------- */
+function bars(el, rows, max){
+  el.innerHTML = rows.map(r => `<div class="bar-row"><span>${r.label}</span><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(100, Math.abs(r.v)/max*100))}%;background:${r.color}"></div></div><span class="val">${r.text}</span></div>`).join('');
+}
+
+/* ---------- size chart ---------- */
+function drawSize(){
+  const el = $('sizeChart');
+  const lgC = []; let acc = 0; // log10 C(69,d)
+  const lf = [0]; for (let i=1;i<=69;i++) lf[i] = lf[i-1] + Math.log10(i);
+  for (let d=0; d<=69; d++) lgC.push(lf[69]-lf[d]-lf[69-d]);
+  const W = 900, Ht = 300, L = 54, R = 12, T = 22, B = 40;
+  const ymax = 23;
+  const x = d => L + (d + .5) * (W-L-R)/70, bw = (W-L-R)/70 - 2;
+  const y = v => Ht - B - v/ymax*(Ht-T-B);
+  const col = d => d===0||d===2 ? css('--m-frozen') : (d===1||d===3 ? css('--m-table') : css('--m-neural'));
+  let s = `<svg viewBox="0 0 ${W} ${Ht}">`;
+  for (let v=0; v<=ymax; v+=4){ s += `<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">10^${v}</text>`; }
+  for (let d=0; d<=69; d++){
+    const v = lgC[d] + Math.log10(126);
+    s += `<rect data-d="${d}" x="${x(d)-bw/2}" y="${y(v)}" width="${bw}" height="${Math.max(1,y(0)-y(v))}" rx="2" fill="${col(d)}"/>`;
+  }
+  for (const d of [0,4,10,20,34,50,69]) s += `<text x="${x(d)}" y="${Ht-B+16}" text-anchor="middle">${d}</text>`;
+  s += `<text x="${(L+W-R)/2}" y="${Ht-6}" text-anchor="middle">depth (number of claims already made)</text>`;
+  const ann = (d, txt, level) => { const v = lgC[d]+Math.log10(126), tx = x(7); return `<polyline fill="none" points="${x(d)},${y(v)-3} ${x(d)},${y(level)} ${tx-4},${y(level)}" stroke="${css('--muted')}"/><text x="${tx}" y="${y(level)+4}" fill="${css('--ink-2')}">${txt}</text>`; };
+  s += ann(1, 'depth 1 table · 8,694 rows', 22.2);
+  s += ann(3, 'depth 3 table · 6.6M rows', 20.9);
+  s += ann(4, 'depth 4 · 109M rows (first neural depth)', 19.6);
+  const pk = 34; s += `<text x="${x(pk)}" y="${y(lgC[pk]+Math.log10(126))-8}" text-anchor="middle" fill="${css('--ink-2')}">peak ≈ ${big(Math.pow(10, lgC[pk]+Math.log10(126)))} rows</text>`;
+  s += `<rect x="${L}" y="${y(ymax)}" width="${W-L-R}" height="${y(0)-y(ymax)}" fill="transparent" id="sizeHit"/>`;
+  s += `</svg>`;
+  el.innerHTML = s;
+  const svg = el.querySelector('svg');
+  svg.addEventListener('mousemove', e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const d = Math.floor((p.x - L) / ((W-L-R)/70));
+    if (d < 0 || d > 69) return hideTip();
+    const hist = Math.pow(10, lgC[d]);
+    const who = d===0||d===2 ? 'P1 · frozen M10' : d===1||d===3 ? 'P2 · regret table' : (d%2===0 ? 'P1' : 'P2') + ' · neural';
+    showTip(e, `<b>Depth ${d}</b> · ${who}<br>${big(hist)} histories<br>${big(hist*126)} hand rows`);
+  });
+  svg.addEventListener('mouseleave', hideTip);
+}
+
+/* ---------- core CFR stepper ---------- */
+const coreStates = [
+  {R:[0,0], s:[.5,.5], note:'All regrets zero: regret matching plays uniformly.'},
+  {R:[.4,0], s:[1,0], note:'Only CALL has positive regret, so the next strategy is pure CALL.'},
+  {R:[.4,.8], s:[1/3,2/3], note:'RAISE gained regret even though it was not played.'}
+];
+function drawCore(i){
+  [0,1,2].forEach(k => $('it'+k).setAttribute('aria-pressed', String(k===i)));
+  $('row1').style.opacity = i>=1 ? 1 : .35; $('row2').style.opacity = i>=2 ? 1 : .35;
+  const st = coreStates[i];
+  const el = $('coreBars');
+  bars(el, [
+    {label:'R⁺ CALL', v:st.R[0], text:fmt(st.R[0],2), color:css('--m-exact')},
+    {label:'R⁺ RAISE', v:st.R[1], text:fmt(st.R[1],2), color:css('--m-exact')},
+    {label:'next σ CALL', v:st.s[0], text:fmt(st.s[0],2), color:css('--accent')},
+    {label:'next σ RAISE', v:st.s[1], text:fmt(st.s[1],2), color:css('--accent')}
+  ], 1);
+  el.insertAdjacentHTML('beforeend', `<div class="small">${st.note}</div>`);
+}
+[0,1,2].forEach(k => $('it'+k).addEventListener('click', () => drawCore(k)));
+
+/* ---------- visits demo ---------- */
+function drawVisits(){
+  const v = +$('visits').value, g = +$('adv').value/10;
+  $('visitsOut').textContent = v; $('advOut').textContent = (g>=0?'+':'') + fmt(g,1);
+  const table = v/100*g;
+  bars($('visitBars'), [
+    {label:'Table increment', v:table, text:(table>=0?'+':'')+fmt(table,2), color:css('--m-table')},
+    {label:'Network fresh target', v:g, text:(g>=0?'+':'')+fmt(g,2), color:css('--m-neural')},
+    {label:'Network records', v:v, text:String(v), color:css('--m-leaf')}
+  ], 2);
+  $('visitsNote').innerHTML = `Reach estimate q ≈ ${v}/100 = ${fmt(v/100,2)}. The table adds q·g = ${fmt(table,2)}; the network is trained towards g = ${fmt(g,2)} on ${v} record${v===1?'':'s'}. The records bar is scaled to 100.`;
+  // rescale records bar to 100
+  const rows = $('visitBars').querySelectorAll('.fill'); rows[2].style.width = v + '%';
+}
+$('visits').addEventListener('input', drawVisits); $('adv').addEventListener('input', drawVisits);
+
+/* ---------- averaging demo ---------- */
+function drawAvg(){
+  const r1 = +$('reach1').value/100, r2 = +$('reach2').value/100;
+  $('r1Out').textContent = fmt(r1,2); $('r2Out').textContent = fmt(r2,2);
+  const rows = [
+    ['Correct: t × own reach', 1*r1, 2*r2, css('--m-table')],
+    ['Ignoring reach', 1, 2, css('--m-leaf')],
+    ['Reach counted twice', r1*r1, 2*r2*r2, css('--s-d1')]
+  ];
+  $('avgBars').innerHTML = rows.map(([lab,a,b,c]) => {
+    const p = a/(a+b);
+    return `<div class="bar-row"><span>${lab}</span><div class="track"><div class="fill" style="width:${p*100}%;background:${c}"></div></div><span class="val">${fmt(p*100,0)}% CALL</span></div>`;
+  }).join('') + `<div class="small">Correct CALL : RAISE weight = ${fmt(r1,2)} : ${fmt(2*r2,2)}.</div>`;
+}
+$('reach1').addEventListener('input', drawAvg); $('reach2').addEventListener('input', drawAvg);
+
+/* ---------- three trees ---------- */
+function drawTrees(){
+  // levels: 0 chance, 1 P1 (traverser, 3 children), 2 P2 (opponent, 2 children), 3 P1 (2 children), 4 leaves
+  const W = 300, H = 210, levels = [1,3,6,12,24];
+  const xs = levels.map(n => Array.from({length:n}, (_,i) => 14 + (i+.5)*(W-28)/n));
+  const ys = [18, 66, 114, 160, 196];
+  // sampled roots: chance child, P2 child choices (indexes)
+  const roots = [[0,0],[0,1],[1,0],[1,0],[2,1],[2,1]];
+  const sampledEdges = new Set(), visited = new Set(['1-0','1-1','1-2','0-0']);
+  roots.forEach(([c, o]) => {
+    sampledEdges.add(`0-0-1-${c}`);
+    // P1 (traverser) at level1 expands its 2 actions -> level2 nodes c*2, c*2+1
+    for (const a of [0,1]){ const n2 = c*2+a; sampledEdges.add(`1-${c}-2-${n2}`); visited.add(`2-${n2}`);
+      const n3 = n2*2+o; sampledEdges.add(`2-${n2}-3-${n3}`); visited.add(`3-${n3}`);
+      for (const b of [0,1]){ const n4 = n3*2+b; sampledEdges.add(`3-${n3}-4-${n4}`); visited.add(`4-${n4}`); } }
+  });
+  // Note: level 1 here is drawn with 3 nodes (chance children); traverser branches 2 at level 1->2
+  const kids = (lv, i) => lv===0 ? [0,1,2] : [i*2, i*2+1];
+  const make = (mode) => {
+    const c = mode==='exact' ? css('--m-exact') : mode==='table' ? css('--m-table') : css('--m-neural');
+    const bgc = mode==='exact' ? css('--m-exact-bg') : mode==='table' ? css('--m-table-bg') : css('--m-neural-bg');
+    const faint = css('--rule');
+    let s = `<svg viewBox="0 0 ${W} ${H+ (mode==='neural'?34:0)}" aria-hidden="true">`;
+    for (let lv=0; lv<4; lv++) for (let i=0;i<levels[lv];i++) for (const k of kids(lv,i)){
+      const on = mode==='exact' || sampledEdges.has(`${lv}-${i}-${lv+1}-${k}`);
+      s += `<line x1="${xs[lv][i]}" y1="${ys[lv]}" x2="${xs[lv+1][k]}" y2="${ys[lv+1]}" stroke="${on?c:faint}" stroke-width="${on?2:1.2}"/>`;
+    }
+    for (let lv=0; lv<5; lv++) for (let i=0;i<levels[lv];i++){
+      const isInfo = lv===1 || lv===2 || lv===3;
+      const on = mode==='exact' || visited.has(`${lv}-${i}`);
+      const r = lv===4 ? 3 : 6;
+      if (lv===0) { s += `<circle cx="${xs[0][0]}" cy="${ys[0]}" r="7" fill="${css('--surface')}" stroke="${css('--muted')}" stroke-width="1.5"/>`; continue; }
+      if (lv===4) { s += `<rect x="${xs[lv][i]-3}" y="${ys[lv]-3}" width="6" height="6" fill="${on?css('--ink-2'):faint}"/>`; continue; }
+      const fill = mode==='neural' ? (on ? c : css('--surface')) : (on ? bgc : css('--surface'));
+      s += `<circle cx="${xs[lv][i]}" cy="${ys[lv]}" r="${r}" fill="${fill}" stroke="${on?c:faint}" stroke-width="1.8"/>`;
+    }
+    const lab = ['deal','P1 · traverser','P2 · sampled','P1 · traverser'];
+    s += `<text x="${W-4}" y="${ys[1]-10}" text-anchor="end" font-family="Archivo,sans-serif" font-size="10" fill="${css('--muted')}">${lab[1]}</text>`;
+    s += `<text x="${W-4}" y="${ys[2]-10}" text-anchor="end" font-family="Archivo,sans-serif" font-size="10" fill="${css('--muted')}">${lab[2]}</text>`;
+    s += `<text x="${W-4}" y="${ys[3]-10}" text-anchor="end" font-family="Archivo,sans-serif" font-size="10" fill="${css('--muted')}">${lab[3]}</text>`;
+    if (mode==='neural'){
+      s += `<rect x="40" y="${H+6}" width="${W-80}" height="24" rx="6" fill="${bgc}" stroke="${c}" stroke-width="1.5"/><text x="${W/2}" y="${H+22}" text-anchor="middle" font-family="Archivo,sans-serif" font-size="11" font-weight="600" fill="${css('--ink')}">visited rows → records → regret network</text>`;
+    }
+    return s + '</svg>';
+  };
+  $('trees').innerHTML = [
+    ['exact','Exact','Every history and every hand is evaluated each iteration, using reach vectors over all 126 hands. Each row of the table gets the exact increment.'],
+    ['table','Sampled table','Six sampled roots. P1 expands both actions; P2 and chance are sampled. Visited rows get Σ G ÷ K. Unvisited rows get nothing this update, which correctly counts as zero.'],
+    ['neural','Neural','The same six roots. Each visited P1 row becomes a training record with target ≈ g. There is no row to leave unvisited. The network generalises, for better or worse.']
+  ].map(([m,h,p]) => `<div class="panel"><h4>${h}</h4>${make(m)}<p>${p}</p></div>`).join('');
+}
+
+/* ---------- timeline ---------- */
+function drawTimeline(){
+  const parts = [
+    ['P1 traversal', 1.0117, css('--p1')],
+    ['Regret fits (both)', 0.6081, css('--m-neural')],
+    ['P2 traversal', 0.5532, css('--p2')],
+    ['Online average fits', 0.2091, css('--s-b')],
+    ['Table apply', 0.0033, css('--m-table')]
+  ];
+  const tot = parts.reduce((a,p)=>a+p[1],0);
+  // render in execution order: P1 trav, P1 fit (half shown as shared), P2 trav, table, P2 fit, avg
+  const order = [['P1 traversal',1.0117,css('--p1')],['Regret fits',0.3040,css('--m-neural')],['P2 traversal',0.5532,css('--p2')],['Tables',0.0033,css('--m-table')],['Regret fits',0.3041,css('--m-neural')],['Average fits',0.2091,css('--s-b')]];
+  $('timeline').innerHTML = order.map(([n,v,c]) => `<div style="flex:${v};background:${c}" title="${n}: ${fmt(v,3)} s">${v/tot>.12?n:''}</div>`).join('');
+  $('timelineKey').innerHTML = parts.map(([n,v,c]) => `<span><i style="background:${c}"></i>${n}<b>${v<.01? fmt(v*1000,1)+' ms' : fmt(v,2)+' s'}</b></span>`).join('');
+}
+
+/* ---------- coverage ---------- */
+function drawCoverage(){
+  const rows = [
+    ['Depth 1 rows', 4464, 8694],
+    ['Depth 3 rows', 874023, 6601644]
+  ];
+  $('coverageBars').innerHTML = rows.map(([l,a,b]) => `<div class="bar-row"><span>${l}</span><div class="track"><div class="fill" style="width:${a/b*100}%;background:${css('--m-table')}"></div></div><span class="val">${fmt(a/b*100,1)}%</span></div><div class="small" style="margin:-4px 0 4px 160px">${a.toLocaleString('en-GB')} of ${b.toLocaleString('en-GB')} rows observed</div>`).join('');
+}
+
+/* ---------- trajectories ---------- */
+const traj = {keys:["P1_B","P1_J","P1_fresh_D1","P1_prefix_B","P2_B","P2_J","P2_fresh_D1","P2_prefix_B"], rows:[[0,50.14,52.788,49.079,50.718,49.627,51.744,48.198,49.282],[25,48.639,50.941,46.026,49.442,37.872,36.103,17.644,35.81],[50,49.274,51.831,47.693,50.046,39.296,38.114,17.434,41.882],[75,49.558,52.197,48.196,50.259,39.776,39.378,19.288,44.783],[100,49.694,52.377,48.394,50.352,40.304,40.278,20.053,46.139],[225,49.967,52.644,48.753,50.541,41.296,42.261,21.653,48.528],[350,50.035,52.708,48.901,50.602,41.979,43.32,21.413,49.244],[475,50.071,52.746,48.937,50.642,42.357,44.017,21.788,49.485],[600,50.112,52.758,48.98,50.681,42.888,44.474,21.548,49.739],[725,50.123,52.765,49.006,50.702,43.211,44.685,21.255,49.798],[850,50.143,52.777,49.024,50.725,43.442,44.971,20.841,49.888],[975,50.163,52.776,49.069,50.74,43.607,45.242,20.465,49.94],[1100,50.175,52.774,49.073,50.747,43.881,45.525,20.081,49.994],[1225,50.188,52.77,49.114,50.753,44.141,45.709,19.801,50.03],[1350,50.194,52.777,49.127,50.765,44.397,45.911,19.731,50.101],[1475,50.202,52.778,49.12,50.773,44.642,46.094,19.92,50.13],[1600,50.207,52.773,49.083,50.778,44.716,46.274,20.176,50.155],[1725,50.223,52.78,49.125,50.777,44.86,46.515,20.496,50.195],[1850,50.228,52.776,49.11,50.784,44.948,46.579,20.734,50.217],[1975,50.232,52.776,49.121,50.78,45.084,46.6,21.049,50.253],[2100,50.232,52.77,49.082,50.787,45.109,46.675,21.418,50.275],[2225,50.239,52.773,49.118,50.789,45.248,46.745,21.729,50.28],[2350,50.246,52.772,49.116,50.79,45.265,46.863,22.003,50.307],[2475,50.24,52.78,49.086,50.787,45.334,46.907,22.219,50.333]]};
+const SER = [
+  {k:'J', name:'vs J', color:'--s-j', dash:''},
+  {k:'prefix_B', name:'vs training reference', color:'--s-ref', dash:''},
+  {k:'B', name:'vs B', color:'--s-b', dash:'5 4'},
+  {k:'fresh_D1', name:'vs own fresh D1', color:'--s-d1', dash:''}
+];
+function drawTraj(id, seat, lo, hi, step, refName){
+  const el = $(id);
+  const W = 520, H = 300, L = 46, R = 120, T = 30, B = 34;
+  const xmax = 2475;
+  const x = v => L + v/xmax*(W-L-R), y = v => H-B - (v-lo)/(hi-lo)*(H-T-B);
+  let s = `<svg viewBox="0 0 ${W} ${H}"><text class="ttl" x="${L}" y="16">${seat} win %</text>`;
+  for (let v=lo; v<=hi+1e-9; v+=step) s += `<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  if (lo < 50 && hi > 50) s += `<line x1="${L}" x2="${W-R}" y1="${y(50)}" y2="${y(50)}" stroke="${css('--muted')}" stroke-dasharray="2 3"/>`;
+  for (const v of [0,500,1000,1500,2000,2475]) s += `<text x="${x(v)}" y="${H-B+16}" text-anchor="middle">${v.toLocaleString('en-GB')}</text>`;
+  s += `<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">update</text>`;
+  const labels = [];
+  for (const se of SER){
+    const idx = traj.keys.indexOf(seat+'_'+se.k);
+    const pts = traj.rows.map(r => [r[0], r[idx+1]]);
+    const c = css(se.color);
+    s += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" ${se.dash?`stroke-dasharray="${se.dash}"`:''} points="${pts.map(p=>`${x(p[0])},${y(p[1])}`).join(' ')}"/>`;
+    const last = pts[pts.length-1];
+    s += `<circle cx="${x(last[0])}" cy="${y(last[1])}" r="4" fill="${c}" stroke="${css('--surface')}" stroke-width="2"/>`;
+    labels.push({y:y(last[1]), text:`${se.k==='prefix_B'?refName:se.name.replace('vs ','')} ${fmt(last[1],1)}`, c});
+  }
+  labels.sort((a,b)=>a.y-b.y); for (let i=1;i<labels.length;i++) if (labels[i].y - labels[i-1].y < 13) labels[i].y = labels[i-1].y + 13;
+  for (const lb of labels) s += `<text x="${W-R+8}" y="${lb.y+4}" fill="${css('--ink-2')}">${lb.text}</text>`;
+  s += `<line id="${id}-cross" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="${css('--muted')}" visibility="hidden"/>`;
+  s += `<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`;
+  el.innerHTML = s;
+  const svg = el.querySelector('svg'), cross = $(id+'-cross');
+  svg.addEventListener('mousemove', e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    if (p.x < L || p.x > W-R) { cross.setAttribute('visibility','hidden'); return hideTip(); }
+    let best = traj.rows[0]; for (const r of traj.rows) if (Math.abs(x(r[0])-p.x) < Math.abs(x(best[0])-p.x)) best = r;
+    cross.setAttribute('x1', x(best[0])); cross.setAttribute('x2', x(best[0])); cross.setAttribute('visibility','visible');
+    showTip(e, `<b>${seat}, update ${best[0].toLocaleString('en-GB')}</b>` + SER.map(se => { const i = traj.keys.indexOf(seat+'_'+se.k); return `<br><span style="color:${css(se.color)}">●</span> ${se.k==='prefix_B'?'vs '+refName:se.name}: ${fmt(best[i+1],2)}%`; }).join(''));
+  });
+  svg.addEventListener('mouseleave', () => { cross.setAttribute('visibility','hidden'); hideTip(); });
+}
+function drawTrajAll(){
+  $('seriesKey').innerHTML = SER.map(se => `<span><i class="${se.dash?'dash':''}" style="border-top-color:${css(se.color)}"></i>${se.k==='prefix_B'?'vs training reference (R06+B for P1, M10+B for P2)':se.name}</span>`).join('');
+  drawTraj('trajP1','P1',45,54,1,'R06+B');
+  drawTraj('trajP2','P2',15,55,5,'M10+B');
+  const hd = ['Update','P1 vs B','P1 vs J','P1 vs D1','P1 vs R06+B','P2 vs B','P2 vs J','P2 vs D1','P2 vs M10+B'];
+  $('trajTable').innerHTML = `<table class="mini"><thead><tr>${hd.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${traj.rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i?fmt(v,2):v.toLocaleString('en-GB')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- forest ---------- */
+const forest = [
+  {g:'Run A, update 1,100 vs B suffix', l:'P1 · D1 keeps training openings', v:.2626, lo:.2237, hi:.3016},
+  {g:'', l:'P1 · unrestricted D1', v:-.5138, lo:-.6813, hi:-.3463},
+  {g:'', l:'P2 · D1 keeps training openings', v:.0422, lo:.0002, hi:.0842},
+  {g:'', l:'P2 · unrestricted D1', v:-.0405, lo:-.0877, hi:.0067},
+  {g:'Hybrid 2,365 vs B suffix, current P2', l:'P1 · published O4 average', v:.06734, lo:.05781, hi:.07686},
+  {g:'', l:'P1 · online average', v:.05166, lo:.04199, hi:.06133},
+  {g:'', l:'P1 · current regret matching', v:.11425, lo:.10356, hi:.12495}
+];
+function drawForest(){
+  const el = $('forest');
+  const W = 820, rowH = 30, T = 30, L = 300, R = 30, Bm = 36;
+  const H = T + forest.length*rowH + 18 + Bm;
+  const lo = -.8, hi = .4;
+  const x = v => L + (v-lo)/(hi-lo)*(W-L-R);
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (let v=-.8; v<=.4001; v+=.2) s += `<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="${T-8}" y2="${H-Bm}"/><text x="${x(v)}" y="${H-Bm+16}" text-anchor="middle">${(v>0?'+':'')+v.toFixed(1)}</text>`;
+  s += `<line x1="${x(0)}" x2="${x(0)}" y1="${T-8}" y2="${H-Bm}" stroke="${css('--ink-2')}" stroke-width="1.2"/>`;
+  s += `<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">paired change in win percentage points (learned suffix − B suffix)</text>`;
+  let yy = T;
+  forest.forEach((f,i) => {
+    if (f.g){ if (i) yy += 18; s += `<text x="0" y="${yy-2}" class="ttl" style="font-size:12px">${f.g}</text>`; yy += 6; }
+    const cy = yy + rowH/2;
+    const c = f.v > 0 && f.lo > 0 ? css('--s-ref') : (f.hi < 0 ? css('--s-d1') : css('--s-b'));
+    s += `<text x="12" y="${cy+4}" fill="${css('--ink-2')}">${f.l}</text>`;
+    s += `<line x1="${x(f.lo)}" x2="${x(f.hi)}" y1="${cy}" y2="${cy}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`;
+    s += `<circle cx="${x(f.v)}" cy="${cy}" r="5" fill="${c}" stroke="${css('--surface')}" stroke-width="2"/>`;
+    s += `<rect class="hit" data-i="${i}" x="0" y="${yy}" width="${W}" height="${rowH}" fill="transparent"/>`;
+    yy += rowH;
+  });
+  s += '</svg>';
+  el.innerHTML = s;
+  el.querySelectorAll('.hit').forEach(r => {
+    r.addEventListener('mousemove', e => { const f = forest[+r.dataset.i]; showTip(e, `<b>${f.l}</b><br>${(f.v>0?'+':'')+f.v.toFixed(3)} pp<br>95% CI [${f.lo.toFixed(3)}, ${f.hi.toFixed(3)}]`); });
+    r.addEventListener('mouseleave', hideTip);
+  });
+}
+
+function drawAll(){ drawSize(); drawCore(+(document.querySelector('.step[aria-pressed="true"]')?.id.slice(2) || 0)); drawVisits(); drawAvg(); drawTrees(); drawTimeline(); drawCoverage(); drawTrajAll(); drawForest(); }
+drawAll();
+const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener?.('change', drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+})();
+</script>

@@ -30,7 +30,11 @@ from liars_poker.serialization import load_policy
 def run_prefix(engine: BatchedOpeningRollout, h0: np.ndarray, h1: np.ndarray,
                c: int, r: int, a: np.ndarray, uniforms: np.ndarray,
                responder_first_only: bool = False,
-               first_choices_by_claim: torch.Tensor | None = None) -> np.ndarray:
+               first_choices_by_claim: torch.Tensor | None = None,
+               responder_seat: int = 1,
+               first_p2_rows: torch.Tensor | None = None,
+               reuse_p2_rows: bool = False,
+               p2_forward_batch: int = 0) -> np.ndarray:
     """Expected payoff over CALL choices; sample only continuing claims."""
     device = engine.device
     h0_t = torch.as_tensor(h0.astype(np.int64), device=device)
@@ -49,21 +53,34 @@ def run_prefix(engine: BatchedOpeningRollout, h0: np.ndarray, h1: np.ndarray,
             break
         actor = depth & 1  # After three claims, P2 acts first.
         hand = h1_t if actor else h0_t
-        use_responder = actor and engine.responder is not None and (
+        use_responder = actor == responder_seat and engine.responder is not None and (
             not responder_first_only or depth == 3)
         if use_responder:
             # This is a later P2 infoset, not P2's initial reply to P1's opener.
-            if depth == 3 and first_choices_by_claim is not None:
-                choices = first_choices_by_claim[last, h1_t]
+            if depth == (3 if responder_seat == 1 else 4) and first_choices_by_claim is not None:
+                choices = first_choices_by_claim[last, hand]
             else:
-                choices = engine._response_actions(history, last, hand, depth - 1)
+                choices = engine._response_actions(history, last, hand, depth - 1,
+                                                    seat=responder_seat)
             call = (choices == CALL).float()
         else:
-            features = torch.cat((engine.hand_features[hand], history), dim=1)
-            logits = engine.model[actor](features)
-            legal = engine.claim_indices[None, :] > last[:, None]
-            logits[:, 1:].masked_fill_(~legal, -torch.inf)
-            probs = torch.softmax(logits, dim=1)
+            if actor == 1 and depth == 3 and first_p2_rows is not None:
+                probs = first_p2_rows[hand]
+            else:
+                probs = (engine.shared_p2_probabilities(history, hand)
+                         if actor == 1 and reuse_p2_rows else None)
+                if probs is None:
+                    features = torch.cat((engine.hand_features[hand], history), dim=1)
+                    if actor == 1 and p2_forward_batch > 0:
+                        logits = torch.cat([
+                            engine.model[actor](features[at:at + p2_forward_batch])
+                            for at in range(0, len(features), p2_forward_batch)
+                        ], dim=0)
+                    else:
+                        logits = engine.model[actor](features)
+                    legal = engine.claim_indices[None, :] > last[:, None]
+                    logits[:, 1:].masked_fill_(~legal, -torch.inf)
+                    probs = torch.softmax(logits, dim=1)
             call = probs[:, 0]
         claim_true = engine.truth[last, h0_t, h1_t]
         sign = torch.where(claim_true, 1.0, -1.0)

@@ -1,4 +1,4 @@
-"""Behavioural summaries of B, P22, M01 and M02 openings and first responses.
+"""Behavioural summaries of B, J, P22, M01 and M02 openings and first responses.
 
 Exact over the ordered deal distribution; P2's first reply is B. Writes
 docs/figures/cfr69_nested_m02_behaviour.json. Nothing here trains or plays games.
@@ -65,11 +65,13 @@ def main() -> None:
 
     roots = np.array(list(combinations(range(k), 2)), dtype=np.uint8)
     response_b = policy_rows(b, 0, counts, roots)
+    j, _ = load_policy(str(A / "cfr69_opening_rollout_bench_20261020/j_policy"))  # June production policy
     opening = {"B": policy_rows(b, 0, counts, np.empty((1, 0), dtype=np.uint8))[0, :, 1:],
+               "J": policy_rows(j, 0, counts, np.empty((1, 0), dtype=np.uint8))[0, :, 1:],
                "P22": np.load(A / "cfr69_meta_20261020/iteration_21/opening_policy.npy"),
                "M01": np.load(META / "solve/snapshot_01000/opening.npy"),
                "M02": np.load(META / "solve_m02/snapshot_01000/opening.npy")}
-    response = {"B": response_b, "P22": response_b,
+    response = {"B": response_b, "J": policy_rows(j, 0, counts, roots), "P22": response_b,
                 "M01": np.load(META / "solve/snapshot_01000/response.npy"),
                 "M02": np.load(META / "solve_m02/snapshot_01000/response.npy")}
     p2_first = policy_rows(b, 1, counts, np.arange(k, dtype=np.uint8)[:, None])
@@ -120,9 +122,9 @@ def main() -> None:
                 "raise_to_higher_family": acc["up"] / raised,
                 "hand_information_bits": acc["bits"] / reach}
 
-    for name in ("B", "P22", "M01", "M02"):
+    for name in ("B", "J", "P22", "M01", "M02"):
         out["first_response_own_reach"][name] = response_stats(name, name)
-    for name in ("B", "M01", "M02"):
+    for name in ("B", "J", "M01", "M02"):
         out["first_response_m02_reach"][name] = response_stats(name, "M02")
     for x, y in (("M01", "M02"), ("B", "M01"), ("B", "M02")):
         acc = dict(claim=0., family=0., call=0., reach=0.)

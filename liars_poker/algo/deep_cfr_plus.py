@@ -1626,6 +1626,10 @@ class DeepCFRPlusTrainer:
                                                   or min(traversal_batch_sizes) <= 0):
             raise ValueError("Need positive traversal batches for both players")
         self.iteration += 1
+        hybrid = getattr(self, "hybrid_p2", None)
+        if hybrid is not None:
+            hybrid.begin_iteration(roots_by_player)
+            self.average_traversal_roots = roots_by_player
         self._last_regret_fit_metrics = [None, None]
         strategy_seen_before = (
             [buffer.seen for buffer in self.strategy_buffers]
@@ -1720,6 +1724,8 @@ class DeepCFRPlusTrainer:
             traversal_s_by_player[traverser] = time.perf_counter() - start
 
             start = time.perf_counter()
+            if hybrid is not None:
+                hybrid.finish_player(traverser)
             regret_losses[traverser] = self._train_regret(traverser, roots)
             self._synchronize()
             regret_training_s += time.perf_counter() - start

@@ -21,7 +21,8 @@ from liars_poker.core import possible_starting_hands
 from liars_poker.serialization import load_policy
 from scripts.benchmark_cfr69_opening_rollouts import deal_distribution
 
-COLORS = {"B": "#68788b", "P22→B": "#087f8c", "M01": "#d87546", "M02": "#563aa2", "M07": "#c43c6b", "M08": "#2a9d55"}
+COLORS = {"B": "#68788b", "P22→B": "#087f8c", "M01": "#d87546", "M02": "#563aa2", "M07": "#c43c6b", "M08": "#2a9d55",
+          "M10": "#2456c7"}
 FAMILY_COLORS = {"RankHigh": "#7a8fa4", "Pair": "#148a8a",
                  "TwoPair": "#5b70b4", "Trips": "#ba7b36",
                  "FullHouse": "#9b527e", "Quads": "#73519f"}

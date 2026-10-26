@@ -1,0 +1,55 @@
+{
+  "paired_wall_speedup": 3.6111156219022087,
+  "long_roots_per_second": 11.554186174743624,
+  "projected_column_hours": 1.2596204240418365,
+  "memory": [
+    {
+      "worker": 0,
+      "first_rss_gb": 2.416582656,
+      "last_rss_gb": 3.458048,
+      "max_checkpoint_rss_gb": 3.55825664
+    },
+    {
+      "worker": 1,
+      "first_rss_gb": 1.620815872,
+      "last_rss_gb": 3.374911488,
+      "max_checkpoint_rss_gb": 3.420930048
+    },
+    {
+      "worker": 2,
+      "first_rss_gb": 3.489849344,
+      "last_rss_gb": 3.826044928,
+      "max_checkpoint_rss_gb": 3.826044928
+    },
+    {
+      "worker": 3,
+      "first_rss_gb": 2.173722624,
+      "last_rss_gb": 3.463839744,
+      "max_checkpoint_rss_gb": 3.484106752
+    },
+    {
+      "worker": 4,
+      "first_rss_gb": 1.581973504,
+      "last_rss_gb": 3.132674048,
+      "max_checkpoint_rss_gb": 3.132674048
+    },
+    {
+      "worker": 5,
+      "first_rss_gb": 3.142455296,
+      "last_rss_gb": 3.165659136,
+      "max_checkpoint_rss_gb": 3.666219008
+    },
+    {
+      "worker": 6,
+      "first_rss_gb": 1.857687552,
+      "last_rss_gb": 2.93625856,
+      "max_checkpoint_rss_gb": 2.946052096
+    },
+    {
+      "worker": 7,
+      "first_rss_gb": 3.486572544,
+      "last_rss_gb": 3.492864,
+      "max_checkpoint_rss_gb": 3.492864
+    }
+  ]
+}

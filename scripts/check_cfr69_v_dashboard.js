@@ -1,0 +1,6 @@
+// Exercise the served HTML with real completed data; check DOM and canvas paths.
+const fs=require('fs'),vm=require('vm');
+const html=fs.readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,''),data=JSON.parse(fs.readFileSync(process.argv[3],'utf8').replace(/^\uFEFF/,''));
+const ctx2d=new Proxy({},{get:()=>()=>{}}),nodes=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],{innerHTML:'',textContent:'',clientWidth:1100,getContext:()=>ctx2d}]));
+vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:k=>{if(!nodes[k])throw Error('Missing DOM '+k);return nodes[k]}},devicePixelRatio:1,fetch:async()=>({json:async()=>data}),setInterval:()=>0,console});
+setImmediate(()=>{if(nodes.error.textContent)throw Error(nodes.error.textContent);for(const id of ['results','familyTable','familyDelta']){if(!nodes[id].innerHTML.includes('V_lambda05'))throw Error(id+' missing half-adjustment policy')}if(!nodes.familyTable.innerHTML.includes('8.343%'))throw Error('Unexpected high-card frequency');if(!nodes.familyDelta.innerHTML.includes('+6.395 pp'))throw Error('Unexpected change');console.log('Live dashboard DOM, both canvas paths, family frequencies and differences passed.');});

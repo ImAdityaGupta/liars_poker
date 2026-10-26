@@ -18,60 +18,11 @@ if str(ROOT) not in sys.path:
 import torch
 
 from liars_poker.algo.deep_cfr_plus import DeepCFRPlusTrainer
-from liars_poker.core import GameSpec
-from scripts.run_cfr_plus_18_neural_o4_cpu import (
-    append_jsonl, atomic_json, fit_one, freeze_input, publish_current, publish_online, utc,
+from liars_poker.training.average_policy_refit import (
+    append_jsonl, atomic_json, fit_one, freeze_input, publish_current,
+    publish_online, utc,
 )
-
-
-SPEC = GameSpec(ranks=5, suits=4, hand_size=3,
-                claim_kinds=("RankHigh", "Pair", "TwoPair", "Trips", "Quads"),
-                suit_symmetry=True)
-
-
-def settings(args):
-    config = {
-        "spec": json.loads(SPEC.to_json()), "seed": 17,
-        "regret_hidden_sizes": [2048, 2048], "strategy_hidden_sizes": [1024, 1024],
-        "regret_train_steps": 24 if not args.smoke else 1,
-        "strategy_train_steps": 6 if not args.smoke else 1,
-        "regret_batch_size": 4096 if not args.smoke else 32,
-        "regret_buffer_capacity": args.regret_buffer_capacity if not args.smoke else 4096,
-        "strategy_buffer_capacity": 8_000_000 if not args.smoke else 4096,
-        "traversal_batch_size": args.traversal_batch_size,
-        "k_start": args.k_start, "k_end": args.k_end,
-        "ramp_hours": args.ramp_hours, "snapshot_minutes": args.snapshot_minutes,
-        "lr_initial": 1e-3, "lr_floor": args.lr_floor,
-        "lr_warmup_iterations": args.lr_warmup_iterations,
-        "o4_steps": args.o4_steps, "o4_batch": args.o4_batch,
-        "target_mode": "aggregate_then_clip", "accumulation_mode": "cumulative",
-        "reach_mode": "none", "call_averaging": False,
-    }
-    if args.regret_lr_constant is not None:
-        config["regret_lr_constant"] = args.regret_lr_constant
-    return config
-
-
-def make_trainer(config):
-    trainer = DeepCFRPlusTrainer(
-        SPEC, device="cuda", seed=config["seed"],
-        regret_hidden_sizes=(2048, 2048), strategy_hidden_sizes=(1024, 1024),
-        learning_rate=1e-3, batch_size=1024, regret_batch_size=config["regret_batch_size"],
-        regret_train_steps=config["regret_train_steps"],
-        strategy_train_steps=config["strategy_train_steps"],
-        regret_buffer_capacity=config["regret_buffer_capacity"],
-        strategy_buffer_capacity=config["strategy_buffer_capacity"],
-        regret_target_mode="aggregate_then_clip", regret_accumulation_mode="cumulative",
-        regret_increment_reach_mode="none", regret_positive_weight=0.0,
-        strategy_weighting="linear", traversal_backend="gpu_native",
-        traversal_batch_size=config["traversal_batch_size"],
-        device_replay=True, strategy_replay_device="cpu", fused_optimizer=True,
-        strategy_reservoir_sampler=config.get("strategy_reservoir_sampler"),
-        validation_fraction=0.0, call_averaging=False,
-    )
-    for buffer in trainer.regret_buffers:
-        buffer.require_no_overwrite = True
-    return trainer
+from liars_poker.training.cfr_plus_30 import SPEC, make_trainer, settings
 
 
 def checkpoint(trainer, run, progress):

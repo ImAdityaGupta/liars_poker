@@ -33,7 +33,7 @@ For comparison, [`CFRPlusDense._update_player`](../../liars_poker/algo/cfr_plus_
 
 ## Parameters: which knob changes what?
 
-The concrete 69-claim configuration is in [`run_cfr_plus_69_claim_adaptive.py`](../../scripts/run_cfr_plus_69_claim_adaptive.py): `SPEC`, `PHASES`, and `TRAINER_KWARGS`. Its phase controller can change learning rate, traversals, action cap, fit steps, and optimizer state. The trainer constructor gives the complete parameter list.
+For the Phase 11 runs, [`cfr_plus_69.py`](../../liars_poker/training/cfr_plus_69.py) owns the 69-claim spec, checkpoint config schema, and trainer factory. [`run_cfr_plus_69_sparse_adaptive.py`](../../scripts/run_cfr_plus_69_sparse_adaptive.py) owns the CLI, schedule, checkpointing and snapshots. The corresponding 30-claim recipe is in [`cfr_plus_30.py`](../../liars_poker/training/cfr_plus_30.py); shared O4 refitting and edge-budget control are in [`average_policy_refit.py`](../../liars_poker/training/average_policy_refit.py) and [`cfr_plus_edge_budget.py`](../../liars_poker/training/cfr_plus_edge_budget.py). These runner defaults are historical, not a claim that a late checkpoint's fork settings were optimal from scratch. See the [script map](../../scripts/README.md) and [69-claim recipe retrospective](69_claim_neural_cfr_plus_recipe_and_lessons.md).
 
 | Parameter | Meaning |
 | --- | --- |

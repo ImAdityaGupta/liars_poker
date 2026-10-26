@@ -112,15 +112,93 @@ class BatchedOpeningRollout:
         self.root_choices = np.full((self.n_claims, len(self.hands)), -2,
                                     dtype=np.int16)
         self.later_choices: dict[tuple[int, int], int] = {}
+        self.vectorized_responder_keys = False
+        self.profile_later_hand_groups = False
+        self.later_hand_groups: dict[int, list[int]] = {}
+        self.p2_shared_queries = 0
+        self.p2_shared_rows = 0
+        self.p2_shared_unique_histories = 0
+        self.p2_shared_seconds = 0.0
         self.root_choice_s = 0.0
         self.later_choice_s = 0.0
+        self.later_pack_s = 0.0
+        self.later_group_s = 0.0
+        self.later_responder_s = 0.0
+        self.later_scatter_s = 0.0
         self.later_visits = 0
         self.later_unique = 0
         self.p1_third_overlay = None
         self.p1_first_overlay = None
+        self.precomputed_first_responder_depth = None
+        self.precomputed_first_responder_choices = None
+
+    def prepare_first_responder_choices(self, root: tuple[int, ...]) -> float:
+        """Cache the frozen P2 reply at every leaf claim and P2 hand on GPU.
+
+        A continuation query from this root always reaches its first P2 turn
+        immediately after one legal P1 raise. The choices depend on that public
+        history and P2's hand, never on P1's hand or rollout draws.
+        """
+        if self.responder is None or len(root) % 2 or root[-1] >= self.n_claims - 1:
+            raise ValueError("Expected a nonterminal P1 decision root and responder")
+        started = time.perf_counter()
+        claims = np.arange(root[-1] + 1, self.n_claims, dtype=np.int64)
+        base = sum(1 << claim for claim in root)
+        table = np.full((self.n_claims, len(self.hands)), -2, dtype=np.int16)
+        hands = np.arange(len(self.hands), dtype=np.int64)
+        for claim in claims:
+            history = base | (1 << int(claim))
+            table[claim] = self.responder.depth_one_choices_many(
+                [history] * len(hands), hands, 1,
+                history_batch_size=self.responder_history_batch_size)
+        self.precomputed_first_responder_choices = torch.as_tensor(
+            table.astype(np.int64), device=self.device)
+        self.precomputed_first_responder_depth = len(root) + 1
+        return time.perf_counter() - started
+
+    def clear_first_responder_choices(self) -> None:
+        self.precomputed_first_responder_choices = None
+        self.precomputed_first_responder_depth = None
+
+    def shared_p2_probabilities(self, history: torch.Tensor,
+                                hand: torch.Tensor) -> torch.Tensor | None:
+        """Reuse the responder's B rows for repeated P2 rollout histories.
+
+        Return None when fetching every unique history for all hands would
+        require at least as many network rows as direct trajectory inference.
+        """
+        if self.responder is None:
+            return None
+        started = time.perf_counter()
+        packed = np.packbits(history.to(dtype=torch.uint8).cpu().numpy(),
+                             axis=1, bitorder="little")
+        row_keys = np.ascontiguousarray(packed).view(
+            np.dtype((np.void, packed.shape[1]))).ravel()
+        unique, inverse = np.unique(row_keys, return_inverse=True)
+        if len(unique) * len(self.hands) >= len(hand):
+            return None
+        hids = [int.from_bytes(bytes(key), "little") for key in unique]
+        order = np.argsort(inverse, kind="stable")
+        offsets = np.concatenate(([0], np.cumsum(
+            np.bincount(inverse, minlength=len(unique)))))
+        hand_cpu = hand.cpu().numpy()
+        selected = np.empty((len(hand_cpu), self.n_claims + 1), dtype=np.float32)
+        for lo in range(0, len(hids), 256):
+            hi = min(lo + 256, len(hids))
+            self.responder._fetch(hids[lo:hi])
+            for i in range(lo, hi):
+                rows = order[offsets[i]:offsets[i + 1]]
+                selected[rows] = self.responder._probs(hids[i])[hand_cpu[rows]]
+        self.p2_shared_queries += 1
+        self.p2_shared_rows += len(hand_cpu)
+        self.p2_shared_unique_histories += len(hids)
+        self.p2_shared_seconds += time.perf_counter() - started
+        return torch.as_tensor(selected, device=self.device)
 
     def _response_actions(self, history: torch.Tensor, last: torch.Tensor,
-                          hand: torch.Tensor, depth: int) -> torch.Tensor:
+                          hand: torch.Tensor, depth: int, seat: int = 1) -> torch.Tensor:
+        if depth == self.precomputed_first_responder_depth:
+            return self.precomputed_first_responder_choices[last, hand]
         hand_cpu = hand.cpu().numpy()
         if depth == 0:
             last_cpu = last.cpu().numpy()
@@ -131,17 +209,44 @@ class BatchedOpeningRollout:
                 if self.batch_responder:
                     self.root_choices[claim] = self.responder.depth_one_choices_many(
                         [1 << int(claim)] * len(self.hands),
-                        np.arange(len(self.hands)), 1,
+                        np.arange(len(self.hands)), seat,
                         history_batch_size=self.responder_history_batch_size)
                 else:
                     self.root_choices[claim] = [
-                        self.responder._choice(1 << int(claim), h, 1)
+                        self.responder._choice(1 << int(claim), h, seat)
                         for h in range(len(self.hands))]
                 self.root_choice_s += time.perf_counter() - started
             actions = self.root_choices[last_cpu, hand_cpu]
         else:
+            pack_started = time.perf_counter()
             packed = np.packbits(history.to(dtype=torch.uint8).cpu().numpy(),
                                  axis=1, bitorder="little")
+            self.later_pack_s += time.perf_counter() - pack_started
+            if self.vectorized_responder_keys:
+                if packed.shape[1] != 9 or len(self.hands) > 256:
+                    raise ValueError("Vectorized responder keys require 69 claims and <=256 hands")
+                started = time.perf_counter()
+                keys = np.empty(len(hand_cpu), dtype=[
+                    ("low", "<u8"), ("high", "u1"), ("hand", "u1")])
+                keys["low"] = np.ascontiguousarray(packed[:, :8]).view("<u8").ravel()
+                keys["high"] = packed[:, 8]
+                keys["hand"] = hand_cpu
+                unique, inverse = np.unique(keys, return_inverse=True)
+                histories = [int(low) | (int(high) << 64)
+                             for low, high in zip(unique["low"], unique["high"])]
+                self.later_group_s += time.perf_counter() - started
+                responder_started = time.perf_counter()
+                selected = self.responder.depth_one_choices_many(
+                    histories, unique["hand"].astype(np.int64), seat,
+                    history_batch_size=self.responder_history_batch_size)
+                self.later_responder_s += time.perf_counter() - responder_started
+                scatter_started = time.perf_counter()
+                actions = selected[inverse]
+                self.later_scatter_s += time.perf_counter() - scatter_started
+                self.later_choice_s += time.perf_counter() - started
+                self.later_visits += len(actions)
+                self.later_unique += len(unique)
+                return torch.as_tensor(actions.astype(np.int64), device=self.device)
             actions = np.empty(len(hand_cpu), dtype=np.int16)
             started = time.perf_counter()
             missing = {}
@@ -153,22 +258,32 @@ class BatchedOpeningRollout:
                     if self.batch_responder:
                         missing.setdefault(key, []).append(i)
                     else:
-                        choice = self.responder._choice(history_id, int(h), 1)
+                        choice = self.responder._choice(history_id, int(h), seat)
                         self.later_choices[key] = choice
                         self.later_unique += 1
                         actions[i] = choice
                 else:
                     actions[i] = choice
+            self.later_group_s += time.perf_counter() - started
             if missing:
                 new_keys = list(missing)
+                if self.profile_later_hand_groups:
+                    counts: dict[int, int] = {}
+                    for hid, _ in new_keys:
+                        counts[hid] = counts.get(hid, 0) + 1
+                    self.later_hand_groups.setdefault(depth, []).extend(counts.values())
+                responder_started = time.perf_counter()
                 choices = self.responder.depth_one_choices_many(
                     [key[0] for key in new_keys],
-                    [key[1] for key in new_keys], 1,
+                    [key[1] for key in new_keys], seat,
                     history_batch_size=self.responder_history_batch_size)
+                self.later_responder_s += time.perf_counter() - responder_started
+                scatter_started = time.perf_counter()
                 for key, choice in zip(new_keys, choices):
                     self.later_choices[key] = int(choice)
                     for index in missing[key]:
                         actions[index] = choice
+                self.later_scatter_s += time.perf_counter() - scatter_started
                 self.later_unique += len(new_keys)
             self.later_choice_s += time.perf_counter() - started
             self.later_visits += len(actions)
@@ -180,7 +295,11 @@ class BatchedOpeningRollout:
             p1_response_rows: dict[int, np.ndarray] | None = None,
             p1_first_overlay=None,
             p1_third_overlay=None,
-            third_root_mass: dict[tuple[int, ...], float] | None = None) -> np.ndarray:
+            p1_late_resolver=None,
+            third_root_mass: dict[tuple[int, ...], float] | None = None,
+            terminal_decisions: np.ndarray | None = None,
+            responder_seat: int = 1,
+            p2_first_table: torch.Tensor | None = None) -> np.ndarray:
         device = self.device
         third = p1_third_overlay if p1_third_overlay is not None else self.p1_third_overlay
         first = p1_first_overlay if p1_first_overlay is not None else self.p1_first_overlay
@@ -196,20 +315,30 @@ class BatchedOpeningRollout:
         history.scatter_(1, last[:, None], 1.0)
         mass = torch.ones(len(h0), device=device)
         result = torch.zeros(len(h0), device=device)
+        terminal = None
+        if terminal_decisions is not None:
+            expected_shape = (len(h0), 1 + (self.n_claims + 1) // 2)
+            if terminal_decisions.shape != expected_shape:
+                raise ValueError(f"terminal_decisions must have shape {expected_shape}")
+            terminal = torch.zeros(expected_shape, device=device)
         for depth in range(self.n_claims):
             if active_ids.numel() == 0:
                 break
             actor = (depth + 1) & 1
             hand = h1_t if actor else h0_t
-            if actor and self.responder is not None:
-                choices = self._response_actions(history, last, hand, depth)
+            if actor == responder_seat and self.responder is not None:
+                choices = self._response_actions(history, last, hand, depth,
+                                                 seat=responder_seat)
                 call = (choices == CALL).float()
             else:
-                features = torch.cat((self.hand_features[hand], history), dim=1)
-                logits = self.model[actor](features)
-                legal = self.claim_indices[None, :] > last[:, None]
-                logits[:, 1:].masked_fill_(~legal, -torch.inf)
-                probs = torch.softmax(logits, dim=1)
+                if actor == 1 and depth == 0 and p2_first_table is not None:
+                    probs = p2_first_table[last, h1_t]
+                else:
+                    features = torch.cat((self.hand_features[hand], history), dim=1)
+                    logits = self.model[actor](features)
+                    legal = self.claim_indices[None, :] > last[:, None]
+                    logits[:, 1:].masked_fill_(~legal, -torch.inf)
+                    probs = torch.softmax(logits, dim=1)
                 # Optional full-policy overlay at P1's first response after
                 # P2's opening raise. The public history selects the row; the
                 # private P1 hand indexes it. All later P1 play remains B.
@@ -245,18 +374,22 @@ class BatchedOpeningRollout:
                             third_root_mass[key] = (third_root_mass.get(key, 0.0)
                                                     + float(weight))
                     probs = third.apply(history, h0_t, probs)
+                if actor == 0 and depth >= 3 and p1_late_resolver is not None:
+                    probs = p1_late_resolver.apply(history, h0_t, probs)
                 call = probs[:, 0]
             claim_true = self.truth[last, h0_t, h1_t]
             # P1 wins if P2 calls a true claim, or P1 calls a false claim.
             sign = torch.where(claim_true, 1.0, -1.0)
             if actor == 0:
                 sign = -sign
+            if terminal is not None:
+                terminal[active_ids, (depth + 3) // 2] += mass * call
             result[active_ids] += mass * call * sign
             mass = mass * (1.0 - call)
             keep = (mass >= 1e-12) & (last < self.n_claims - 1)
             if not bool(keep.any()):
                 break
-            if actor and self.responder is not None:
+            if actor == responder_seat and self.responder is not None:
                 next_claim = choices[keep]
             else:
                 next_probs = probs[keep, 1:]
@@ -270,6 +403,8 @@ class BatchedOpeningRollout:
             history.scatter_(1, next_claim[:, None], 1.0)
             last = next_claim
             mass = mass[keep]
+        if terminal is not None:
+            terminal_decisions[:] = terminal.cpu().numpy()
         return result.cpu().numpy()
 
 

@@ -30,7 +30,7 @@ def paired_fixed(args, opening, first, third, spec, hands) -> dict:
         engine = BatchedOpeningRollout(str(args.blueprint), args.device,
                                        opponent=str(args.j_policy) if name == "J" else None)
         rng = np.random.default_rng(args.seed + (0 if name == "B" else 1))
-        sum_old = sum_new = sum_diff = sum_sq = 0.0
+        sum_old = sum_new = sum_old_sq = sum_new_sq = sum_diff = sum_sq = 0.0
         started = time.perf_counter()
         for start in range(0, args.games, args.batch):
             count = min(args.batch, args.games-start)
@@ -44,12 +44,24 @@ def paired_fixed(args, opening, first, third, spec, hands) -> dict:
             delta = (new-old) / 2
             sum_old += float(old.sum())
             sum_new += float(new.sum())
+            sum_old_sq += float(np.square(old).sum())
+            sum_new_sq += float(np.square(new).sum())
             sum_diff += float(delta.sum())
             sum_sq += float(np.square(delta).sum())
         gain = sum_diff / args.games
         se = np.sqrt(max(sum_sq / args.games - gain*gain, 0) / args.games)
+        old_win = (1+sum_old/args.games)/2
+        new_win = (1+sum_new/args.games)/2
+        old_se = np.sqrt(max(sum_old_sq / args.games - (sum_old / args.games)**2,
+                             0) / args.games) / 2
+        new_se = np.sqrt(max(sum_new_sq / args.games - (sum_new / args.games)**2,
+                             0) / args.games) / 2
         result[name] = {"m08_p1_win": (1+sum_old/args.games)/2,
                         "sparse_p1_win": (1+sum_new/args.games)/2,
+                        "m08_p1_win_ci95": [old_win-1.96*old_se,
+                                             old_win+1.96*old_se],
+                        "sparse_p1_win_ci95": [new_win-1.96*new_se,
+                                                new_win+1.96*new_se],
                         "paired_gain": gain,
                         "paired_gain_ci95": [gain-1.96*se, gain+1.96*se],
                         "games": args.games,
@@ -96,6 +108,17 @@ def run(args) -> dict:
         result["sparse_fresh_d1"] = {
             "p1_win": 1-candidate["p2_win_probability"],
             "details": candidate}
+        paired = (np.asarray(candidate["replicate_p1_payoffs"], dtype=np.float64)
+                  - np.asarray(control["replicate_p1_payoffs"],
+                               dtype=np.float64)) / 2
+        gain = float(paired.mean())
+        se = (float(paired.std(ddof=1) / np.sqrt(len(paired)))
+              if len(paired) > 1 else float("nan"))
+        result["fresh_d1_paired_change"] = {
+            "p1_win_change": gain,
+            "p1_win_change_ci95": [gain-1.96*se, gain+1.96*se],
+            "replicate_changes": paired.tolist(),
+            "conditional_on_constructed_responders": True}
     (args.output / "metrics.json").write_text(json.dumps(result, indent=2),
                                                encoding="utf-8")
     return result

@@ -31,11 +31,11 @@ def fallback_policy_rows(engine: BatchedOpeningRollout, actor: int,
                          histories: np.ndarray, batch_size: int = 2048) -> torch.Tensor:
     """Return B probabilities for every hand at each supplied public history."""
     n, k = len(engine.hands), engine.n_claims
-    result = torch.empty((len(histories), n, k + 1), device="cuda")
+    result = torch.empty((len(histories), n, k + 1), device=engine.device)
     for first in range(0, len(histories), batch_size):
         stop = min(first + batch_size, len(histories))
-        history = torch.zeros((stop - first, k), device="cuda")
-        claims = torch.as_tensor(histories[first:stop].astype(np.int64), device="cuda")
+        history = torch.zeros((stop - first, k), device=engine.device)
+        claims = torch.as_tensor(histories[first:stop].astype(np.int64), device=engine.device)
         if claims.ndim == 1:
             claims = claims[:, None]
         if claims.shape[1]:
@@ -63,7 +63,8 @@ def write_json(path: Path, payload: dict) -> None:
 
 class NestedTableCFR:
     def __init__(self, blueprint: Path, table_dir: Path, seed: int,
-                 extra_columns: list[Path] | None = None):
+                 extra_columns: list[Path] | None = None,
+                 brown_strength: float = 0.0, brown_cache: Path | None = None):
         torch.set_num_threads(1)
         self.engine = BatchedOpeningRollout(str(blueprint), "cuda")
         _, spec = load_policy(str(blueprint))
@@ -128,6 +129,16 @@ class NestedTableCFR:
         self.menu_fallback = torch.full((self.menu_options,), 1.0 / self.menu_options,
                                         device="cuda")
         self.leaf_flat = self.leaf.reshape(-1, self.menu_options - 1)
+        self.brown_strength = float(brown_strength)
+        self.brown_offsets = None
+        if not 0 <= self.brown_strength <= 1:
+            raise ValueError("Brown strength must be in [0,1]")
+        if self.brown_strength:
+            from scripts.cfr69_brown_adjustment import prepare_offsets
+            if brown_cache is None:
+                raise ValueError("Adjusted solves require an explicit offset cache")
+            self.brown_offsets = prepare_offsets(self, blueprint, table_dir,
+                                                 extra_columns, brown_cache)
 
     @staticmethod
     def strategy(regret: torch.Tensor, fallback: torch.Tensor) -> torch.Tensor:
@@ -146,7 +157,10 @@ class NestedTableCFR:
         pair = self.pair_index[h0, h1].long()
         if bool((pair < 0).any()):
             raise AssertionError("Incompatible hand pair was queried")
-        return self.leaf_flat[public * len(self.pairs) + pair].float()
+        values = self.leaf_flat[public * len(self.pairs) + pair].float()
+        if self.brown_strength:
+            values = values + self.brown_strength * self.brown_offsets[public, h1]
+        return values
 
     def p1_batch(self, count: int, value_batch: int = 500_000,
                  response_delta: torch.Tensor | None = None,
@@ -332,6 +346,8 @@ def main() -> None:
     parser.add_argument("--log-every", type=int, default=25)
     parser.add_argument("--snapshot-every", type=int, default=1000)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--brown-strength", type=float, default=0.0)
+    parser.add_argument("--brown-cache", type=Path)
     args = parser.parse_args()
     if args.batch < 1 or args.microbatches_per_iteration < 1 or args.roots_per_player < 1:
         parser.error("Batch, microbatch count, and root target must be positive")
@@ -356,11 +372,14 @@ def main() -> None:
         iteration_roots[-1] = args.roots_per_player - sum(iteration_roots[:-1])
     args.output.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
-    solver = NestedTableCFR(args.blueprint, args.table, args.seed, args.extra_column)
+    solver = NestedTableCFR(args.blueprint, args.table, args.seed, args.extra_column,
+                            args.brown_strength, args.brown_cache)
     elapsed_before = 0.0
     if args.resume:
         solver.resume(args.output)
         prior = json.loads((args.output / "progress.json").read_text(encoding="utf-8"))
+        if prior.get("brown_strength", 0.0) != args.brown_strength:
+            raise ValueError("Cannot resume with a different Brown adjustment")
         if (prior.get("batch_size", args.batch) != args.batch or
                 prior.get("microbatch_schedule") != args.microbatch_schedule or
                 (not args.microbatch_schedule and
@@ -409,6 +428,7 @@ def main() -> None:
                         "microbatches_per_iteration": microbatches_this_iteration,
                         "microbatch_schedule": args.microbatch_schedule,
                         "menu_options": solver.menu_options,
+                        "brown_strength": args.brown_strength,
                         "elapsed_seconds": elapsed_before + time.perf_counter()-started,
                         "message": f"P1 {p1['leaf_rows']:,} leaf lookups; P2 {p2['menu_nodes']:,} menu nodes in last batch",
                         "last_p1": p1, "last_p2": p2}

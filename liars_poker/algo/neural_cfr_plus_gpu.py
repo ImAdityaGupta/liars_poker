@@ -465,7 +465,12 @@ class GPUDeepCFRPlusTraverser:
     ) -> tuple[torch.Tensor, torch.Tensor]:
         with torch.inference_mode():
             with self.trainer._inference_autocast():
-                values = self.trainer.regret_values_tensor(actor, features)
+                limit = int(getattr(self.trainer, 'traversal_inference_rows', 0))
+                if limit > 0 and len(features) > limit:
+                    values = torch.cat([self.trainer.regret_values_tensor(actor, chunk)
+                                        for chunk in features.split(limit)], dim=0)
+                else:
+                    values = self.trainer.regret_values_tensor(actor, features)
             values = values.float()
             positive = torch.relu(values) * legal_mask
             totals = positive.sum(dim=1, keepdim=True)
@@ -1149,6 +1154,10 @@ class GPUDeepCFRPlusTraverser:
     ) -> Dict[str, object]:
         if suffix_repeats not in (1, 2):
             raise ValueError("suffix_repeats must be 1 or 2")
+        frozen_prefix = getattr(self.trainer, "frozen_prefix", None)
+        hybrid = getattr(self.trainer, "hybrid_p2", None)
+        if frozen_prefix is not None and (self.call_averaging or self.trainer.traversal_streaming or suffix_repeats != 1):
+            raise ValueError("Frozen prefix requires ordinary nonstreamed sampled traversals")
         if self.call_averaging_opportunities is not None:
             self.call_averaging_max_depth = 2 * self.call_averaging_opportunities - traverser
         if self.trainer.traversal_streaming:
@@ -1253,11 +1262,49 @@ class GPUDeepCFRPlusTraverser:
                 p2_counts,
             )
             legal_mask = self.legal_masks.index_select(0, current_last + 1)
-            regret_values, strategy = self._regrets_and_strategy(
-                actor,
-                features,
-                legal_mask,
-            )
+            if frozen_prefix is not None and frozen_prefix.is_fixed(depth):
+                # Fixed actions are chance events in the restricted game.
+                # A prefix can fix one player's actions only. Fixed actions
+                # contribute no regrets or average records for either seat.
+                strategy = frozen_prefix.probs(features, depth)
+                cols = torch.multinomial(strategy, 1).squeeze(1)
+                continues = cols > 0
+                rows = continues.nonzero(as_tuple=True)[0]
+                positions = torch.zeros_like(cols)
+                positions[rows] = torch.arange(len(rows), device=self.device)
+                layers.append(dict(kind="opponent", depth=depth,
+                    terminal_values=self._terminal_values(current_last, current_deal,
+                        caller=actor, traverser=traverser, total_counts=total_counts),
+                    continues=continues, child_positions=positions,
+                    expected_baseline=None, sampled_baseline=None))
+                current_deal = current_deal[rows]
+                current_history = self.history.append(self.history.select(current_history, rows), cols[rows]-1)
+                current_last = cols[rows]-1
+                current_path_probability = current_path_probability[rows]
+                if profile_row is not None:
+                    profile_row.update(active_rows_out=len(rows), frozen_prefix=True,
+                                       opponent_continuations=len(rows))
+                    if use_cuda_events:
+                        forward_end.record()
+                        profile_row["forward_events"] = (forward_start, forward_end)
+                    else:
+                        profile_row["forward_s"] = time.perf_counter()-cpu_forward_start
+                    depth_profile.append(profile_row)
+                    profile_by_depth[depth] = profile_row
+                continue
+            if hybrid is not None and hybrid.handles(depth):
+                regret_values, strategy = hybrid.values_strategy(features, depth, legal_mask)
+            else:
+                regret_values, strategy = self._regrets_and_strategy(actor, features, legal_mask)
+            if (frozen_prefix is not None and self.trainer.iteration == 1
+                    and not (hybrid is not None and hybrid.handles(depth))):
+                # A fresh run's first simultaneous update starts from B's
+                # behaviour, with ZERO inherited cumulative regrets.
+                seed_models = getattr(self.trainer, "suffix_seed_models", None)
+                if seed_models is not None:
+                    regret_values = torch.zeros_like(regret_values)
+                    with torch.no_grad():
+                        strategy = torch.softmax(seed_models[actor](features).masked_fill(~legal_mask, -torch.inf),1)
             terminal_values = self._terminal_values(
                 current_last,
                 current_deal,
@@ -1282,7 +1329,8 @@ class GPUDeepCFRPlusTraverser:
                     legal_mask,
                     regret_values,
                     current_history,
-                    (depth - traverser) // 2,
+                    (frozen_prefix.learned_decision_index(depth) if frozen_prefix is not None
+                     else (depth - traverser) // 2),
                     current_deal,
                     p1_counts,
                     p2_counts,
@@ -1409,7 +1457,12 @@ class GPUDeepCFRPlusTraverser:
                     profile_by_depth[depth] = profile_row
                 continue
 
-            if self.trainer.use_strategy_network:
+            if hybrid is not None and hybrid.handles(depth):
+                if commit_records:
+                    hybrid.add_average(features, depth, strategy,
+                        current_path_probability.clamp_min(1e-12).reciprocal()
+                        * self.trainer._strategy_record_weight())
+            elif self.trainer.use_strategy_network:
                 strategy_features.append(features if record_rows is None else features[record_rows])
                 strategy_targets.append(strategy if record_rows is None else strategy[record_rows])
                 strategy_masks.append(legal_mask if record_rows is None else legal_mask[record_rows])
@@ -1712,6 +1765,12 @@ class GPUDeepCFRPlusTraverser:
 
             node_values = (strategy * action_values).sum(dim=1)
             instant_regret = (action_values - node_values[:, None]) * legal_mask
+            if hybrid is not None and hybrid.handles(int(layer['depth'])):
+                if commit_records:
+                    hybrid.add_regrets(layer['features'], int(layer['depth']),
+                                       instant_regret, layer['path_probability'])
+                next_values = node_values
+                continue
             noise_records = getattr(self.trainer, "_noise_records", None)
             if noise_records is not None:
                 noise_records.append((
@@ -1783,6 +1842,8 @@ class GPUDeepCFRPlusTraverser:
             strategy_count = int(features.shape[0])
             actor_pid = 1 - traverser
             iteration_weight = self.trainer._strategy_record_weight()
+            if hybrid is not None:
+                iteration_weight /= hybrid.roots[traverser]
             if commit_records:
                 self.trainer._add_device_records(
                     self.trainer.strategy_buffers[actor_pid],

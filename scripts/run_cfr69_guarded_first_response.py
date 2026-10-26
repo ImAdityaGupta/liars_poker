@@ -326,7 +326,9 @@ def solve_guarded(values, chance, blueprint, outside, iterations=SOLVE_ITERS,
         pv = (p * q_p1).sum(1, keepdim=True)
         rp = (rp + q_p1 - pv).clamp_min_(0)
         ps = rp.sum(1, keepdim=True)
-        p = torch.where(ps > 0, rp / ps.clamp_min(1e-30), bp)
+        # If the regret sum is below the denominator floor, dividing by that
+        # floor would produce a row whose probabilities sum to less than one.
+        p = torch.where(ps > 1e-30, rp / ps.clamp_min(1e-30), bp)
 
         # P2 leaf regret matching; own reach at both earlier P2 nodes is omitted.
         # v is [a,h1,h2,m], p is [h1,a].
@@ -335,7 +337,7 @@ def solve_guarded(values, chance, blueprint, outside, iterations=SOLVE_ITERS,
         qv = (q * p2_leaf).sum(2, keepdim=True)
         rq = (rq + p2_leaf - qv).clamp_min_(0)
         qs = rq.sum(2, keepdim=True)
-        q = torch.where(qs > 0, rq / qs.clamp_min(1e-30), torch.full_like(q, 1.0/M))
+        q = torch.where(qs > 1e-30, rq / qs.clamp_min(1e-30), torch.full_like(q, 1.0/M))
 
         # Root decision: compare entering (with P1 and leaf play) to outside.
         mass_h2 = ch.sum(dim=0).clamp_min(1e-30)
@@ -345,7 +347,7 @@ def solve_guarded(values, chance, blueprint, outside, iterations=SOLVE_ITERS,
         gv = (g * root_cf.T).sum(1, keepdim=True)
         rg = (rg + root_cf.T - gv).clamp_min_(0)
         gs = rg.sum(1, keepdim=True)
-        g = torch.where(gs > 0, rg / gs.clamp_min(1e-30), torch.full_like(g, .5))
+        g = torch.where(gs > 1e-30, rg / gs.clamp_min(1e-30), torch.full_like(g, .5))
 
         ap += t * p; ag += t * g; aq += t * q
     denom = iterations * (iterations + 1) / 2

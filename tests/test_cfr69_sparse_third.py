@@ -4,6 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 from pathlib import Path
 import sys
+import tempfile
 
 import numpy as np
 import torch
@@ -18,6 +19,10 @@ from scripts.cfr69_sparse_third import (
     DenseFirstResponseOverlay, SparseThirdDecisionOverlay, empty_overlay,
     public_rank,
 )
+from scripts.run_cfr69_guarded_first_response import OverlayResponder
+from scripts.run_cfr69_sparse_suffix_cycle import root_artifact, root_priority
+from liars_poker.core import GameSpec
+from liars_poker.policies.neural import NeuralPolicy
 
 
 class DeterministicModel(torch.nn.Module):
@@ -115,9 +120,51 @@ def test_dense_first_response_uses_public_root_and_p1_hand():
     assert len(first.as_responder_rows()) == 10
 
 
+def test_fresh_responder_reads_the_same_saved_third_rows():
+    spec = GameSpec(ranks=3, suits=2, hand_size=1,
+                    claim_kinds=("RankHigh", "Pair"), suit_symmetry=True)
+    policy = NeuralPolicy(spec, hidden_sizes=(8, 8))
+    probe = OverlayResponder(policy, None, {})
+    n, k = probe.n, probe.k
+    saved = np.zeros((1, n, k + 1), dtype=np.float32)
+    saved[0, :, 0] = 1
+    overlay = SparseThirdDecisionOverlay(np.array([[0, 1, 2, 3]]), saved,
+                                         claim_count=k, hand_count=n)
+    br = OverlayResponder(policy, None, overlay.as_responder_rows())
+    np.testing.assert_array_equal(br._probs(15), saved[0])
+    br._fetch([15])  # Batch fetch must not overwrite a saved policy row.
+    np.testing.assert_array_equal(br._probs(15), saved[0])
+
+
+def test_new_responder_game_roots_enter_next_sparse_batch():
+    discovery = {"results": {
+        "B": {"roots": [{"history": [0, 1, 2, 3], "mass": .02}]},
+        "D1": {"roots": [{"history": [1, 2, 3, 4], "mass": .04},
+                           {"history": [0, 1, 2, 3], "mass": .01},
+                           {"history": [1, 2, 3, 68], "mass": .9}]}}}
+    selected = root_priority(discovery, {(0, 1, 2, 3)}, set(),
+                             limit=2, refresh=1)
+    assert selected == [(1, 2, 3, 4), (0, 1, 2, 3)]
+
+
+def test_cycle_retry_preserves_incomplete_root_artifact(tmp_path):
+    first = tmp_path / "root_0_1_2_3"
+    first.mkdir()
+    (first / "progress.jsonl").write_text("partial", encoding="utf-8")
+    retry = root_artifact(tmp_path, "0_1_2_3")
+    assert retry == tmp_path / "root_0_1_2_3_retry01"
+    retry.mkdir()
+    (retry / "summary.json").write_text("{}", encoding="utf-8")
+    assert root_artifact(tmp_path, "0_1_2_3") == retry
+    assert (first / "progress.jsonl").read_text(encoding="utf-8") == "partial"
+
+
 if __name__ == "__main__":
     test_public_ranks_and_illegal_saved_actions()
     test_dense_first_response_uses_public_root_and_p1_hand()
-    import tempfile
+    test_fresh_responder_reads_the_same_saved_third_rows()
+    test_new_responder_game_roots_enter_next_sparse_batch()
+    with tempfile.TemporaryDirectory() as path:
+        test_cycle_retry_preserves_incomplete_root_artifact(Path(path))
     with tempfile.TemporaryDirectory() as path:
         test_sparse_rows_match_whole_game_and_continuation_and_fallback(Path(path))

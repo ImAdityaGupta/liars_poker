@@ -8,6 +8,7 @@ resolved response. The restricted root guard is checked on independent draws.
 from __future__ import annotations
 
 import argparse
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -24,6 +25,7 @@ from liars_poker.algo.br_limited_batched import BatchedLimitedBestResponse
 from liars_poker.serialization import load_policy
 from scripts.benchmark_cfr69_opening_rollouts import BatchedOpeningRollout
 from scripts.cfr69_continuation_service import ContinuationValueService
+from scripts.cfr69_sparse_third import SparseThirdDecisionOverlay
 from scripts.cfr69_nested_handoff import (
     P1PrefixPolicy, counterfactual_pair_weights, expand_local_response,
 )
@@ -78,6 +80,33 @@ def first_only_responder_engine(blueprint: Path, device: str,
     return engine
 
 
+def full_d1_reference_engine(blueprint: Path, device: str,
+                             prefix: P1PrefixPolicy,
+                             third: SparseThirdDecisionOverlay | None,
+                             history_batch_size: int) -> BatchedOpeningRollout:
+    """Freeze a full D1 P2 response to the current complete P1 composite."""
+    policy, _ = load_policy(str(blueprint))
+    policy.device = torch.device(device)
+    policy.model_p1.to(policy.device)
+    policy.model_p2.to(policy.device)
+    policy.eval()
+    rows = {}
+    if prefix.first_response is not None:
+        rows.update({(1 << c) | (1 << r): prefix.first_response[i]
+                     for i, (c, r) in enumerate(combinations(range(prefix.k), 2))})
+    rows.update({sum(1 << claim for claim in root): response
+                 for root, response in prefix.resolved.items()})
+    if third is not None:
+        rows.update(third.as_responder_rows())
+    engine = BatchedOpeningRollout(str(blueprint), device)
+    engine.responder = OverlayResponder(policy, prefix.opening, rows,
+                                        cache_size=300_000)
+    engine.batch_responder = True
+    engine.responder_history_batch_size = history_batch_size
+    engine.p1_third_overlay = third
+    return engine
+
+
 def guard_scores(values: np.ndarray, chance: np.ndarray,
                  reference: np.ndarray, candidates: list[np.ndarray],
                  tolerance: float) -> tuple[int, list[dict]]:
@@ -116,26 +145,41 @@ def run(args: argparse.Namespace) -> dict:
     br = BatchedLimitedBestResponse(policy, depth=1)
     prefix = load_prefix(args, len(br.hands))
     chance, root_reach = counterfactual_pair_weights(spec, br.hands, prefix, history)
+    third = (SparseThirdDecisionOverlay.load(args.sparse_snapshot,
+                                            claim_count=br.k,
+                                            hand_count=len(br.hands),
+                                            device=args.device)
+             if args.sparse_snapshot else None)
     actions = [-1, *range(history[-1] + 1, br.k)]
     cols = [0, *[a + 1 for a in actions[1:]]]
     reference = np.asarray(br._probs(sum(1 << c for c in history))[:, cols],
                            dtype=np.float32)
+    if third is not None:
+        for saved_root, saved_rows in zip(third.roots, third.rows):
+            if tuple(int(c) for c in saved_root) == history:
+                reference = np.asarray(saved_rows[:, cols], dtype=np.float32)
+                break
     reference /= reference.sum(axis=1, keepdims=True)
 
     b = BatchedOpeningRollout(str(args.blueprint), args.device)
     j = BatchedOpeningRollout(str(args.blueprint), args.device,
                               opponent=str(args.j_policy))
     engines = {"B": b, "J": j}
+    if args.initial_d1:
+        engines["R0"] = full_d1_reference_engine(
+            args.blueprint, args.device, prefix, third,
+            args.history_batch_size)
     train = ContinuationValueService(engines, reps=args.reps,
                                      batch_size=args.batch_size, seed=args.seed)
     heldout = ContinuationValueService(engines, reps=args.heldout_reps,
                                        batch_size=args.batch_size,
                                        seed=args.seed + 1_000_003)
-    train_values, _ = collect_values(train, br, history, chance,
-                                     ("B", "J", "Call"))
+    initial_menu = ("B", "J", "Call", "R0") if args.initial_d1 else (
+        "B", "J", "Call")
+    train_values, _ = collect_values(train, br, history, chance, initial_menu)
     heldout_values, _ = collect_values(heldout, br, history, chance,
-                                       ("B", "J", "Call"))
-    menu = ["B", "J", "Call"]
+                                       initial_menu)
+    menu = list(initial_menu)
     candidates = []
     args.output.mkdir(parents=True, exist_ok=True)
     for iteration in range(1, args.meta_iterations + 1):
@@ -181,14 +225,23 @@ def run(args: argparse.Namespace) -> dict:
     selected, validation = guard_scores(heldout_values, chance, reference,
                                         candidates, args.guard_tolerance)
     selected_policy = reference if selected == 0 else candidates[selected - 1]
-    # A third independent stream audits the chosen row after selection.
-    audit = ContinuationValueService(train.engines, reps=args.audit_reps,
-                                     batch_size=args.batch_size,
-                                     seed=args.seed + 2_000_003)
-    audit_values, _ = collect_values(audit, br, history, chance, tuple(menu))
-    _, audited = guard_scores(audit_values, chance, reference,
-                              [selected_policy], args.guard_tolerance)
-    audit_passed = bool(audited[0]["eligible"])
+    if selected == 0:
+        # The reference compared with itself has exactly zero guard margin.
+        # Recomputing every leaf on a third stream cannot change this result.
+        audit_passed = True
+        audited = [{"candidate": 0, "eligible": True,
+                    "skipped": "reference_selected"}]
+        audit_rollout_rows = 0
+    else:
+        # Independently audit only a policy that would change play.
+        audit = ContinuationValueService(train.engines, reps=args.audit_reps,
+                                         batch_size=args.batch_size,
+                                         seed=args.seed + 2_000_003)
+        audit_values, _ = collect_values(audit, br, history, chance, tuple(menu))
+        _, audited = guard_scores(audit_values, chance, reference,
+                                  [selected_policy], args.guard_tolerance)
+        audit_passed = bool(audited[0]["eligible"])
+        audit_rollout_rows = audit.rollout_rows
     deployed = selected if audit_passed else 0
     np.save(args.output / "response.npy",
             selected_policy if audit_passed else reference)
@@ -199,7 +252,15 @@ def run(args: argparse.Namespace) -> dict:
                "prior_response": str(args.prior_response)
                if args.prior_response else None,
                "resolved_prefixes": [str(x) for x in args.resolved_prefix],
-               "reference": "B at this root; B after the next P1 claim",
+               "reference": ("saved sparse response at this root"
+                             if third is not None and any(
+                                 tuple(int(c) for c in row) == history
+                                 for row in third.roots)
+                             else "B at this root") +
+                            "; B after the next P1 claim",
+               "initial_full_d1": args.initial_d1,
+               "sparse_snapshot": str(args.sparse_snapshot)
+               if args.sparse_snapshot else None,
                "generated_responder": "first P2 continuation decision depth-one; then B",
                "menu": menu, "root_reach_mass": root_reach,
                "candidate_count": len(candidates), "validation": validation,
@@ -208,7 +269,7 @@ def run(args: argparse.Namespace) -> dict:
                "not_whole_game_safety_certificate": True,
                "train_rollout_rows": train.rollout_rows,
                "heldout_rollout_rows": heldout.rollout_rows,
-               "audit_rollout_rows": audit.rollout_rows,
+               "audit_rollout_rows": audit_rollout_rows,
                "elapsed_seconds": time.perf_counter() - began}
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2),
                                                  encoding="utf-8")
@@ -222,6 +283,8 @@ def main() -> None:
     ap.add_argument("--opening", type=Path, required=True)
     ap.add_argument("--history", type=int, nargs="+", required=True)
     ap.add_argument("--meta-first-response", type=Path)
+    ap.add_argument("--sparse-snapshot", type=Path)
+    ap.add_argument("--initial-d1", action="store_true")
     ap.add_argument("--prior-response", type=Path)
     ap.add_argument("--resolved-prefix", type=Path, action="append", default=[])
     ap.add_argument("--output", type=Path, required=True)

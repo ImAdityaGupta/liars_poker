@@ -1,0 +1,2526 @@
+{
+ "p2_reply_to_m08_openings": {
+  "B": {
+   "RankHigh": {
+    "share_of_openings": 0.00888562497692134,
+    "call_rate": 0.001676130354999317,
+    "raise_rate": 0.9983238665472481,
+    "raise_family_of_raises": {
+     "RankHigh": 0.22935523483531328,
+     "Pair": 0.7536681426362118,
+     "TwoPair": 0.008917472682724784,
+     "Trips": 0.007724401641360255,
+     "FullHouse": 0.00031115126714104574,
+     "Quads": 2.359693724901808e-05
+    },
+    "mean_raise_jump_claims": 4.805451331090855
+   },
+   "Pair": {
+    "share_of_openings": 0.9175361075837146,
+    "call_rate": 0.27164102995843786,
+    "raise_rate": 0.7283589723706283,
+    "raise_family_of_raises": {
+     "Pair": 0.46097254604509214,
+     "TwoPair": 0.4491119354322503,
+     "Trips": 0.08707607106971632,
+     "FullHouse": 0.0026642773779587594,
+     "Quads": 0.0001751700749825901
+    },
+    "mean_raise_jump_claims": 6.7392330651922405
+   },
+   "TwoPair": {
+    "share_of_openings": 0.04193135359026051,
+    "call_rate": 0.51445940550147,
+    "raise_rate": 0.4855405930992104,
+    "raise_family_of_raises": {
+     "TwoPair": 0.7079976542095274,
+     "Trips": 0.2425939810843333,
+     "FullHouse": 0.048094967868654616,
+     "Quads": 0.00131339683748458
+    },
+    "mean_raise_jump_claims": 9.371821440516257
+   },
+   "Trips": {
+    "share_of_openings": 0.031118607174848302,
+    "call_rate": 0.6929871851608321,
+    "raise_rate": 0.30701281558083304,
+    "raise_family_of_raises": {
+     "Trips": 0.17758040220130591,
+     "FullHouse": 0.7308167004324719,
+     "Quads": 0.0916028973662222
+    },
+    "mean_raise_jump_claims": 10.962342416643574
+   },
+   "FullHouse": {
+    "share_of_openings": 1.6355976016009473e-10,
+    "call_rate": 0.9982750552439174,
+    "raise_rate": 0.0017249417864500934,
+    "raise_family_of_raises": {
+     "FullHouse": 0.9061308114280772,
+     "Quads": 0.0938691885719228
+    },
+    "mean_raise_jump_claims": 10.641435478356788
+   },
+   "Quads": {
+    "share_of_openings": 0.0005283065106955437,
+    "call_rate": 0.9997334364845792,
+    "raise_rate": 0.000266565362867115,
+    "raise_family_of_raises": {
+     "Quads": 1.0
+    },
+    "mean_raise_jump_claims": 2.038716816367539
+   }
+  },
+  "J": {
+   "RankHigh": {
+    "share_of_openings": 0.00888562497692134,
+    "call_rate": 0.006775980301856677,
+    "raise_rate": 0.9932240212371993,
+    "raise_family_of_raises": {
+     "RankHigh": 0.16393717205410496,
+     "Pair": 0.7447012308075882,
+     "TwoPair": 0.05435004120507877,
+     "Trips": 0.02677145914062779,
+     "FullHouse": 0.008543812375233389,
+     "Quads": 0.0016962844173667795
+    },
+    "mean_raise_jump_claims": 6.467531507911783
+   },
+   "Pair": {
+    "share_of_openings": 0.9175361075837146,
+    "call_rate": 0.2456708028647575,
+    "raise_rate": 0.7543291902598349,
+    "raise_family_of_raises": {
+     "Pair": 0.3949296913545365,
+     "TwoPair": 0.4644676640417976,
+     "Trips": 0.09852853834057711,
+     "FullHouse": 0.035649883169071576,
+     "Quads": 0.006424223094017144
+    },
+    "mean_raise_jump_claims": 8.539308040713781
+   },
+   "TwoPair": {
+    "share_of_openings": 0.04193135359026051,
+    "call_rate": 0.5891771167198114,
+    "raise_rate": 0.41082287783171734,
+    "raise_family_of_raises": {
+     "TwoPair": 0.5833881292478803,
+     "Trips": 0.31267956182154794,
+     "FullHouse": 0.0896150113909903,
+     "Quads": 0.01431729753958141
+    },
+    "mean_raise_jump_claims": 12.037955095373711
+   },
+   "Trips": {
+    "share_of_openings": 0.031118607174848302,
+    "call_rate": 0.6987254336088077,
+    "raise_rate": 0.30127457088173754,
+    "raise_family_of_raises": {
+     "Trips": 0.19736594136386928,
+     "FullHouse": 0.7659262490172747,
+     "Quads": 0.03670780961885609
+    },
+    "mean_raise_jump_claims": 11.508078956892433
+   },
+   "FullHouse": {
+    "share_of_openings": 1.6355976016009473e-10,
+    "call_rate": 0.9813886796263598,
+    "raise_rate": 0.01861132035824965,
+    "raise_family_of_raises": {
+     "FullHouse": 0.812954150109076,
+     "Quads": 0.187045849890924
+    },
+    "mean_raise_jump_claims": 12.58136668042101
+   },
+   "Quads": {
+    "share_of_openings": 0.0005283065106955437,
+    "call_rate": 0.9978291111646281,
+    "raise_rate": 0.0021708855222564312,
+    "raise_family_of_raises": {
+     "Quads": 1.0
+    },
+    "mean_raise_jump_claims": 1.982330343263733
+   }
+  }
+ },
+ "first_response_by_root_type": {
+  "Pair \u2192 Pair": {
+   "share_of_roots": 0.43568772240472825,
+   "policies": {
+    "B": {
+     "call_rate": 0.46467172590667805,
+     "raise_rate": 0.5353282712360229,
+     "raise_family_of_raises": {
+      "Pair": 0.062449605788958994,
+      "TwoPair": 0.7394481134623654,
+      "Trips": 0.19246057950925727,
+      "FullHouse": 0.005367733877773572,
+      "Quads": 0.0002739673616449868
+     },
+     "mean_raise_jump_claims": 11.177228972215303
+    },
+    "J": {
+     "call_rate": 0.4125854006364651,
+     "raise_rate": 0.5874145956101933,
+     "raise_family_of_raises": {
+      "Pair": 0.04359069930772444,
+      "TwoPair": 0.8006555093331814,
+      "Trips": 0.10653502386511005,
+      "FullHouse": 0.0418032212588467,
+      "Quads": 0.007415546235137462
+     },
+     "mean_raise_jump_claims": 11.72619421675456
+    },
+    "M02": {
+     "call_rate": 0.4748590089218241,
+     "raise_rate": 0.5251409974297083,
+     "raise_family_of_raises": {
+      "Pair": 0.04738781921554226,
+      "TwoPair": 0.6684918944611705,
+      "Trips": 0.27778845788854295,
+      "FullHouse": 0.006326621698902473,
+      "Quads": 5.206735841831703e-06
+     },
+     "mean_raise_jump_claims": 12.47074534733983
+    },
+    "M07": {
+     "call_rate": 0.5008567717733934,
+     "raise_rate": 0.4991432295121521,
+     "raise_family_of_raises": {
+      "Pair": 0.02336178806561193,
+      "TwoPair": 0.7582228474130216,
+      "Trips": 0.2093804218329937,
+      "FullHouse": 0.009003481390095902,
+      "Quads": 3.146129827677553e-05
+     },
+     "mean_raise_jump_claims": 12.358987753650595
+    },
+    "M08": {
+     "call_rate": 0.5014394695331833,
+     "raise_rate": 0.49856052687714225,
+     "raise_family_of_raises": {
+      "Pair": 0.020586820416372446,
+      "TwoPair": 0.7676723069547673,
+      "Trips": 0.20415066222057354,
+      "FullHouse": 0.007562928326916062,
+      "Quads": 2.7282081370661817e-05
+     },
+     "mean_raise_jump_claims": 12.220508924570783
+    },
+    "M10": {
+     "call_rate": 0.5003617880599458,
+     "raise_rate": 0.49963821659326974,
+     "raise_family_of_raises": {
+      "Pair": 0.020433096285163044,
+      "TwoPair": 0.7709839005400378,
+      "Trips": 0.20221610845225146,
+      "FullHouse": 0.006339023553662958,
+      "Quads": 2.787116888473289e-05
+     },
+     "mean_raise_jump_claims": 12.135891548601414
+    }
+   }
+  },
+  "Pair \u2192 TwoPair": {
+   "share_of_roots": 0.42447767862105157,
+   "policies": {
+    "B": {
+     "call_rate": 0.6158806957741518,
+     "raise_rate": 0.38411930952421425,
+     "raise_family_of_raises": {
+      "TwoPair": 0.2515242283453788,
+      "Trips": 0.47754995918290455,
+      "FullHouse": 0.2697424691614848,
+      "Quads": 0.0011833433102319533
+     },
+     "mean_raise_jump_claims": 14.631972757365387
+    },
+    "J": {
+     "call_rate": 0.6380903942516702,
+     "raise_rate": 0.36190960254990645,
+     "raise_family_of_raises": {
+      "TwoPair": 0.2912394441901495,
+      "Trips": 0.5389934127977088,
+      "FullHouse": 0.1523437251308403,
+      "Quads": 0.017423417881301403
+     },
+     "mean_raise_jump_claims": 11.70362700498402
+    },
+    "M02": {
+     "call_rate": 0.6195680771335856,
+     "raise_rate": 0.38043192506212037,
+     "raise_family_of_raises": {
+      "TwoPair": 0.2506751394615942,
+      "Trips": 0.4479246592959322,
+      "FullHouse": 0.30071068997668665,
+      "Quads": 0.0006895112657868879
+     },
+     "mean_raise_jump_claims": 15.792846618460137
+    },
+    "M07": {
+     "call_rate": 0.6010233336850626,
+     "raise_rate": 0.3989766697322398,
+     "raise_family_of_raises": {
+      "TwoPair": 0.28011627918141185,
+      "Trips": 0.354136369146719,
+      "FullHouse": 0.3651924079339782,
+      "Quads": 0.0005549437378908696
+     },
+     "mean_raise_jump_claims": 17.216392431324575
+    },
+    "M08": {
+     "call_rate": 0.5976294360961766,
+     "raise_rate": 0.4023705684483462,
+     "raise_family_of_raises": {
+      "TwoPair": 0.2884017044677821,
+      "Trips": 0.3428796334263783,
+      "FullHouse": 0.3682897527547442,
+      "Quads": 0.00042890935109538795
+     },
+     "mean_raise_jump_claims": 17.27829770663635
+    },
+    "M10": {
+     "call_rate": 0.5965587757416685,
+     "raise_rate": 0.40344122742552113,
+     "raise_family_of_raises": {
+      "TwoPair": 0.29061517391804353,
+      "Trips": 0.34114459649636025,
+      "FullHouse": 0.36781201616893316,
+      "Quads": 0.0004282134166629505
+     },
+     "mean_raise_jump_claims": 17.261509664644056
+    }
+   }
+  },
+  "Pair \u2192 Trips": {
+   "share_of_roots": 0.08229985799762982,
+   "policies": {
+    "B": {
+     "call_rate": 0.649488465603747,
+     "raise_rate": 0.3505115325966002,
+     "raise_family_of_raises": {
+      "Trips": 0.22622075930034038,
+      "FullHouse": 0.678380179674403,
+      "Quads": 0.0953990610252565
+     },
+     "mean_raise_jump_claims": 14.716501366686625
+    },
+    "J": {
+     "call_rate": 0.8276920548545196,
+     "raise_rate": 0.17230795334586896,
+     "raise_family_of_raises": {
+      "Trips": 0.22229820797104632,
+      "FullHouse": 0.737212335310921,
+      "Quads": 0.04048945671803275
+     },
+     "mean_raise_jump_claims": 14.108214966011055
+    },
+    "M02": {
+     "call_rate": 0.6604936222118366,
+     "raise_rate": 0.3395063777413552,
+     "raise_family_of_raises": {
+      "Trips": 0.07520432509889696,
+      "FullHouse": 0.900226097260659,
+      "Quads": 0.02456957764044408
+     },
+     "mean_raise_jump_claims": 16.088176625459553
+    },
+    "M07": {
+     "call_rate": 0.6329915215978225,
+     "raise_rate": 0.3670084814484663,
+     "raise_family_of_raises": {
+      "Trips": 0.05492362990074314,
+      "FullHouse": 0.9192930561756192,
+      "Quads": 0.02578331392363774
+     },
+     "mean_raise_jump_claims": 16.368288394767227
+    },
+    "M08": {
+     "call_rate": 0.6277959052421886,
+     "raise_rate": 0.3722040981764413,
+     "raise_family_of_raises": {
+      "Trips": 0.05109871451251133,
+      "FullHouse": 0.9232704742500157,
+      "Quads": 0.02563081123747293
+     },
+     "mean_raise_jump_claims": 16.45943446528066
+    },
+    "M10": {
+     "call_rate": 0.6260018403857379,
+     "raise_rate": 0.3739981610561895,
+     "raise_family_of_raises": {
+      "Trips": 0.05074465561439027,
+      "FullHouse": 0.9233296223941839,
+      "Quads": 0.02592572199142568
+     },
+     "mean_raise_jump_claims": 16.471634970681546
+    }
+   }
+  },
+  "TwoPair \u2192 TwoPair": {
+   "share_of_roots": 0.020385805092895205,
+   "policies": {
+    "B": {
+     "call_rate": 0.5729857072673498,
+     "raise_rate": 0.42701429333762514,
+     "raise_family_of_raises": {
+      "TwoPair": 0.3173136443893409,
+      "Trips": 0.462305048908698,
+      "FullHouse": 0.2164202469683532,
+      "Quads": 0.003961059733607959
+     },
+     "mean_raise_jump_claims": 10.955817666218742
+    },
+    "J": {
+     "call_rate": 0.5144866927292783,
+     "raise_rate": 0.48551330570252343,
+     "raise_family_of_raises": {
+      "TwoPair": 0.11144766610804656,
+      "Trips": 0.6372540953209525,
+      "FullHouse": 0.23402287041462413,
+      "Quads": 0.017275368156376862
+     },
+     "mean_raise_jump_claims": 12.371555631680812
+    },
+    "M02": {
+     "call_rate": 0.6752677283444912,
+     "raise_rate": 0.3247322796553068,
+     "raise_family_of_raises": {
+      "TwoPair": 0.1809747346152958,
+      "Trips": 0.12121548371912975,
+      "FullHouse": 0.6971860547377888,
+      "Quads": 0.0006237269277855948
+     },
+     "mean_raise_jump_claims": 19.632062222604105
+    },
+    "M07": {
+     "call_rate": 0.6580092149116026,
+     "raise_rate": 0.34199078317820836,
+     "raise_family_of_raises": {
+      "TwoPair": 0.11350592599742401,
+      "Trips": 0.056853734049694224,
+      "FullHouse": 0.8292822017091693,
+      "Quads": 0.0003581382437124932
+     },
+     "mean_raise_jump_claims": 22.683304074611193
+    },
+    "M08": {
+     "call_rate": 0.6547405682415313,
+     "raise_rate": 0.34525943163857703,
+     "raise_family_of_raises": {
+      "TwoPair": 0.10720139237360925,
+      "Trips": 0.0439566638330023,
+      "FullHouse": 0.8487234420858728,
+      "Quads": 0.00011850170751554354
+     },
+     "mean_raise_jump_claims": 23.11469867157704
+    },
+    "M10": {
+     "call_rate": 0.6532282316945726,
+     "raise_rate": 0.3467717769107315,
+     "raise_family_of_raises": {
+      "TwoPair": 0.10693477474312456,
+      "Trips": 0.04090373553369486,
+      "FullHouse": 0.8520683630709603,
+      "Quads": 9.312665222021999e-05
+     },
+     "mean_raise_jump_claims": 23.17004477928003
+    }
+   }
+  },
+  "Trips \u2192 FullHouse": {
+   "share_of_roots": 0.009874536974086072,
+   "policies": {
+    "B": {
+     "call_rate": 0.768734570704567,
+     "raise_rate": 0.23126542870141464,
+     "raise_family_of_raises": {
+      "FullHouse": 0.5165158528677054,
+      "Quads": 0.4834841471322946
+     },
+     "mean_raise_jump_claims": 19.209802367897794
+    },
+    "J": {
+     "call_rate": 0.9628746883902204,
+     "raise_rate": 0.0371253115917706,
+     "raise_family_of_raises": {
+      "FullHouse": 0.64519493237298,
+      "Quads": 0.3548050676270202
+     },
+     "mean_raise_jump_claims": 16.32342893035503
+    },
+    "M02": {
+     "call_rate": 0.7222862568366657,
+     "raise_rate": 0.27771374517341896,
+     "raise_family_of_raises": {
+      "FullHouse": 0.3660389061230013,
+      "Quads": 0.6339610938769987
+     },
+     "mean_raise_jump_claims": 19.918453360091082
+    },
+    "M07": {
+     "call_rate": 0.6647966442095525,
+     "raise_rate": 0.3352033572664904,
+     "raise_family_of_raises": {
+      "FullHouse": 0.23319053418513216,
+      "Quads": 0.7668094658148679
+     },
+     "mean_raise_jump_claims": 22.649071023641078
+    },
+    "M08": {
+     "call_rate": 0.6509222783152695,
+     "raise_rate": 0.3490777246361899,
+     "raise_family_of_raises": {
+      "FullHouse": 0.20980244652646615,
+      "Quads": 0.7901975534735338
+     },
+     "mean_raise_jump_claims": 23.047788344330755
+    },
+    "M10": {
+     "call_rate": 0.6473019425171814,
+     "raise_rate": 0.3526980631927077,
+     "raise_family_of_raises": {
+      "FullHouse": 0.20297776222835603,
+      "Quads": 0.7970222377716439
+     },
+     "mean_raise_jump_claims": 23.179800774391712
+    }
+   }
+  },
+  "RankHigh \u2192 Pair": {
+   "share_of_roots": 0.009455210758343758,
+   "policies": {
+    "B": {
+     "call_rate": 0.21025562571365514,
+     "raise_rate": 0.7897443809188557,
+     "raise_family_of_raises": {
+      "Pair": 0.5497621478416502,
+      "TwoPair": 0.3604193987411105,
+      "Trips": 0.08735581435089033,
+      "FullHouse": 0.0022865846696453456,
+      "Quads": 0.00017605439670362498
+     },
+     "mean_raise_jump_claims": 5.919300040513963
+    },
+    "J": {
+     "call_rate": 0.23389373419661075,
+     "raise_rate": 0.7661062657116159,
+     "raise_family_of_raises": {
+      "Pair": 0.46806905542260924,
+      "TwoPair": 0.4227320205966917,
+      "Trips": 0.07791769456318935,
+      "FullHouse": 0.02641494882606685,
+      "Quads": 0.004866280591442858
+     },
+     "mean_raise_jump_claims": 7.3892325972731845
+    },
+    "M02": {
+     "call_rate": 0.22280202956524386,
+     "raise_rate": 0.7771979716358975,
+     "raise_family_of_raises": {
+      "Pair": 0.5379679324755666,
+      "TwoPair": 0.3788362677965662,
+      "Trips": 0.0820936040077725,
+      "FullHouse": 0.0009956297345789145,
+      "Quads": 0.0001065659855157367
+     },
+     "mean_raise_jump_claims": 5.782962987632451
+    },
+    "M07": {
+     "call_rate": 0.22724657728932315,
+     "raise_rate": 0.7727534255835836,
+     "raise_family_of_raises": {
+      "Pair": 0.5367695871297067,
+      "TwoPair": 0.35827324670916105,
+      "Trips": 0.10313534425397536,
+      "FullHouse": 0.000689489574245234,
+      "Quads": 0.0011323323329117127
+     },
+     "mean_raise_jump_claims": 6.180734415301963
+    },
+    "M08": {
+     "call_rate": 0.2237193514106471,
+     "raise_rate": 0.776280648766719,
+     "raise_family_of_raises": {
+      "Pair": 0.5401047537411247,
+      "TwoPair": 0.34660226371339725,
+      "Trips": 0.11169419471399317,
+      "FullHouse": 0.00036228492982814047,
+      "Quads": 0.0012365029016569878
+     },
+     "mean_raise_jump_claims": 6.197605835838759
+    },
+    "M10": {
+     "call_rate": 0.2233375289776516,
+     "raise_rate": 0.776662473367084,
+     "raise_family_of_raises": {
+      "Pair": 0.5404041086305206,
+      "TwoPair": 0.3421313335003264,
+      "Trips": 0.11582147042893376,
+      "FullHouse": 0.0003542905971878602,
+      "Quads": 0.0012887968430312707
+     },
+     "mean_raise_jump_claims": 6.274955251789571
+    }
+   }
+  },
+  "TwoPair \u2192 Trips": {
+   "share_of_roots": 0.006985155368369545,
+   "policies": {
+    "B": {
+     "call_rate": 0.7087290327292602,
+     "raise_rate": 0.2912709625177168,
+     "raise_family_of_raises": {
+      "Trips": 0.09228003955102743,
+      "FullHouse": 0.8744677306104883,
+      "Quads": 0.033252229838484304
+     },
+     "mean_raise_jump_claims": 15.389678853785405
+    },
+    "J": {
+     "call_rate": 0.579832990402048,
+     "raise_rate": 0.4201670194971581,
+     "raise_family_of_raises": {
+      "Trips": 0.016523450885245473,
+      "FullHouse": 0.9666107236152497,
+      "Quads": 0.016865825499504737
+     },
+     "mean_raise_jump_claims": 16.680711121999476
+    },
+    "M02": {
+     "call_rate": 0.7372200138171202,
+     "raise_rate": 0.26277998034051614,
+     "raise_family_of_raises": {
+      "Trips": 0.010081948214131256,
+      "FullHouse": 0.9584403998432717,
+      "Quads": 0.031477651942597114
+     },
+     "mean_raise_jump_claims": 15.993485386545247
+    },
+    "M07": {
+     "call_rate": 0.6610899081548807,
+     "raise_rate": 0.3389100946270297,
+     "raise_family_of_raises": {
+      "Trips": 0.005106420509339586,
+      "FullHouse": 0.9842404936988728,
+      "Quads": 0.010653085791787567
+     },
+     "mean_raise_jump_claims": 15.553722478444628
+    },
+    "M08": {
+     "call_rate": 0.6430719105375897,
+     "raise_rate": 0.3569280888028388,
+     "raise_family_of_raises": {
+      "Trips": 0.003443500150599228,
+      "FullHouse": 0.9882249396420214,
+      "Quads": 0.008331560207379449
+     },
+     "mean_raise_jump_claims": 15.347741786314055
+    },
+    "M10": {
+     "call_rate": 0.6387223789917742,
+     "raise_rate": 0.3612776177973408,
+     "raise_family_of_raises": {
+      "Trips": 0.0031071276163289812,
+      "FullHouse": 0.9894507449811126,
+      "Quads": 0.007442127402558407
+     },
+     "mean_raise_jump_claims": 15.243481886502153
+    }
+   }
+  },
+  "RankHigh \u2192 RankHigh": {
+   "share_of_roots": 0.002877396510766511,
+   "policies": {
+    "B": {
+     "call_rate": 0.0022760059748491604,
+     "raise_rate": 0.9977239922277763,
+     "raise_family_of_raises": {
+      "RankHigh": 0.10643560057741784,
+      "Pair": 0.8634899542014001,
+      "TwoPair": 0.020343380344468726,
+      "Trips": 0.008951816416429849,
+      "FullHouse": 0.0007214388958180602,
+      "Quads": 5.780956446531187e-05
+     },
+     "mean_raise_jump_claims": 4.124594213307171
+    },
+    "J": {
+     "call_rate": 0.021747861958716086,
+     "raise_rate": 0.9782521408501801,
+     "raise_family_of_raises": {
+      "RankHigh": 0.07490858695578956,
+      "Pair": 0.8152106777185911,
+      "TwoPair": 0.07079593932053531,
+      "Trips": 0.03151990613516729,
+      "FullHouse": 0.006290371290407575,
+      "Quads": 0.0012745185795092074
+     },
+     "mean_raise_jump_claims": 5.605766613863878
+    },
+    "M02": {
+     "call_rate": 0.0027053310743611423,
+     "raise_rate": 0.9972946709533214,
+     "raise_family_of_raises": {
+      "RankHigh": 0.11282145785589333,
+      "Pair": 0.8526278699370884,
+      "TwoPair": 0.021909607050055818,
+      "Trips": 0.012385119499592073,
+      "FullHouse": 0.00018596572723535116,
+      "Quads": 6.99799301351387e-05
+     },
+     "mean_raise_jump_claims": 4.061537531145968
+    },
+    "M07": {
+     "call_rate": 0.0008291422837507432,
+     "raise_rate": 0.999170856673556,
+     "raise_family_of_raises": {
+      "RankHigh": 0.07452655071077223,
+      "Pair": 0.8775245469546524,
+      "TwoPair": 0.016454620023717483,
+      "Trips": 0.029928652139260353,
+      "FullHouse": 8.809268779240314e-06,
+      "Quads": 0.0015568209028182505
+     },
+     "mean_raise_jump_claims": 4.673008864450384
+    },
+    "M08": {
+     "call_rate": 0.0005562791017625314,
+     "raise_rate": 0.9994437248679154,
+     "raise_family_of_raises": {
+      "RankHigh": 0.06062633289612155,
+      "Pair": 0.8913972645487176,
+      "TwoPair": 0.0086566974817733,
+      "Trips": 0.037526717113413155,
+      "FullHouse": 1.267707959094338e-06,
+      "Quads": 0.0017917202520157
+     },
+     "mean_raise_jump_claims": 4.904090548448749
+    },
+    "M10": {
+     "call_rate": 0.0007401505288399839,
+     "raise_rate": 0.9992598475012948,
+     "raise_family_of_raises": {
+      "RankHigh": 0.0471836702872792,
+      "Pair": 0.8975801618829296,
+      "TwoPair": 0.008768100273456836,
+      "Trips": 0.04463253535828129,
+      "FullHouse": 7.701534047710113e-07,
+      "Quads": 0.0018347620446483802
+     },
+     "mean_raise_jump_claims": 5.173743659901243
+    }
+   }
+  },
+  "Pair \u2192 FullHouse": {
+   "share_of_roots": 0.0025181389924764526,
+   "policies": {
+    "B": {
+     "call_rate": 0.9954629537441267,
+     "raise_rate": 0.004537050502874672,
+     "raise_family_of_raises": {
+      "FullHouse": 0.8658691939100291,
+      "Quads": 0.13413080608997086
+     },
+     "mean_raise_jump_claims": 9.260809680519696
+    },
+    "J": {
+     "call_rate": 0.9886626566506331,
+     "raise_rate": 0.01133734024154615,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7807276244047371,
+      "Quads": 0.21927237559526291
+     },
+     "mean_raise_jump_claims": 10.7861523470615
+    },
+    "M02": {
+     "call_rate": 0.8485515489170568,
+     "raise_rate": 0.15144845565194412,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7730666278869295,
+      "Quads": 0.22693337211307046
+     },
+     "mean_raise_jump_claims": 8.77066968429638
+    },
+    "M07": {
+     "call_rate": 0.8088201632496016,
+     "raise_rate": 0.19117983966679167,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7388361976808636,
+      "Quads": 0.26116380231913633
+     },
+     "mean_raise_jump_claims": 9.20177023268767
+    },
+    "M08": {
+     "call_rate": 0.8065530734128175,
+     "raise_rate": 0.19344693112840683,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7305316467266634,
+      "Quads": 0.2694683532733367
+     },
+     "mean_raise_jump_claims": 9.033590441637758
+    },
+    "M10": {
+     "call_rate": 0.8018180696769353,
+     "raise_rate": 0.1981819329893592,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7431477942939584,
+      "Quads": 0.25685220570604167
+     },
+     "mean_raise_jump_claims": 9.126071419586578
+    }
+   }
+  },
+  "Trips \u2192 Trips": {
+   "share_of_roots": 0.0023994036348268947,
+   "policies": {
+    "B": {
+     "call_rate": 0.6650057121513959,
+     "raise_rate": 0.33499428512314655,
+     "raise_family_of_raises": {
+      "Trips": 0.004215992431588694,
+      "FullHouse": 0.9617520383785938,
+      "Quads": 0.03403196918981759
+     },
+     "mean_raise_jump_claims": 19.55084113023444
+    },
+    "J": {
+     "call_rate": 0.6996730235215923,
+     "raise_rate": 0.30032697809928915,
+     "raise_family_of_raises": {
+      "Trips": 0.013825317516555528,
+      "FullHouse": 0.9557400799443828,
+      "Quads": 0.03043460253906147
+     },
+     "mean_raise_jump_claims": 19.108025085596807
+    },
+    "M02": {
+     "call_rate": 0.7667099492216906,
+     "raise_rate": 0.23329005321275667,
+     "raise_family_of_raises": {
+      "Trips": 0.0019849719010241306,
+      "FullHouse": 0.9733418680770545,
+      "Quads": 0.024673160021921384
+     },
+     "mean_raise_jump_claims": 17.29157650695397
+    },
+    "M07": {
+     "call_rate": 0.6713018858591708,
+     "raise_rate": 0.32869811636242674,
+     "raise_family_of_raises": {
+      "Trips": 0.00026340316971868594,
+      "FullHouse": 0.981347965325475,
+      "Quads": 0.018388631504806376
+     },
+     "mean_raise_jump_claims": 18.5970758114966
+    },
+    "M08": {
+     "call_rate": 0.6445158833062332,
+     "raise_rate": 0.3554841150252129,
+     "raise_family_of_raises": {
+      "Trips": 8.503591815551177e-05,
+      "FullHouse": 0.9851367503586145,
+      "Quads": 0.01477821372323013
+     },
+     "mean_raise_jump_claims": 18.72104407170147
+    },
+    "M10": {
+     "call_rate": 0.6371190738811243,
+     "raise_rate": 0.36288093293587265,
+     "raise_family_of_raises": {
+      "Trips": 6.440337852654855e-05,
+      "FullHouse": 0.9862428750868896,
+      "Quads": 0.013692721534583764
+     },
+     "mean_raise_jump_claims": 18.78757780904286
+    }
+   }
+  },
+  "TwoPair \u2192 FullHouse": {
+   "share_of_roots": 0.0013848275274500998,
+   "policies": {
+    "B": {
+     "call_rate": 0.9375276928357534,
+     "raise_rate": 0.06247230753098819,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7411846888030876,
+      "Quads": 0.2588153111969124
+     },
+     "mean_raise_jump_claims": 11.31658855551875
+    },
+    "J": {
+     "call_rate": 0.9627020745826496,
+     "raise_rate": 0.037297928333815566,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7419318455091971,
+      "Quads": 0.25806815449080295
+     },
+     "mean_raise_jump_claims": 10.711867628327918
+    },
+    "M02": {
+     "call_rate": 0.9029295486096536,
+     "raise_rate": 0.09707045535300567,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7474884726190053,
+      "Quads": 0.25251152738099475
+     },
+     "mean_raise_jump_claims": 7.731853263555231
+    },
+    "M07": {
+     "call_rate": 0.8628646952090385,
+     "raise_rate": 0.13713530397422916,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7457529487843118,
+      "Quads": 0.2542470512156882
+     },
+     "mean_raise_jump_claims": 7.564245932859987
+    },
+    "M08": {
+     "call_rate": 0.8489559758302015,
+     "raise_rate": 0.15104402207095452,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7445756543422873,
+      "Quads": 0.25542434565771277
+     },
+     "mean_raise_jump_claims": 7.6501110935710726
+    },
+    "M10": {
+     "call_rate": 0.8497251914571498,
+     "raise_rate": 0.15027480989176173,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7472289402018453,
+      "Quads": 0.2527710597981547
+     },
+     "mean_raise_jump_claims": 7.743341139192879
+    }
+   }
+  },
+  "Trips \u2192 Quads": {
+   "share_of_roots": 0.0012377059753025618,
+   "policies": {
+    "B": {
+     "call_rate": 0.9987608333046939,
+     "raise_rate": 0.001239184753581306,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 3.086518401884277
+    },
+    "J": {
+     "call_rate": 0.9975071598166901,
+     "raise_rate": 0.0024928470118618954,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.972966651454343
+    },
+    "M02": {
+     "call_rate": 0.997302681302478,
+     "raise_rate": 0.002697316036381297,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.610121304557412
+    },
+    "M07": {
+     "call_rate": 0.9957655327174805,
+     "raise_rate": 0.004234469408692668,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.872424546359644
+    },
+    "M08": {
+     "call_rate": 0.999057613035231,
+     "raise_rate": 0.0009423761462052519,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.555351353070776
+    },
+    "M10": {
+     "call_rate": 0.9988609504621686,
+     "raise_rate": 0.0011390661686662019,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.3088850895157407
+    }
+   }
+  },
+  "Pair \u2192 Quads": {
+   "share_of_roots": 0.00016556181416314678,
+   "policies": {
+    "B": {
+     "call_rate": 0.9996726732875575,
+     "raise_rate": 0.00032732273152454646,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.224556660435937
+    },
+    "J": {
+     "call_rate": 0.9978756515551522,
+     "raise_rate": 0.002124349401091426,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.2688369389831644
+    },
+    "M02": {
+     "call_rate": 0.9526048960867549,
+     "raise_rate": 0.047395107166502665,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.065200665016648
+    },
+    "M07": {
+     "call_rate": 0.92510915992245,
+     "raise_rate": 0.0748908413425604,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.9765624056835813
+    },
+    "M08": {
+     "call_rate": 0.930845299867069,
+     "raise_rate": 0.06915470143632288,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.1589974583061737
+    },
+    "M10": {
+     "call_rate": 0.9349301668671601,
+     "raise_rate": 0.06506983348084401,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.2796923010472385
+    }
+   }
+  },
+  "RankHigh \u2192 TwoPair": {
+   "share_of_roots": 0.00011187494717769269,
+   "policies": {
+    "B": {
+     "call_rate": 0.5957345626126332,
+     "raise_rate": 0.404265435409704,
+     "raise_family_of_raises": {
+      "TwoPair": 0.5396731136999747,
+      "Trips": 0.3308978919054996,
+      "FullHouse": 0.12798655014395524,
+      "Quads": 0.0014424442505705398
+     },
+     "mean_raise_jump_claims": 9.659341726501426
+    },
+    "J": {
+     "call_rate": 0.6559001642473248,
+     "raise_rate": 0.34409983571718733,
+     "raise_family_of_raises": {
+      "TwoPair": 0.4696307320984621,
+      "Trips": 0.3753503058917843,
+      "FullHouse": 0.13535427832215127,
+      "Quads": 0.019664683687602203
+     },
+     "mean_raise_jump_claims": 10.788301846007382
+    },
+    "M02": {
+     "call_rate": 0.6190371888620496,
+     "raise_rate": 0.3809628117353014,
+     "raise_family_of_raises": {
+      "TwoPair": 0.5540136871389336,
+      "Trips": 0.27670249288198173,
+      "FullHouse": 0.16694156719267106,
+      "Quads": 0.0023422527864136455
+     },
+     "mean_raise_jump_claims": 9.544100855105162
+    },
+    "M07": {
+     "call_rate": 0.6733469018392214,
+     "raise_rate": 0.3266531004703062,
+     "raise_family_of_raises": {
+      "TwoPair": 0.5218419263688107,
+      "Trips": 0.3052752389186038,
+      "FullHouse": 0.16955301379399706,
+      "Quads": 0.0033298209185886308
+     },
+     "mean_raise_jump_claims": 9.863362859965923
+    },
+    "M08": {
+     "call_rate": 0.6811337965384567,
+     "raise_rate": 0.31886620720811626,
+     "raise_family_of_raises": {
+      "TwoPair": 0.5350000543424218,
+      "Trips": 0.315308152293398,
+      "FullHouse": 0.14588818605690898,
+      "Quads": 0.0038036073072712255
+     },
+     "mean_raise_jump_claims": 9.391839217516031
+    },
+    "M10": {
+     "call_rate": 0.6832158592660936,
+     "raise_rate": 0.31678414237207636,
+     "raise_family_of_raises": {
+      "TwoPair": 0.5404562528207628,
+      "Trips": 0.3242936925024503,
+      "FullHouse": 0.1314033404650485,
+      "Quads": 0.0038467142117383445
+     },
+     "mean_raise_jump_claims": 9.151128462497473
+    }
+   }
+  },
+  "RankHigh \u2192 Trips": {
+   "share_of_roots": 9.690716824740643e-05,
+   "policies": {
+    "B": {
+     "call_rate": 0.6729122714232351,
+     "raise_rate": 0.3270877252470154,
+     "raise_family_of_raises": {
+      "Trips": 0.14416616082852612,
+      "FullHouse": 0.7357139205315355,
+      "Quads": 0.12011991863993834
+     },
+     "mean_raise_jump_claims": 13.595324117527857
+    },
+    "J": {
+     "call_rate": 0.7513621120966935,
+     "raise_rate": 0.24863788245092117,
+     "raise_family_of_raises": {
+      "Trips": 0.14594206970428789,
+      "FullHouse": 0.8193414681016451,
+      "Quads": 0.03471646219406696
+     },
+     "mean_raise_jump_claims": 13.40292039501936
+    },
+    "M02": {
+     "call_rate": 0.7098703679421836,
+     "raise_rate": 0.2901296290294664,
+     "raise_family_of_raises": {
+      "Trips": 0.09670878331073401,
+      "FullHouse": 0.8746186279344291,
+      "Quads": 0.02867258875483673
+     },
+     "mean_raise_jump_claims": 11.23717078262621
+    },
+    "M07": {
+     "call_rate": 0.7352688265261599,
+     "raise_rate": 0.2647311751778248,
+     "raise_family_of_raises": {
+      "Trips": 0.08045013744415648,
+      "FullHouse": 0.8984465209679056,
+      "Quads": 0.021103341587937904
+     },
+     "mean_raise_jump_claims": 11.356728202816914
+    },
+    "M08": {
+     "call_rate": 0.7518313653331051,
+     "raise_rate": 0.2481686376228906,
+     "raise_family_of_raises": {
+      "Trips": 0.06696980146285077,
+      "FullHouse": 0.9152772725062861,
+      "Quads": 0.017752926030863266
+     },
+     "mean_raise_jump_claims": 11.466250063658723
+    },
+    "M10": {
+     "call_rate": 0.7571052519470716,
+     "raise_rate": 0.24289475208909955,
+     "raise_family_of_raises": {
+      "Trips": 0.06268062435776568,
+      "FullHouse": 0.9212186965539609,
+      "Quads": 0.0161006790882732
+     },
+     "mean_raise_jump_claims": 11.50327063535989
+    }
+   }
+  },
+  "TwoPair \u2192 Quads": {
+   "share_of_roots": 3.7817430297109177e-05,
+   "policies": {
+    "B": {
+     "call_rate": 0.9996566581331896,
+     "raise_rate": 0.0003433408427368091,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.1668130756042343
+    },
+    "J": {
+     "call_rate": 0.9979358907236419,
+     "raise_rate": 0.0020641092872194797,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.2630935713845624
+    },
+    "M02": {
+     "call_rate": 0.9973623314573175,
+     "raise_rate": 0.0026376689213161103,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.6107206362851896
+    },
+    "M07": {
+     "call_rate": 0.9987655497140283,
+     "raise_rate": 0.001234451339550412,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.1382180999965255
+    },
+    "M08": {
+     "call_rate": 0.9988475883063479,
+     "raise_rate": 0.0011524157959513232,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.7574079557157896
+    },
+    "M10": {
+     "call_rate": 0.9989688537461132,
+     "raise_rate": 0.0010311525859908357,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.724849945761958
+    }
+   }
+  },
+  "RankHigh \u2192 FullHouse": {
+   "share_of_roots": 3.903575913735262e-06,
+   "policies": {
+    "B": {
+     "call_rate": 0.995764244942813,
+     "raise_rate": 0.004235754827811114,
+     "raise_family_of_raises": {
+      "FullHouse": 0.917598699683692,
+      "Quads": 0.08240130031630796
+     },
+     "mean_raise_jump_claims": 10.125181107721632
+    },
+    "J": {
+     "call_rate": 0.9897358487300381,
+     "raise_rate": 0.010264151648928221,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7708459230142299,
+      "Quads": 0.22915407698577003
+     },
+     "mean_raise_jump_claims": 10.437394347348633
+    },
+    "M02": {
+     "call_rate": 0.8585854474807881,
+     "raise_rate": 0.1414145596384053,
+     "raise_family_of_raises": {
+      "FullHouse": 0.6669921087129594,
+      "Quads": 0.33300789128704067
+     },
+     "mean_raise_jump_claims": 9.232562239371642
+    },
+    "M07": {
+     "call_rate": 0.9554634742540888,
+     "raise_rate": 0.0445365287344763,
+     "raise_family_of_raises": {
+      "FullHouse": 0.762887887830344,
+      "Quads": 0.2371121121696559
+     },
+     "mean_raise_jump_claims": 8.342497584790141
+    },
+    "M08": {
+     "call_rate": 0.9723813195824066,
+     "raise_rate": 0.027618681707313315,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7631553592026186,
+      "Quads": 0.2368446407973815
+     },
+     "mean_raise_jump_claims": 8.056573396582031
+    },
+    "M10": {
+     "call_rate": 0.9790973018930595,
+     "raise_rate": 0.020902699896579197,
+     "raise_family_of_raises": {
+      "FullHouse": 0.7561334843545523,
+      "Quads": 0.24386651564544773
+     },
+     "mean_raise_jump_claims": 8.051554149361332
+    }
+   }
+  },
+  "RankHigh \u2192 Quads": {
+   "share_of_roots": 2.9603747633601813e-07,
+   "policies": {
+    "B": {
+     "call_rate": 0.99943689676938,
+     "raise_rate": 0.0005631016403265077,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.3916905578545147
+    },
+    "J": {
+     "call_rate": 0.9980081821030721,
+     "raise_rate": 0.001991817422250359,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.4497443001628247
+    },
+    "M02": {
+     "call_rate": 0.9457434949388303,
+     "raise_rate": 0.05425650703098235,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.2087480151257344
+    },
+    "M07": {
+     "call_rate": 0.9923315730506941,
+     "raise_rate": 0.00766842697712409,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.3843023340198815
+    },
+    "M08": {
+     "call_rate": 0.9977066999033638,
+     "raise_rate": 0.002293301708806433,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.2899958852358284
+    },
+    "M10": {
+     "call_rate": 0.9984086954821174,
+     "raise_rate": 0.0015913039279978817,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 2.320511752510812
+    }
+   }
+  },
+  "Quads \u2192 Quads": {
+   "share_of_roots": 1.9916879793336343e-07,
+   "policies": {
+    "B": {
+     "call_rate": 0.9997260341530162,
+     "raise_rate": 0.00027395659489014485,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.6361826121386132
+    },
+    "J": {
+     "call_rate": 0.999599957126896,
+     "raise_rate": 0.0004000408241534328,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.554834375792272
+    },
+    "M02": {
+     "call_rate": 0.9999998902566569,
+     "raise_rate": 1.2158390650524702e-07,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.7261165144698407
+    },
+    "M07": {
+     "call_rate": 0.9999999985491707,
+     "raise_rate": 4.9745328488140164e-09,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.538063963250135
+    },
+    "M08": {
+     "call_rate": 0.9999909609635506,
+     "raise_rate": 9.041713121763426e-06,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.8455561830884408
+    },
+    "M10": {
+     "call_rate": 0.9999894848430526,
+     "raise_rate": 1.051187821730232e-05,
+     "raise_family_of_raises": {
+      "Quads": 1.0
+     },
+     "mean_raise_jump_claims": 1.02032928764079
+    }
+   }
+  }
+ },
+ "top_roots": [
+  {
+   "root": "55 \u2192 66",
+   "policies": {
+    "B": {
+     "call_rate": 0.4916431623781861,
+     "raise_rate": 0.5083568066852856,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8040525270903056,
+      "Trips": 0.1844169580267247,
+      "FullHouse": 0.011211447863087002,
+      "Quads": 0.0003190670198824254
+     },
+     "mean_raise_jump_claims": 13.01270518335413,
+     "top_raise": [
+      "6655",
+      0.18488170513669128
+     ]
+    },
+    "J": {
+     "call_rate": 0.4781517879741288,
+     "raise_rate": 0.5218482033244757,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8207165830417442,
+      "Trips": 0.12016777309886355,
+      "FullHouse": 0.050578262850726204,
+      "Quads": 0.008537381008665999
+     },
+     "mean_raise_jump_claims": 14.055908616638483,
+     "top_raise": [
+      "6655",
+      0.16527073550956314
+     ]
+    },
+    "M02": {
+     "call_rate": 0.5314392097379231,
+     "raise_rate": 0.4685607850396224,
+     "raise_family_of_raises": {
+      "TwoPair": 0.755500864491749,
+      "Trips": 0.23773758790307864,
+      "FullHouse": 0.00675781150069,
+      "Quads": 3.736104482282925e-06
+     },
+     "mean_raise_jump_claims": 14.380115249540122,
+     "top_raise": [
+      "6655",
+      0.18154631706474422
+     ]
+    },
+    "M07": {
+     "call_rate": 0.5450351764368898,
+     "raise_rate": 0.4549648254140407,
+     "raise_family_of_raises": {
+      "TwoPair": 0.803930414189472,
+      "Trips": 0.16589175156320599,
+      "FullHouse": 0.030177639903549932,
+      "Quads": 1.9434377212498723e-07
+     },
+     "mean_raise_jump_claims": 14.856555094472283,
+     "top_raise": [
+      "6655",
+      0.2308577643766957
+     ]
+    },
+    "M08": {
+     "call_rate": 0.5434806911052439,
+     "raise_rate": 0.4565192963617665,
+     "raise_family_of_raises": {
+      "TwoPair": 0.809593533315007,
+      "Trips": 0.16231004146866174,
+      "FullHouse": 0.028096055942952034,
+      "Quads": 3.692733791707172e-07
+     },
+     "mean_raise_jump_claims": 14.705104127481562,
+     "top_raise": [
+      "6655",
+      0.23239189905539556
+     ]
+    },
+    "M10": {
+     "call_rate": 0.5420473102834171,
+     "raise_rate": 0.4579526991519044,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8156714125518771,
+      "Trips": 0.16151308544536558,
+      "FullHouse": 0.02281512831828809,
+      "Quads": 3.7368446920643533e-07
+     },
+     "mean_raise_jump_claims": 14.479231564139392,
+     "top_raise": [
+      "6655",
+      0.23431585603867136
+     ]
+    }
+   },
+   "share_of_roots": 0.09260521156506037
+  },
+  {
+   "root": "44 \u2192 55",
+   "policies": {
+    "B": {
+     "call_rate": 0.4519658356056197,
+     "raise_rate": 0.5480341684866495,
+     "raise_family_of_raises": {
+      "Pair": 0.05722222564284091,
+      "TwoPair": 0.7732237887113719,
+      "Trips": 0.16684587851616428,
+      "FullHouse": 0.002521119775021882,
+      "Quads": 0.00018698735460120143
+     },
+     "mean_raise_jump_claims": 10.197568118517898,
+     "top_raise": [
+      "5544",
+      0.18921324888833124
+     ]
+    },
+    "J": {
+     "call_rate": 0.39842016856438534,
+     "raise_rate": 0.6015798338822499,
+     "raise_family_of_raises": {
+      "Pair": 0.038377546780786184,
+      "TwoPair": 0.8436990889840353,
+      "Trips": 0.0796952553913245,
+      "FullHouse": 0.03226619585731981,
+      "Quads": 0.0059619129865340955
+     },
+     "mean_raise_jump_claims": 10.528309303864305,
+     "top_raise": [
+      "5544",
+      0.21875023351005313
+     ]
+    },
+    "M02": {
+     "call_rate": 0.4856385016234034,
+     "raise_rate": 0.5143615170498745,
+     "raise_family_of_raises": {
+      "Pair": 0.01935044638944037,
+      "TwoPair": 0.6936553068662187,
+      "Trips": 0.2771406027554333,
+      "FullHouse": 0.009850116303531423,
+      "Quads": 3.5276853763666632e-06
+     },
+     "mean_raise_jump_claims": 12.235780132913188,
+     "top_raise": [
+      "5544",
+      0.14052639408424702
+     ]
+    },
+    "M07": {
+     "call_rate": 0.5044560396565546,
+     "raise_rate": 0.4955439516313813,
+     "raise_family_of_raises": {
+      "Pair": 0.002193506196594015,
+      "TwoPair": 0.8179461604538519,
+      "Trips": 0.17689581972312524,
+      "FullHouse": 0.0029509545888393106,
+      "Quads": 1.3559037589588004e-05
+     },
+     "mean_raise_jump_claims": 11.26829673225631,
+     "top_raise": [
+      "5544",
+      0.212902218371738
+     ]
+    },
+    "M08": {
+     "call_rate": 0.5041295277484846,
+     "raise_rate": 0.49587047054336814,
+     "raise_family_of_raises": {
+      "Pair": 0.0010416650610869185,
+      "TwoPair": 0.8256756859447897,
+      "Trips": 0.17058100225888453,
+      "FullHouse": 0.0026891242989812623,
+      "Quads": 1.252243625768511e-05
+     },
+     "mean_raise_jump_claims": 11.061658881504147,
+     "top_raise": [
+      "5544",
+      0.20865088695763737
+     ]
+    },
+    "M10": {
+     "call_rate": 0.5029977245314992,
+     "raise_rate": 0.497002266945715,
+     "raise_family_of_raises": {
+      "Pair": 0.0008096035491945912,
+      "TwoPair": 0.827548103620527,
+      "Trips": 0.1677818979122949,
+      "FullHouse": 0.0038479012675236685,
+      "Quads": 1.2493650459766623e-05
+     },
+     "mean_raise_jump_claims": 11.034414849463685,
+     "top_raise": [
+      "5544",
+      0.20644393839241273
+     ]
+    }
+   },
+   "share_of_roots": 0.08658959061948163
+  },
+  {
+   "root": "44 \u2192 66",
+   "policies": {
+    "B": {
+     "call_rate": 0.4884061788427085,
+     "raise_rate": 0.511593845296163,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8451476130065574,
+      "Trips": 0.15034752729422332,
+      "FullHouse": 0.004327726657887072,
+      "Quads": 0.00017713304133220253
+     },
+     "mean_raise_jump_claims": 12.058115545494283,
+     "top_raise": [
+      "6644",
+      0.19329245941547502
+     ]
+    },
+    "J": {
+     "call_rate": 0.39837259505955563,
+     "raise_rate": 0.6016273834678039,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8686503772461921,
+      "Trips": 0.08444974767739746,
+      "FullHouse": 0.040088705563273805,
+      "Quads": 0.006811169513136531
+     },
+     "mean_raise_jump_claims": 12.644217450897381,
+     "top_raise": [
+      "6644",
+      0.21632001745102408
+     ]
+    },
+    "M02": {
+     "call_rate": 0.47173057164456844,
+     "raise_rate": 0.5282694286338122,
+     "raise_family_of_raises": {
+      "TwoPair": 0.7402543140151614,
+      "Trips": 0.25127015022418947,
+      "FullHouse": 0.008471644152232477,
+      "Quads": 3.89160841667477e-06
+     },
+     "mean_raise_jump_claims": 13.300365443797444,
+     "top_raise": [
+      "6644",
+      0.1462088289448988
+     ]
+    },
+    "M07": {
+     "call_rate": 0.5103334872687665,
+     "raise_rate": 0.48966651501865743,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8194364699847733,
+      "Trips": 0.17060950537484845,
+      "FullHouse": 0.009941822319617294,
+      "Quads": 1.2202320761040041e-05
+     },
+     "mean_raise_jump_claims": 12.626326153369497,
+     "top_raise": [
+      "6644",
+      0.1973192045631492
+     ]
+    },
+    "M08": {
+     "call_rate": 0.5068116219792572,
+     "raise_rate": 0.493188363901755,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8296186086943871,
+      "Trips": 0.16395731152539675,
+      "FullHouse": 0.006412187943825113,
+      "Quads": 1.1891836391043093e-05
+     },
+     "mean_raise_jump_claims": 12.237314174453608,
+     "top_raise": [
+      "6644",
+      0.1981512683675838
+     ]
+    },
+    "M10": {
+     "call_rate": 0.5065255621758348,
+     "raise_rate": 0.4934744461256525,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8319223339668212,
+      "Trips": 0.16363674981207155,
+      "FullHouse": 0.0044290383578813874,
+      "Quads": 1.1877863225746058e-05
+     },
+     "mean_raise_jump_claims": 12.092875315675101,
+     "top_raise": [
+      "6644",
+      0.1955485807725033
+     ]
+    }
+   },
+   "share_of_roots": 0.08453397202951002
+  },
+  {
+   "root": "33 \u2192 66",
+   "policies": {
+    "B": {
+     "call_rate": 0.48377895321669384,
+     "raise_rate": 0.5162210500928046,
+     "raise_family_of_raises": {
+      "TwoPair": 0.758588832528836,
+      "Trips": 0.23691995137189678,
+      "FullHouse": 0.004252981176696166,
+      "Quads": 0.00023823492257115961
+     },
+     "mean_raise_jump_claims": 12.50380047301632,
+     "top_raise": [
+      "6633",
+      0.18173424653280545
+     ]
+    },
+    "J": {
+     "call_rate": 0.4173474193545316,
+     "raise_rate": 0.5826526034080799,
+     "raise_family_of_raises": {
+      "TwoPair": 0.8199163236338451,
+      "Trips": 0.11766667683577005,
+      "FullHouse": 0.05269118655053677,
+      "Quads": 0.00972581297984805
+     },
+     "mean_raise_jump_claims": 12.58406539483762,
+     "top_raise": [
+      "6633",
+      0.1899209194431109
+     ]
+    },
+    "M02": {
+     "call_rate": 0.4655864085422979,
+     "raise_rate": 0.5344135992561359,
+     "raise_family_of_raises": {
+      "TwoPair": 0.6673916781672957,
+      "Trips": 0.32641195348302976,
+      "FullHouse": 0.006194393728735708,
+      "Quads": 1.9746209387844284e-06
+     },
+     "mean_raise_jump_claims": 13.222186238033188,
+     "top_raise": [
+      "6633",
+      0.15870487825843765
+     ]
+    },
+    "M07": {
+     "call_rate": 0.4897287043311668,
+     "raise_rate": 0.5102713106718691,
+     "raise_family_of_raises": {
+      "TwoPair": 0.7398653745393693,
+      "Trips": 0.25834430264432856,
+      "FullHouse": 0.0017464337751608677,
+      "Quads": 4.388904114133026e-05
+     },
+     "mean_raise_jump_claims": 13.352186480957487,
+     "top_raise": [
+      "6633",
+      0.2158333484956926
+     ]
+    },
+    "M08": {
+     "call_rate": 0.49232434941235137,
+     "raise_rate": 0.507675664752004,
+     "raise_family_of_raises": {
+      "TwoPair": 0.7496230962520045,
+      "Trips": 0.24960894123467642,
+      "FullHouse": 0.0007369770022389579,
+      "Quads": 3.0985511080074145e-05
+     },
+     "mean_raise_jump_claims": 13.365194963275485,
+     "top_raise": [
+      "6633",
+      0.2239525703474918
+     ]
+    },
+    "M10": {
+     "call_rate": 0.4918130731440241,
+     "raise_rate": 0.5081869335659062,
+     "raise_family_of_raises": {
+      "TwoPair": 0.7560672285805582,
+      "Trips": 0.2434491093305734,
+      "FullHouse": 0.00045207914583316345,
+      "Quads": 3.158294303517092e-05
+     },
+     "mean_raise_jump_claims": 13.340571084141368,
+     "top_raise": [
+      "6633",
+      0.22993975694518728
+     ]
+    }
+   },
+   "share_of_roots": 0.054630903174083215
+  },
+  {
+   "root": "33 \u2192 55",
+   "policies": {
+    "B": {
+     "call_rate": 0.4582578057876533,
+     "raise_rate": 0.5417422004853876,
+     "raise_family_of_raises": {
+      "Pair": 0.10776071218142491,
+      "TwoPair": 0.6554522871933212,
+      "Trips": 0.23113880576143264,
+      "FullHouse": 0.005155349697141976,
+      "Quads": 0.0004928451666794032
+     },
+     "mean_raise_jump_claims": 10.412593735574351,
+     "top_raise": [
+      "5533",
+      0.16995843214120004
+     ]
+    },
+    "J": {
+     "call_rate": 0.3865288231091579,
+     "raise_rate": 0.6134711835726523,
+     "raise_family_of_raises": {
+      "Pair": 0.0851018708466056,
+      "TwoPair": 0.7373216384002113,
+      "Trips": 0.131536718537153,
+      "FullHouse": 0.03899744904107642,
+      "Quads": 0.007042323174953734
+     },
+     "mean_raise_jump_claims": 10.777091273176735,
+     "top_raise": [
+      "5533",
+      0.26064077333215735
+     ]
+    },
+    "M02": {
+     "call_rate": 0.4528334685006189,
+     "raise_rate": 0.5471665372995455,
+     "raise_family_of_raises": {
+      "Pair": 0.09176352146260368,
+      "TwoPair": 0.5975985924671452,
+      "Trips": 0.3081808746220886,
+      "FullHouse": 0.002453049781318765,
+      "Quads": 3.961666843791787e-06
+     },
+     "mean_raise_jump_claims": 11.226498226885269,
+     "top_raise": [
+      "5533",
+      0.1547141355020836
+     ]
+    },
+    "M07": {
+     "call_rate": 0.48696484369472454,
+     "raise_rate": 0.5130351435503696,
+     "raise_family_of_raises": {
+      "Pair": 0.01146951646718424,
+      "TwoPair": 0.724433169621148,
+      "Trips": 0.26302398162537943,
+      "FullHouse": 0.0010272343057199636,
+      "Quads": 4.609798056837068e-05
+     },
+     "mean_raise_jump_claims": 11.845396937310538,
+     "top_raise": [
+      "5533",
+      0.2233410981042741
+     ]
+    },
+    "M08": {
+     "call_rate": 0.49195344615580144,
+     "raise_rate": 0.5080465518655479,
+     "raise_family_of_raises": {
+      "Pair": 0.006793890271606775,
+      "TwoPair": 0.7377246138291673,
+      "Trips": 0.2551118938942902,
+      "FullHouse": 0.00033837473901755056,
+      "Quads": 3.122726591793805e-05
+     },
+     "mean_raise_jump_claims": 11.806077394791608,
+     "top_raise": [
+      "5533",
+      0.23004407504784372
+     ]
+    },
+    "M10": {
+     "call_rate": 0.4902580984347115,
+     "raise_rate": 0.509741904517357,
+     "raise_family_of_raises": {
+      "Pair": 0.005807694727614667,
+      "TwoPair": 0.7405514975445753,
+      "Trips": 0.25339438429267214,
+      "FullHouse": 0.00021504796137823687,
+      "Quads": 3.137547375964779e-05
+     },
+     "mean_raise_jump_claims": 11.801295399955318,
+     "top_raise": [
+      "5533",
+      0.23389217777636448
+     ]
+    }
+   },
+   "share_of_roots": 0.053540218850922444
+  },
+  {
+   "root": "33 \u2192 44",
+   "policies": {
+    "B": {
+     "call_rate": 0.4235269164777397,
+     "raise_rate": 0.5764730590443208,
+     "raise_family_of_raises": {
+      "Pair": 0.2208312917246926,
+      "TwoPair": 0.5681681356955723,
+      "Trips": 0.20725045141253925,
+      "FullHouse": 0.003461989306488723,
+      "Quads": 0.0002881318607070398
+     },
+     "mean_raise_jump_claims": 8.631037588528432,
+     "top_raise": [
+      "4433",
+      0.15342015553758573
+     ]
+    },
+    "J": {
+     "call_rate": 0.3917171469330054,
+     "raise_rate": 0.608282838566059,
+     "raise_family_of_raises": {
+      "Pair": 0.15147464283769307,
+      "TwoPair": 0.6914951748674367,
+      "Trips": 0.10907680898109572,
+      "FullHouse": 0.04048003490361671,
+      "Quads": 0.007473338410157716
+     },
+     "mean_raise_jump_claims": 9.275678867568601,
+     "top_raise": [
+      "4433",
+      0.20615697817881418
+     ]
+    },
+    "M02": {
+     "call_rate": 0.4340963529503437,
+     "raise_rate": 0.5659036643185967,
+     "raise_family_of_raises": {
+      "Pair": 0.18822705910646376,
+      "TwoPair": 0.5282690296984249,
+      "Trips": 0.2814930798539476,
+      "FullHouse": 0.0020058989757568255,
+      "Quads": 4.932365406831578e-06
+     },
+     "mean_raise_jump_claims": 9.914847972883024,
+     "top_raise": [
+      "4433",
+      0.1660359479480594
+     ]
+    },
+    "M07": {
+     "call_rate": 0.47173675231182177,
+     "raise_rate": 0.5282632634222786,
+     "raise_family_of_raises": {
+      "Pair": 0.11697754627535523,
+      "TwoPair": 0.6416797054424404,
+      "Trips": 0.23968663505764923,
+      "FullHouse": 0.0016250025654860544,
+      "Quads": 3.1110659069251504e-05
+     },
+     "mean_raise_jump_claims": 9.861958525061358,
+     "top_raise": [
+      "4433",
+      0.23196480895255386
+     ]
+    },
+    "M08": {
+     "call_rate": 0.4797170789396029,
+     "raise_rate": 0.5202829262553959,
+     "raise_family_of_raises": {
+      "Pair": 0.10461132407018288,
+      "TwoPair": 0.6603334003624101,
+      "Trips": 0.23439342816213785,
+      "FullHouse": 0.0006321339140754671,
+      "Quads": 2.971349119389459e-05
+     },
+     "mean_raise_jump_claims": 9.817614313964562,
+     "top_raise": [
+      "4433",
+      0.23633776952557672
+     ]
+    },
+    "M10": {
+     "call_rate": 0.4781931284950662,
+     "raise_rate": 0.5218068840781396,
+     "raise_family_of_raises": {
+      "Pair": 0.10395265548390012,
+      "TwoPair": 0.6615867131331047,
+      "Trips": 0.23407879426751724,
+      "FullHouse": 0.00035212814515993144,
+      "Quads": 2.9708970318095845e-05
+     },
+     "mean_raise_jump_claims": 9.80121070647179,
+     "top_raise": [
+      "4433",
+      0.23777836644910075
+     ]
+    }
+   },
+   "share_of_roots": 0.05248770197779716
+  },
+  {
+   "root": "66 \u2192 6644",
+   "policies": {
+    "B": {
+     "call_rate": 0.6522992997003219,
+     "raise_rate": 0.3477007087340066,
+     "raise_family_of_raises": {
+      "TwoPair": 0.04913493715225809,
+      "Trips": 0.6782840993213458,
+      "FullHouse": 0.27036998053209077,
+      "Quads": 0.002210982994305366
+     },
+     "mean_raise_jump_claims": 13.081197547519077,
+     "top_raise": [
+      "444",
+      0.1404513180621495
+     ]
+    },
+    "J": {
+     "call_rate": 0.589204610951318,
+     "raise_rate": 0.4107953974357449,
+     "raise_family_of_raises": {
+      "TwoPair": 0.0346649637997087,
+      "Trips": 0.7200471899386763,
+      "FullHouse": 0.2282439445142738,
+      "Quads": 0.017043901747341186
+     },
+     "mean_raise_jump_claims": 11.556039858711982,
+     "top_raise": [
+      "666",
+      0.2805998773331045
+     ]
+    },
+    "M02": {
+     "call_rate": 0.6590676491592646,
+     "raise_rate": 0.34093235918671067,
+     "raise_family_of_raises": {
+      "TwoPair": 0.04293407513218189,
+      "Trips": 0.39365116339140566,
+      "FullHouse": 0.562958100561567,
+      "Quads": 0.00045666091484543683
+     },
+     "mean_raise_jump_claims": 22.348984898675134,
+     "top_raise": [
+      "66644",
+      0.14902157749641287
+     ]
+    },
+    "M07": {
+     "call_rate": 0.6571243298746753,
+     "raise_rate": 0.3428756735812364,
+     "raise_family_of_raises": {
+      "TwoPair": 0.07464305365255172,
+      "Trips": 0.29456084039993286,
+      "FullHouse": 0.6305753556507453,
+      "Quads": 0.0002207502967700564
+     },
+     "mean_raise_jump_claims": 24.573172151998243,
+     "top_raise": [
+      "66644",
+      0.2023045071409803
+     ]
+    },
+    "M08": {
+     "call_rate": 0.656869739923537,
+     "raise_rate": 0.3431302664703327,
+     "raise_family_of_raises": {
+      "TwoPair": 0.07665985034588134,
+      "Trips": 0.28459491219629257,
+      "FullHouse": 0.6386823737003309,
+      "Quads": 6.286375749517167e-05
+     },
+     "mean_raise_jump_claims": 24.906082027482054,
+     "top_raise": [
+      "66644",
+      0.21320714470236118
+     ]
+    },
+    "M10": {
+     "call_rate": 0.6565731046597055,
+     "raise_rate": 0.34342690302636636,
+     "raise_family_of_raises": {
+      "TwoPair": 0.07785395713045702,
+      "Trips": 0.2757826624516609,
+      "FullHouse": 0.6463189745812119,
+      "Quads": 4.440583667022748e-05
+     },
+     "mean_raise_jump_claims": 25.15206043450919,
+     "top_raise": [
+      "66644",
+      0.21737512038267143
+     ]
+    }
+   },
+   "share_of_roots": 0.030710795779511815
+  },
+  {
+   "root": "66 \u2192 6655",
+   "policies": {
+    "B": {
+     "call_rate": 0.6789356938055717,
+     "raise_rate": 0.32106432130547713,
+     "raise_family_of_raises": {
+      "Trips": 0.43658231941646297,
+      "FullHouse": 0.562234175648772,
+      "Quads": 0.0011835049347650218
+     },
+     "mean_raise_jump_claims": 22.05143973763145,
+     "top_raise": [
+      "66655",
+      0.1375573540784997
+     ]
+    },
+    "J": {
+     "call_rate": 0.6466240819326751,
+     "raise_rate": 0.3533759221123647,
+     "raise_family_of_raises": {
+      "Trips": 0.8909328478098537,
+      "FullHouse": 0.09719513443789371,
+      "Quads": 0.01187201775225262
+     },
+     "mean_raise_jump_claims": 7.902288674206103,
+     "top_raise": [
+      "666",
+      0.2984634487776022
+     ]
+    },
+    "M02": {
+     "call_rate": 0.6553246024693744,
+     "raise_rate": 0.34467541266236446,
+     "raise_family_of_raises": {
+      "Trips": 0.38309580695071366,
+      "FullHouse": 0.6162611532791883,
+      "Quads": 0.0006430397700980224
+     },
+     "mean_raise_jump_claims": 23.947889251954756,
+     "top_raise": [
+      "66655",
+      0.17412182004965826
+     ]
+    },
+    "M07": {
+     "call_rate": 0.6610611271845086,
+     "raise_rate": 0.3389388817460358,
+     "raise_family_of_raises": {
+      "Trips": 0.3748929241027013,
+      "FullHouse": 0.6248883551372288,
+      "Quads": 0.00021872076006975623
+     },
+     "mean_raise_jump_claims": 24.481265072366163,
+     "top_raise": [
+      "66655",
+      0.19380962100575894
+     ]
+    },
+    "M08": {
+     "call_rate": 0.6596626621781806,
+     "raise_rate": 0.34033733746728045,
+     "raise_family_of_raises": {
+      "Trips": 0.3645585183715519,
+      "FullHouse": 0.6353915579929941,
+      "Quads": 4.9923635453881744e-05
+     },
+     "mean_raise_jump_claims": 24.89904964896939,
+     "top_raise": [
+      "66655",
+      0.20552327657716352
+     ]
+    },
+    "M10": {
+     "call_rate": 0.6564442836515043,
+     "raise_rate": 0.34355572318515304,
+     "raise_family_of_raises": {
+      "Trips": 0.38515357552727847,
+      "FullHouse": 0.6148088907265675,
+      "Quads": 3.7533746153923934e-05
+     },
+     "mean_raise_jump_claims": 24.312138022237075,
+     "top_raise": [
+      "66655",
+      0.20238488684133465
+     ]
+    }
+   },
+   "share_of_roots": 0.029685928231157194
+  },
+  {
+   "root": "66 \u2192 6622",
+   "policies": {
+    "B": {
+     "call_rate": 0.5975983334649025,
+     "raise_rate": 0.4024016499164623,
+     "raise_family_of_raises": {
+      "TwoPair": 0.1433250048574705,
+      "Trips": 0.5293699567859781,
+      "FullHouse": 0.3259386340933839,
+      "Quads": 0.0013664042631674781
+     },
+     "mean_raise_jump_claims": 15.1322338325499,
+     "top_raise": [
+      "222",
+      0.12077486500774869
+     ]
+    },
+    "J": {
+     "call_rate": 0.6079044361785089,
+     "raise_rate": 0.39209556122095596,
+     "raise_family_of_raises": {
+      "TwoPair": 0.154870058644285,
+      "Trips": 0.718337292866587,
+      "FullHouse": 0.10893222109925174,
+      "Quads": 0.017860427389876116
+     },
+     "mean_raise_jump_claims": 9.80597892616568,
+     "top_raise": [
+      "666",
+      0.24527928108534183
+     ]
+    },
+    "M02": {
+     "call_rate": 0.6331380629618734,
+     "raise_rate": 0.3668619333519419,
+     "raise_family_of_raises": {
+      "TwoPair": 0.12609934892615626,
+      "Trips": 0.4829779749373696,
+      "FullHouse": 0.3906315345242889,
+      "Quads": 0.0002911416121851751
+     },
+     "mean_raise_jump_claims": 17.497227070384515,
+     "top_raise": [
+      "66622",
+      0.13607320955854518
+     ]
+    },
+    "M07": {
+     "call_rate": 0.60066563510472,
+     "raise_rate": 0.39933437393643384,
+     "raise_family_of_raises": {
+      "TwoPair": 0.22428479321191924,
+      "Trips": 0.27573020680310695,
+      "FullHouse": 0.4998764973678538,
+      "Quads": 0.00010850261711998182
+     },
+     "mean_raise_jump_claims": 20.448495020697017,
+     "top_raise": [
+      "66622",
+      0.19631615670156294
+     ]
+    },
+    "M08": {
+     "call_rate": 0.5968973886834175,
+     "raise_rate": 0.40310261558889,
+     "raise_family_of_raises": {
+      "TwoPair": 0.2320676583501329,
+      "Trips": 0.2652297920055809,
+      "FullHouse": 0.5026748512988082,
+      "Quads": 2.7698345478081084e-05
+     },
+     "mean_raise_jump_claims": 20.53564885756472,
+     "top_raise": [
+      "66622",
+      0.20092808282924207
+     ]
+    },
+    "M10": {
+     "call_rate": 0.595436966737001,
+     "raise_rate": 0.4045630281902311,
+     "raise_family_of_raises": {
+      "TwoPair": 0.2349304648183065,
+      "Trips": 0.25665443557753936,
+      "FullHouse": 0.5083973335793637,
+      "Quads": 1.7766024790432364e-05
+     },
+     "mean_raise_jump_claims": 20.71058068240384,
+     "top_raise": [
+      "66622",
+      0.20442220774777436
+     ]
+    }
+   },
+   "share_of_roots": 0.028904558190607454
+  },
+  {
+   "root": "66 \u2192 6633",
+   "policies": {
+    "B": {
+     "call_rate": 0.6237641804463108,
+     "raise_rate": 0.37623585567059376,
+     "raise_family_of_raises": {
+      "TwoPair": 0.09092640123408621,
+      "Trips": 0.41855357145702077,
+      "FullHouse": 0.48923879804769377,
+      "Quads": 0.0012812292611992892
+     },
+     "mean_raise_jump_claims": 19.706917328006167,
+     "top_raise": [
+      "66633",
+      0.15419847778601176
+     ]
+    },
+    "J": {
+     "call_rate": 0.702871353123938,
+     "raise_rate": 0.2971286343018223,
+     "raise_family_of_raises": {
+      "TwoPair": 0.11295632743402527,
+      "Trips": 0.6583057531684848,
+      "FullHouse": 0.20892741915957538,
+      "Quads": 0.019810500237914457
+     },
+     "mean_raise_jump_claims": 11.04122483729669,
+     "top_raise": [
+      "666",
+      0.1761409448479569
+     ]
+    },
+    "M02": {
+     "call_rate": 0.6614618893290618,
+     "raise_rate": 0.3385381072855215,
+     "raise_family_of_raises": {
+      "TwoPair": 0.08050349872958722,
+      "Trips": 0.40155241459271823,
+      "FullHouse": 0.517592677541893,
+      "Quads": 0.00035140913580159974
+     },
+     "mean_raise_jump_claims": 21.031196891591367,
+     "top_raise": [
+      "66633",
+      0.15515325058171509
+     ]
+    },
+    "M07": {
+     "call_rate": 0.6425006680787156,
+     "raise_rate": 0.3574993351193218,
+     "raise_family_of_raises": {
+      "TwoPair": 0.1379695458941372,
+      "Trips": 0.28261524221872564,
+      "FullHouse": 0.5793256083339812,
+      "Quads": 8.960355315599566e-05
+     },
+     "mean_raise_jump_claims": 23.108373651095896,
+     "top_raise": [
+      "66633",
+      0.20339591590651357
+     ]
+    },
+    "M08": {
+     "call_rate": 0.6408089250457325,
+     "raise_rate": 0.3591910742428427,
+     "raise_family_of_raises": {
+      "TwoPair": 0.14485966631506064,
+      "Trips": 0.263947903688454,
+      "FullHouse": 0.5911745020665117,
+      "Quads": 1.7927929973765455e-05
+     },
+     "mean_raise_jump_claims": 23.476732615104,
+     "top_raise": [
+      "66633",
+      0.21070490322775132
+     ]
+    },
+    "M10": {
+     "call_rate": 0.6404276680728395,
+     "raise_rate": 0.3595723481279381,
+     "raise_family_of_raises": {
+      "TwoPair": 0.1452742184710728,
+      "Trips": 0.2594214829678578,
+      "FullHouse": 0.5952934368342765,
+      "Quads": 1.0861726792879159e-05
+     },
+     "mean_raise_jump_claims": 23.60269144373776,
+     "top_raise": [
+      "66633",
+      0.21281027676670644
+     ]
+    }
+   },
+   "share_of_roots": 0.027967537797597974
+  },
+  {
+   "root": "55 \u2192 5522",
+   "policies": {
+    "B": {
+     "call_rate": 0.6151039250797747,
+     "raise_rate": 0.38489607489172256,
+     "raise_family_of_raises": {
+      "TwoPair": 0.11797433825574521,
+      "Trips": 0.4372534324472704,
+      "FullHouse": 0.443644607845337,
+      "Quads": 0.0011276214516474743
+     },
+     "mean_raise_jump_claims": 18.545457832877617,
+     "top_raise": [
+      "55522",
+      0.10794560579147112
+     ]
+    },
+    "J": {
+     "call_rate": 0.5908141503665892,
+     "raise_rate": 0.40918586696227055,
+     "raise_family_of_raises": {
+      "TwoPair": 0.1879437152762614,
+      "Trips": 0.6113223085718813,
+      "FullHouse": 0.17375311896948029,
+      "Quads": 0.026980857182377
+     },
+     "mean_raise_jump_claims": 13.677435243042487,
+     "top_raise": [
+      "555",
+      0.19885917296047828
+     ]
+    },
+    "M02": {
+     "call_rate": 0.6162851397743785,
+     "raise_rate": 0.38371486434383417,
+     "raise_family_of_raises": {
+      "TwoPair": 0.09973570095467356,
+      "Trips": 0.5701907210062689,
+      "FullHouse": 0.32962230374116336,
+      "Quads": 0.0004512742978941689
+     },
+     "mean_raise_jump_claims": 16.849206847820884,
+     "top_raise": [
+      "222",
+      0.12086230677578914
+     ]
+    },
+    "M07": {
+     "call_rate": 0.5919835802849173,
+     "raise_rate": 0.4080164333195706,
+     "raise_family_of_raises": {
+      "TwoPair": 0.13334996806687022,
+      "Trips": 0.4399008881980074,
+      "FullHouse": 0.4265126236625146,
+      "Quads": 0.0002365200726077108
+     },
+     "mean_raise_jump_claims": 18.931379571114018,
+     "top_raise": [
+      "55522",
+      0.14595983342799118
+     ]
+    },
+    "M08": {
+     "call_rate": 0.5910735043715302,
+     "raise_rate": 0.4089265084114766,
+     "raise_family_of_raises": {
+      "TwoPair": 0.1381007855547061,
+      "Trips": 0.4604506946661753,
+      "FullHouse": 0.4013718840353445,
+      "Quads": 7.663574377400289e-05
+     },
+     "mean_raise_jump_claims": 18.3699304772933,
+     "top_raise": [
+      "55522",
+      0.1410712585728453
+     ]
+    },
+    "M10": {
+     "call_rate": 0.5914297754237534,
+     "raise_rate": 0.4085702143059567,
+     "raise_family_of_raises": {
+      "TwoPair": 0.14088408187868098,
+      "Trips": 0.46165386310091866,
+      "FullHouse": 0.39740349729761715,
+      "Quads": 5.8557722783202066e-05
+     },
+     "mean_raise_jump_claims": 18.258693240799897,
+     "top_raise": [
+      "55522",
+      0.13986065595018857
+     ]
+    }
+   },
+   "share_of_roots": 0.02688245835233467
+  },
+  {
+   "root": "55 \u2192 5533",
+   "policies": {
+    "B": {
+     "call_rate": 0.649507742548794,
+     "raise_rate": 0.3504922829692701,
+     "raise_family_of_raises": {
+      "TwoPair": 0.0784931444487744,
+      "Trips": 0.4572267452723708,
+      "FullHouse": 0.46369358541800876,
+      "Quads": 0.0005865248608461362
+     },
+     "mean_raise_jump_claims": 19.499539165446652,
+     "top_raise": [
+      "55533",
+      0.09367891375367068
+     ]
+    },
+    "J": {
+     "call_rate": 0.6599977197759033,
+     "raise_rate": 0.3400022771049072,
+     "raise_family_of_raises": {
+      "TwoPair": 0.0805689860579579,
+      "Trips": 0.5325013653835236,
+      "FullHouse": 0.3653256532575967,
+      "Quads": 0.021603995300921885
+     },
+     "mean_raise_jump_claims": 18.7770174504355,
+     "top_raise": [
+      "555",
+      0.15340526187957737
+     ]
+    },
+    "M02": {
+     "call_rate": 0.6429395991421124,
+     "raise_rate": 0.3570604117008448,
+     "raise_family_of_raises": {
+      "TwoPair": 0.04905881117225553,
+      "Trips": 0.5770029684883792,
+      "FullHouse": 0.37288871955671404,
+      "Quads": 0.0010495007826512271
+     },
+     "mean_raise_jump_claims": 18.63254515844026,
+     "top_raise": [
+      "55533",
+      0.11677239550834805
+     ]
+    },
+    "M07": {
+     "call_rate": 0.6294713151101554,
+     "raise_rate": 0.3705286977978382,
+     "raise_family_of_raises": {
+      "TwoPair": 0.0722347179493394,
+      "Trips": 0.44788129687384065,
+      "FullHouse": 0.4793072367190875,
+      "Quads": 0.0005767484577325275
+     },
+     "mean_raise_jump_claims": 20.990573903132987,
+     "top_raise": [
+      "55533",
+      0.15664319729444384
+     ]
+    },
+    "M08": {
+     "call_rate": 0.6279121069386289,
+     "raise_rate": 0.3720879002715516,
+     "raise_family_of_raises": {
+      "TwoPair": 0.07208124856434384,
+      "Trips": 0.43479174908910634,
+      "FullHouse": 0.49289349160645607,
+      "Quads": 0.00023351074009375742
+     },
+     "mean_raise_jump_claims": 21.272014632736976,
+     "top_raise": [
+      "55533",
+      0.16051171904099115
+     ]
+    },
+    "M10": {
+     "call_rate": 0.6261611485696589,
+     "raise_rate": 0.37383885103169656,
+     "raise_family_of_raises": {
+      "TwoPair": 0.07377364764616723,
+      "Trips": 0.4393234076085474,
+      "FullHouse": 0.48664293959991983,
+      "Quads": 0.0002600051453656201
+     },
+     "mean_raise_jump_claims": 21.109535749714507,
+     "top_raise": [
+      "55533",
+      0.15930933981079673
+     ]
+    }
+   },
+   "share_of_roots": 0.025454610327075605
+  }
+ ],
+ "first_response_reach": 0.7070797200114419
+}

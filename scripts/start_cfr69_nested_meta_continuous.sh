@@ -2,14 +2,14 @@
 set -euo pipefail
 cd /root/liars_poker
 
-# Continue the already established full-D1 nested meta recipe through M08.
+# Continue the established full-D1 nested meta recipe beyond M08.
 # Each M_n adds R_(n-1) against the final M_(n-1) snapshot. Re-running this
 # script resumes the incomplete stage from its existing checkpoints.
 root=artifacts/cfr69_nested_meta_20261021
 blueprint=artifacts/cfr69_opening_rollout_bench_20261020/base_policy
 j_policy=artifacts/cfr69_opening_rollout_bench_20261020/j_policy
-meta=${1:-4}
-stop_after=${2:-8}
+meta=${1:-9}
+stop_after=${2:-999}
 if (( meta < 4 )); then
   echo "Start at M04 or later; M01-M03 use their original launchers" >&2
   exit 2
@@ -28,13 +28,26 @@ while :; do
   printf -v tag 'm%02d' "$meta"
   previous=$((meta - 1))
   printf -v previous_tag 'm%02d' "$previous"
-  previous_final=02000
-  if (( previous == 2 )); then previous_final=01000; fi
+  previous_updates=2000
+  if (( previous == 2 )); then previous_updates=1000; fi
+  if (( previous >= 8 )); then previous_updates=$(( (previous - 4) * 1000 )); fi
+  printf -v previous_final '%05d' "$previous_updates"
   source_snapshot=$root/solve_$previous_tag/snapshot_$previous_final
   if [[ ! -f "$source_snapshot/complete.json" ]]; then
     echo "Missing completed source snapshot $source_snapshot" >&2
     exit 1
   fi
+
+  final_updates=2000
+  solve_sampling=(--roots-per-player 131072000 --batch 32768 --microbatches-per-iteration 2)
+  if (( meta >= 8 )); then
+    final_updates=$(( (meta - 4) * 1000 ))
+    five_batch_updates=$((final_updates - 3000))
+    solve_sampling=(--batch 32768 --microbatch-schedule "2x1000,3x1000,4x1000,5x${five_batch_updates}")
+  fi
+  printf -v final_iteration '%05d' "$final_updates"
+  echo "M$meta: source=$source_snapshot, final=$final_iteration, sampling=${solve_sampling[*]}"
+  if [[ ${CFR69_NESTED_PLAN_ONLY:-0} == 1 ]]; then exit 0; fi
 
   table=$root/leaf_table_r${previous}_full_16
   solve=$root/solve_$tag
@@ -68,12 +81,6 @@ while :; do
     fi
     extra_columns+=(--extra-column "$column")
   done
-  final_iteration=02000
-  solve_sampling=(--roots-per-player 131072000 --batch 32768 --microbatches-per-iteration 2)
-  if (( meta == 8 )); then
-    final_iteration=04000
-    solve_sampling=(--batch 32768 --microbatch-schedule 2x1000,3x1000,4x1000,5x1000)
-  fi
   if [[ ! -f "$solve/snapshot_$final_iteration/complete.json" ]]; then
     resume_args=()
     if [[ -f "$solve/checkpoint.pt" ]]; then resume_args+=(--resume); fi

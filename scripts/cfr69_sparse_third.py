@@ -121,6 +121,12 @@ class DenseFirstResponseOverlay:
         data = np.asarray(rows, dtype=np.float32)
         if data.shape != (comb(claim_count, 2), hand_count, claim_count + 1):
             raise ValueError("Expected complete first-response table")
+        if (np.any(~np.isfinite(data)) or np.any(data < -1e-7) or
+                not np.allclose(data.sum(axis=2), 1, atol=1e-5)):
+            raise ValueError("First-response rows must be probability distributions")
+        for i, (_, last) in enumerate(combinations(range(claim_count), 2)):
+            if np.any(data[i, :, 1:last + 2] > 1e-7):
+                raise ValueError(f"First-response root {i} assigns an illegal claim")
         self.claim_count = int(claim_count)
         self.device = resolved_device(device)
         self.rows = data

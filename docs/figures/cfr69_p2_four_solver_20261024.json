@@ -1,0 +1,344 @@
+{
+  "schedule_minutes": 25.7040426445504,
+  "micro2_seconds": 0.6739595346152782,
+  "micro3_seconds": 0.8682830240577459,
+  "note": "Full-size storage and CFR operations; replicated pilot leaf values, not policy training.",
+  "trials": {
+    "cached_menu_11": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/cached_menu_11",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 32768,
+        "value_batch": 500000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 1.412127454765141,
+      "gpu_peak_gib": 16.259765625,
+      "projected_minutes": 117.67728789709508
+    },
+    "cached_menu_4": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/cached_menu_4",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 1,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 32768,
+        "value_batch": 500000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 1.3362631658092141,
+      "gpu_peak_gib": 10.578125,
+      "projected_minutes": 111.3552638174345
+    },
+    "cached_parent_1048576": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/cached_parent_1048576",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 1048576,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 0.4662462994456291,
+      "gpu_peak_gib": 16.259765625,
+      "projected_minutes": 38.85385828713576
+    },
+    "cached_parent_131072": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/cached_parent_131072",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 131072,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 0.6498423703014851,
+      "gpu_peak_gib": 16.265625,
+      "projected_minutes": 54.15353085845709
+    },
+    "cached_parent_524288": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/cached_parent_524288",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 524288,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 0.460741750895977,
+      "gpu_peak_gib": 16.259765625,
+      "projected_minutes": 38.395145907998085
+    },
+    "final_micro2_threads32": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/final_micro2_threads32",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 32,
+        "batch": 32768,
+        "microbatches": 2,
+        "parent_batch": 524288,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": true,
+        "cached_opponent": true
+      },
+      "median_seconds": 0.6739595346152782,
+      "gpu_peak_gib": 16.826171875,
+      "projected_minutes": 28.081647275636595
+    },
+    "final_micro3_threads20": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/final_micro3_threads20",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 3,
+        "parent_batch": 524288,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 1.1066021714359522,
+      "gpu_peak_gib": 16.833984375,
+      "projected_minutes": 30.73894920655423
+    },
+    "final_micro3_threads32": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/final_micro3_threads32",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 32,
+        "batch": 32768,
+        "microbatches": 3,
+        "parent_batch": 524288,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 0.8682830240577459,
+      "gpu_peak_gib": 16.833984375,
+      "projected_minutes": 24.11897289049294
+    },
+    "final_micro3_threads64": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/final_micro3_threads64",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 64,
+        "batch": 32768,
+        "microbatches": 3,
+        "parent_batch": 524288,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": true
+      },
+      "median_seconds": 1.0332041094079614,
+      "gpu_peak_gib": 16.8359375,
+      "projected_minutes": 28.70011415022115
+    },
+    "menu11": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/menu11",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 32768,
+        "value_batch": 500000,
+        "updates": 4,
+        "export": true
+      },
+      "median_seconds": 1.900311229750514,
+      "gpu_peak_gib": 14.556640625,
+      "projected_minutes": 158.35926914587617
+    },
+    "parents_131072": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/parents_131072",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 1,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 131072,
+        "value_batch": 500000,
+        "updates": 4,
+        "export": false
+      },
+      "median_seconds": 0.7595771290361881,
+      "gpu_peak_gib": 8.8828125,
+      "projected_minutes": 63.29809408634901
+    },
+    "parents_8192": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/parents_8192",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 1,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 8192,
+        "value_batch": 500000,
+        "updates": 4,
+        "export": false
+      },
+      "median_seconds": 6.060955534689128,
+      "gpu_peak_gib": 8.87890625,
+      "projected_minutes": 505.0796278907607
+    },
+    "reference_parent_524288": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/reference_parent_524288",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 524288,
+        "value_batch": 2000000,
+        "updates": 6,
+        "export": false,
+        "cached_opponent": false
+      },
+      "median_seconds": 0.6924461144953966,
+      "gpu_peak_gib": 14.55859375,
+      "projected_minutes": 57.703842874616385
+    },
+    "roots_32768": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/roots_32768",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 1,
+        "threads": 20,
+        "batch": 32768,
+        "microbatches": 1,
+        "parent_batch": 32768,
+        "value_batch": 500000,
+        "updates": 4,
+        "export": false
+      },
+      "median_seconds": 1.7563388338312507,
+      "gpu_peak_gib": 8.875,
+      "projected_minutes": 146.36156948593757
+    },
+    "roots_65536": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/roots_65536",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 1,
+        "threads": 20,
+        "batch": 65536,
+        "microbatches": 1,
+        "parent_batch": 32768,
+        "value_batch": 500000,
+        "updates": 4,
+        "export": false
+      },
+      "median_seconds": 3.3890559477731586,
+      "gpu_peak_gib": 11.830078125,
+      "projected_minutes": 282.42132898109656
+    },
+    "roots_8192": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/roots_8192",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 1,
+        "threads": 20,
+        "batch": 8192,
+        "microbatches": 1,
+        "parent_batch": 32768,
+        "value_batch": 500000,
+        "updates": 4,
+        "export": false
+      },
+      "median_seconds": 0.5259214416146278,
+      "gpu_peak_gib": 6.375,
+      "projected_minutes": 43.82678680121899
+    },
+    "uniform_second_stress": {
+      "config": {
+        "output": "artifacts/cfr69_q_four_solver_20261024/uniform_second_stress",
+        "blueprint": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "pilot": "artifacts/cfr69_q_four_claim_pilot_20261024",
+        "library": "artifacts/cfr69_four_store.so",
+        "extra": 8,
+        "threads": 32,
+        "batch": 32768,
+        "microbatches": 3,
+        "parent_batch": 524288,
+        "value_batch": 2000000,
+        "updates": 4,
+        "export": false,
+        "cached_opponent": true,
+        "uniform_second": true,
+        "reset_regrets": true
+      },
+      "median_seconds": 2.31433027330786,
+      "gpu_peak_gib": 16.232421875,
+      "projected_minutes": 64.28695203632944
+    }
+  }
+}

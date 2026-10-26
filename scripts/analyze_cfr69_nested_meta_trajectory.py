@@ -1,4 +1,4 @@
-"""How P1's opening and first response change across nested meta iterations M01-M08.
+"""How P1's opening and first response change across nested meta iterations M01-M10, with B, J and P22 as references.
 
 Exact over the ordered deal distribution; P2's first reply is B. Reads the saved snapshots and the per-iteration
 evaluation metrics, writes docs/figures/cfr69_nested_meta_trajectory.json and a trajectory figure. Nothing here trains
@@ -32,19 +32,21 @@ A = ROOT / "artifacts"
 META = A / "cfr69_nested_meta_20261021"
 SNAPSHOTS = {"M01": META / "solve/snapshot_01000", "M02": META / "solve_m02/snapshot_01000",
              **{f"M0{i}": META / f"solve_m0{i}/snapshot_02000" for i in range(3, 8)},
-             "M08": META / "solve_m08/snapshot_04000"}
+             "M08": META / "solve_m08/snapshot_04000", "M09": META / "solve_m09/snapshot_05000",
+             "M10": META / "solve_m10/snapshot_06000"}
 # M08 ran 4,000 updates; its 2,000-update snapshot separates more updates from the extra responder.
 EXTRA = {"M08@2000": META / "solve_m08/snapshot_02000"}
 METRICS = {"M01": META / "evaluation/metrics.json",
-           **{f"M0{i}": META / f"metrics_m02_m07/m0{i}.json" for i in range(2, 9)}}
-SWEEP = META / "sweep_20261022/trend.json"  # 8-replicate scores of every saved snapshot
+           **{f"M0{i}": META / f"metrics_m02_m07/m0{i}.json" for i in range(2, 9)},
+           "M09": META / "evaluation_m09/metrics.json", "M10": META / "evaluation_m10/metrics.json"}
+SWEEP = META / "sweep_20261026/trend.json"  # 8-replicate scores of every saved snapshot, M01-M10
 SWEEP_FIGURE = ROOT / "docs/experiments/69_claim/cfr69_nested_meta_sweep.png"
 # M01's 64-replicate corrected depth-one score (the saved metrics.json holds an earlier 8-replicate run).
 M01_FRESH = (0.446693, (0.445436, 0.447951))
 OUTPUT = ROOT / "docs/figures/cfr69_nested_meta_trajectory.json"
 FIGURE = ROOT / "docs/experiments/69_claim/cfr69_nested_meta_trajectory.png"
 SERIES = "#4c6fbf"  # one hue for the M sequence; references in neutral and teal
-REFERENCE = {"B": "#68788b", "P22": "#087f8c"}
+REFERENCE = {"B": "#68788b", "J": "#b07a1a", "P22": "#087f8c"}
 
 
 def main() -> None:
@@ -67,11 +69,13 @@ def main() -> None:
     roots = np.array(list(combinations(range(k), 2)), dtype=np.uint8)
     response_b = policy_rows(b, 0, counts, roots)
     p2_first = policy_rows(b, 1, counts, np.arange(k, dtype=np.uint8)[:, None])
+    j, _ = load_policy(str(A / "cfr69_opening_rollout_bench_20261020/j_policy"))  # June production policy
 
     opening = {"B": policy_rows(b, 0, counts, np.empty((1, 0), dtype=np.uint8))[0, :, 1:],
+               "J": policy_rows(j, 0, counts, np.empty((1, 0), dtype=np.uint8))[0, :, 1:],
                "P22": np.load(A / "cfr69_meta_20261020/iteration_21/opening_policy.npy"),
                **{m: np.load(p / "opening.npy") for m, p in {**SNAPSHOTS, **EXTRA}.items()}}
-    response = {"B": response_b, "P22": response_b,
+    response = {"B": response_b, "J": policy_rows(j, 0, counts, roots), "P22": response_b,
                 **{m: np.load(p / "response.npy", mmap_mode="r") for m, p in {**SNAPSHOTS, **EXTRA}.items()}}
     names = list(opening)
     root_weight = {}  # [root, h1] P1 reach of each first-response root under each opening
@@ -120,7 +124,8 @@ def main() -> None:
         return {"claim": acc["claim"] / acc["reach"], "family_and_call": acc["family"] / acc["reach"]}
 
     out = {"opening": {}, "first_response_own_reach": {}, "first_response_m07_reach": {}, "m08_split": {},
-           "consecutive_tv": {}, "tv_vs_m07": {}, "scores": {}}
+           "consecutive_tv": {}, "tv_vs_m07": {}, "opening_pair_holding": {}, "scores": {}}
+    pair_lo = next(lo for kind, lo, _ in blocks if kind == "Pair")  # pair claims in rank order
     for name, rows in opening.items():
         w = prior[:, None] * rows
         out["opening"][name] = {
@@ -129,20 +134,30 @@ def main() -> None:
             "family_shares": {kind: float(w[:, lo:hi].sum()) for kind, lo, hi in blocks},
             "claims": {claim_short(b.rules, c): float(w[:, c].sum()) for c in range(27)}}
         out["first_response_own_reach"][name] = response_stats(name, name)
+        # Pair openings by how many cards of the named rank P1 holds, and how unpaired hands open.
+        pm = w[:, pair_lo:pair_lo + spec.ranks]
+        unpaired = counts.max(1) < 2
+        out["opening_pair_holding"][name] = {
+            **{f"pair_rank_held_{label}": float((pm * mask).sum() / pm.sum())
+               for label, mask in (("0", counts == 0), ("1", counts == 1), ("2plus", counts >= 2))},
+            "unpaired_hands_open_high": float(w[unpaired, :pair_lo].sum() / prior[unpaired].sum())}
         print(name, json.dumps(out["first_response_own_reach"][name]), flush=True)
-    for name in ("B", "M02", "M07"):
+    for name in ("B", "J", "M02", "M07"):
         out["first_response_m07_reach"][name] = response_stats(name, "M07")
     sequence = [m for m in names if m in SNAPSHOTS]
     for x, y in zip(sequence, sequence[1:]):
         out["consecutive_tv"][f"{x}-{y}"] = {"opening": tv(opening[x], opening[y], prior), "response": response_tv(x, y, y)}
-    for x in ("B", "P22", "M02", "M03", "M06"):
+    for x in ("B", "J", "P22", "M02", "M03", "M06"):
         out["tv_vs_m07"][x] = {"opening": tv(opening[x], opening["M07"], prior),
                                **({"response": response_tv(x, "M07", "M07")} if x != "P22" else {})}
     # Equal-update comparison and within-solve drift for M08.
     out["m08_split"] = {f"{x}-{y}": {"opening": tv(opening[x], opening[y], prior), "response": response_tv(x, y, y)}
                         for x, y in (("M07", "M08@2000"), ("M08@2000", "M08"), ("M07", "M08"), ("M02", "M08"))}
-    for name in ("M08", "M08@2000"):
+    for name in ("M08", "M08@2000", "M09", "M10"):
         out["first_response_m07_reach"][name] = response_stats(name, "M07")
+    # M09 and M10 kept extending the solve (5,000 and 6,000 updates); how far did they move from M08?
+    out["late_tv"] = {f"{x}-{y}": {"opening": tv(opening[x], opening[y], prior), "response": response_tv(x, y, y)}
+                      for x, y in (("M08", "M10"), ("M02", "M10"))}
 
     for m, path in METRICS.items():
         d = json.loads(path.read_text(encoding="utf-8"))
@@ -195,12 +210,13 @@ def main() -> None:
     series(ax[0, 2], [s[m]["vs_always_call"] * 100 for m in sequence],
            "Opening claim true (P1 wins vs always-call)", "Percent",
            {"B": out["opening"]["B"]["p_true_given_own_hand"] * 100,
+            "J": out["opening"]["J"]["p_true_given_own_hand"] * 100,
             "P22": out["opening"]["P22"]["p_true_given_own_hand"] * 100})
     own = out["first_response_own_reach"]
     series(ax[1, 0], [own[m]["raise_p_true"] for m in sequence], "First response: P(raise is true)",
-           "Probability", {"B": own["B"]["raise_p_true"]})
+           "Probability", {"B": own["B"]["raise_p_true"], "J": own["J"]["raise_p_true"]})
     series(ax[1, 1], [own[m]["hand_information_bits"] for m in sequence], "First response: hand information",
-           "Bits", {"B": own["B"]["hand_information_bits"]})
+           "Bits", {"B": own["B"]["hand_information_bits"], "J": own["J"]["hand_information_bits"]})
     steps = out["consecutive_tv"]
     ax[1, 2].plot(x[1:], [steps[f"{a}-{c}"]["opening"] * 100 for a, c in zip(sequence, sequence[1:])],
                   color=SERIES, marker="o", linewidth=2, label="opening")
@@ -212,7 +228,7 @@ def main() -> None:
     ax[1, 2].set_ylim(bottom=0)
     ax[1, 2].legend(frameon=False)
     ax[1, 2].grid(axis="y", alpha=.15)
-    fig.suptitle("69-claim nested meta iterations M01–M08  ·  P1 opening and first response, P1 follows B afterwards",
+    fig.suptitle("69-claim nested meta iterations M01–M10  ·  P1 opening and first response, P1 follows B afterwards",
                  x=.04, ha="left", fontsize=14, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, .95], h_pad=2.5, w_pad=2.5)
     fig.savefig(FIGURE, dpi=170, facecolor="white")
@@ -220,13 +236,17 @@ def main() -> None:
     sweep = json.loads(SWEEP.read_text(encoding="utf-8"))["points"]
     out["sweep"] = sweep
     fig, a = plt.subplots(figsize=(10.5, 5.6))
-    shades = plt.get_cmap("Blues")(np.linspace(.35, 1, 8))
-    for meta in range(1, 9):
+    shades = plt.get_cmap("Blues")(np.linspace(.35, 1, 10))
+    for meta in range(1, 11):
         pts = [p for p in sweep if p["meta_iteration"] == meta]
         u = [p["cfr_iteration"] for p in pts]
         a.plot(u, [p["p1_win"] * 100 for p in pts], color=shades[meta - 1], linewidth=2, marker="o", markersize=4)
-        if meta in (1, 2, 3, 8):  # M04-M07 end on top of each other; label them once
-            a.text(u[-1] + 40, pts[-1]["p1_win"] * 100, f"M0{meta}", va="center", fontsize=9, color="#4b5a6b")
+        if meta in (1, 2, 3, 8, 9, 10):  # M04-M07 end on top of each other; label them once
+            if meta in (8, 9):  # later solves continue through these end points; label above them
+                a.text(u[-1], pts[-1]["p1_win"] * 100 + .12, f"M{meta:02d}", ha="center", va="bottom", fontsize=9,
+                       color="#4b5a6b")
+            else:
+                a.text(u[-1] + 60, pts[-1]["p1_win"] * 100, f"M{meta:02d}", va="center", fontsize=9, color="#4b5a6b")
     a.text(2040, 48.95, "M04–M07", va="bottom", fontsize=9, color="#4b5a6b")
     a.axhline(45.7154, color=REFERENCE["B"], linewidth=1.3, linestyle="--")
     a.text(60, 45.75, "pure B", fontsize=8.5, color="#4b5a6b", va="bottom")
@@ -239,7 +259,7 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(SWEEP_FIGURE, dpi=170, facecolor="white")
     OUTPUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
-    print(json.dumps({key: out[key] for key in ("consecutive_tv", "m08_split", "first_response_m07_reach", "scores")},
+    print(json.dumps({key: out[key] for key in ("consecutive_tv", "m08_split", "late_tv", "first_response_m07_reach", "scores")},
                      indent=1))
 
 
