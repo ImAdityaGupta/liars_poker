@@ -6,7 +6,7 @@
 claims, but **20 action outputs**: Call, 18 claims, Exact. Ordinary 18 claims
 has 19 outputs. Histories and neural inputs are unchanged.
 
-This worktree supports the recipe from
+The implementation, integrated into `main`, supports the recipe from
 [the combined 18-claim experiment](../experiments/18_claim/2026-10-05_18-00-00_18_claim_combined_neural_recipe.md).
 Its ordinary-game O_inverse_P policy achieved exact exploitability **0.000826**
 at iteration 16,500. That is a result for the old game, **not a prediction or
@@ -72,8 +72,9 @@ it is not used by this recipe. Posterior averaging requires nonstreamed
 
 ## Commands
 
-Run from **`artifacts/worktrees/exact-action`**, using an environment with the
-project dependencies. Nothing below has been launched as a long experiment.
+Run from the **repository root** using an environment with the project
+dependencies. The retained `artifacts/worktrees/exact-action` worktree also
+supports these commands. Nothing below has been launched as a long experiment.
 
 Trainer only, including synchronous O4 snapshots:
 

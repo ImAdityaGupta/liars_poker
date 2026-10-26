@@ -158,7 +158,8 @@ For this review, pytest was installed into the ignored worktree-local
 Set `$env:PYTHONPATH = (Resolve-Path artifacts/test_dependencies).Path` to use
 that copy with the main checkout's `.venv/Scripts/python.exe`.
 
-This work was isolated on branch `feature/exact-action`, in
+This work was developed on branch `feature/exact-action`, in
 `artifacts/worktrees/exact-action`, to avoid interfering with agents working in
-the main checkout. Changes are uncommitted and have not been merged into main.
+the main checkout. The implementation was committed as `90c04ea` and
+fast-forwarded into `main` on 26 October 2026, preserving unrelated local work.
 No VM code, checkpoints, or policies were modified.
