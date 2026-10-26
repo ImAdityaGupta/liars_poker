@@ -5,8 +5,9 @@ from typing import Dict, List, Sequence
 import numpy as np
 import torch
 
+from liars_poker.algo.terminal_payoffs import ExactTerminalPayoffs
 from liars_poker.core import card_rank, generate_deck
-from liars_poker.infoset import CALL
+from liars_poker.infoset import CALL, EXACT
 
 
 class BatchedDeepCFRTraverser:
@@ -34,6 +35,7 @@ class BatchedDeepCFRTraverser:
         self.k = self.encoder.k
         self.action_dim = self.encoder.action_dim
         self.ranks = self.spec.ranks
+        self.exact_payoffs = ExactTerminalPayoffs(self.rules, self.device) if self.spec.allow_exact else None
 
         deck_ranks = [card_rank(card, self.spec) - 1 for card in generate_deck(self.spec)]
         self.deck_ranks = torch.as_tensor(deck_ranks, dtype=torch.long, device=self.device)
@@ -79,9 +81,8 @@ class BatchedDeepCFRTraverser:
         self.claim_rank_a = torch.as_tensor(rank_a, dtype=torch.long, device=self.device)
         self.claim_rank_b = torch.as_tensor(rank_b, dtype=torch.long, device=self.device)
 
-    @staticmethod
-    def _action_col(action: int) -> int:
-        return 0 if action == CALL else action + 1
+    def _action_col(self, action: int) -> int:
+        return self.rules.action_column(action)
 
     @staticmethod
     def _last_claim_from_hid(hid: int) -> int:
@@ -191,6 +192,7 @@ class BatchedDeepCFRTraverser:
         caller: int,
         traverser: int,
         total_counts: torch.Tensor,
+        action: int = CALL,
     ) -> np.ndarray:
         last_claims = torch.as_tensor(
             [self._last_claim_from_hid(hid) for hid in hids],
@@ -198,6 +200,10 @@ class BatchedDeepCFRTraverser:
             device=self.device,
         )
         deal_idx = torch.as_tensor(deal_indices, dtype=torch.long, device=self.device)
+        if action == EXACT:
+            values = self.exact_payoffs.values(
+                self._highest_true, last_claims, deal_idx, actor=caller, traverser=traverser)
+            return values.detach().cpu().numpy().astype(np.float32, copy=False)
         counts = total_counts.index_select(0, deal_idx)
         row = torch.arange(len(hids), dtype=torch.long, device=self.device)
 
@@ -235,6 +241,7 @@ class BatchedDeepCFRTraverser:
 
     def run_traversals(self, traverser: int, batch_size: int) -> None:
         p1_counts, p2_counts, total_counts = self._sample_deals(batch_size)
+        self._highest_true = self.exact_payoffs.highest(total_counts) if self.exact_payoffs is not None else None
 
         node_deal_idx: List[int] = list(range(batch_size))
         node_hids: List[int] = [0] * batch_size
@@ -315,13 +322,21 @@ class BatchedDeepCFRTraverser:
                     )
                     call_values = {idx: float(value) for idx, value in zip(call_nodes, values)}
 
+                exact_values = {}
+                if call_nodes and self.spec.allow_exact:
+                    values = self._terminal_values(
+                        hids=call_hids, deal_indices=call_deals, caller=actor,
+                        traverser=traverser, total_counts=total_counts, action=EXACT)
+                    exact_values = dict(zip(call_nodes, values))
+
                 for row, idx in enumerate(nodes):
                     last_claim = self._last_claim_from_hid(node_hids[idx])
                     for col in self._legal_cols_for_last(last_claim):
                         edge_cols[idx].append(col)
-                        if col == 0:
+                        if col == 0 or col == self.k + 1:
                             edge_children[idx].append(-1)
-                            edge_terminal_values[idx].append(call_values[idx])
+                            edge_terminal_values[idx].append(
+                                call_values[idx] if col == 0 else exact_values[idx])
                         else:
                             action = col - 1
                             child_idx = append_node(
@@ -338,25 +353,22 @@ class BatchedDeepCFRTraverser:
             strategy_masks.append(legal_mask_np)
 
             sampled_cols = torch.multinomial(strategy_t, 1).squeeze(1).detach().cpu().numpy()
-            call_rows = np.flatnonzero(sampled_cols == 0)
-            call_values: Dict[int, float] = {}
-            if len(call_rows):
-                call_node_indices = [nodes[int(row)] for row in call_rows]
-                values = self._terminal_values(
-                    hids=[node_hids[idx] for idx in call_node_indices],
-                    deal_indices=[node_deal_idx[idx] for idx in call_node_indices],
-                    caller=actor,
-                    traverser=traverser,
-                    total_counts=total_counts,
-                )
-                call_values = {
-                    idx: float(value) for idx, value in zip(call_node_indices, values)
-                }
+            terminal_values: Dict[int, float] = {}
+            for action in self.rules.terminal_actions:
+                terminal_rows = np.flatnonzero(sampled_cols == self._action_col(action))
+                if len(terminal_rows):
+                    terminal_nodes = [nodes[int(row)] for row in terminal_rows]
+                    values = self._terminal_values(
+                        hids=[node_hids[idx] for idx in terminal_nodes],
+                        deal_indices=[node_deal_idx[idx] for idx in terminal_nodes],
+                        caller=actor, traverser=traverser, total_counts=total_counts,
+                        action=action)
+                    terminal_values.update(zip(terminal_nodes, values))
 
             for row, idx in enumerate(nodes):
                 col = int(sampled_cols[row])
-                if col == 0:
-                    sampled_terminal[idx] = call_values[idx]
+                if col == 0 or col == self.k + 1:
+                    sampled_terminal[idx] = terminal_values[idx]
                     continue
                 action = col - 1
                 sampled_child[idx] = append_node(

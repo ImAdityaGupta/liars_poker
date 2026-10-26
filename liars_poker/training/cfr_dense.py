@@ -16,14 +16,7 @@ from liars_poker.algo.br_exact_dense_to_dense import best_response_dense
 
 
 def _spec_from_json(spec_json: str) -> GameSpec:
-    data = json.loads(spec_json)
-    return GameSpec(
-        ranks=int(data["ranks"]),
-        suits=int(data["suits"]),
-        hand_size=int(data["hand_size"]),
-        claim_kinds=tuple(data["claim_kinds"]),
-        suit_symmetry=bool(data["suit_symmetry"]),
-    )
+    return GameSpec.from_dict(json.loads(spec_json))
 
 
 def _atomic_save_policy(policy: DenseTabularPolicy, policy_dir: Path) -> None:

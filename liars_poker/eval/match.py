@@ -4,8 +4,8 @@ import random
 from typing import Dict, Tuple
 
 from liars_poker.core import GameSpec, possible_starting_hands
-from liars_poker.env import Env, rules_for_spec, resolve_call_winner
-from liars_poker.infoset import InfoSet, CALL
+from liars_poker.env import Env, rules_for_spec, resolve_terminal_winner
+from liars_poker.infoset import InfoSet, CALL, is_terminal_action
 from liars_poker.policies.base import Policy
 from liars_poker.policies.tabular import TabularPolicy
 from liars_poker.algo.br_exact import adjustment_factor
@@ -96,8 +96,8 @@ def exact_eval_tabular(spec: GameSpec, p1: TabularPolicy, p2: TabularPolicy) -> 
         return dist
 
     def value(history: Tuple[int, ...], p1_hand: Tuple[int, ...], p2_hand: Tuple[int, ...]) -> float:
-        if history and history[-1] == CALL:
-            winner = resolve_call_winner(spec, history, p1_hand, p2_hand)
+        if history and is_terminal_action(history[-1]):
+            winner = resolve_terminal_winner(spec, history, p1_hand, p2_hand)
             return 1.0 if winner == "P1" else 0.0
 
         to_play = len(history) % 2

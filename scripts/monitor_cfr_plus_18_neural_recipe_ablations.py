@@ -20,6 +20,7 @@ ARMS = ("C", "F", "O", "P")
 COLORS = {"C": "#2563eb", "F": "#d97706", "O": "#059669", "P": "#9333ea"}
 KINDS = (("o4", "-", 1.0), ("online", "--", 0.7), ("current", ":", 0.7))
 PLOT_LOCK = threading.Lock()
+FIRST_PLAYER_VALUE = 0.5373
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><title>18-claim neural recipe</title>
 <style>body{font:14px system-ui;color:#182132;background:#f4f6fa;max-width:1650px;margin:1.5rem auto;padding:0 1rem}
 .card{background:white;padding:1rem;border-radius:10px;margin:1rem 0}img{width:100%}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -91,9 +92,11 @@ def figure(root: Path, kind: str) -> bytes:
                 if not data:
                     continue
                 x = [r["iteration"] for r in data]
+                offsets = ((0., 0.) if FIRST_PLAYER_VALUE is None else
+                           (FIRST_PLAYER_VALUE, 1 - FIRST_PLAYER_VALUE))
                 y = ([r["exploitability"] for r in data],
-                     [r["p_first"] - 0.5373 for r in data],
-                     [r["p_second"] - (1 - 0.5373) for r in data])
+                     [r["p_first"] - offsets[0] for r in data],
+                     [r["p_second"] - offsets[1] for r in data])
                 for ax, values in zip(axes, y):
                     ax.plot(x, values, style, color=COLORS[arm], alpha=opacity,
                             label=f"{arm} {policy_kind}", marker="o", markersize=2)
@@ -101,6 +104,9 @@ def figure(root: Path, kind: str) -> bytes:
             ax.set(title=title, xlabel="CFR+ iteration", ylabel="Exact exploitability")
             ax.set_yscale("symlog", linthresh=0.0001)
         axes[0].set_yscale("log")
+        if FIRST_PLAYER_VALUE is None:
+            for ax, title in zip(axes[1:], ("BR as first player", "BR as second player")):
+                ax.set(title=title, ylabel="Exact best-response win probability", yscale="linear")
     else:
         for arm in ARMS:
             data = rows(root / arm / "training.jsonl")

@@ -7,6 +7,8 @@ This repo is a two-player Liar's Poker playground with:
 - Exact and approximate best responses (tabular and dense)
 - Simple evaluation and FSP-style training utilities
 
+Optional Exact rule: see [Exact action and compatibility](docs/explainers/exact_action.md).
+
 Core
 ----------------
 - **Engine**: `GameSpec` describes ranks/suits/hand_size/claim_kinds. `Rules` drives legality and call resolution. `Env` steps games (P1 always opens).

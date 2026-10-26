@@ -7,8 +7,8 @@ from typing import Dict, Tuple
 import numpy as np
 
 from liars_poker.core import GameSpec, generate_deck, possible_starting_hands
-from liars_poker.env import resolve_call_winner, rules_for_spec
-from liars_poker.infoset import CALL
+from liars_poker.env import resolve_terminal_winner, rules_for_spec
+from liars_poker.infoset import CALL, is_terminal_action
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 
 
@@ -47,9 +47,8 @@ class CFRExternalSamplingDense:
         self.SS0 = np.zeros(shape, dtype=dtype)
         self.SS1 = np.zeros(shape, dtype=dtype)
 
-    @staticmethod
-    def _action_col(action: int) -> int:
-        return 0 if action == CALL else action + 1
+    def _action_col(self, action: int) -> int:
+        return self.rules.action_column(action)
 
     def _history_to_hid(self, history: Tuple[int, ...]) -> int:
         hid = 0
@@ -91,8 +90,8 @@ class CFRExternalSamplingDense:
         p2_hand: Tuple[int, ...],
         traverser: int,
     ) -> float:
-        if history and history[-1] == CALL:
-            winner = resolve_call_winner(self.spec, history, p1_hand, p2_hand)
+        if history and is_terminal_action(history[-1]):
+            winner = resolve_terminal_winner(self.spec, history, p1_hand, p2_hand)
             return 1.0 if winner == ("P1" if traverser == 0 else "P2") else -1.0
 
         to_play = len(history) & 1

@@ -214,12 +214,10 @@ def finalize(args: argparse.Namespace, solver: StreamingExactBestResponse, manif
             last_claim = parent.bit_length() - 1
             own_turn = positions[parent] < 0
             if last_claim >= 0:
-                call_reach = reaches[parent]
-                if not own_turn:
-                    call_reach = call_reach * probabilities[positions[parent], :, 0]
-                call_mass = solver.card_removal @ call_reach
-                true_mass = solver.truth_mass[last_claim] @ call_reach
-                call_wins = call_mass - true_mass if own_turn else true_mass
+                terminals = solver.terminal_branches(
+                    last_claim, reaches[parent], own_turn=own_turn,
+                    policy_row=None if own_turn else probabilities[positions[parent]])
+                call_wins, call_mass = terminals[0]
             if own_turn:
                 if last_claim >= 0:
                     best_wins = call_wins
@@ -234,8 +232,17 @@ def finalize(args: argparse.Namespace, solver: StreamingExactBestResponse, manif
                     best_value = np.full(solver.hand_count, -np.inf)
             else:
                 if last_claim >= 0:
-                    top_wins[parent] = call_wins
-                    top_mass[parent] = call_mass
+                    top_wins[parent] = sum(branch[0] for branch in terminals)
+                    top_mass[parent] = sum(branch[1] for branch in terminals)
+            if own_turn and last_claim >= 0:
+                for terminal_wins, terminal_mass in terminals[1:]:
+                    terminal_value = np.divide(
+                        terminal_wins, terminal_mass,
+                        out=np.full(solver.hand_count, -np.inf), where=terminal_mass > 0)
+                    improved = terminal_value > best_value
+                    best_value = np.where(improved, terminal_value, best_value)
+                    best_wins = np.where(improved, terminal_wins, best_wins)
+                    best_mass = np.where(improved, terminal_mass, best_mass)
             for claim in solver.raise_actions[last_claim + 1]:
                 if claim < cut_claim:
                     child_wins = top_wins[parent | (1 << claim)]

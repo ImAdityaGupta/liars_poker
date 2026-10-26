@@ -15,6 +15,7 @@ from liars_poker.algo.action_risk import (
     risk_inclusion_probabilities,
 )
 from liars_poker.algo.packed_history import PackedHistory
+from liars_poker.algo.terminal_payoffs import ExactTerminalPayoffs
 from liars_poker.core import card_rank, generate_deck, possible_starting_hands
 from liars_poker.infoset import CALL
 
@@ -120,6 +121,7 @@ class GPUDeepCFRPlusTraverser:
         self.k = self.encoder.k
         self.action_dim = self.encoder.action_dim
         self.ranks = self.spec.ranks
+        self.exact_payoffs = ExactTerminalPayoffs(self.rules, self.device) if self.spec.allow_exact else None
         self.action_sample_count = trainer.traverser_action_sample_count
         self.action_sample_fraction = trainer.traverser_action_sample_fraction
         self.action_min_sample_count = trainer.traverser_action_min_sample_count
@@ -193,6 +195,10 @@ class GPUDeepCFRPlusTraverser:
                     holds = both[:, :, rank - 1] >= threshold
                 truth.append(holds)
             self.truth_by_hand = torch.stack(truth)
+            if self.spec.allow_exact:
+                claim_ids = torch.arange(self.k, device=self.device)[:, None, None]
+                highest_by_hand = torch.where(self.truth_by_hand, claim_ids, -1).amax(dim=0)
+                self.exact_by_hand = highest_by_hand[None, :, :] == claim_ids
 
         deck_ranks = [
             card_rank(card, self.spec) - 1 for card in generate_deck(self.spec)
@@ -210,7 +216,7 @@ class GPUDeepCFRPlusTraverser:
         for last_claim in range(-1, self.k):
             ref = None if last_claim < 0 else last_claim
             legal = self.rules.legal_actions_from_last(ref)
-            cols = [0 if action == CALL else action + 1 for action in legal]
+            cols = [self.rules.action_column(action) for action in legal]
             legal_masks[last_claim + 1, cols] = True
         self.legal_masks = legal_masks
 
@@ -346,10 +352,12 @@ class GPUDeepCFRPlusTraverser:
         child_weights: torch.Tensor,
         child_baselines: torch.Tensor | None,
         expected_baseline: torch.Tensor | None,
+        branch_terminal_values: torch.Tensor | None = None,
     ) -> torch.Tensor:
         values = (torch.zeros_like(terminal_values) if expected_baseline is None
                   else expected_baseline.clone())
-        call_values = terminal_values.index_select(0, call_parents)
+        call_values = (terminal_values.index_select(0, call_parents)
+                       if branch_terminal_values is None else branch_terminal_values)
         if expected_baseline is not None:
             call_values = call_values - call_baselines
         values.index_add_(0, call_parents, call_weights * call_values)
@@ -374,6 +382,14 @@ class GPUDeepCFRPlusTraverser:
         truth = self.truth_by_hand[last_claim.clamp_min(0), own].float()
         chance_true = (posterior * truth).sum(dim=1)
         return (1 - 2 * chance_true) if caller == traverser else (2 * chance_true - 1)
+
+    def _averaged_exact_values(self, traverser: int, caller: int,
+                               last_claim: torch.Tensor, deal_idx: torch.Tensor,
+                               own_counts: torch.Tensor, posterior: torch.Tensor) -> torch.Tensor:
+        own = self._hand_ids(own_counts.index_select(0, deal_idx))
+        truth = self.exact_by_hand[last_claim.clamp_min(0), own].float()
+        chance_exact = (posterior * truth).sum(dim=1)
+        return (2 * chance_exact - 1) if caller == traverser else (1 - 2 * chance_exact)
 
     def _opponent_action_likelihoods(self, actor: int, histories: torch.Tensor,
                                      last_claim: torch.Tensor,
@@ -520,7 +536,7 @@ class GPUDeepCFRPlusTraverser:
         torch.Tensor,
         int,
     ]:
-        claim_legal = legal_mask[:, 1:]
+        claim_legal = legal_mask[:, 1:self.k + 1]
         full_edge_count = claim_legal.sum()
         scheduled_sample_count = self._scheduled_action_sample_count(
             traverser_decision,
@@ -568,7 +584,7 @@ class GPUDeepCFRPlusTraverser:
                 ),
                 sample_counts,
             )
-            priority_scores = regret_values[:, 1:].masked_fill(
+            priority_scores = regret_values[:, 1:self.k + 1].masked_fill(
                 ~claim_legal,
                 -torch.inf,
             )
@@ -586,7 +602,7 @@ class GPUDeepCFRPlusTraverser:
                     raise ValueError("Q-guided expansion requires dealt hands")
                 q_scores = self._learned_action_values(
                     deal_idx, histories, p1_counts, p2_counts,
-                )[:, 1:].masked_fill(~(claim_legal & ~priority_mask), -torch.inf)
+                )[:, 1:self.k + 1].masked_fill(~(claim_legal & ~priority_mask), -torch.inf)
                 q_order = q_scores.argsort(dim=1, descending=True)
                 q_rank = q_order.argsort(dim=1)
                 q_counts = torch.minimum(
@@ -607,7 +623,7 @@ class GPUDeepCFRPlusTraverser:
                     self.history.features(histories),
                 ), dim=1)
                 with torch.inference_mode():
-                    risks = torch.nn.functional.softplus(self.action_risk_model(risk_inputs).float()[:, 1:])
+                    risks = torch.nn.functional.softplus(self.action_risk_model(risk_inputs).float()[:, 1:self.k + 1])
                     if self.action_risk_selection_mode in {"decision", "frontier"}:
                         if self.action_value_model is None:
                             raise ValueError("Decision-aware risk selection requires Q")
@@ -619,18 +635,18 @@ class GPUDeepCFRPlusTraverser:
                             torch.full_like(call_values, -torch.inf),
                         )
                         best_value = torch.maximum(
-                            action_values[:, 1:].masked_fill(~claim_legal, -torch.inf)
+                            action_values[:, 1:self.k + 1].masked_fill(~claim_legal, -torch.inf)
                             .max(dim=1).values,
                             call_value,
                         )
-                        gap = best_value[:, None] - action_values[:, 1:]
+                        gap = best_value[:, None] - action_values[:, 1:self.k + 1]
                         if self.action_risk_selection_mode == "decision":
                             random_counts = decision_aware_optional_counts(
                                 random_counts, random_eligible, gap, risks,
                                 traverser_decision,
                             )
                         risks = decision_aware_risk(
-                            risks, action_values[:, 1:], claim_legal, call_value,
+                            risks, action_values[:, 1:self.k + 1], claim_legal, call_value,
                         )
                 risk_inclusion = risk_inclusion_probabilities(
                     risks, random_eligible, random_counts,
@@ -816,6 +832,7 @@ class GPUDeepCFRPlusTraverser:
             torch.cuda.reset_peak_memory_stats(self.device)
 
         p1_counts, p2_counts, total_counts = self._sample_deals(batch_size)
+        highest = self.exact_payoffs.highest(total_counts) if self.exact_payoffs is not None else None
         current_deal = torch.arange(
             batch_size,
             dtype=torch.long,
@@ -943,9 +960,16 @@ class GPUDeepCFRPlusTraverser:
                 traverser=traverser,
                 total_counts=total_counts,
             )
+            exact_values = (
+                self.exact_payoffs.values(highest, last_claim, deal_idx,
+                                          actor=actor, traverser=traverser)
+                if highest is not None else None
+            )
             if actor != traverser:
                 sampled_cols = torch.multinomial(strategy, 1).squeeze(1)
-                continues = sampled_cols > 0
+                continues = (sampled_cols > 0) & (sampled_cols <= self.k)
+                if exact_values is not None:
+                    terminal_values = torch.where(sampled_cols == self.k + 1, exact_values, terminal_values)
                 parent_rows = continues.nonzero(as_tuple=False).squeeze(1)
                 values = terminal_values.clone()
                 if parent_rows.numel():
@@ -1012,6 +1036,8 @@ class GPUDeepCFRPlusTraverser:
             action_values = baseline_values[:, None] * legal_mask
             call_legal = legal_mask[:, 0]
             action_values[call_legal, 0] = terminal_values[call_legal]
+            if exact_values is not None:
+                action_values[:, self.k + 1] = exact_values * legal_mask[:, self.k + 1]
 
             edge_count = int(parent_rows.numel())
             chunk_size = (
@@ -1156,6 +1182,8 @@ class GPUDeepCFRPlusTraverser:
             raise ValueError("suffix_repeats must be 1 or 2")
         frozen_prefix = getattr(self.trainer, "frozen_prefix", None)
         hybrid = getattr(self.trainer, "hybrid_p2", None)
+        if self.spec.allow_exact and (frozen_prefix is not None or hybrid is not None):
+            raise NotImplementedError("Exact is not yet supported with frozen-prefix or hybrid traversal")
         if frozen_prefix is not None and (self.call_averaging or self.trainer.traversal_streaming or suffix_repeats != 1):
             raise ValueError("Frozen prefix requires ordinary nonstreamed sampled traversals")
         if self.call_averaging_opportunities is not None:
@@ -1177,6 +1205,7 @@ class GPUDeepCFRPlusTraverser:
         profile_by_depth: Dict[int, Dict[str, object]] = {}
 
         p1_counts, p2_counts, total_counts = self._sample_deals(batch_size)
+        highest = self.exact_payoffs.highest(total_counts) if self.exact_payoffs is not None else None
         current_deal = torch.arange(
             batch_size,
             dtype=torch.long,
@@ -1312,11 +1341,20 @@ class GPUDeepCFRPlusTraverser:
                 traverser=traverser,
                 total_counts=total_counts,
             )
+            exact_values = (
+                self.exact_payoffs.values(highest, current_last, current_deal,
+                                          actor=actor, traverser=traverser)
+                if highest is not None else None
+            )
             if (self.call_averaging and actor == traverser and
                     (self.call_averaging_max_depth is None or depth <= self.call_averaging_max_depth)):
                 terminal_values = self._averaged_call_values(
                     traverser, actor, current_last, current_deal, own_counts, current_posterior
                 )
+                if exact_values is not None:
+                    exact_values = self._averaged_exact_values(
+                        traverser, actor, current_last, current_deal, own_counts, current_posterior
+                    )
 
             if actor == traverser:
                 (
@@ -1396,6 +1434,7 @@ class GPUDeepCFRPlusTraverser:
                         "regret_values": regret_values,
                         "strategy": strategy,
                         "call_values": terminal_values,
+                        "exact_values": exact_values,
                         "baseline_values": baseline_values,
                         "child_parent_rows": parent_rows,
                         "child_cols": claim_ids + 1,
@@ -1489,11 +1528,17 @@ class GPUDeepCFRPlusTraverser:
                         / inclusion[branch_parents, branch_cols]
                     ).to(strategy.dtype)
                 opponent_expanded_edges += branch_parents.numel()
-                calls = branch_cols == 0
+                calls = (branch_cols == 0) | (branch_cols == self.k + 1)
                 continues = ~calls
                 child_parents = branch_parents[continues]
                 child_cols = branch_cols[continues]
                 child_weights = branch_weights[continues]
+                branch_terminal_values = None
+                if exact_values is not None:
+                    terminal_parents = branch_parents[calls]
+                    branch_terminal_values = torch.where(
+                        branch_cols[calls] == 0,
+                        terminal_values[terminal_parents], exact_values[terminal_parents])
                 expected_baseline = call_baselines = child_baselines = None
                 if self.opponent_action_value_baseline and self.action_value_model is not None:
                     baselines = -self._learned_action_values(
@@ -1502,6 +1547,8 @@ class GPUDeepCFRPlusTraverser:
                     baselines[:, 0] = torch.where(
                         legal_mask[:, 0], terminal_values, torch.zeros_like(terminal_values)
                     )
+                    if exact_values is not None:
+                        baselines[:, self.k + 1] = exact_values * legal_mask[:, self.k + 1]
                     expected_baseline = (strategy * baselines).sum(dim=1)
                     branch_baselines = baselines[branch_parents, branch_cols]
                     call_baselines = branch_baselines[calls]
@@ -1512,6 +1559,7 @@ class GPUDeepCFRPlusTraverser:
                         "depth": depth,
                         "terminal_values": terminal_values,
                         "call_parents": branch_parents[calls],
+                        "branch_terminal_values": branch_terminal_values,
                         "call_weights": branch_weights[calls],
                         "expected_baseline": expected_baseline,
                         "call_baselines": call_baselines,
@@ -1568,8 +1616,13 @@ class GPUDeepCFRPlusTraverser:
                     terminal_values = self._averaged_call_values(
                         traverser, actor, current_last, current_deal, own_counts, observed_posterior
                     )
+                    if exact_values is not None:
+                        exact_values = self._averaged_exact_values(
+                            traverser, actor, current_last, current_deal, own_counts, observed_posterior
+                        )
                 else:
-                    continuation_rows = (sampled_cols > 0).nonzero(as_tuple=False).squeeze(1)
+                    continuation_rows = ((sampled_cols > 0) & (sampled_cols <= self.k)).nonzero(
+                        as_tuple=False).squeeze(1)
                     observed_posterior = current_posterior.index_select(0, continuation_rows)
                     if continuation_rows.numel():
                         likelihoods = self._opponent_action_likelihoods(
@@ -1591,11 +1644,15 @@ class GPUDeepCFRPlusTraverser:
                 opponent_baselines[:, 0] = torch.where(
                     legal_mask[:, 0], terminal_values, torch.zeros_like(terminal_values)
                 )
+                if exact_values is not None:
+                    opponent_baselines[:, self.k + 1] = exact_values * legal_mask[:, self.k + 1]
                 opponent_expected_baseline = (strategy * opponent_baselines).sum(dim=1)
                 opponent_sampled_baseline = opponent_baselines.gather(
                     1, sampled_cols[:, None]
                 ).squeeze(1)
-            continues = sampled_cols > 0
+            continues = (sampled_cols > 0) & (sampled_cols <= self.k)
+            if exact_values is not None:
+                terminal_values = torch.where(sampled_cols == self.k + 1, exact_values, terminal_values)
             parent_rows = continues.nonzero(as_tuple=False).squeeze(1)
             child_positions = torch.full(
                 (len(sampled_cols),),
@@ -1687,6 +1744,7 @@ class GPUDeepCFRPlusTraverser:
                     layer["call_weights"], layer["call_baselines"],
                     next_values, layer["child_parents"], layer["child_weights"],
                     layer["child_baselines"], layer["expected_baseline"],
+                    layer["branch_terminal_values"],
                 )
                 next_values = values
                 if profile:
@@ -1731,6 +1789,8 @@ class GPUDeepCFRPlusTraverser:
             action_values = baseline_values.clone()
             call_legal = legal_mask[:, 0]
             action_values[call_legal, 0] = layer["call_values"][call_legal]
+            if layer["exact_values"] is not None:
+                action_values[:, self.k + 1] = layer["exact_values"] * legal_mask[:, self.k + 1]
             child_parent_rows = layer["child_parent_rows"]
             if next_values is not None and next_values.numel():
                 action_value_record = layer["action_value_record"]

@@ -9,6 +9,8 @@ import torch
 
 from liars_poker.core import GameSpec, card_rank, generate_deck, possible_starting_hands
 from liars_poker.env import rules_for_spec
+from liars_poker.infoset import CALL
+from liars_poker.algo.terminal_payoffs import exact_truth_matrices
 from liars_poker.policies.neural import NeuralPolicy
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 
@@ -49,11 +51,11 @@ class StreamingExactBestResponse:
         self.hand_count = len(self.hands)
         self.batch_histories = batch_histories
         self.raise_actions = []
-        self.legal_mask = np.zeros((self.claim_count + 1, self.claim_count + 1), dtype=bool)
+        self.legal_mask = np.zeros((self.claim_count + 1, self.rules.action_count), dtype=bool)
         for last_claim in range(-1, self.claim_count):
             legal = self.rules.legal_actions_from_last(None if last_claim < 0 else last_claim)
             self.raise_actions.append(tuple(action for action in legal if action >= 0))
-            self.legal_mask[last_claim + 1, [0 if action < 0 else action + 1 for action in legal]] = True
+            self.legal_mask[last_claim + 1, [self.rules.action_column(action) for action in legal]] = True
         self.hand_weights = np.asarray(
             [_hand_multiplicity(self.spec, (), hand) for hand in self.hands], dtype=np.float64
         )
@@ -67,6 +69,7 @@ class StreamingExactBestResponse:
             dtype=np.int8,
         )
         self.truth_mass = []
+        truth_masks = []
         for kind, rank in self.rules.claims:
             if kind == "TwoPair":
                 low, high = self.rules.two_pair_ranks[rank]
@@ -80,7 +83,10 @@ class StreamingExactBestResponse:
                 required = {"RankHigh": 1, "Pair": 2, "Trips": 3, "Quads": 4}[kind]
                 true = counts[:, None, rank - 1] + counts[None, :, rank - 1] >= required
             self.truth_mass.append(self.card_removal * true)
+            truth_masks.append(true)
         self.truth_mass = np.asarray(self.truth_mass)
+        self.exact_mass = (np.asarray(exact_truth_matrices(truth_masks)) * self.card_removal
+                           if self.spec.allow_exact else None)
 
         if isinstance(policy, NeuralPolicy):
             self.hand_features = np.asarray(
@@ -92,7 +98,7 @@ class StreamingExactBestResponse:
     def _neural_probabilities(self, hids: np.ndarray, seat: int) -> np.ndarray:
         policy = self.policy
         assert isinstance(policy, NeuralPolicy)
-        result = np.zeros((len(hids), self.hand_count, self.claim_count + 1), dtype=np.float32)
+        result = np.zeros((len(hids), self.hand_count, self.rules.action_count), dtype=np.float32)
         device = policy.device
         bits = np.arange(self.claim_count, dtype=np.uint64)
         for offset in range(0, len(hids), self.batch_histories):
@@ -118,6 +124,20 @@ class StreamingExactBestResponse:
         if isinstance(self.policy, NeuralPolicy):
             return self._neural_probabilities(hids, seat)
         return self.policy.S[hids].copy()
+
+    def terminal_branches(self, last_claim, reach, *, own_turn, policy_row=None):
+        branches = []
+        for action in self.rules.terminal_actions:
+            weighted_reach = reach if own_turn else reach * policy_row[:, self.rules.action_column(action)]
+            mass = self.card_removal @ weighted_reach
+            if action == CALL:
+                true_mass = self.truth_mass[last_claim] @ weighted_reach
+                wins = mass - true_mass if own_turn else true_mass
+            else:
+                success = self.exact_mass[last_claim] @ weighted_reach
+                wins = success if own_turn else mass - success
+            branches.append((wins, mass))
+        return branches
 
     def solve_subtree(
         self,
@@ -170,12 +190,11 @@ class StreamingExactBestResponse:
             last_claim = hid.bit_length() - 1
             own_turn = opponent_positions[index] < 0
             if last_claim >= 0:
-                call_reach = reaches[index]
-                if not own_turn:
-                    call_reach = call_reach * policy_rows[opponent_positions[index], :, 0]
-                call_mass = self.card_removal @ call_reach
-                true_mass = self.truth_mass[last_claim] @ call_reach
-                call_wins = call_mass - true_mass if own_turn else true_mass
+                terminal_branches = self.terminal_branches(
+                    last_claim, reaches[index], own_turn=own_turn,
+                    policy_row=None if own_turn else policy_rows[opponent_positions[index]],
+                )
+                call_wins, call_mass = terminal_branches[0]
             if own_turn:
                 if last_claim >= 0:
                     best_wins = call_wins
@@ -187,6 +206,16 @@ class StreamingExactBestResponse:
                     best_value = np.full(self.hand_count, -np.inf)
                     best_wins = np.zeros(self.hand_count)
                     best_mass = np.zeros(self.hand_count)
+                if last_claim >= 0:
+                    for terminal_wins, terminal_mass in terminal_branches[1:]:
+                        terminal_value = np.divide(
+                            terminal_wins, terminal_mass,
+                            out=np.full(self.hand_count, -np.inf), where=terminal_mass > 0,
+                        )
+                        improved = terminal_value > best_value
+                        best_value = np.where(improved, terminal_value, best_value)
+                        best_wins = np.where(improved, terminal_wins, best_wins)
+                        best_mass = np.where(improved, terminal_mass, best_mass)
                 for claim in self.raise_actions[last_claim + 1]:
                     child = index | (1 << (claim - first_suffix_claim))
                     child_value = np.divide(
@@ -201,8 +230,8 @@ class StreamingExactBestResponse:
                 masses[index] = best_mass
             else:
                 if last_claim >= 0:
-                    wins[index] = call_wins
-                    masses[index] = call_mass
+                    wins[index] = sum(branch[0] for branch in terminal_branches)
+                    masses[index] = sum(branch[1] for branch in terminal_branches)
                 for claim in self.raise_actions[last_claim + 1]:
                     child = index | (1 << (claim - first_suffix_claim))
                     wins[index] += wins[child]

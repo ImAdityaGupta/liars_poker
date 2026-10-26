@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 from contextlib import nullcontext
 import math
 import random
@@ -19,8 +21,8 @@ from liars_poker.algo.deep_cfr import (
     _spec_to_dict,
 )
 from liars_poker.core import GameSpec, generate_deck
-from liars_poker.env import resolve_call_winner, rules_for_spec
-from liars_poker.infoset import CALL, InfoSet
+from liars_poker.env import resolve_terminal_winner, rules_for_spec
+from liars_poker.infoset import CALL, InfoSet, is_terminal_action
 from liars_poker.policies.neural import InfosetEncoder, NeuralMLP, NeuralPolicy
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 
@@ -449,6 +451,8 @@ class DeepCFRPlusTrainer:
         self.rules = rules_for_spec(spec)
         self.encoder = InfosetEncoder(spec, claim_probability_features=claim_probability_features)
         self.call_averaging = bool(call_averaging)
+        if spec.allow_exact and call_averaging and traversal_backend != "gpu_native":
+            raise NotImplementedError("Exact terminal averaging requires gpu_native traversal")
         if call_averaging_opportunities is not None and call_averaging_opportunities <= 0:
             raise ValueError("CALL averaging opportunities must be positive")
         if call_averaging_row_cap <= 0 or call_averaging_cache_size < 0:
@@ -826,7 +830,7 @@ class DeepCFRPlusTrainer:
             raise ValueError(f"{mode} requires regret_positive_weight=0 (plain MSE).")
         cuda_aggregate_supported = (
             self.device.type == "cuda"
-            and self.spec in {
+            and replace(self.spec, allow_exact=False) in {
                 _CUDA_AGGREGATE_SPEC, _CUDA_AGGREGATE_30_SPEC, _CUDA_AGGREGATE_69_SPEC,
             }
         )
@@ -924,9 +928,8 @@ class DeepCFRPlusTrainer:
             raise RuntimeError("This trainer has no neural strategy network")
         return self.strategy_nets[1]
 
-    @staticmethod
-    def _action_col(action: int) -> int:
-        return 0 if action == CALL else action + 1
+    def _action_col(self, action: int) -> int:
+        return self.rules.action_column(action)
 
     def _legal_mask(self, legal: Tuple[int, ...]) -> np.ndarray:
         mask = np.zeros(self.encoder.action_dim, dtype=bool)
@@ -1273,8 +1276,8 @@ class DeepCFRPlusTrainer:
         p2_hand: Tuple[int, ...],
         traverser: int,
     ) -> float:
-        if history and history[-1] == CALL:
-            winner = resolve_call_winner(self.spec, history, p1_hand, p2_hand)
+        if history and is_terminal_action(history[-1]):
+            winner = resolve_terminal_winner(self.spec, history, p1_hand, p2_hand)
             winner_pid = 0 if winner == "P1" else 1
             return 1.0 if winner_pid == traverser else -1.0
 

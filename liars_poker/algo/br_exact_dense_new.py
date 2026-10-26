@@ -9,7 +9,8 @@ import numpy as np
 
 from liars_poker.core import GameSpec, card_rank, generate_deck
 from liars_poker.env import Rules, rules_for_spec
-from liars_poker.infoset import CALL
+from liars_poker.infoset import CALL, EXACT, is_terminal_action
+from liars_poker.algo.terminal_payoffs import claim_truth_matrices, exact_truth_matrices
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 
 
@@ -72,6 +73,8 @@ class BestResponseComputerDenseIter:
         self.br_policy = DenseTabularPolicy(spec)
         self._history_by_hid = self._build_histories() if store_state_values else []
         self._claim_reqs = self._build_claim_requirements()
+        self._exact_truth = (exact_truth_matrices(claim_truth_matrices(self.rules, self.hand_rank_counts))
+                             if spec.allow_exact else None)
         self._hids_by_popcount = self._group_hids_by_popcount()
 
     def _build_claim_requirements(self) -> List[_ClaimReq]:
@@ -136,6 +139,7 @@ class BestResponseComputerDenseIter:
         my_id: int,
         opp_reach_table: np.ndarray,
         S: np.ndarray,
+        action: int = CALL,
     ) -> Tuple[np.ndarray, np.ndarray]:
         n = len(curr_hids)
         call_wm = np.zeros((n, self.n_hands), dtype=float)
@@ -158,18 +162,18 @@ class BestResponseComputerDenseIter:
 
         for claim_idx, positions in by_claim.items():
             req = self._claim_reqs[claim_idx]
-            T = self._build_truth_matrix(req)
+            T = self._exact_truth[claim_idx] if action == EXACT else self._build_truth_matrix(req)
 
             hids = [curr_hids[p] for p in positions]
             R = opp_reach_table[hids]
             if caller != my_id:
-                R = R * S[hids, :, 0]
+                R = R * S[hids, :, self.rules.action_column(action)]
             R_T = R.T
 
             M = self.card_removal_mat @ R_T
             sat = np.einsum("ij,ij,jb->ib", self.card_removal_mat, T, R_T, optimize=True)
 
-            if caller != my_id:
+            if (caller != my_id) == (action == CALL):
                 WM = sat
             else:
                 WM = M - sat
@@ -180,7 +184,7 @@ class BestResponseComputerDenseIter:
             if store_terminal:
                 values = np.where(M > 0.0, WM / M, 0.0).T
                 for pos, row in zip(positions, values):
-                    hist = self._history_by_hid[curr_hids[pos]] + (CALL,)
+                    hist = self._history_by_hid[curr_hids[pos]] + (action,)
                     self.state_card_values[hist] = {self.hands[i]: float(row[i]) for i in range(self.n_hands)}
 
         return call_wm, call_m
@@ -212,13 +216,13 @@ class BestResponseComputerDenseIter:
                 idx_next = {hid: i for i, hid in enumerate(next_hids)}
 
             to_play = pop & 1
-            call_wm, call_m = self._compute_call_layer(
-                curr_hids,
-                to_play=to_play,
-                my_id=my_id,
-                opp_reach_table=opp_reach_table,
-                S=S,
-            )
+            terminal_layers = {
+                action: self._compute_call_layer(
+                    curr_hids, to_play=to_play, my_id=my_id,
+                    opp_reach_table=opp_reach_table, S=S, action=action,
+                )
+                for action in self.rules.terminal_actions
+            }
 
             for pos, hid in enumerate(curr_hids):
                 actions = legal_actions[hid]
@@ -229,9 +233,9 @@ class BestResponseComputerDenseIter:
                     total_wm = np.zeros(self.n_hands, dtype=float)
                     total_m = np.zeros(self.n_hands, dtype=float)
                     for action in actions:
-                        if action == CALL:
-                            wm_a = call_wm[pos]
-                            m_a = call_m[pos]
+                        if is_terminal_action(action):
+                            wm_a = terminal_layers[action][0][pos]
+                            m_a = terminal_layers[action][1][pos]
                         else:
                             child = hid | (1 << action)
                             child_idx = idx_next[child]
@@ -246,9 +250,9 @@ class BestResponseComputerDenseIter:
                 wm_list: List[np.ndarray] = []
                 m_list: List[np.ndarray] = []
                 for action in actions:
-                    if action == CALL:
-                        wm_a = call_wm[pos]
-                        m_a = call_m[pos]
+                    if is_terminal_action(action):
+                        wm_a = terminal_layers[action][0][pos]
+                        m_a = terminal_layers[action][1][pos]
                     else:
                         child = hid | (1 << action)
                         child_idx = idx_next[child]
@@ -277,7 +281,7 @@ class BestResponseComputerDenseIter:
 
                 for i, a_idx in enumerate(best_idx):
                     action = actions[int(a_idx)]
-                    col = 0 if action == CALL else action + 1
+                    col = self.rules.action_column(action)
                     self.br_policy.S[hid, i, :] = 0.0
                     self.br_policy.S[hid, i, col] = 1.0
 

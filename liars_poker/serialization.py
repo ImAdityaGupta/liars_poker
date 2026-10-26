@@ -29,23 +29,11 @@ def register_policy(cls: Type["Policy"]) -> Type["Policy"]:
 
 
 def _spec_to_dict(spec: GameSpec) -> Dict:
-    return {
-        "ranks": spec.ranks,
-        "suits": spec.suits,
-        "hand_size": spec.hand_size,
-        "claim_kinds": list(spec.claim_kinds),
-        "suit_symmetry": spec.suit_symmetry,
-    }
+    return spec.to_dict()
 
 
 def _spec_from_dict(d: Dict) -> GameSpec:
-    return GameSpec(
-        ranks=d["ranks"],
-        suits=d["suits"],
-        hand_size=d["hand_size"],
-        claim_kinds=tuple(d["claim_kinds"]),
-        suit_symmetry=bool(d["suit_symmetry"]),
-    )
+    return GameSpec.from_dict(d)
 
 
 def _normalize_children(policy: "Policy") -> Iterable[Tuple[str, "Policy"]]:
@@ -93,7 +81,7 @@ def save_policy(policy: "Policy", directory: str) -> None:
     payload, blobs = _collect_payload(policy, prefix="")
 
     meta = {
-        "format_version": FORMAT_VERSION,
+        "format_version": 2 if spec.allow_exact else FORMAT_VERSION,
         "spec": _spec_to_dict(spec),
         "root": payload,
     }
@@ -144,7 +132,7 @@ def load_policy(directory: str) -> Tuple["Policy", GameSpec]:
         meta = json.load(handle)
 
     format_version = meta.get("format_version")
-    if format_version != FORMAT_VERSION:
+    if format_version not in (FORMAT_VERSION, 2):
         raise ValueError(f"Unsupported format_version {format_version}, expected {FORMAT_VERSION}")
 
     spec = _spec_from_dict(meta["spec"])

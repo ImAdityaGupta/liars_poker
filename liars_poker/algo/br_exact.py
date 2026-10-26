@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from liars_poker.core import GameSpec, possible_starting_hands
 from liars_poker.policies.tabular import Policy, TabularPolicy
-from liars_poker.infoset import InfoSet
-from liars_poker.env import resolve_call_winner, Rules
+from liars_poker.infoset import InfoSet, is_terminal_action
+from liars_poker.env import resolve_terminal_winner, Rules
 
 from typing import Dict, Tuple
 
@@ -142,7 +142,7 @@ class BestResponseComputer:
         init_prob: float = 1.0,
     ):
         for our_action in self.rules.legal_actions_for(infostate):
-            if our_action == -1:
+            if is_terminal_action(our_action):
                 continue
 
             half_infostate = InfoSet(1 - infostate.pid, opp_hand, infostate.history + (our_action,))
@@ -152,7 +152,7 @@ class BestResponseComputer:
                 new_history = half_infostate.history + (opp_action,)
                 self._record_history_prob(new_history, opp_hand, init_prob * prob)
 
-                if opp_action != -1:
+                if not is_terminal_action(opp_action):
                     next_infostate = InfoSet(infostate.pid, infostate.hand, new_history)
                     self._percolate_from_my_turn(next_infostate, opp_hand, opp_policy, init_prob * prob)
 
@@ -165,7 +165,7 @@ class BestResponseComputer:
             for opp_action, prob in response_vector.items():
                 history = (opp_action,)
                 self._record_history_prob(history, opp_hand, init_prob * prob)
-                if opp_action != -1:
+                if not is_terminal_action(opp_action):
                     my_root = InfoSet(1, (), history)
                     self._percolate_from_my_turn(my_root, opp_hand, opp_policy, init_prob * prob)
 
@@ -185,7 +185,7 @@ class BestResponseComputer:
         dummy_hand = ()
 
         # Terminal case
-        if len(infostate.history) > 0 and infostate.history[-1] == -1:
+        if len(infostate.history) > 0 and is_terminal_action(infostate.history[-1]):
             temp_value = 0
             denominator = 0
             weighted = self._weighted_probabilities(infostate.history, our_hand)
@@ -195,7 +195,7 @@ class BestResponseComputer:
 
                 p1_hand = our_hand if our_position == 0 else opp_hand
                 p2_hand = our_hand if our_position == 1 else opp_hand
-                winner = resolve_call_winner(self.spec, infostate.history, p1_hand, p2_hand)
+                winner = resolve_terminal_winner(self.spec, infostate.history, p1_hand, p2_hand)
                 winner = 0 if winner == 'P1' else 1
 
                 reward = 1 if winner == our_position else 0
@@ -216,7 +216,7 @@ class BestResponseComputer:
         for our_action in self.rules.legal_actions_for(infostate):
             half_value = 0
 
-            if our_action == -1:
+            if is_terminal_action(our_action):
                 denominator = 0
                 weighted = self._weighted_probabilities(infostate.history, our_hand)
                 for opp_hand, prob in weighted.items():
@@ -225,7 +225,7 @@ class BestResponseComputer:
 
                     p1_hand = our_hand if our_position == 0 else opp_hand
                     p2_hand = our_hand if our_position == 1 else opp_hand
-                    winner = resolve_call_winner(self.spec, infostate.history + (our_action,), p1_hand, p2_hand)
+                    winner = resolve_terminal_winner(self.spec, infostate.history + (our_action,), p1_hand, p2_hand)
                     winner = 0 if winner == 'P1' else 1
 
                     reward = 1 if winner == our_position else 0
@@ -260,7 +260,7 @@ class BestResponseComputer:
         dummy_hand = ()
 
         # Terminal case
-        if len(infostate.history) > 0 and infostate.history[-1] == -1:
+        if len(infostate.history) > 0 and is_terminal_action(infostate.history[-1]):
             temp_value = 0
             denominator = 0
             weighted = self._weighted_probabilities(infostate.history, our_hand)
@@ -270,7 +270,7 @@ class BestResponseComputer:
 
                 p1_hand = our_hand if our_position == 0 else opp_hand
                 p2_hand = our_hand if our_position == 1 else opp_hand
-                winner = resolve_call_winner(self.spec, infostate.history, p1_hand, p2_hand)
+                winner = resolve_terminal_winner(self.spec, infostate.history, p1_hand, p2_hand)
                 winner = 0 if winner == 'P1' else 1
 
                 reward = 1 if winner == our_position else 0
@@ -291,7 +291,7 @@ class BestResponseComputer:
         for our_action in self.rules.legal_actions_for(infostate):
             half_value = 0
 
-            if our_action == -1:
+            if is_terminal_action(our_action):
                 denominator = 0
                 weighted = self._weighted_probabilities(infostate.history, our_hand)
                 for opp_hand, prob in weighted.items():
@@ -300,7 +300,7 @@ class BestResponseComputer:
 
                     p1_hand = our_hand if our_position == 0 else opp_hand
                     p2_hand = our_hand if our_position == 1 else opp_hand
-                    winner = resolve_call_winner(self.spec, infostate.history + (our_action,), p1_hand, p2_hand)
+                    winner = resolve_terminal_winner(self.spec, infostate.history + (our_action,), p1_hand, p2_hand)
                     winner = 0 if winner == 'P1' else 1
 
                     reward = 1 if winner == our_position else 0

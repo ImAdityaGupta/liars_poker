@@ -10,31 +10,19 @@ import numpy as np
 import torch
 
 from liars_poker.core import GameSpec, generate_deck, possible_starting_hands
-from liars_poker.env import resolve_call_winner, rules_for_spec
-from liars_poker.infoset import CALL, InfoSet
+from liars_poker.env import resolve_terminal_winner, rules_for_spec
+from liars_poker.infoset import CALL, InfoSet, is_terminal_action
 from liars_poker.policies.neural import InfosetEncoder, NeuralMLP, NeuralPolicy
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 from liars_poker.algo.reservoir_skip_ahead import skip_ahead_source_rows
 
 
 def _spec_to_dict(spec: GameSpec) -> Dict[str, object]:
-    return {
-        "ranks": spec.ranks,
-        "suits": spec.suits,
-        "hand_size": spec.hand_size,
-        "claim_kinds": list(spec.claim_kinds),
-        "suit_symmetry": spec.suit_symmetry,
-    }
+    return spec.to_dict()
 
 
 def _spec_from_dict(data: Dict[str, object]) -> GameSpec:
-    return GameSpec(
-        ranks=int(data["ranks"]),
-        suits=int(data["suits"]),
-        hand_size=int(data["hand_size"]),
-        claim_kinds=tuple(data["claim_kinds"]),
-        suit_symmetry=bool(data["suit_symmetry"]),
-    )
+    return GameSpec.from_dict(data)
 
 
 class ReservoirBuffer:
@@ -630,9 +618,8 @@ class DeepCFRTrainer:
     def strategy_net_p2(self) -> NeuralMLP:
         return self.strategy_nets[1]
 
-    @staticmethod
-    def _action_col(action: int) -> int:
-        return 0 if action == CALL else action + 1
+    def _action_col(self, action: int) -> int:
+        return self.rules.action_column(action)
 
     def _legal_mask(self, legal: Tuple[int, ...]) -> np.ndarray:
         mask = np.zeros(self.encoder.action_dim, dtype=bool)
@@ -863,8 +850,8 @@ class DeepCFRTrainer:
         p2_hand: Tuple[int, ...],
         traverser: int,
     ) -> float:
-        if history and history[-1] == CALL:
-            winner = resolve_call_winner(self.spec, history, p1_hand, p2_hand)
+        if history and is_terminal_action(history[-1]):
+            winner = resolve_terminal_winner(self.spec, history, p1_hand, p2_hand)
             winner_pid = 0 if winner == "P1" else 1
             return 1.0 if winner_pid == traverser else -1.0
 

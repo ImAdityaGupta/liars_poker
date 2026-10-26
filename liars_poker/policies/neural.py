@@ -9,29 +9,17 @@ from torch import nn
 
 from liars_poker.core import GameSpec, card_rank
 from liars_poker.env import rules_for_spec
-from liars_poker.infoset import CALL, InfoSet
+from liars_poker.infoset import CALL, InfoSet, is_terminal_action
 
 from .base import Policy
 
 
 def _encode_spec(spec: GameSpec) -> Dict[str, object]:
-    return {
-        "ranks": spec.ranks,
-        "suits": spec.suits,
-        "hand_size": spec.hand_size,
-        "claim_kinds": list(spec.claim_kinds),
-        "suit_symmetry": spec.suit_symmetry,
-    }
+    return spec.to_dict()
 
 
 def _decode_spec(data: Dict[str, object]) -> GameSpec:
-    return GameSpec(
-        ranks=int(data["ranks"]),
-        suits=int(data["suits"]),
-        hand_size=int(data["hand_size"]),
-        claim_kinds=tuple(data["claim_kinds"]),
-        suit_symmetry=bool(data["suit_symmetry"]),
-    )
+    return GameSpec.from_dict(data)
 
 
 class InfosetEncoder:
@@ -44,7 +32,7 @@ class InfosetEncoder:
         self.claim_probability_features = bool(claim_probability_features)
         self.base_input_dim = spec.ranks + self.k
         self.input_dim = self.base_input_dim + (self.k + 1 if claim_probability_features else 0)
-        self.action_dim = self.k + 1
+        self.action_dim = self.rules.action_count
         if self.claim_probability_features:
             from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
             from liars_poker.core import possible_starting_hands
@@ -106,7 +94,7 @@ class InfosetEncoder:
             out[card_rank(card, self.spec) - 1] += 1.0
         offset = self.spec.ranks
         for action in history:
-            if action != CALL:
+            if not is_terminal_action(action):
                 out[offset + action] = 1.0
         return self.extend_numpy(out[None, :])[0]
 
@@ -117,7 +105,7 @@ class InfosetEncoder:
                 out[i, card_rank(card, self.spec) - 1] += 1.0
         offset = self.spec.ranks
         for action in history:
-            if action != CALL:
+            if not is_terminal_action(action):
                 out[:, offset + action] = 1.0
         return self.extend_numpy(out)
 
@@ -184,9 +172,8 @@ class NeuralPolicy(Policy):
     def _model(self, pid: int) -> NeuralMLP:
         return self.model_p1 if pid == 0 else self.model_p2
 
-    @staticmethod
-    def _cols(legal: Sequence[int]) -> list[int]:
-        return [0 if action == CALL else action + 1 for action in legal]
+    def _cols(self, legal: Sequence[int]) -> list[int]:
+        return [self.rules.action_column(action) for action in legal]
 
     def _legal_probs(
         self,

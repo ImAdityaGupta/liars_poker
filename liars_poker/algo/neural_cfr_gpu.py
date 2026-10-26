@@ -5,6 +5,7 @@ from typing import Dict, List
 import torch
 
 from liars_poker.algo.packed_history import PackedHistory
+from liars_poker.algo.terminal_payoffs import ExactTerminalPayoffs
 from liars_poker.core import card_rank, generate_deck
 from liars_poker.infoset import CALL
 
@@ -29,6 +30,7 @@ class GPUDeepCFRTraverser:
         self.action_dim = self.encoder.action_dim
         self.ranks = self.spec.ranks
         self.history = PackedHistory(self.k, self.device)
+        self.exact_payoffs = ExactTerminalPayoffs(self.rules, self.device) if self.spec.allow_exact else None
 
         deck_ranks = [card_rank(card, self.spec) - 1 for card in generate_deck(self.spec)]
         self.deck_ranks = torch.tensor(deck_ranks, dtype=torch.long, device=self.device)
@@ -40,7 +42,7 @@ class GPUDeepCFRTraverser:
         for last_claim in range(-1, self.k):
             ref = None if last_claim < 0 else last_claim
             legal = self.rules.legal_actions_from_last(ref)
-            cols = [0 if action == CALL else action + 1 for action in legal]
+            cols = [self.rules.action_column(action) for action in legal]
             legal_masks[last_claim + 1, cols] = True
         self.legal_masks = legal_masks
 
@@ -190,6 +192,7 @@ class GPUDeepCFRTraverser:
 
     def run_traversals(self, traverser: int, batch_size: int) -> Dict[str, int]:
         p1_counts, p2_counts, total_counts = self._sample_deals(batch_size)
+        highest = self.exact_payoffs.highest(total_counts) if self.exact_payoffs is not None else None
         current_deal = torch.arange(batch_size, dtype=torch.long, device=self.device)
         current_history = self.history.zeros(batch_size)
         current_last = torch.full(
@@ -226,8 +229,14 @@ class GPUDeepCFRTraverser:
                 total_counts=total_counts,
             )
 
+            exact_values = (
+                self.exact_payoffs.values(highest, current_last, current_deal,
+                                          actor=actor, traverser=traverser)
+                if highest is not None else None
+            )
+
             if actor == traverser:
-                claim_edges = legal_mask[:, 1:].nonzero(as_tuple=False)
+                claim_edges = legal_mask[:, 1:self.k + 1].nonzero(as_tuple=False)
                 parent_rows = claim_edges[:, 0]
                 claim_ids = claim_edges[:, 1]
                 layers.append(
@@ -238,6 +247,7 @@ class GPUDeepCFRTraverser:
                         "legal_mask": legal_mask,
                         "strategy": strategy,
                         "call_values": terminal_values,
+                        "exact_values": exact_values,
                         "child_parent_rows": parent_rows,
                         "child_cols": claim_ids + 1,
                     }
@@ -256,7 +266,9 @@ class GPUDeepCFRTraverser:
             strategy_masks.append(legal_mask)
 
             sampled_cols = torch.multinomial(strategy, 1).squeeze(1)
-            continues = sampled_cols > 0
+            continues = (sampled_cols > 0) & (sampled_cols <= self.k)
+            if exact_values is not None:
+                terminal_values = torch.where(sampled_cols == self.k + 1, exact_values, terminal_values)
             parent_rows = continues.nonzero(as_tuple=False).squeeze(1)
             child_positions = torch.full(
                 (len(sampled_cols),),
@@ -311,6 +323,8 @@ class GPUDeepCFRTraverser:
             action_values = torch.zeros_like(strategy)
             call_legal = legal_mask[:, 0]
             action_values[call_legal, 0] = layer["call_values"][call_legal]
+            if layer["exact_values"] is not None:
+                action_values[:, self.k + 1] = layer["exact_values"] * legal_mask[:, self.k + 1]
             child_parent_rows = layer["child_parent_rows"]
             if next_values is not None and next_values.numel():
                 action_values[

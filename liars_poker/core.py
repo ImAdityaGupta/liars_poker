@@ -18,6 +18,7 @@ class GameSpec:
     - hand_size: cards per player
     - claim_kinds: tuple of claim family names in priority order
     - suit_symmetry: if True, suits are interchangeable; hands are rank multisets
+    - allow_exact: enable winning by identifying the highest true claim
     """
 
     ranks: int
@@ -25,18 +26,42 @@ class GameSpec:
     hand_size: int
     claim_kinds: Tuple[str, ...] = ("RankHigh", "Pair")
     suit_symmetry: bool = False
+    allow_exact: bool = False
+
+    def to_dict(self) -> dict:
+        data = {
+            "ranks": self.ranks,
+            "suits": self.suits,
+            "hand_size": self.hand_size,
+            "claim_kinds": list(self.claim_kinds),
+            "suit_symmetry": self.suit_symmetry,
+        }
+        if self.allow_exact:
+            data["allow_exact"] = True
+        return data
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "GameSpec":
+        return cls(
+            ranks=int(data["ranks"]),
+            suits=int(data["suits"]),
+            hand_size=int(data["hand_size"]),
+            claim_kinds=tuple(data["claim_kinds"]),
+            suit_symmetry=bool(data["suit_symmetry"]),
+            allow_exact=bool(data.get("allow_exact", False)),
+        )
 
     def to_json(self) -> str:
-        return json.dumps(
-            {
-                "ranks": self.ranks,
-                "suits": self.suits,
-                "hand_size": self.hand_size,
-                "claim_kinds": list(self.claim_kinds),
-                "suit_symmetry": self.suit_symmetry,
-            },
-            sort_keys=True,
-        )
+        return json.dumps(self.to_dict(), sort_keys=True)
+
+    def __setstate__(self, state) -> None:
+        names = ("ranks", "suits", "hand_size", "claim_kinds", "suit_symmetry", "allow_exact")
+        if len(state) not in (5, 6):
+            raise ValueError("Unsupported GameSpec pickle state")
+        for name, value in zip(names, state):
+            object.__setattr__(self, name, value)
+        if len(state) == 5:
+            object.__setattr__(self, "allow_exact", False)
 
     def to_short_str(self) -> str:
         kinds = ""
@@ -47,7 +72,8 @@ class GameSpec:
         kinds += "fh" if "FullHouse" in self.claim_kinds else ""
         kinds += "q" if "Quads" in self.claim_kinds else ""
         sym = "ss" if self.suit_symmetry else "nss"
-        return f"r{self.ranks}_s{self.suits}_h{self.hand_size}_{kinds}_{sym}"
+        suffix = "_exact" if self.allow_exact else ""
+        return f"r{self.ranks}_s{self.suits}_h{self.hand_size}_{kinds}_{sym}{suffix}"
 
 
 def env_hash(spec: GameSpec) -> str:

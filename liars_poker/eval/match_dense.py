@@ -6,7 +6,7 @@ import numpy as np
 
 from liars_poker.algo.br_exact_dense_to_dense import BestResponseComputerDense
 from liars_poker.core import GameSpec
-from liars_poker.infoset import CALL
+from liars_poker.infoset import CALL, is_terminal_action
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 
 
@@ -54,13 +54,14 @@ class _FixedResponseComputerDense(BestResponseComputerDense):
         strategy = self.responder.S[hid]
 
         for action in actions:
-            col = 0 if action == CALL else action + 1
-            if action == CALL:
+            col = self.rules.action_column(action)
+            if is_terminal_action(action):
                 wm, mass = self._solve_terminal(
                     hid,
                     opp_reach,
                     caller=to_play,
                     my_id=my_id,
+                    action=action,
                 )
             else:
                 wm, mass = self._solve_node(

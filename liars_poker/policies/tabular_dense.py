@@ -8,7 +8,7 @@ import numpy as np
 
 from liars_poker.core import GameSpec, possible_starting_hands
 from liars_poker.env import Rules, rules_for_spec
-from liars_poker.infoset import CALL, InfoSet
+from liars_poker.infoset import CALL, InfoSet, is_terminal_action
 
 from .base import Policy
 
@@ -24,8 +24,8 @@ def _history_to_hid(history: Tuple[int, ...], k: int) -> int:
     hid = 0
     last = -1
     for action in history:
-        if action == CALL:
-            raise ValueError("InfoSet history cannot include CALL.")
+        if is_terminal_action(action):
+            raise ValueError("InfoSet history cannot include terminal actions.")
         if action < 0 or action >= k:
             raise ValueError(f"Invalid claim id {action} for k={k}.")
         if action <= last:
@@ -68,7 +68,7 @@ class DenseTabularPolicy(Policy):
 
         H = 1 << self.k
         N = len(self.hands)
-        A = self.k + 1
+        A = self.rules.action_count
 
         self.popcount = np.zeros(H, dtype=np.int16)
         self.last_claim = np.full(H, -1, dtype=np.int16)
@@ -86,7 +86,7 @@ class DenseTabularPolicy(Policy):
 
             legal = self.rules.legal_actions_from_last(last_idx)
             self.legal_actions.append(legal)
-            cols = [0 if action == CALL else action + 1 for action in legal]
+            cols = [self.rules.action_column(action) for action in legal]
             if cols:
                 self.legal_mask[hid, cols] = True
                 self.legal_counts[hid] = len(cols)
@@ -142,7 +142,7 @@ class DenseTabularPolicy(Policy):
             return {}
 
         row = self.S[hid, hand_idx]
-        return {action: float(row[0 if action == CALL else action + 1]) for action in legal}
+        return {action: float(row[self.rules.action_column(action)]) for action in legal}
 
     def sample_action_fast(
         self,
@@ -165,7 +165,7 @@ class DenseTabularPolicy(Policy):
         row = self.S[hid, hand_idx]
         total = 0.0
         for action in legal:
-            col = 0 if action == CALL else action + 1
+            col = self.rules.action_column(action)
             total += float(row[col])
         if total <= 0.0:
             return legal[rng.randrange(len(legal))]
@@ -174,7 +174,7 @@ class DenseTabularPolicy(Policy):
         cumulative = 0.0
         last_action = legal[-1]
         for action in legal:
-            col = 0 if action == CALL else action + 1
+            col = self.rules.action_column(action)
             cumulative += float(row[col])
             if pick <= cumulative:
                 return action
@@ -187,23 +187,11 @@ class DenseTabularPolicy(Policy):
 
     @staticmethod
     def _encode_spec(spec: GameSpec) -> Dict[str, object]:
-        return {
-            "ranks": spec.ranks,
-            "suits": spec.suits,
-            "hand_size": spec.hand_size,
-            "claim_kinds": list(spec.claim_kinds),
-            "suit_symmetry": spec.suit_symmetry,
-        }
+        return spec.to_dict()
 
     @staticmethod
     def _decode_spec(d: Dict[str, object]) -> GameSpec:
-        return GameSpec(
-            ranks=int(d["ranks"]),
-            suits=int(d["suits"]),
-            hand_size=int(d["hand_size"]),
-            claim_kinds=tuple(d["claim_kinds"]),
-            suit_symmetry=bool(d["suit_symmetry"]),
-        )
+        return GameSpec.from_dict(d)
 
     def to_payload(self) -> Tuple[Dict, Dict[str, object]]:
         payload = {
@@ -250,7 +238,7 @@ class DenseTabularPolicy(Policy):
         counts = payload.get("counts", {})
         k = int(counts.get("k", len(rules_for_spec(spec).claims)))
         H = int(counts.get("H", 1 << k))
-        A = int(counts.get("A", k + 1))
+        A = int(counts.get("A", rules_for_spec(spec).action_count))
 
         S_blob = blobs.get("S")
         if S_blob is None:

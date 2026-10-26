@@ -5,7 +5,7 @@ from functools import lru_cache
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .core import GameSpec, generate_deck, card_rank
-from .infoset import CALL, NO_CLAIM, InfoSet
+from .infoset import CALL, EXACT, NO_CLAIM, InfoSet, is_terminal_action
 
 
 class Rules:
@@ -40,6 +40,58 @@ class Rules:
     def full_house_ranks(self) -> Tuple[Tuple[int, int], ...]:
         return self._full_house_ranks
 
+    @property
+    def action_count(self) -> int:
+        return len(self._claims) + 1 + int(self.spec.allow_exact)
+
+    @property
+    def terminal_actions(self) -> Tuple[int, ...]:
+        return (CALL, EXACT) if self.spec.allow_exact else (CALL,)
+
+    @property
+    def claim_columns(self) -> slice:
+        return slice(1, len(self._claims) + 1)
+
+    def action_column(self, action: int) -> int:
+        if action == CALL:
+            return 0
+        if action == EXACT and self.spec.allow_exact:
+            return len(self._claims) + 1
+        if 0 <= action < len(self._claims):
+            return action + 1
+        raise ValueError(f"Invalid action {action} for this game")
+
+    def column_action(self, column: int) -> int:
+        if column == 0:
+            return CALL
+        if 1 <= column <= len(self._claims):
+            return column - 1
+        if column == len(self._claims) + 1 and self.spec.allow_exact:
+            return EXACT
+        raise ValueError(f"Invalid action column {column} for this game")
+
+    def claim_requirements(self, claim_idx: int) -> Tuple[Tuple[int, int], ...]:
+        if not 0 <= claim_idx < len(self._claims):
+            raise ValueError(f"Invalid claim id {claim_idx}")
+        kind, value = self._claims[claim_idx]
+        if kind == "TwoPair":
+            low, high = self.two_pair_ranks[value]
+            return ((low, 2), (high, 2))
+        if kind == "FullHouse":
+            trip, pair = self.full_house_ranks[value]
+            return ((trip, 3), (pair, 2))
+        return ((value, {"RankHigh": 1, "Pair": 2, "Trips": 3, "Quads": 4}[kind]),)
+
+    def claim_holds(self, claim_idx: int, rank_counts: Sequence[int]) -> bool:
+        """Test a claim using counts indexed by rank (index zero is unused)."""
+        return all(rank_counts[rank] >= need for rank, need in self.claim_requirements(claim_idx))
+
+    def highest_true_claim(self, rank_counts: Sequence[int]) -> int:
+        for claim_idx in range(len(self._claims) - 1, -1, -1):
+            if self._claim_possible(claim_idx) and self.claim_holds(claim_idx, rank_counts):
+                return claim_idx
+        return NO_CLAIM
+
     def legal_actions_from_last(self, last_claim_idx: Optional[int]) -> Tuple[int, ...]:
         if last_claim_idx is None:
             candidates = range(len(self._claims))
@@ -49,9 +101,11 @@ class Rules:
         raises = tuple(idx for idx in candidates if self._claim_possible(idx))
         if last_claim_idx is None:
             return raises
-        return (CALL,) + raises
+        return self.terminal_actions + raises
 
     def legal_actions_for(self, infoset: InfoSet) -> Tuple[int, ...]:
+        if infoset.history and is_terminal_action(infoset.history[-1]):
+            return ()
         last_idx = InfoSet.last_claim_idx(infoset.history)
         if last_idx == NO_CLAIM:
             ref = None
@@ -63,6 +117,8 @@ class Rules:
         text = text.strip()
         if text.upper() == "CALL":
             action = CALL
+        elif text.upper() == "EXACT" and self.spec.allow_exact:
+            action = EXACT
         elif ":" in text:
             kind_str, value_str = text.split(":", 1)
             kind_norm = kind_str.strip().lower()
@@ -115,6 +171,10 @@ class Rules:
     def render_action(self, idx: int) -> str:
         if idx == CALL:
             return "CALL"
+        if idx == EXACT and self.spec.allow_exact:
+            return "EXACT"
+        if not 0 <= idx < len(self._claims):
+            raise ValueError(f"Invalid claim id {idx}")
         kind, rank = self._claims[idx]
         if kind == "TwoPair":
             low, high = self._two_pair_ranks[rank]
@@ -291,10 +351,10 @@ class Env:
         if action not in self._legal_cached:
             raise ValueError(f"Illegal action {action}; legal={list(self._legal_cached)}")
 
-        if action == CALL:
-            self._resolve_call()
-            self._history.append(CALL)
-            self._history_tuple = self._history_tuple + (CALL,)
+        if is_terminal_action(action):
+            self._resolve_terminal(action)
+            self._history.append(action)
+            self._history_tuple = self._history_tuple + (action,)
             self._done = True
             self._refresh_legal()
             return self.observation_for(self.current_player())
@@ -312,10 +372,10 @@ class Env:
         if action not in self._legal_cached:
             raise ValueError(f"Illegal action {action}; legal={list(self._legal_cached)}")
 
-        if action == CALL:
-            self._resolve_call()
-            self._history.append(CALL)
-            self._history_tuple = self._history_tuple + (CALL,)
+        if is_terminal_action(action):
+            self._resolve_terminal(action)
+            self._history.append(action)
+            self._history_tuple = self._history_tuple + (action,)
             self._done = True
             self._refresh_legal()
             return True, self._winner
@@ -354,12 +414,12 @@ class Env:
         return self.rules.render_action(idx)
 
     def _resolve_call(self) -> None:
-        assert self._last_claim_idx is not None, "CALL cannot occur on first move"
-        # Build a history that ends with CALL to reuse the shared helper
-        history_with_call = tuple(self._history + [CALL])
-        winner_label = resolve_call_winner(
+        self._resolve_terminal(CALL)
+
+    def _resolve_terminal(self, action: int) -> None:
+        winner_label = resolve_terminal_winner(
             self.spec,
-            history_with_call,
+            self._history_tuple + (action,),
             self._p1_hand,
             self._p2_hand,
         )
@@ -376,12 +436,26 @@ def resolve_call_winner(
 
     if not history or history[-1] != CALL:
         raise ValueError("History must end with CALL to resolve a winner.")
+    return resolve_terminal_winner(spec, history, p1_hand, p2_hand)
+
+
+def resolve_terminal_winner(
+    spec: GameSpec,
+    history: Tuple[int, ...],
+    p1_hand: Tuple[int, ...],
+    p2_hand: Tuple[int, ...],
+) -> str:
+    """Resolve CALL or EXACT, with the terminal actor winning or losing outright."""
+    rules = rules_for_spec(spec)
+    if not history or history[-1] not in rules.terminal_actions:
+        raise ValueError("History must end with an enabled terminal action.")
+    if any(is_terminal_action(action) for action in history[:-1]):
+        raise ValueError("History contains an earlier terminal action.")
 
     last_claim_idx = InfoSet.last_claim_idx(history[:-1])
     if last_claim_idx == NO_CLAIM:
-        raise ValueError("CALL cannot resolve without a preceding claim.")
+        raise ValueError("A terminal action requires a preceding claim.")
 
-    rules = rules_for_spec(spec)
     ranks = spec.ranks
     counts = [0] * (ranks + 1)
 
@@ -390,27 +464,10 @@ def resolve_call_winner(
     for card in p2_hand:
         counts[card_rank(card, spec)] += 1
 
-    kind, rank_value = rules.claims[last_claim_idx]
-    if kind == "RankHigh":
-        satisfied = counts[rank_value] >= 1
-    elif kind == "Pair":
-        satisfied = counts[rank_value] >= 2
-    elif kind == "TwoPair":
-        low, high = rules.two_pair_ranks[rank_value]
-        satisfied = counts[low] >= 2 and counts[high] >= 2
-    elif kind == "Trips":
-        satisfied = counts[rank_value] >= 3
-    elif kind == "FullHouse":
-        trip, pair = rules.full_house_ranks[rank_value]
-        satisfied = counts[trip] >= 3 and counts[pair] >= 2
-    elif kind == "Quads":
-        satisfied = counts[rank_value] >= 4
+    if history[-1] == CALL:
+        actor_wins = not rules.claim_holds(last_claim_idx, counts)
     else:
-        raise ValueError(f"Unsupported claim kind: {kind}")
-
-    caller_idx = (len(history) - 1) % 2
-    if satisfied:
-        winner_idx = 1 - caller_idx
-    else:
-        winner_idx = caller_idx
+        actor_wins = rules.highest_true_claim(counts) == last_claim_idx
+    actor_idx = (len(history) - 1) % 2
+    winner_idx = actor_idx if actor_wins else 1 - actor_idx
     return "P1" if winner_idx == 0 else "P2"

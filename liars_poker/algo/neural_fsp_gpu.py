@@ -176,6 +176,8 @@ class GPUFSPStrategyCollector:
         spec: GameSpec,
         device: str | torch.device,
     ) -> None:
+        if spec.allow_exact:
+            raise NotImplementedError("Exact is not yet supported by GPU FSP collection")
         self.spec = spec
         self.rules = rules_for_spec(spec)
         self.encoder = InfosetEncoder(spec)

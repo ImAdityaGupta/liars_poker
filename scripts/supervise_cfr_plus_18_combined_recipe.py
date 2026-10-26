@@ -36,11 +36,12 @@ def evaluated(run: Path) -> bool:
     return True
 
 
-def supervise(root: Path, traversal_batch_size: int) -> None:
+def supervise(root: Path, traversal_batch_size: int, *, allow_exact: bool = False) -> None:
     (root / "STOP_EVALUATORS").unlink(missing_ok=True)
     command = [sys.executable, str(RUNNER)]
+    variant_args = ["--allow-exact"] if allow_exact else []
     dashboard = start(root, "dashboard", [sys.executable, str(MONITOR),
-                                           "--output-root", str(root), "--port", "8778"])
+                                           "--output-root", str(root), "--port", "8778"] + variant_args)
     evaluators = [start(root, f"eval_{kind}", command + [
         "eval", "--output-root", str(root), "--arm", ARM, "--kind", kind])
         for kind in KINDS]
@@ -52,7 +53,7 @@ def supervise(root: Path, traversal_batch_size: int) -> None:
             trainer = start(root, "train", command + [
                 "train", "--output-root", str(root), "--arm", ARM,
                 "--iterations", str(FINAL_ITERATION), "--regret-schedule", "inverse",
-                "--traversal-batch-size", str(traversal_batch_size)])
+                "--traversal-batch-size", str(traversal_batch_size)] + variant_args)
             while trainer.poll() is None:
                 if any(worker.poll() is not None for worker in evaluators):
                     (root / "PAUSE").touch()
@@ -98,22 +99,32 @@ def supervise(root: Path, traversal_batch_size: int) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True)
-    parser.add_argument("--control-dir", type=Path, required=True)
+    parser.add_argument("--control-dir", type=Path)
+    parser.add_argument("--allow-exact", action="store_true",
+                        help="Run 18e without importing ordinary-game control scores")
     parser.add_argument("--shared-lock-root", type=Path, required=True)
     parser.add_argument("--traversal-batch-size", type=int, default=512)
     args = parser.parse_args()
     if args.traversal_batch_size <= 0:
         parser.error("Traversal batch size must be positive")
     root = args.output_root.resolve()
-    control = args.control_dir.resolve(strict=True)
-    if not (control / "evaluations_o4.jsonl").is_file():
-        parser.error(f"Missing O-inverse control evaluations: {control}")
+    manifest = root / ARM / "manifest.json"
+    if manifest.exists() and json.loads(manifest.read_text()).get("allow_exact", False) != args.allow_exact:
+        parser.error("Output root contains a different game; choose a new directory")
+    if args.allow_exact and (args.control_dir is not None or (root / "O_inverse").exists()):
+        parser.error("18e must not use the ordinary-game O-inverse control")
+    if not args.allow_exact and args.control_dir is None:
+        parser.error("Ordinary 18 claims requires --control-dir")
     root.mkdir(parents=True, exist_ok=True)
-    link = root / "O_inverse"
-    if (link.exists() or link.is_symlink()) and link.resolve() != control:
-        parser.error(f"Control symlink points elsewhere: {link}")
-    if not link.exists():
-        link.symlink_to(control, target_is_directory=True)
+    if args.control_dir is not None:
+        control = args.control_dir.resolve(strict=True)
+        if not (control / "evaluations_o4.jsonl").is_file():
+            parser.error(f"Missing O-inverse control evaluations: {control}")
+        link = root / "O_inverse"
+        if (link.exists() or link.is_symlink()) and link.resolve() != control:
+            parser.error(f"Control symlink points elsewhere: {link}")
+        if not link.exists():
+            link.symlink_to(control, target_is_directory=True)
     os.environ["RECIPE_SHARED_LOCK_ROOT"] = str(args.shared_lock_root.resolve())
 
     def stop(_signum, _frame):
@@ -122,7 +133,7 @@ def main() -> None:
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     with exclusive_run(root):
-        supervise(root, args.traversal_batch_size)
+        supervise(root, args.traversal_batch_size, allow_exact=args.allow_exact)
 
 
 if __name__ == "__main__":

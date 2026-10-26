@@ -89,9 +89,8 @@ class NeuralRegretMatchingPolicy(Policy):
     def _model(self, pid: int) -> NeuralMLP:
         return self.model_p1 if pid == 0 else self.model_p2
 
-    @staticmethod
-    def _action_col(action: int) -> int:
-        return 0 if action == CALL else action + 1
+    def _action_col(self, action: int) -> int:
+        return self._require_rules().action_column(action)
 
     def regret_values(
         self,

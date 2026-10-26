@@ -2,7 +2,7 @@
 
 from .core import GameSpec, env_hash
 from .env import Env, Rules
-from .infoset import CALL, NO_CLAIM, InfoSet
+from .infoset import CALL, EXACT, NO_CLAIM, InfoSet
 from .policies.base import Policy
 from .policies.random_policy import RandomPolicy
 from .policies.tabular import TabularPolicy
@@ -17,6 +17,7 @@ __all__ = [
     "Rules",
     "InfoSet",
     "CALL",
+    "EXACT",
     "NO_CLAIM",
     "Policy",
     "RandomPolicy",

@@ -31,14 +31,14 @@ class ActionFeatureEncoder:
     def __init__(self, spec: GameSpec) -> None:
         self.spec = spec
         self.rules = rules_for_spec(spec)
-        self.action_dim = len(self.rules.claims) + 1
+        self.action_dim = self.rules.action_count
         self.kind_offset = 1
         self.requirement_offset = self.kind_offset + len(self.CLAIM_KINDS)
         self.primary_rank_offset = self.requirement_offset + spec.ranks
         self.secondary_rank_offset = self.primary_rank_offset + spec.ranks
         self.order_offset = self.secondary_rank_offset + spec.ranks
         self.two_rank_offset = self.order_offset + 1
-        self.feature_dim = self.two_rank_offset + 1
+        self.feature_dim = self.two_rank_offset + 1 + int(spec.allow_exact)
         self.feature_names = (
             ["is_call"]
             + [f"kind_{kind}" for kind in self.CLAIM_KINDS]
@@ -47,6 +47,8 @@ class ActionFeatureEncoder:
             + [f"secondary_rank_{rank}" for rank in range(1, spec.ranks + 1)]
             + ["claim_order", "uses_two_ranks"]
         )
+        if spec.allow_exact:
+            self.feature_names.append("is_exact")
         self.features = self._build()
 
     def _claim_ranks(self, kind: str, value: int) -> tuple[int, int | None, int, int]:
@@ -69,6 +71,8 @@ class ActionFeatureEncoder:
     def _build(self) -> np.ndarray:
         out = np.zeros((self.action_dim, self.feature_dim), dtype=np.float32)
         out[0, 0] = 1.0
+        if self.spec.allow_exact:
+            out[-1, -1] = 1.0
         kind_to_idx = {kind: idx for idx, kind in enumerate(self.CLAIM_KINDS)}
         denominator = max(1, len(self.rules.claims) - 1)
 
@@ -296,9 +300,8 @@ class ActionConditionedQPolicy(Policy):
     def _model(self, pid: int) -> ActionConditionedScorer:
         return self.model_p1 if pid == 0 else self.model_p2
 
-    @staticmethod
-    def _action_col(action: int) -> int:
-        return 0 if action == CALL else action + 1
+    def _action_col(self, action: int) -> int:
+        return self._require_rules().action_column(action)
 
     def q_values(
         self,

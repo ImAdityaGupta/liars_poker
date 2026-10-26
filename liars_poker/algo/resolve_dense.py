@@ -17,6 +17,8 @@ from liars_poker.policies.tabular_dense import DenseTabularPolicy
 def truth_tables(policy: DenseTabularPolicy) -> np.ndarray:
     """truth[claim, player-zero hand, player-one hand]."""
     spec = policy.spec
+    if spec.allow_exact:
+        raise NotImplementedError("Exact is not yet supported by dense re-solving")
     counts = np.asarray([[sum(card_rank(c, spec) == rank for c in hand)
                           for rank in range(1, spec.ranks + 1)]
                          for hand in policy.hands], dtype=np.int16)
@@ -45,6 +47,8 @@ def blueprint_continuation(policy: DenseTabularPolicy,
     the last claim's truth table. Strictly increasing claims make reverse hid
     order a valid backward pass.
     """
+    if policy.spec.allow_exact:
+        raise NotImplementedError("Exact is not yet supported by dense re-solving")
     if truth is None:
         truth = truth_tables(policy)
     h_count, n, _ = policy.S.shape
@@ -79,6 +83,8 @@ def _regret_match(regret: torch.Tensor, valid: torch.Tensor,
 def _depth_two_inputs(policy: DenseTabularPolicy, continuation: np.ndarray,
                       truth: np.ndarray, histories: list[int],
                       own_reach: np.ndarray | None) -> tuple:
+    if policy.spec.allow_exact:
+        raise NotImplementedError("Exact is not yet supported by dense re-solving")
     if not histories:
         raise ValueError('Need histories')
     last = histories[0].bit_length() - 1

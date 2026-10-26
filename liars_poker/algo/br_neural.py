@@ -324,6 +324,8 @@ class NeuralBRTrainer:
             raise ValueError("expansion must be 'sampled' or 'all_actions'.")
         self.spec = spec
         self.rules = rules_for_spec(spec)
+        if spec.allow_exact:
+            raise NotImplementedError("Exact is not yet supported by neural best-response training")
         self.encoder = InfosetEncoder(spec)
         self.device = torch.device(
             device
@@ -993,13 +995,7 @@ class NeuralBRTrainer:
         import json
 
         spec_data = json.loads(state["spec_json"])
-        spec = GameSpec(
-            ranks=int(spec_data["ranks"]),
-            suits=int(spec_data["suits"]),
-            hand_size=int(spec_data["hand_size"]),
-            claim_kinds=tuple(spec_data["claim_kinds"]),
-            suit_symmetry=bool(spec_data["suit_symmetry"]),
-        )
+        spec = GameSpec.from_dict(spec_data)
         trainer = cls(spec, opponent, device=device, **state["config"])
         trainer.iteration = int(state["iteration"])
         trainer.decisions_seen = list(state["decisions_seen"])

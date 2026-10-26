@@ -9,7 +9,8 @@ import numpy as np
 
 from liars_poker.core import GameSpec, card_rank, generate_deck
 from liars_poker.env import Rules, rules_for_spec
-from liars_poker.infoset import CALL
+from liars_poker.infoset import CALL, EXACT, is_terminal_action
+from liars_poker.algo.terminal_payoffs import claim_truth_matrices, exact_truth_matrices
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 
 
@@ -74,6 +75,8 @@ class BestResponseComputerDense:
         if self.store_state_values:
             self._history_by_hid = self._build_histories()
         self._claim_reqs = self._build_claim_requirements()
+        self._exact_truth = (exact_truth_matrices(claim_truth_matrices(self.rules, self.hand_rank_counts))
+                             if spec.allow_exact else None)
 
     def _build_claim_requirements(self) -> List[_ClaimReq]:
         reqs: List[_ClaimReq] = []
@@ -122,6 +125,7 @@ class BestResponseComputerDense:
         *,
         caller: int,
         my_id: int,
+        action: int = CALL,
     ) -> Tuple[np.ndarray, np.ndarray]:
         if hid == 0:
             raise ValueError("CALL cannot occur without a preceding claim.")
@@ -140,17 +144,20 @@ class BestResponseComputerDense:
             c = self.hand_rank_counts[:, req.rank1]
             T = (c[:, None] + c[None, :]) >= req.need
 
+        if action == EXACT:
+            T = self._exact_truth[last_claim_idx]
+
         M = self.card_removal_mat @ opp_reach
         sat_mass = (self.card_removal_mat * T) @ opp_reach
 
-        if caller != my_id:
+        if (caller != my_id) == (action == CALL):
             WM = sat_mass
         else:
             WM = M - sat_mass
 
         if caller != my_id and self.store_state_values:
             values = np.where(M > 0.0, WM / M, 0.0)
-            terminal_hist = self._history_by_hid[hid] + (CALL,)
+            terminal_hist = self._history_by_hid[hid] + (action,)
             self.state_card_values[terminal_hist] = {self.hands[i]: float(values[i]) for i in range(self.n_hands)}
 
         return WM, M
@@ -175,9 +182,9 @@ class BestResponseComputerDense:
             total_wm = np.zeros(self.n_hands, dtype=float)
             total_m = np.zeros(self.n_hands, dtype=float)
             for action in actions:
-                if action == CALL:
-                    new_reach = opp_reach * S[:, 0]
-                    wm, m = self._solve_terminal(hid, new_reach, caller=to_play, my_id=my_id)
+                if is_terminal_action(action):
+                    new_reach = opp_reach * S[:, self.rules.action_column(action)]
+                    wm, m = self._solve_terminal(hid, new_reach, caller=to_play, my_id=my_id, action=action)
                 else:
                     col = action + 1
                     new_reach = opp_reach * S[:, col]
@@ -190,8 +197,8 @@ class BestResponseComputerDense:
         wm_list: List[np.ndarray] = []
         m_list: List[np.ndarray] = []
         for action in actions:
-            if action == CALL:
-                wm, m = self._solve_terminal(hid, opp_reach, caller=to_play, my_id=my_id)
+            if is_terminal_action(action):
+                wm, m = self._solve_terminal(hid, opp_reach, caller=to_play, my_id=my_id, action=action)
             else:
                 new_hid = hid | (1 << action)
                 wm, m = self._solve_node(new_hid, opp_reach, to_play=next_to_play, my_id=my_id)
@@ -215,7 +222,7 @@ class BestResponseComputerDense:
 
         for i, a_idx in enumerate(best_idx):
             action = actions[int(a_idx)]
-            col = 0 if action == CALL else action + 1
+            col = self.rules.action_column(action)
             self.br_policy.S[hid, i, :] = 0.0
             self.br_policy.S[hid, i, col] = 1.0
 

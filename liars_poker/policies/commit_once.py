@@ -4,7 +4,7 @@ import random
 from typing import Any, Dict, List, Sequence, Tuple, Iterable
 
 from liars_poker.core import possible_starting_hands
-from liars_poker.infoset import CALL, NO_CLAIM, InfoSet
+from liars_poker.infoset import CALL, NO_CLAIM, InfoSet, is_terminal_action
 
 from .base import Policy
 from .tabular import TabularPolicy
@@ -162,20 +162,20 @@ class CommitOnceMixture(Policy):
 
         def histories(history: Tuple[int, ...]) -> List[Tuple[int, ...]]:
             yield history
-            if history and history[-1] == CALL:
+            if history and is_terminal_action(history[-1]):
                 return
             last_claim = InfoSet.last_claim_idx(history)
             last_idx = None if last_claim == NO_CLAIM else last_claim
             for action in rules.legal_actions_from_last(last_idx):
                 new_history = history + (action,)
-                if action == CALL:
+                if is_terminal_action(action):
                     yield new_history
                 else:
                     yield from histories(new_history)
 
         seen: set[InfoSet] = set()
         for history in histories(tuple()):
-            if history and history[-1] == CALL:
+            if history and is_terminal_action(history[-1]):
                 continue
             pid = len(history) % 2
             for hand in hands:

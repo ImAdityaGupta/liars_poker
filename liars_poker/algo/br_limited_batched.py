@@ -65,6 +65,8 @@ class BatchedLimitedBestResponse(LimitedBestResponse):
     def __init__(self, opponent, depth: int = 1, epsilon: float = 0.0, *,
                  cache_size: int = 300_000, max_batch_histories: int = 4096,
                  root_probabilities: np.ndarray | None = None):
+        if opponent.spec.allow_exact:
+            raise NotImplementedError("Exact is not yet supported by batched limited search; use LimitedBestResponse")
         super().__init__(opponent, depth=depth, epsilon=epsilon)
         self.root_probabilities = None
         if root_probabilities is not None:

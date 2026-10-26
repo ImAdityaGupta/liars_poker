@@ -9,6 +9,7 @@ class QPrioritySelectionTest(unittest.TestCase):
     def test_q_guarantees_two_claims_and_preserves_uniform_coverage(self):
         traverser = GPUDeepCFRPlusTraverser.__new__(GPUDeepCFRPlusTraverser)
         traverser.device = torch.device("cpu")
+        traverser.k = 10
         traverser.action_sample_schedule = (8,)
         traverser.action_sample_count = None
         traverser.action_sample_fraction = None

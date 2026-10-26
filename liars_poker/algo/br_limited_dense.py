@@ -15,7 +15,8 @@ import torch
 from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
 from liars_poker.core import card_rank, possible_starting_hands
 from liars_poker.env import rules_for_spec
-from liars_poker.infoset import CALL
+from liars_poker.algo.terminal_payoffs import exact_truth_matrices
+from liars_poker.infoset import CALL, EXACT, is_terminal_action
 from liars_poker.policies.base import Policy
 from liars_poker.policies.neural import NeuralPolicy
 from liars_poker.policies.neural_regret import NeuralRegretMatchingPolicy
@@ -61,6 +62,7 @@ class LimitedBestResponse:
                 need = {"RankHigh": 1, "Pair": 2, "Trips": 3, "Quads": 4}[kind]
                 true = ranks[:, value, None] + ranks[None, :, value] >= need
             self.truth.append(true)
+        self.exact_truth = exact_truth_matrices(self.truth) if self.spec.allow_exact else None
         self.plan_nodes = 0
         self.eval_nodes = 0
         self.skipped_search_branches = 0
@@ -87,7 +89,7 @@ class LimitedBestResponse:
         custom_probs = getattr(self.opponent, "probabilities_for_hid", None)
         if callable(custom_probs):
             row = np.asarray(custom_probs(hid), dtype=np.float64)
-            if row.shape != (self.n, self.k + 1):
+            if row.shape != (self.n, self.rules.action_count):
                 raise ValueError("Custom policy returned an invalid probability table")
             if np.any(row < -1e-8) or not np.all(np.isfinite(row)):
                 raise ValueError("Custom policy returned invalid probabilities")
@@ -97,7 +99,7 @@ class LimitedBestResponse:
         history = tuple(i for i in range(self.k) if (hid >> i) & 1)
         x = torch.from_numpy(policy.encoder.encode_hands(self.hands, history)).to(policy.device)
         legal = self._actions(hid)
-        cols = [0 if action == CALL else action + 1 for action in legal]
+        cols = [self.rules.action_column(action) for action in legal]
         with torch.inference_mode():
             logits = policy._model(hid.bit_count() & 1)(x)
             selected = logits[:, cols]
@@ -108,7 +110,7 @@ class LimitedBestResponse:
                                     torch.full_like(positive, 1.0 / len(cols)))
             else:
                 probs = torch.softmax(selected, dim=1)
-            row = np.zeros((self.n, self.k + 1), dtype=np.float32)
+            row = np.zeros((self.n, self.rules.action_count), dtype=np.float32)
             row[:, cols] = probs.cpu().numpy()
         self.network_queries += 1
         self.network_rows += self.n
@@ -128,10 +130,10 @@ class LimitedBestResponse:
         return reach
 
     def _win(self, hid: int, hand: int, seat: int, caller: int,
-             reach: np.ndarray) -> float:
+             reach: np.ndarray, action: int = CALL) -> float:
         mass = self.blockers[hand] * reach
-        truth = self.truth[self._last_claim(hid)][hand]
-        return float(np.dot(mass, truth if caller != seat else ~truth))
+        truth = (self.exact_truth if action == EXACT else self.truth)[self._last_claim(hid)][hand]
+        return float(np.dot(mass, truth if (caller != seat) == (action == CALL) else ~truth))
 
     def _next_opponent(self, hid: int, hand: int, seat: int,
                        depth: int, *, planning: bool) -> float:
@@ -141,18 +143,18 @@ class LimitedBestResponse:
         baseline_mass = float(np.dot(self.blockers[hand], reach))
         total = 0.0
         for action in self._actions(hid):
-            col = 0 if action == CALL else action + 1
+            col = self.rules.action_column(action)
             weighted = reach * S[:, col]
             branch_mass = float(np.dot(self.blockers[hand], weighted))
             if branch_mass <= 0:
                 continue
             if planning:
                 self.search_branches += 1
-                if action != CALL and baseline_mass > 0 and branch_mass < self.epsilon * baseline_mass:
+                if not is_terminal_action(action) and baseline_mass > 0 and branch_mass < self.epsilon * baseline_mass:
                     self.skipped_search_branches += 1
                     continue
-            if action == CALL:
-                total += self._win(hid, hand, seat, 1 - seat, weighted)
+            if is_terminal_action(action):
+                total += self._win(hid, hand, seat, 1 - seat, weighted, action)
             else:
                 next_hid = hid | (1 << action)
                 if planning:
@@ -168,7 +170,7 @@ class LimitedBestResponse:
         reach = self._reach(hid, seat)
         best = -1.0
         for action in self._actions(hid):
-            value = (self._win(hid, hand, seat, seat, reach) if action == CALL else
+            value = (self._win(hid, hand, seat, seat, reach, action) if is_terminal_action(action) else
                      self._next_opponent(hid | (1 << action), hand, seat, depth,
                                          planning=True))
             if value > best:
@@ -180,7 +182,7 @@ class LimitedBestResponse:
         best_action = self._actions(hid)[0]
         best = -1.0
         for action in self._actions(hid):
-            value = (self._win(hid, hand, seat, seat, reach) if action == CALL else
+            value = (self._win(hid, hand, seat, seat, reach, action) if is_terminal_action(action) else
                      self._next_opponent(hid | (1 << action), hand, seat, self.depth,
                                          planning=True))
             if value > best:
@@ -194,15 +196,15 @@ class LimitedBestResponse:
             S = self._probs(hid)
             value = 0.0
             for action in self._actions(hid):
-                col = 0 if action == CALL else action + 1
-                if action == CALL:
-                    value += self._win(hid, hand, seat, 1 - seat, reach * S[:, col])
+                col = self.rules.action_column(action)
+                if is_terminal_action(action):
+                    value += self._win(hid, hand, seat, 1 - seat, reach * S[:, col], action)
                 elif np.any(S[:, col] * reach):
                     value += self._evaluate(hid | (1 << action), hand, seat)
             return value
         action = self._choice(hid, hand, seat)
-        if action == CALL:
-            return self._win(hid, hand, seat, seat, self._reach(hid, seat))
+        if is_terminal_action(action):
+            return self._win(hid, hand, seat, seat, self._reach(hid, seat), action)
         return self._next_opponent(hid | (1 << action), hand, seat, self.depth,
                                    planning=False)
 

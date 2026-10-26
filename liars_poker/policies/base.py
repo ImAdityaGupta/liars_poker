@@ -21,6 +21,9 @@ class Policy:
     def bind_rules(self, rules: "Rules") -> None:
         """Associate the policy with static game rules."""
 
+        spec = getattr(self, "spec", None)
+        if spec is not None and spec != rules.spec:
+            raise ValueError("Policy spec does not match the supplied rules.")
         self._rules = rules
 
     def begin_episode(self, rng: random.Random | None = None) -> None:

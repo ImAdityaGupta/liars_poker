@@ -198,13 +198,7 @@ class PSROCheckpointer:
         save_policy(policy, str(policy_dir))
 
     def _spec_to_dict(self, spec: GameSpec) -> Dict[str, object]:
-        return {
-            "ranks": spec.ranks,
-            "suits": spec.suits,
-            "hand_size": spec.hand_size,
-            "claim_kinds": list(spec.claim_kinds),
-            "suit_symmetry": spec.suit_symmetry,
-        }
+        return spec.to_dict()
 
     def _policy_record(self, role: str, idx: int, policy_id: int, policy: Policy) -> Dict[str, object]:
         kind = getattr(policy, "POLICY_KIND", policy.__class__.__name__)

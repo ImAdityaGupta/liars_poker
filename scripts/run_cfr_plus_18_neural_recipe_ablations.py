@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+from dataclasses import replace
 import json
 import math
 import os
@@ -80,9 +81,10 @@ def make_trainer(arm: str, *, device: str = "cuda",
                  regret_capacity: int = 1_000_000,
                  strategy_capacity: int = 8_000_000,
                  traversal_batch_size: int = 512,
-                 track_regret_fit_metrics: bool = False) -> DeepCFRPlusTrainer:
+                 track_regret_fit_metrics: bool = False,
+                 allow_exact: bool = False) -> DeepCFRPlusTrainer:
     return DeepCFRPlusTrainer(
-        SPEC, device=device, seed=17,
+        replace(SPEC, allow_exact=allow_exact), device=device, seed=17,
         regret_hidden_sizes=(512, 512), strategy_hidden_sizes=(256, 256),
         learning_rate=1e-3, batch_size=1024,
         regret_train_steps=24, strategy_train_steps=6,
@@ -220,12 +222,16 @@ def finish_snapshot(trainer: DeepCFRPlusTrainer, run: Path, progress: dict,
 
 def train(args: argparse.Namespace) -> None:
     torch.set_num_threads(2)
+    allow_exact = getattr(args, "allow_exact", False)
+    spec = replace(SPEC, allow_exact=allow_exact)
     run = args.output_root / args.arm
     run.mkdir(parents=True, exist_ok=True)
     manifest = run / "manifest.json"
     expected = {"arm": args.arm, "seed": 17, "total_iterations": args.iterations,
                 "snapshot_every": args.snapshot_every, "recipe_version": 1,
                 "smoke_test": args.smoke_test}
+    if allow_exact:
+        expected["allow_exact"] = True
     if args.track_regret_fit_metrics or args.regret_controller:
         expected["track_regret_fit_metrics"] = args.track_regret_fit_metrics
         expected["regret_controller"] = args.regret_controller
@@ -245,7 +251,9 @@ def train(args: argparse.Namespace) -> None:
         os.link(source, ckpt)  # copy-on-write at the first rolling checkpoint
         atomic_json(manifest, {**expected, "created_utc": utc()})
     if ckpt.exists():
-        if any(json.loads(manifest.read_text()).get(k) != v for k, v in expected.items()):
+        saved_manifest = json.loads(manifest.read_text())
+        if (saved_manifest.get("allow_exact", False) != allow_exact
+                or any(saved_manifest.get(k) != v for k, v in expected.items())):
             raise ValueError(f"Manifest mismatch: {run}")
         state = torch.load(ckpt, map_location="cpu", weights_only=False)
         progress = state["experiment_progress"]
@@ -254,9 +262,12 @@ def train(args: argparse.Namespace) -> None:
             controller = AdaptiveRegretLRController.from_state_dict(progress["regret_lr_controller"])
         trainer = DeepCFRPlusTrainer.load_checkpoint(
             ckpt, device=os.environ.get("RECIPE_DEVICE", "cuda"))
+        if trainer.spec != spec:
+            raise ValueError("Checkpoint game differs from requested spec; start a fresh 18e run")
         if trainer.iteration != progress["iteration"]:
             raise ValueError("Checkpoint progress disagrees with trainer")
-        if args.arm in ("O_inverse_P", ADAPTIVE_ARM) and trainer.traversal_batch_size != args.traversal_batch_size:
+        expected_batch = 4 if args.smoke_test else args.traversal_batch_size
+        if args.arm in ("O_inverse_P", ADAPTIVE_ARM) and trainer.traversal_batch_size != expected_batch:
             raise ValueError("Traversal batch size disagrees with checkpoint")
         if args.resume_from is not None and ckpt.samefile(args.resume_from):
             if trainer.iteration != TOTAL_ITERATIONS:
@@ -271,7 +282,8 @@ def train(args: argparse.Namespace) -> None:
             regret_capacity=int(os.environ.get("RECIPE_REGRET_CAPACITY", "1000000")),
             strategy_capacity=int(os.environ.get("RECIPE_STRATEGY_CAPACITY", "8000000")),
             traversal_batch_size=args.traversal_batch_size if args.arm in ("O_inverse_P", ADAPTIVE_ARM) else 512,
-            track_regret_fit_metrics=args.track_regret_fit_metrics)
+            track_regret_fit_metrics=args.track_regret_fit_metrics,
+            allow_exact=allow_exact)
         if args.smoke_test:
             trainer.regret_train_steps = 1
             trainer.strategy_train_steps = 1
@@ -412,6 +424,8 @@ def main() -> None:
     parser.add_argument("--traversal-batch-size", type=int, default=512)
     parser.add_argument("--snapshot-every", type=int, default=SNAPSHOT_EVERY)
     parser.add_argument("--smoke-test", action="store_true")
+    parser.add_argument("--allow-exact", action="store_true",
+                        help="Train the distinct 18e game with Call and Exact terminal actions")
     parser.add_argument("--resume-from", type=Path,
                         help="Fork a completed checkpoint into a new run directory")
     parser.add_argument("--regret-lr", type=float,

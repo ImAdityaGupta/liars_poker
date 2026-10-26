@@ -60,9 +60,12 @@ def test_streaming_full_tree_matches_dense_exact(neural):
             )
 
 
-def test_checkpointed_frontier_matches_dense_exact(tmp_path):
+@pytest.mark.parametrize("allow_exact", [False, True])
+def test_checkpointed_frontier_matches_dense_exact(tmp_path, allow_exact):
     spec = GameSpec(ranks=3, suits=2, hand_size=1,
                     claim_kinds=("RankHigh", "Pair"), suit_symmetry=True)
+    from dataclasses import replace
+    spec = replace(spec, allow_exact=allow_exact)
     torch.manual_seed(4)
     policy = NeuralPolicy(spec, hidden_sizes=(12, 12))
     with torch.no_grad():

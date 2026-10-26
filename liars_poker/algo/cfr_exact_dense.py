@@ -7,7 +7,8 @@ import numpy as np
 
 from liars_poker.core import GameSpec, card_rank, possible_starting_hands
 from liars_poker.env import Rules, rules_for_spec
-from liars_poker.infoset import CALL
+from liars_poker.infoset import CALL, EXACT, is_terminal_action
+from liars_poker.algo.terminal_payoffs import exact_truth_matrices
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
 from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
 
@@ -40,7 +41,7 @@ class CFRExactDense:
         self.n_hands = len(self.hands)
 
         self.H = 1 << self.k
-        self.A = self.k + 1
+        self.A = self.rules.action_count
 
         self.popcount = np.zeros(self.H, dtype=np.int16)
         self.last_claim = np.full(self.H, -1, dtype=np.int16)
@@ -60,7 +61,7 @@ class CFRExactDense:
 
             legal = self.rules.legal_actions_from_last(last_idx)
             self.legal_actions.append(legal)
-            cols = tuple(0 if action == CALL else action + 1 for action in legal)
+            cols = tuple(self.rules.action_column(action) for action in legal)
             self.legal_cols.append(cols)
             if cols:
                 self.legal_mask[hid, list(cols)] = True
@@ -74,6 +75,7 @@ class CFRExactDense:
         self.hand_rank_counts = self._build_hand_rank_counts()
         self._claim_reqs = self._build_claim_requirements()
         self._truth_mats = self._build_truth_matrices()
+        self._exact_mats = exact_truth_matrices(self._truth_mats) if spec.allow_exact else None
 
         self.A0, self.A1 = self._build_blocker_matrices()
 
@@ -189,12 +191,13 @@ class CFRExactDense:
         *,
         caller: int,
         player: int,
+        action: int = CALL,
     ) -> np.ndarray:
         if hid == 0:
             raise ValueError("CALL cannot occur without a preceding claim.")
 
         claim_idx = int(self.last_claim[hid])
-        T = self._truth_mats[claim_idx]
+        T = self._exact_mats[claim_idx] if action == EXACT else self._truth_mats[claim_idx]
         if player == 0:
             A = self.A0
         else:
@@ -202,7 +205,7 @@ class CFRExactDense:
 
         M = A @ opp_reach
         sat_mass = (A * T) @ opp_reach
-        if caller != player:
+        if (caller != player) == (action == CALL):
             win_mass = sat_mass
         else:
             win_mass = M - sat_mass
@@ -226,12 +229,13 @@ class CFRExactDense:
                     cols = self.legal_cols[hid]
                     action_vals = np.zeros((len(actions), self.n_hands), dtype=self.dtype)
                     for idx, action in enumerate(actions):
-                        if action == CALL:
+                        if is_terminal_action(action):
                             action_vals[idx] = self._terminal_utility(
                                 hid,
                                 Lopp[hid],
                                 caller=to_play,
                                 player=player,
+                                action=action,
                             )
                         else:
                             child = hid | (1 << action)
@@ -246,14 +250,15 @@ class CFRExactDense:
                 else:
                     total = np.zeros(self.n_hands, dtype=self.dtype)
                     for action in actions:
-                        if action == CALL:
-                            call_prob = self.S[hid, :, 0]
+                        if is_terminal_action(action):
+                            call_prob = self.S[hid, :, self.rules.action_column(action)]
                             opp_reach = Lopp[hid] * call_prob
                             total += self._terminal_utility(
                                 hid,
                                 opp_reach,
                                 caller=to_play,
                                 player=player,
+                                action=action,
                             )
                         else:
                             child = hid | (1 << action)
