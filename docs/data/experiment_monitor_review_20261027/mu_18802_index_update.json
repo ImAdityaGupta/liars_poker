@@ -1,0 +1,2709 @@
+﻿{
+    "status":  {
+                   "status":  "running",
+                   "stage":  "column_d1_mu07",
+                   "meta":  7,
+                   "started":  1793062927.9157543,
+                   "updated":  1793062927.915716,
+                   "progress":  "artifacts/cfr69_mu_meta_20261026/column_d1_mu07/progress.json",
+                   "pid":  5162,
+                   "menu_options":  11,
+                   "error":  null
+               },
+    "progress":  {
+                     "status":  "running",
+                     "completed":  8832,
+                     "total":  52394,
+                     "reused_roots":  0,
+                     "seconds":  683.9549486977048
+                 },
+    "rounds":  [
+                   {
+                       "tag":  "MU01",
+                       "final":  {
+                                     "B":  {
+                                               "p1_win":  0.505934278881744,
+                                               "p1_win_ci95":  [
+                                                                   0.5030779400764581,
+                                                                   0.5087906176870299
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.41942596435546875,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_02000"
+                                           },
+                                     "J":  {
+                                               "p1_win":  0.5352144209546363,
+                                               "p1_win_ci95":  [
+                                                                   0.5324617736578403,
+                                                                   0.5379670682514324
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.27736544609069824,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_02000"
+                                           },
+                                     "S":  {
+                                               "p1_win":  0.501370195488237,
+                                               "p1_win_ci95":  [
+                                                                   0.49850737492827085,
+                                                                   0.5042330160482031
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.7957732677459717,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_02000"
+                                           },
+                                     "D1":  {
+                                                "p1_win":  0.4812612681620692,
+                                                "p1_win_ci95":  [
+                                                                    0.4779342170895691,
+                                                                    0.4845883192345693
+                                                                ],
+                                                "games":  65536,
+                                                "seconds":  36.43696188926697,
+                                                "seed":  20268127,
+                                                "batch":  4096,
+                                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_02000"
+                                            }
+                                 },
+                       "curve":  [
+                                     {
+                                         "update":  500,
+                                         "p1_win":  0.47526463799621443,
+                                         "p1_win_ci95":  [
+                                                             0.46877650381216135,
+                                                             0.4817527721802675
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  10.706258296966553,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_00500"
+                                     },
+                                     {
+                                         "update":  1000,
+                                         "p1_win":  0.47835106978779535,
+                                         "p1_win_ci95":  [
+                                                             0.4717887746232956,
+                                                             0.4849133649522951
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  10.029103517532349,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_01000"
+                                     },
+                                     {
+                                         "update":  1500,
+                                         "p1_win":  0.47949602910529177,
+                                         "p1_win_ci95":  [
+                                                             0.47290158524314146,
+                                                             0.48609047296744207
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  9.542632579803467,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_01500"
+                                     },
+                                     {
+                                         "update":  2000,
+                                         "p1_win":  0.4812612681620692,
+                                         "p1_win_ci95":  [
+                                                             0.4779342170895691,
+                                                             0.4845883192345693
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  36.43696188926697,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_02000"
+                                     }
+                                 ],
+                       "solve":  {
+                                     "stage":  "solve",
+                                     "status":  "complete",
+                                     "completed_roots":  163840000,
+                                     "target_roots":  163840000,
+                                     "batches":  2000,
+                                     "batch_size":  32768,
+                                     "microbatches_per_iteration":  3,
+                                     "microbatch_schedule":  "2x1000,3x1000",
+                                     "menu_options":  5,
+                                     "brown_strength":  0.0,
+                                     "elapsed_seconds":  312.0601718616672,
+                                     "message":  "P1 32,367,184 leaf lookups; P2 511,875 menu nodes in last batch",
+                                     "last_p1":  {
+                                                     "roots":  32768,
+                                                     "response_nodes":  705212,
+                                                     "leaf_rows":  32367184,
+                                                     "mean_p1_value":  -0.009185895323753357
+                                                 },
+                                     "last_p2":  {
+                                                     "roots":  32768,
+                                                     "first_raise_edges":  1938605,
+                                                     "menu_nodes":  511875,
+                                                     "mean_p2_value":  0.013727931305766106
+                                                 }
+                                 },
+                       "optimized":  {
+                                         "p1_win":  0.4669070408433199,
+                                         "p1_win_ci95":  [
+                                                             0.4636816537644614,
+                                                             0.4701324279221784
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  40.143221378326416,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu01/snapshot_02000"
+                                     }
+                   },
+                   {
+                       "tag":  "MU02",
+                       "final":  {
+                                     "B":  {
+                                               "p1_win":  0.5028850516014051,
+                                               "p1_win_ci95":  [
+                                                                   0.5000338174404504,
+                                                                   0.5057362857623597
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.4224693775177002,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000"
+                                           },
+                                     "J":  {
+                                               "p1_win":  0.5294568359926435,
+                                               "p1_win_ci95":  [
+                                                                   0.5267125016476403,
+                                                                   0.5322011703376467
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.2814981937408447,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000"
+                                           },
+                                     "S":  {
+                                               "p1_win":  0.4987000533401385,
+                                               "p1_win_ci95":  [
+                                                                   0.49584715861290224,
+                                                                   0.5015529480673748
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.8324489593505859,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000"
+                                           },
+                                     "D1":  {
+                                                "p1_win":  0.48895951135774857,
+                                                "p1_win_ci95":  [
+                                                                    0.48559563294544594,
+                                                                    0.4923233897700512
+                                                                ],
+                                                "games":  65536,
+                                                "seconds":  32.9281222820282,
+                                                "seed":  20268127,
+                                                "batch":  4096,
+                                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000"
+                                            }
+                                 },
+                       "curve":  [
+                                     {
+                                         "update":  500,
+                                         "p1_win":  0.48376345037210966,
+                                         "p1_win_ci95":  [
+                                                             0.47717734076473334,
+                                                             0.490349559979486
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  9.732362031936646,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_00500"
+                                     },
+                                     {
+                                         "update":  1000,
+                                         "p1_win":  0.48888036980266963,
+                                         "p1_win_ci95":  [
+                                                             0.4822457040425647,
+                                                             0.49551503556277454
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  9.03291130065918,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_01000"
+                                     },
+                                     {
+                                         "update":  1500,
+                                         "p1_win":  0.489608611691494,
+                                         "p1_win_ci95":  [
+                                                             0.48291380119524197,
+                                                             0.49630342218774604
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  8.531858444213867,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_01500"
+                                     },
+                                     {
+                                         "update":  2000,
+                                         "p1_win":  0.48895951135774857,
+                                         "p1_win_ci95":  [
+                                                             0.48559563294544594,
+                                                             0.4923233897700512
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  32.9281222820282,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000"
+                                     }
+                                 ],
+                       "solve":  {
+                                     "stage":  "solve",
+                                     "status":  "complete",
+                                     "completed_roots":  163840000,
+                                     "target_roots":  163840000,
+                                     "batches":  2000,
+                                     "batch_size":  32768,
+                                     "microbatches_per_iteration":  3,
+                                     "microbatch_schedule":  "2x1000,3x1000",
+                                     "menu_options":  6,
+                                     "brown_strength":  0.0,
+                                     "elapsed_seconds":  320.1597293531522,
+                                     "message":  "P1 33,149,519 leaf lookups; P2 503,711 menu nodes in last batch",
+                                     "last_p1":  {
+                                                     "roots":  32768,
+                                                     "response_nodes":  731511,
+                                                     "leaf_rows":  33149519,
+                                                     "mean_p1_value":  -0.015618541277945042
+                                                 },
+                                     "last_p2":  {
+                                                     "roots":  32768,
+                                                     "first_raise_edges":  1915730,
+                                                     "menu_nodes":  503711,
+                                                     "mean_p2_value":  0.023962046951055527
+                                                 }
+                                 },
+                       "optimized":  {
+                                         "p1_win":  0.4855739897524383,
+                                         "p1_win_ci95":  [
+                                                             0.48224476406777034,
+                                                             0.4889032154371063
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  31.23330307006836,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000"
+                                     }
+                   },
+                   {
+                       "tag":  "MU03",
+                       "final":  {
+                                     "B":  {
+                                               "p1_win":  0.5018736900374531,
+                                               "p1_win_ci95":  [
+                                                                   0.49902632429187876,
+                                                                   0.5047210557830274
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.42520785331726074,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000"
+                                           },
+                                     "J":  {
+                                               "p1_win":  0.5286894253917123,
+                                               "p1_win_ci95":  [
+                                                                   0.5259523113005676,
+                                                                   0.5314265394828569
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.26335954666137695,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000"
+                                           },
+                                     "S":  {
+                                               "p1_win":  0.4984174773660066,
+                                               "p1_win_ci95":  [
+                                                                   0.4955692193595182,
+                                                                   0.5012657353724951
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.7716684341430664,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000"
+                                           },
+                                     "D1":  {
+                                                "p1_win":  0.4900378183299644,
+                                                "p1_win_ci95":  [
+                                                                    0.48665959339660025,
+                                                                    0.49341604326332855
+                                                                ],
+                                                "games":  65536,
+                                                "seconds":  28.558616399765015,
+                                                "seed":  20268127,
+                                                "batch":  4096,
+                                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000"
+                                            }
+                                 },
+                       "curve":  [
+                                     {
+                                         "update":  500,
+                                         "p1_win":  0.4866992791163987,
+                                         "p1_win_ci95":  [
+                                                             0.4800930451216726,
+                                                             0.4933055131111248
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  8.610468864440918,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_00500"
+                                     },
+                                     {
+                                         "update":  1000,
+                                         "p1_win":  0.4897652739209201,
+                                         "p1_win_ci95":  [
+                                                             0.48309203439565646,
+                                                             0.4964385134461838
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  8.315586805343628,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_01000"
+                                     },
+                                     {
+                                         "update":  1500,
+                                         "p1_win":  0.49278246171849444,
+                                         "p1_win_ci95":  [
+                                                             0.4860713812878655,
+                                                             0.4994935421491234
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  7.68305516242981,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_01500"
+                                     },
+                                     {
+                                         "update":  2000,
+                                         "p1_win":  0.4900378183299644,
+                                         "p1_win_ci95":  [
+                                                             0.48665959339660025,
+                                                             0.49341604326332855
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  28.558616399765015,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000"
+                                     }
+                                 ],
+                       "solve":  {
+                                     "stage":  "solve",
+                                     "status":  "complete",
+                                     "completed_roots":  163840000,
+                                     "target_roots":  163840000,
+                                     "batches":  2000,
+                                     "batch_size":  32768,
+                                     "microbatches_per_iteration":  3,
+                                     "microbatch_schedule":  "2x1000,3x1000",
+                                     "menu_options":  7,
+                                     "brown_strength":  0.0,
+                                     "elapsed_seconds":  320.54890610603616,
+                                     "message":  "P1 33,306,329 leaf lookups; P2 499,674 menu nodes in last batch",
+                                     "last_p1":  {
+                                                     "roots":  32768,
+                                                     "response_nodes":  728427,
+                                                     "leaf_rows":  33306329,
+                                                     "mean_p1_value":  -0.016450196504592896
+                                                 },
+                                     "last_p2":  {
+                                                     "roots":  32768,
+                                                     "first_raise_edges":  1906701,
+                                                     "menu_nodes":  499674,
+                                                     "mean_p2_value":  0.028226671740412712
+                                                 }
+                                 },
+                       "optimized":  {
+                                         "p1_win":  0.4867239433995646,
+                                         "p1_win_ci95":  [
+                                                             0.48335107375679476,
+                                                             0.49009681304233443
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  26.980127096176147,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000"
+                                     }
+                   },
+                   {
+                       "tag":  "MU04",
+                       "final":  {
+                                     "B":  {
+                                               "p1_win":  0.5019731208062798,
+                                               "p1_win_ci95":  [
+                                                                   0.4991253835503632,
+                                                                   0.5048208580621963
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.42515134811401367,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000"
+                                           },
+                                     "J":  {
+                                               "p1_win":  0.52876561725588,
+                                               "p1_win_ci95":  [
+                                                                   0.5260309332495833,
+                                                                   0.5315003012621767
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.2717432975769043,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000"
+                                           },
+                                     "S":  {
+                                               "p1_win":  0.497563156426305,
+                                               "p1_win_ci95":  [
+                                                                   0.49471386976755327,
+                                                                   0.5004124430850567
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.7938454151153564,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000"
+                                           },
+                                     "D1":  {
+                                                "p1_win":  0.4901583497203982,
+                                                "p1_win_ci95":  [
+                                                                    0.4867729033747908,
+                                                                    0.49354379606600557
+                                                                ],
+                                                "games":  65536,
+                                                "seconds":  26.289374589920044,
+                                                "seed":  20268127,
+                                                "batch":  4096,
+                                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000"
+                                            }
+                                 },
+                       "curve":  [
+                                     {
+                                         "update":  500,
+                                         "p1_win":  0.48283815328085694,
+                                         "p1_win_ci95":  [
+                                                             0.4762037271534256,
+                                                             0.48947257940828826
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  8.334632158279419,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_00500"
+                                     },
+                                     {
+                                         "update":  1000,
+                                         "p1_win":  0.49032719156271215,
+                                         "p1_win_ci95":  [
+                                                             0.48366906997684683,
+                                                             0.49698531314857747
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  7.600214004516602,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_01000"
+                                     },
+                                     {
+                                         "update":  1500,
+                                         "p1_win":  0.492684303977462,
+                                         "p1_win_ci95":  [
+                                                             0.4859512851191382,
+                                                             0.49941732283578577
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  6.853983640670776,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_01500"
+                                     },
+                                     {
+                                         "update":  2000,
+                                         "p1_win":  0.4901583497203982,
+                                         "p1_win_ci95":  [
+                                                             0.4867729033747908,
+                                                             0.49354379606600557
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  26.289374589920044,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000"
+                                     }
+                                 ],
+                       "solve":  {
+                                     "stage":  "solve",
+                                     "status":  "complete",
+                                     "completed_roots":  163840000,
+                                     "target_roots":  163840000,
+                                     "batches":  2000,
+                                     "batch_size":  32768,
+                                     "microbatches_per_iteration":  3,
+                                     "microbatch_schedule":  "2x1000,3x1000",
+                                     "menu_options":  8,
+                                     "brown_strength":  0.0,
+                                     "elapsed_seconds":  418.81747376313433,
+                                     "message":  "P1 33,420,610 leaf lookups; P2 499,410 menu nodes in last batch",
+                                     "last_p1":  {
+                                                     "roots":  32768,
+                                                     "response_nodes":  735416,
+                                                     "leaf_rows":  33420610,
+                                                     "mean_p1_value":  -0.01613001525402069
+                                                 },
+                                     "last_p2":  {
+                                                     "roots":  32768,
+                                                     "first_raise_edges":  1901802,
+                                                     "menu_nodes":  499410,
+                                                     "mean_p2_value":  0.017524559050798416
+                                                 }
+                                 },
+                       "optimized":  {
+                                         "p1_win":  0.48636663809618375,
+                                         "p1_win_ci95":  [
+                                                             0.4829555839471807,
+                                                             0.4897776922451868
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  23.903425931930542,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000"
+                                     }
+                   },
+                   {
+                       "tag":  "MU05",
+                       "final":  {
+                                     "B":  {
+                                               "p1_win":  0.5017173264538262,
+                                               "p1_win_ci95":  [
+                                                                   0.49886994252060773,
+                                                                   0.5045647103870446
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.41089749336242676,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000"
+                                           },
+                                     "J":  {
+                                               "p1_win":  0.5286596705134295,
+                                               "p1_win_ci95":  [
+                                                                   0.5259264695572377,
+                                                                   0.5313928714696214
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.2680795192718506,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000"
+                                           },
+                                     "S":  {
+                                               "p1_win":  0.4980313060294802,
+                                               "p1_win_ci95":  [
+                                                                   0.49518304377270883,
+                                                                   0.5008795682862516
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.7871510982513428,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000"
+                                           },
+                                     "D1":  {
+                                                "p1_win":  0.49042863883628585,
+                                                "p1_win_ci95":  [
+                                                                    0.48705074917924435,
+                                                                    0.49380652849332735
+                                                                ],
+                                                "games":  65536,
+                                                "seconds":  25.541855096817017,
+                                                "seed":  20268127,
+                                                "batch":  4096,
+                                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000"
+                                            }
+                                 },
+                       "curve":  [
+                                     {
+                                         "update":  500,
+                                         "p1_win":  0.48433834049011926,
+                                         "p1_win_ci95":  [
+                                                             0.47772210675193916,
+                                                             0.49095457422829936
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  8.016090631484985,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_00500"
+                                     },
+                                     {
+                                         "update":  1000,
+                                         "p1_win":  0.48959734211409367,
+                                         "p1_win_ci95":  [
+                                                             0.482916792144522,
+                                                             0.49627789208366535
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  7.526556730270386,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_01000"
+                                     },
+                                     {
+                                         "update":  1500,
+                                         "p1_win":  0.4929629044275448,
+                                         "p1_win_ci95":  [
+                                                             0.4862472496118796,
+                                                             0.49967855924321003
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  6.938429355621338,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_01500"
+                                     },
+                                     {
+                                         "update":  2000,
+                                         "p1_win":  0.49042863883628585,
+                                         "p1_win_ci95":  [
+                                                             0.48705074917924435,
+                                                             0.49380652849332735
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  25.541855096817017,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000"
+                                     }
+                                 ],
+                       "solve":  {
+                                     "stage":  "solve",
+                                     "status":  "complete",
+                                     "completed_roots":  163840000,
+                                     "target_roots":  163840000,
+                                     "batches":  2000,
+                                     "batch_size":  32768,
+                                     "microbatches_per_iteration":  3,
+                                     "microbatch_schedule":  "2x1000,3x1000",
+                                     "menu_options":  9,
+                                     "brown_strength":  0.0,
+                                     "elapsed_seconds":  381.26095908135176,
+                                     "message":  "P1 33,571,369 leaf lookups; P2 495,912 menu nodes in last batch",
+                                     "last_p1":  {
+                                                     "roots":  32768,
+                                                     "response_nodes":  742238,
+                                                     "leaf_rows":  33571369,
+                                                     "mean_p1_value":  -0.016280896961688995
+                                                 },
+                                     "last_p2":  {
+                                                     "roots":  32768,
+                                                     "first_raise_edges":  1900615,
+                                                     "menu_nodes":  495912,
+                                                     "mean_p2_value":  0.026849577203392982
+                                                 }
+                                 },
+                       "optimized":  {
+                                         "p1_win":  0.4885181463127247,
+                                         "p1_win_ci95":  [
+                                                             0.48511380794614817,
+                                                             0.4919224846793013
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  23.157992601394653,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000"
+                                     }
+                   },
+                   {
+                       "tag":  "MU06",
+                       "final":  {
+                                     "B":  {
+                                               "p1_win":  0.5015082599805836,
+                                               "p1_win_ci95":  [
+                                                                   0.4986672438453769,
+                                                                   0.5043492761157903
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.4205057621002197,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000"
+                                           },
+                                     "J":  {
+                                               "p1_win":  0.5272905953703705,
+                                               "p1_win_ci95":  [
+                                                                   0.5245605384254962,
+                                                                   0.5300206523152448
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.2711598873138428,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000"
+                                           },
+                                     "S":  {
+                                               "p1_win":  0.49713964157608215,
+                                               "p1_win_ci95":  [
+                                                                   0.49429685171850307,
+                                                                   0.4999824314336612
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.8159663677215576,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000"
+                                           },
+                                     "D1":  {
+                                                "p1_win":  0.49075562264744715,
+                                                "p1_win_ci95":  [
+                                                                    0.4873885233356746,
+                                                                    0.4941227219592197
+                                                                ],
+                                                "games":  65536,
+                                                "seconds":  24.5563907623291,
+                                                "seed":  20268127,
+                                                "batch":  4096,
+                                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000"
+                                            }
+                                 },
+                       "curve":  [
+                                     {
+                                         "update":  500,
+                                         "p1_win":  0.4874872198375735,
+                                         "p1_win_ci95":  [
+                                                             0.48086916954512376,
+                                                             0.4941052701300232
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  8.3339524269104,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_00500"
+                                     },
+                                     {
+                                         "update":  1000,
+                                         "p1_win":  0.49052450060985925,
+                                         "p1_win_ci95":  [
+                                                             0.48383801231547363,
+                                                             0.49721098890424487
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  7.394240379333496,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_01000"
+                                     },
+                                     {
+                                         "update":  1500,
+                                         "p1_win":  0.4890470833472237,
+                                         "p1_win_ci95":  [
+                                                             0.4823515856678606,
+                                                             0.49574258102658675
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  6.8753955364227295,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_01500"
+                                     },
+                                     {
+                                         "update":  2000,
+                                         "p1_win":  0.49075562264744715,
+                                         "p1_win_ci95":  [
+                                                             0.4873885233356746,
+                                                             0.4941227219592197
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  24.5563907623291,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000"
+                                     }
+                                 ],
+                       "solve":  {
+                                     "stage":  "solve",
+                                     "status":  "complete",
+                                     "completed_roots":  163840000,
+                                     "target_roots":  163840000,
+                                     "batches":  2000,
+                                     "batch_size":  32768,
+                                     "microbatches_per_iteration":  3,
+                                     "microbatch_schedule":  "2x1000,3x1000",
+                                     "menu_options":  10,
+                                     "brown_strength":  0.0,
+                                     "elapsed_seconds":  329.08920867415145,
+                                     "message":  "P1 33,612,737 leaf lookups; P2 499,363 menu nodes in last batch",
+                                     "last_p1":  {
+                                                     "roots":  32768,
+                                                     "response_nodes":  746698,
+                                                     "leaf_rows":  33612737,
+                                                     "mean_p1_value":  -0.014911394566297531
+                                                 },
+                                     "last_p2":  {
+                                                     "roots":  32768,
+                                                     "first_raise_edges":  1898035,
+                                                     "menu_nodes":  499363,
+                                                     "mean_p2_value":  0.017293749377131462
+                                                 }
+                                 },
+                       "optimized":  {
+                                         "p1_win":  0.48741366723813356,
+                                         "p1_win_ci95":  [
+                                                             0.484013958969577,
+                                                             0.49081337550669013
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  22.07086682319641,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000"
+                                     }
+                   },
+                   {
+                       "tag":  "MU07",
+                       "final":  {
+                                     "B":  {
+                                               "p1_win":  0.501674175244478,
+                                               "p1_win_ci95":  [
+                                                                   0.498831566822665,
+                                                                   0.504516783666291
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.42121291160583496,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_02000"
+                                           },
+                                     "J":  {
+                                               "p1_win":  0.5279494334434789,
+                                               "p1_win_ci95":  [
+                                                                   0.5252218988835087,
+                                                                   0.5306769680034491
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.27443671226501465,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_02000"
+                                           },
+                                     "S":  {
+                                               "p1_win":  0.49772916730752625,
+                                               "p1_win_ci95":  [
+                                                                   0.49488732818409165,
+                                                                   0.5005710064309609
+                                                               ],
+                                               "games":  65536,
+                                               "seconds":  0.809190034866333,
+                                               "seed":  20268127,
+                                               "batch":  4096,
+                                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_02000"
+                                           },
+                                     "D1":  {
+                                                "p1_win":  0.4905383887324142,
+                                                "p1_win_ci95":  [
+                                                                    0.48716055086943844,
+                                                                    0.4939162265953899
+                                                                ],
+                                                "games":  65536,
+                                                "seconds":  24.592224836349487,
+                                                "seed":  20268127,
+                                                "batch":  4096,
+                                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_02000"
+                                            }
+                                 },
+                       "curve":  [
+                                     {
+                                         "update":  500,
+                                         "p1_win":  0.4866652270839535,
+                                         "p1_win_ci95":  [
+                                                             0.48006310671498104,
+                                                             0.49326734745292594
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  8.11698293685913,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_00500"
+                                     },
+                                     {
+                                         "update":  1000,
+                                         "p1_win":  0.48828169502365504,
+                                         "p1_win_ci95":  [
+                                                             0.4816074886743021,
+                                                             0.494955901373008
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  7.3458662033081055,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_01000"
+                                     },
+                                     {
+                                         "update":  1500,
+                                         "p1_win":  0.4922097515198029,
+                                         "p1_win_ci95":  [
+                                                             0.485517270262213,
+                                                             0.4989022327773928
+                                                         ],
+                                         "games":  16384,
+                                         "seconds":  6.8522398471832275,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_01500"
+                                     },
+                                     {
+                                         "update":  2000,
+                                         "p1_win":  0.4905383887324142,
+                                         "p1_win_ci95":  [
+                                                             0.48716055086943844,
+                                                             0.4939162265953899
+                                                         ],
+                                         "games":  65536,
+                                         "seconds":  24.592224836349487,
+                                         "seed":  20268127,
+                                         "batch":  4096,
+                                         "snapshot":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_02000"
+                                     }
+                                 ],
+                       "solve":  {
+                                     "stage":  "solve",
+                                     "status":  "complete",
+                                     "completed_roots":  163840000,
+                                     "target_roots":  163840000,
+                                     "batches":  2000,
+                                     "batch_size":  32768,
+                                     "microbatches_per_iteration":  3,
+                                     "microbatch_schedule":  "2x1000,3x1000",
+                                     "menu_options":  11,
+                                     "brown_strength":  0.0,
+                                     "elapsed_seconds":  334.4229561779648,
+                                     "message":  "P1 33,645,256 leaf lookups; P2 498,002 menu nodes in last batch",
+                                     "last_p1":  {
+                                                     "roots":  32768,
+                                                     "response_nodes":  747189,
+                                                     "leaf_rows":  33645256,
+                                                     "mean_p1_value":  -0.016919774934649467
+                                                 },
+                                     "last_p2":  {
+                                                     "roots":  32768,
+                                                     "first_raise_edges":  1898424,
+                                                     "menu_nodes":  498002,
+                                                     "mean_p2_value":  0.019093357026576996
+                                                 }
+                                 },
+                       "optimized":  null
+                   }
+               ],
+    "gpu":  "95 %, 12993 MiB, 32607 MiB",
+    "now":  1793063642.4883585,
+    "free_gib":  128.02832412719727,
+    "config":  {
+                   "series":  "mu",
+                   "frozen_s":  {
+                                    "snapshot":  "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i",
+                                    "suffix":  "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                    "p2_tables":  "artifacts/cfr69_rho_meta_20261026/seed_s",
+                                    "hashes":  {
+                                                   "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/p1_tables.pt.zst":  "308f4c7ffb344164fedc87792db35f85fccf5a36d01559f49389cb68e8643b7f",
+                                                   "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/metadata.json":  "cf386b45e720c1a60cb0be4829d019682b11dd047c82c4012dbcf5bed2327ed6",
+                                                   "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz":  "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+                                                   "artifacts/cfr69_rho_meta_20261026/seed_s/p2_first.npy":  "6fec80ec596fac89f8e6cb8c465078b9f8010935f747e9ac702e1b684d744687",
+                                                   "artifacts/cfr69_rho_meta_20261026/seed_s/p2_second_packed.npy":  "18ea6c8bc7f57f35493ff2742263c823556863ea9b72b66ff89b8d71a4ae55af"
+                                               }
+                                },
+                   "initial_menu":  [
+                                        "B2",
+                                        "J2",
+                                        "S2",
+                                        "D1(S1)",
+                                        "CALL"
+                                    ],
+                   "updates":  2000,
+                   "batch":  32768,
+                   "microbatch_schedule":  "2x1000,3x1000",
+                   "snapshot_every":  500,
+                   "reps":  16,
+                   "workers":  8,
+                   "root_batch":  32,
+                   "fetch_batch":  512,
+                   "games":  65536,
+                   "curve_games":  16384,
+                   "diagnostic_games":  65536,
+                   "cutoff":  "After three claims; P1 follows S1 from its third decision",
+                   "baseline":  "Complete hybrid P1 at 13500",
+                   "diagnostic":  "Optimized P2 first reply + own frozen full D1",
+                   "solve_schedule_override":  {
+                                                   "from_meta":  8,
+                                                   "updates":  4000,
+                                                   "microbatch_schedule":  "2x1000,3x3000",
+                                                   "reason":  "User requested 4000 CFR+ updates for mu going forward; completed mu01–mu07 retained at 2000.",
+                                                   "configured":  1793062897.7380815
+                                               },
+                   "active_solve_plan":  {
+                                             "updates":  2000,
+                                             "microbatch_schedule":  "2x1000,3x1000",
+                                             "batch":  32768,
+                                             "snapshot_every":  500
+                                         }
+               },
+    "events":  [
+                   {
+                       "stage":  "column_d1_mu02",
+                       "meta":  2,
+                       "status":  "complete",
+                       "seconds":  1353.026201725006
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_early",
+                       "meta":  2,
+                       "started":  1793054925.9695952,
+                       "updated":  1793054925.9695616,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu02/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  6,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/optimize_cfr69_mu_early.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000",
+                                       "--column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu02/values.npy",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu02/optimized_early_d1"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_early",
+                       "meta":  2,
+                       "status":  "complete",
+                       "seconds":  5.140649080276489
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_replay",
+                       "meta":  2,
+                       "started":  1793054931.110433,
+                       "updated":  1793054931.1103983,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu02/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  6,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu02/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu02/optimized_early_d1",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096",
+                                       "--early",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu02/optimized_early_d1/p2_first_optimized.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_replay",
+                       "meta":  2,
+                       "status":  "complete",
+                       "seconds":  33.523454904556274
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "cfr",
+                       "meta":  3,
+                       "started":  1793054964.6345348,
+                       "updated":  1793054964.634504,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/solve_mu03/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/run_cfr69_nested_table_first.py",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--seed-prefix",
+                                       "artifacts/cfr69_mu_meta_20261026/seed_s",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03",
+                                       "--batch",
+                                       "32768",
+                                       "--microbatch-schedule",
+                                       "2x1000,3x1000",
+                                       "--value-batch",
+                                       "500000",
+                                       "--seed",
+                                       "778",
+                                       "--checkpoint-every",
+                                       "100",
+                                       "--log-every",
+                                       "10",
+                                       "--snapshot-every",
+                                       "500",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_b/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_j/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu01/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu02/values.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "cfr",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  322.45149421691895
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_evaluation_mu03",
+                       "meta":  3,
+                       "started":  1793055287.0862672,
+                       "updated":  1793055287.0862324,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu03",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_evaluation_mu03",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  32.33284831047058
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  3,
+                       "started":  1793055319.4194624,
+                       "updated":  1793055319.4194262,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/curve/snapshot_00500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_00500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/curve/snapshot_00500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  10.863049507141113
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  3,
+                       "started":  1793055330.2827163,
+                       "updated":  1793055330.2826798,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/curve/snapshot_01000/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_01000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/curve/snapshot_01000",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  10.5149667263031
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  3,
+                       "started":  1793055340.7978837,
+                       "updated":  1793055340.7978477,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/curve/snapshot_01500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_01500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/curve/snapshot_01500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  9.92526888847351
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "column_d1_mu03",
+                       "meta":  3,
+                       "started":  1793055350.7233756,
+                       "updated":  1793055350.723341,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/column_d1_mu03/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/benchmark_cfr69_p2_four_claim.py",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu03",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--defender-seat",
+                                       "0",
+                                       "--base-table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--count",
+                                       "52394",
+                                       "--workers",
+                                       "8",
+                                       "--root-batch",
+                                       "32",
+                                       "--fetch-batch",
+                                       "512",
+                                       "--reps",
+                                       "16",
+                                       "--mode",
+                                       "cached",
+                                       "--draw",
+                                       "gpu",
+                                       "--resume-dense",
+                                       "--seed",
+                                       "20268203",
+                                       "--opponent",
+                                       "d1",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000"
+                                   ]
+                   },
+                   {
+                       "stage":  "column_d1_mu03",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  1381.7392318248749
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_early",
+                       "meta":  3,
+                       "started":  1793056732.4627512,
+                       "updated":  1793056732.4627216,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/optimize_cfr69_mu_early.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000",
+                                       "--column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu03/values.npy",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/optimized_early_d1"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_early",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  5.029458522796631
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_replay",
+                       "meta":  3,
+                       "started":  1793056737.4923923,
+                       "updated":  1793056737.4923542,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  7,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu03/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/optimized_early_d1",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096",
+                                       "--early",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu03/optimized_early_d1/p2_first_optimized.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_replay",
+                       "meta":  3,
+                       "status":  "complete",
+                       "seconds":  29.261395692825317
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "cfr",
+                       "meta":  4,
+                       "started":  1793056766.7544024,
+                       "updated":  1793056766.7543623,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/solve_mu04/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/run_cfr69_nested_table_first.py",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--seed-prefix",
+                                       "artifacts/cfr69_mu_meta_20261026/seed_s",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04",
+                                       "--batch",
+                                       "32768",
+                                       "--microbatch-schedule",
+                                       "2x1000,3x1000",
+                                       "--value-batch",
+                                       "500000",
+                                       "--seed",
+                                       "778",
+                                       "--checkpoint-every",
+                                       "100",
+                                       "--log-every",
+                                       "10",
+                                       "--snapshot-every",
+                                       "500",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_b/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_j/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu01/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu02/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu03/values.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "cfr",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  420.73219323158264
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_evaluation_mu04",
+                       "meta":  4,
+                       "started":  1793057187.4867735,
+                       "updated":  1793057187.486739,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu04",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_evaluation_mu04",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  29.98764991760254
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  4,
+                       "started":  1793057217.4747272,
+                       "updated":  1793057217.4746916,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/curve/snapshot_00500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_00500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/curve/snapshot_00500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  10.565564393997192
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  4,
+                       "started":  1793057228.0404909,
+                       "updated":  1793057228.040455,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/curve/snapshot_01000/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_01000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/curve/snapshot_01000",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  9.772451639175415
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  4,
+                       "started":  1793057237.813157,
+                       "updated":  1793057237.8131094,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/curve/snapshot_01500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_01500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/curve/snapshot_01500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  9.033219337463379
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "column_d1_mu04",
+                       "meta":  4,
+                       "started":  1793057246.8465607,
+                       "updated":  1793057246.846525,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/column_d1_mu04/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/benchmark_cfr69_p2_four_claim.py",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu04",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--defender-seat",
+                                       "0",
+                                       "--base-table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--count",
+                                       "52394",
+                                       "--workers",
+                                       "8",
+                                       "--root-batch",
+                                       "32",
+                                       "--fetch-batch",
+                                       "512",
+                                       "--reps",
+                                       "16",
+                                       "--mode",
+                                       "cached",
+                                       "--draw",
+                                       "gpu",
+                                       "--resume-dense",
+                                       "--seed",
+                                       "20268204",
+                                       "--opponent",
+                                       "d1",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000"
+                                   ]
+                   },
+                   {
+                       "stage":  "column_d1_mu04",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  1398.9269728660583
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_early",
+                       "meta":  4,
+                       "started":  1793058645.773677,
+                       "updated":  1793058645.773648,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/optimize_cfr69_mu_early.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000",
+                                       "--column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu04/values.npy",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/optimized_early_d1"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_early",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  4.985975980758667
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_replay",
+                       "meta":  4,
+                       "started":  1793058650.7598336,
+                       "updated":  1793058650.7597942,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  8,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu04/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/optimized_early_d1",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096",
+                                       "--early",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu04/optimized_early_d1/p2_first_optimized.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_replay",
+                       "meta":  4,
+                       "status":  "complete",
+                       "seconds":  26.188058376312256
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "cfr",
+                       "meta":  5,
+                       "started":  1793058676.948434,
+                       "updated":  1793058676.948405,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/solve_mu05/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/run_cfr69_nested_table_first.py",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--seed-prefix",
+                                       "artifacts/cfr69_mu_meta_20261026/seed_s",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05",
+                                       "--batch",
+                                       "32768",
+                                       "--microbatch-schedule",
+                                       "2x1000,3x1000",
+                                       "--value-batch",
+                                       "500000",
+                                       "--seed",
+                                       "778",
+                                       "--checkpoint-every",
+                                       "100",
+                                       "--log-every",
+                                       "10",
+                                       "--snapshot-every",
+                                       "500",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_b/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_j/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu01/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu02/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu03/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu04/values.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "cfr",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  383.3341543674469
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_evaluation_mu05",
+                       "meta":  5,
+                       "started":  1793059060.2827241,
+                       "updated":  1793059060.2826993,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu05",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_evaluation_mu05",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  29.301796913146973
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  5,
+                       "started":  1793059089.584823,
+                       "updated":  1793059089.5847874,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/curve/snapshot_00500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_00500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/curve/snapshot_00500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  10.277935266494751
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  5,
+                       "started":  1793059099.8629541,
+                       "updated":  1793059099.8629158,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/curve/snapshot_01000/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_01000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/curve/snapshot_01000",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  9.764346361160278
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  5,
+                       "started":  1793059109.6274998,
+                       "updated":  1793059109.6274655,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/curve/snapshot_01500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_01500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/curve/snapshot_01500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  9.1860933303833
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "column_d1_mu05",
+                       "meta":  5,
+                       "started":  1793059118.8137932,
+                       "updated":  1793059118.8137522,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/column_d1_mu05/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/benchmark_cfr69_p2_four_claim.py",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu05",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--defender-seat",
+                                       "0",
+                                       "--base-table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--count",
+                                       "52394",
+                                       "--workers",
+                                       "8",
+                                       "--root-batch",
+                                       "32",
+                                       "--fetch-batch",
+                                       "512",
+                                       "--reps",
+                                       "16",
+                                       "--mode",
+                                       "cached",
+                                       "--draw",
+                                       "gpu",
+                                       "--resume-dense",
+                                       "--seed",
+                                       "20268205",
+                                       "--opponent",
+                                       "d1",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000"
+                                   ]
+                   },
+                   {
+                       "stage":  "column_d1_mu05",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  1411.9430861473083
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_early",
+                       "meta":  5,
+                       "started":  1793060530.7570212,
+                       "updated":  1793060530.7569926,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/optimize_cfr69_mu_early.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000",
+                                       "--column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu05/values.npy",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/optimized_early_d1"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_early",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  5.017950057983398
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_replay",
+                       "meta":  5,
+                       "started":  1793060535.7751536,
+                       "updated":  1793060535.7751043,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  9,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu05/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/optimized_early_d1",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096",
+                                       "--early",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu05/optimized_early_d1/p2_first_optimized.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_replay",
+                       "meta":  5,
+                       "status":  "complete",
+                       "seconds":  25.407746076583862
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "cfr",
+                       "meta":  6,
+                       "started":  1793060561.1834273,
+                       "updated":  1793060561.183397,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/solve_mu06/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/run_cfr69_nested_table_first.py",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--seed-prefix",
+                                       "artifacts/cfr69_mu_meta_20261026/seed_s",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06",
+                                       "--batch",
+                                       "32768",
+                                       "--microbatch-schedule",
+                                       "2x1000,3x1000",
+                                       "--value-batch",
+                                       "500000",
+                                       "--seed",
+                                       "778",
+                                       "--checkpoint-every",
+                                       "100",
+                                       "--log-every",
+                                       "10",
+                                       "--snapshot-every",
+                                       "500",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_b/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_j/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu01/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu02/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu03/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu04/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu05/values.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "cfr",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  331.12875866889954
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_evaluation_mu06",
+                       "meta":  6,
+                       "started":  1793060892.312369,
+                       "updated":  1793060892.3123326,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu06",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_evaluation_mu06",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  28.322824954986572
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  6,
+                       "started":  1793060920.6354737,
+                       "updated":  1793060920.6354425,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/curve/snapshot_00500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_00500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/curve/snapshot_00500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  10.600411891937256
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  6,
+                       "started":  1793060931.2360814,
+                       "updated":  1793060931.236048,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/curve/snapshot_01000/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_01000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/curve/snapshot_01000",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  9.651163101196289
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  6,
+                       "started":  1793060940.887451,
+                       "updated":  1793060940.8874178,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/curve/snapshot_01500/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_01500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/curve/snapshot_01500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  9.138833045959473
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "column_d1_mu06",
+                       "meta":  6,
+                       "started":  1793060950.026487,
+                       "updated":  1793060950.0264506,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/column_d1_mu06/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/benchmark_cfr69_p2_four_claim.py",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu06",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--defender-seat",
+                                       "0",
+                                       "--base-table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--count",
+                                       "52394",
+                                       "--workers",
+                                       "8",
+                                       "--root-batch",
+                                       "32",
+                                       "--fetch-batch",
+                                       "512",
+                                       "--reps",
+                                       "16",
+                                       "--mode",
+                                       "cached",
+                                       "--draw",
+                                       "gpu",
+                                       "--resume-dense",
+                                       "--seed",
+                                       "20268206",
+                                       "--opponent",
+                                       "d1",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000"
+                                   ]
+                   },
+                   {
+                       "stage":  "column_d1_mu06",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  1422.9012277126312
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_early",
+                       "meta":  6,
+                       "started":  1793062372.9278603,
+                       "updated":  1793062372.9278316,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/optimize_cfr69_mu_early.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000",
+                                       "--column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu06/values.npy",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/optimized_early_d1"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_early",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  5.06579852104187
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "optimized_replay",
+                       "meta":  6,
+                       "started":  1793062377.9938302,
+                       "updated":  1793062377.9937985,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/optimized_early_d1/progress.json",
+                       "pid":  1086,
+                       "menu_options":  10,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu06/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/optimized_early_d1",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096",
+                                       "--early",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu06/optimized_early_d1/p2_first_optimized.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "optimized_replay",
+                       "meta":  6,
+                       "status":  "complete",
+                       "seconds":  24.32452082633972
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "cfr",
+                       "meta":  7,
+                       "started":  1793062402.3189096,
+                       "updated":  1793062402.3188815,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/solve_mu07/progress.json",
+                       "pid":  1086,
+                       "menu_options":  11,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/run_cfr69_nested_table_first.py",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--seed-prefix",
+                                       "artifacts/cfr69_mu_meta_20261026/seed_s",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu07",
+                                       "--batch",
+                                       "32768",
+                                       "--microbatch-schedule",
+                                       "2x1000,3x1000",
+                                       "--value-batch",
+                                       "500000",
+                                       "--seed",
+                                       "778",
+                                       "--checkpoint-every",
+                                       "100",
+                                       "--log-every",
+                                       "10",
+                                       "--snapshot-every",
+                                       "500",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_b/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_j/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_s/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu01/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu02/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu03/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu04/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu05/values.npy",
+                                       "--leaf-column",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu06/values.npy"
+                                   ]
+                   },
+                   {
+                       "stage":  "cfr",
+                       "meta":  7,
+                       "status":  "complete",
+                       "seconds":  336.57085943222046
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_evaluation_mu07",
+                       "meta":  7,
+                       "started":  1793062738.8899548,
+                       "updated":  1793062738.8899193,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu07/progress.json",
+                       "pid":  1086,
+                       "menu_options":  11,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_02000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu07",
+                                       "--games",
+                                       "65536",
+                                       "--batch",
+                                       "4096"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_evaluation_mu07",
+                       "meta":  7,
+                       "status":  "complete",
+                       "seconds":  28.356109380722046
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  7,
+                       "started":  1793062898.7710905,
+                       "updated":  1793062898.7709055,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu07/curve/snapshot_00500/progress.json",
+                       "pid":  5162,
+                       "menu_options":  11,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_00500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu07/curve/snapshot_00500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_00500",
+                       "meta":  7,
+                       "status":  "complete",
+                       "seconds":  10.478936672210693
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  7,
+                       "started":  1793062909.2502487,
+                       "updated":  1793062909.2502115,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu07/curve/snapshot_01000/progress.json",
+                       "pid":  5162,
+                       "menu_options":  11,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_01000",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu07/curve/snapshot_01000",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01000",
+                       "meta":  7,
+                       "status":  "complete",
+                       "seconds":  9.575685977935791
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  7,
+                       "started":  1793062918.8261232,
+                       "updated":  1793062918.8260891,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/evaluation_mu07/curve/snapshot_01500/progress.json",
+                       "pid":  5162,
+                       "menu_options":  11,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/evaluate_cfr69_mu.py",
+                                       "--root",
+                                       "artifacts/cfr69_mu_meta_20261026",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_01500",
+                                       "--out",
+                                       "artifacts/cfr69_mu_meta_20261026/evaluation_mu07/curve/snapshot_01500",
+                                       "--games",
+                                       "16384",
+                                       "--batch",
+                                       "4096",
+                                       "--only",
+                                       "D1"
+                                   ]
+                   },
+                   {
+                       "stage":  "evaluate_snapshot_01500",
+                       "meta":  7,
+                       "status":  "complete",
+                       "seconds":  9.089442014694214
+                   },
+                   {
+                       "status":  "running",
+                       "stage":  "column_d1_mu07",
+                       "meta":  7,
+                       "started":  1793062927.9157543,
+                       "updated":  1793062927.915716,
+                       "progress":  "artifacts/cfr69_mu_meta_20261026/column_d1_mu07/progress.json",
+                       "pid":  5162,
+                       "menu_options":  11,
+                       "error":  null,
+                       "command":  [
+                                       "/venv/main/bin/python",
+                                       "-u",
+                                       "scripts/benchmark_cfr69_p2_four_claim.py",
+                                       "--output",
+                                       "artifacts/cfr69_mu_meta_20261026/column_d1_mu07",
+                                       "--blueprint",
+                                       "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+                                       "--defender-seat",
+                                       "0",
+                                       "--base-table",
+                                       "artifacts/cfr69_mu_meta_20261026/table_metadata",
+                                       "--count",
+                                       "52394",
+                                       "--workers",
+                                       "8",
+                                       "--root-batch",
+                                       "32",
+                                       "--fetch-batch",
+                                       "512",
+                                       "--reps",
+                                       "16",
+                                       "--mode",
+                                       "cached",
+                                       "--draw",
+                                       "gpu",
+                                       "--resume-dense",
+                                       "--seed",
+                                       "20268207",
+                                       "--opponent",
+                                       "d1",
+                                       "--snapshot",
+                                       "artifacts/cfr69_mu_meta_20261026/solve_mu07/snapshot_02000"
+                                   ]
+                   }
+               ],
+    "baseline":  {
+                     "B":  {
+                               "p1_win":  0.5006186777593111,
+                               "p1_win_ci95":  [
+                                                   0.4978174543706035,
+                                                   0.5034199011480188
+                                               ],
+                               "games":  65536,
+                               "seconds":  0.438673734664917,
+                               "seed":  20268127,
+                               "batch":  4096,
+                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/seed_s"
+                           },
+                     "J":  {
+                               "p1_win":  0.530425631322659,
+                               "p1_win_ci95":  [
+                                                   0.5276656968548773,
+                                                   0.5331855657904406
+                                               ],
+                               "games":  65536,
+                               "seconds":  0.28185176849365234,
+                               "seed":  20268127,
+                               "batch":  4096,
+                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/seed_s"
+                           },
+                     "S":  {
+                               "p1_win":  0.49858080662232573,
+                               "p1_win_ci95":  [
+                                                   0.4958031697265839,
+                                                   0.5013584435180676
+                                               ],
+                               "games":  65536,
+                               "seconds":  0.78537917137146,
+                               "seed":  20268127,
+                               "batch":  4096,
+                               "snapshot":  "artifacts/cfr69_mu_meta_20261026/seed_s"
+                           },
+                     "D1":  {
+                                "p1_win":  0.48595456458745234,
+                                "p1_win_ci95":  [
+                                                    0.48275163165549284,
+                                                    0.48915749751941184
+                                                ],
+                                "games":  65536,
+                                "seconds":  54.6007080078125,
+                                "seed":  20268127,
+                                "batch":  4096,
+                                "snapshot":  "artifacts/cfr69_mu_meta_20261026/seed_s"
+                            }
+                 },
+    "baseline_early":  {
+                           "p1_win":  0.4686132972107737,
+                           "p1_win_ci95":  [
+                                               0.46548159825969576,
+                                               0.47174499616185167
+                                           ],
+                           "games":  65536,
+                           "seconds":  81.0741081237793,
+                           "seed":  20268127,
+                           "batch":  4096,
+                           "snapshot":  "artifacts/cfr69_mu_meta_20261026/seed_s"
+                       },
+    "columns":  {
+                    "column_d1_s":  {
+                                        "status":  "complete",
+                                        "completed":  52394,
+                                        "total":  52394
+                                    },
+                    "column_b":  {
+                                     "status":  "complete",
+                                     "completed":  52394,
+                                     "total":  52394
+                                 },
+                    "column_j":  {
+                                     "status":  "complete",
+                                     "completed":  52394,
+                                     "total":  52394
+                                 },
+                    "column_s":  {
+                                     "status":  "complete",
+                                     "completed":  52394,
+                                     "total":  52394
+                                 }
+                }
+}

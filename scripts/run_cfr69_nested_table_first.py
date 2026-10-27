@@ -64,7 +64,8 @@ def write_json(path: Path, payload: dict) -> None:
 class NestedTableCFR:
     def __init__(self, blueprint: Path, table_dir: Path, seed: int,
                  extra_columns: list[Path] | None = None,
-                 brown_strength: float = 0.0, brown_cache: Path | None = None):
+                 brown_strength: float = 0.0, brown_cache: Path | None = None,
+                 leaf_columns: list[Path] | None = None, seed_prefix: Path | None = None):
         torch.set_num_threads(1)
         self.engine = BatchedOpeningRollout(str(blueprint), "cuda")
         _, spec = load_policy(str(blueprint))
@@ -75,18 +76,22 @@ class NestedTableCFR:
         public_indices = np.load(table_dir / "public_indices.npy")
         if not np.array_equal(public_indices, np.arange(52394)):
             raise ValueError("Leaf table is not complete or is in the wrong public order")
-        mm = np.load(table_dir / "values.npy", mmap_mode="r")
-        if mm.shape != (52394, len(self.pairs), 2):
+        mm = np.load(leaf_columns[0] if leaf_columns else table_dir / "values.npy", mmap_mode="r")
+        if mm.shape != ((52394, len(self.pairs)) if leaf_columns else (52394, len(self.pairs), 2)):
             raise ValueError(f"Unexpected leaf table shape: {mm.shape}")
         extra_columns = extra_columns or []
         dtype = torch.from_numpy(np.empty((), dtype=mm.dtype)).dtype
-        self.leaf = torch.empty((*mm.shape[:2], 2 + len(extra_columns)),
+        if leaf_columns and (extra_columns or brown_strength):
+            raise ValueError('Explicit columns cannot be mixed with legacy columns or Brown offsets')
+        base_count = 1 if leaf_columns else 2
+        extra_columns = list(leaf_columns[1:]) if leaf_columns else extra_columns
+        self.leaf = torch.empty((*mm.shape[:2], base_count + len(extra_columns)),
                                 dtype=dtype, device="cuda")
         for first in range(0, len(mm), 4096):
             stop = min(first + 4096, len(mm))
-            self.leaf[first:stop, :, :2].copy_(
-                torch.from_numpy(np.array(mm[first:stop])).to(device="cuda"))
-        for column_index, extra_column in enumerate(extra_columns, start=2):
+            chunk = torch.from_numpy(np.array(mm[first:stop])).to(device="cuda")
+            self.leaf[first:stop, :, :base_count].copy_(chunk.unsqueeze(-1) if leaf_columns else chunk)
+        for column_index, extra_column in enumerate(extra_columns, start=base_count):
             extra = np.load(extra_column, mmap_mode="r")
             if extra.shape != (52394, len(self.pairs)) or extra.dtype != mm.dtype:
                 raise ValueError(f"Unexpected extra-column shape or dtype: {extra.shape}, {extra.dtype}")
@@ -117,6 +122,11 @@ class NestedTableCFR:
         p2_first_history = np.arange(self.k, dtype=np.uint8)[:, None]
         self.p2_first_fallback = fallback_policy_rows(self.engine, 1,
                                                      p2_first_history).reshape(-1, self.k + 1)
+        if seed_prefix is not None:
+            from liars_poker.training.frozen_prefix import load_p1_prefix
+            _, tables = load_p1_prefix(seed_prefix, 'cuda')
+            self.open_fallback = tables[0]
+            self.response_fallback = tables[1].reshape(-1, self.k + 1)
 
         self.open_regret = torch.zeros((self.n, self.k), device="cuda")
         self.open_average = torch.zeros_like(self.open_regret)
@@ -333,6 +343,9 @@ def main() -> None:
     parser.add_argument("--extra-column", type=Path, action="append", default=[],
                         help="Add one fixed P2 continuation value per three-claim leaf; repeatable")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--leaf-column", type=Path, action="append", default=[],
+                        help="Explicit P1-value columns; CALL is added exactly")
+    parser.add_argument("--seed-prefix", type=Path, help="Fallback P1 prefix for unvisited rows")
     parser.add_argument("--roots-per-player", type=int, default=10_000_000)
     parser.add_argument("--batch", type=int, default=2048)
     parser.add_argument("--microbatches-per-iteration", type=int, default=1,
@@ -373,7 +386,8 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     solver = NestedTableCFR(args.blueprint, args.table, args.seed, args.extra_column,
-                            args.brown_strength, args.brown_cache)
+                            args.brown_strength, args.brown_cache,
+                            args.leaf_column or None, args.seed_prefix)
     elapsed_before = 0.0
     if args.resume:
         solver.resume(args.output)

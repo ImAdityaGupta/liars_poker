@@ -1,8 +1,10 @@
-"""Measure complete four-claim P2 leaf columns on a stratified pilot panel.
+"""Build or benchmark continuation columns with a frozen neural suffix.
 
-P2 uses Q's first reply and B from its second reply onward. This is a valid
-initial four-ply defender, not a newly trained two-decision Q policy. Values
-are P1 payoffs; D1 replans at every P1 turn. No rollout is truncated to B.
+Default: four-claim rho/R leaves, P2 defender with Q/R early tables.
+--defender-seat 0: three-claim mu/M leaves, P1 defender with M/hybrid early
+tables. Values are always P1 payoffs. D1 replans at every responder turn;
+fixed opponents use the supplied neural policy. Full counts build full columns,
+while smaller counts sample stratified histories (or an explicit index window).
 """
 from __future__ import annotations
 
@@ -114,7 +116,7 @@ def bounded_logits(engine, actor, hand, history):
 
 
 @torch.inference_mode()
-def rollout(engine, root, h0, h1, uniforms, *, first_choices=None,
+def rollout(engine, root, h0, h1, uniforms, *, first_choices=None, first_probs=None,
             cached=False, dedup=False, compact=False, stats=None,
             shared_replicas=0, terminal_shortcut=False, verify_probs=False):
     """Integrate CALL exactly and sample continuing raises to termination."""
@@ -129,8 +131,9 @@ def rollout(engine, root, h0, h1, uniforms, *, first_choices=None,
     last = torch.full((n,), root[-1], device=device, dtype=torch.long)
     draw = torch.as_tensor(uniforms, device=device) if uniforms is not None else None
     mass = torch.ones(n, device=device)
+    responder_seat=getattr(engine,'continuation_responder_seat',0)
     # Up to 69 raises are legal; the player at depth 69 must still CALL.
-    for depth in range(4, 70):
+    for depth in range(len(root), 70):
         if not len(ids):
             break
         actor = depth & 1
@@ -144,20 +147,24 @@ def rollout(engine, root, h0, h1, uniforms, *, first_choices=None,
             if not len(ids):
                 break
         hand = h1 if actor else h0
-        is_br = actor == 0 and engine.responder is not None
+        is_br = actor == responder_seat and engine.responder is not None
         if is_br:
-            if depth == 4 and first_choices is not None:
+            if depth == len(root) and first_choices is not None:
                 choices = torch.as_tensor(first_choices.astype(np.int64), device=device)[hand]
             else:
-                choices = engine._response_actions(history, last, hand, depth - 1, seat=0)
+                choices = engine._response_actions(history, last, hand, depth - 1, seat=responder_seat)
             call = (choices == CALL).float()
         else:
             t = time.perf_counter()
-            if shared_replicas:
+            if first_probs is not None and depth == len(root):
+                if shared_replicas:
+                    raise ValueError('Fixed first rows do not support shared-replicas')
+                probs=torch.as_tensor(first_probs,device=device)[hand]
+            elif shared_replicas:
                 first, inv, _ = grouped(engine, history, hand)
                 selected = torch.as_tensor(first.astype(np.int64), device=device)
                 inverse = torch.as_tensor(inv.astype(np.int64), device=device)
-                if cached and actor == 1 and engine.responder is not None:
+                if cached and actor != responder_seat and engine.responder is not None:
                     unique_probs = cached_p2(engine, history[selected], hand[selected])
                 else:
                     logits = bounded_logits(engine,actor,hand[selected],history[selected])
@@ -174,7 +181,7 @@ def rollout(engine, root, h0, h1, uniforms, *, first_choices=None,
                 if draw is not None and depth < draw.shape[1]:
                     draw[ids, depth] = u[inverse, ids % shared_replicas]
                 call = unique_probs[:, 0][inverse]
-            elif cached and actor == 1 and engine.responder is not None:
+            elif cached and actor != responder_seat and engine.responder is not None:
                 probs = cached_p2(engine, history, hand)
             else:
                 if dedup:
@@ -231,6 +238,21 @@ def rollout(engine, root, h0, h1, uniforms, *, first_choices=None,
 
 
 def setup(args):
+    if getattr(args,'defender_seat',1)==0:
+        if args.opponent=='d1':
+            from scripts.cfr69_neural_suffix_policy import SuffixPolicy,responder
+            policy=SuffixPolicy(args.blueprint,args.snapshot,prefix_mode='p1')
+            br=responder(policy);br.max_batch_histories=args.fetch_batch
+            policy.engine.responder_history_batch_size=args.responder_batch
+            policy.engine.continuation_responder_seat=1
+            return policy.engine,br
+        path=getattr(args,'opponent_policy',None) or (args.blueprint if args.opponent=='b' else args.j_policy)
+        engine=BatchedOpeningRollout(args.blueprint,'cuda',opponent=path)
+        engine.continuation_responder_seat=1
+        if getattr(args,'opponent_snapshot',None):
+            from scripts.cfr69_r_policy import RPolicy
+            engine.fixed_first_policy=RPolicy(Path(path),Path(args.opponent_snapshot),group_kernel='native')
+        return engine,None
     if args.opponent == 'd1':
         if (Path(args.snapshot)/'p2_second_packed.npy').exists():
             from scripts.cfr69_r_policy import RPolicy, make_responder
@@ -265,6 +287,7 @@ def worker(args, wid, tasks, results):
         torch.backends.cuda.matmul.allow_tf32 = args.precision == 'tf32'
         start = time.perf_counter()
         engine, br = setup(args)
+        responder_seat=1-args.defender_seat
         pairs = np.load(Path(args.base_table) / 'hand_pairs.npy')
         writer = column_writer(args,pairs) if args.compact_output else None
         truth_cpu = engine.truth.cpu().numpy() if writer is not None else None
@@ -291,7 +314,7 @@ def worker(args, wid, tasks, results):
                 hids = [sum(1 << c for c in root) for root in roots]
                 choices = br.depth_one_choices_many(
                     np.repeat(np.asarray(hids, dtype=object), len(engine.hands)),
-                    np.tile(np.arange(len(engine.hands)), len(roots)), 0,
+                    np.tile(np.arange(len(engine.hands)), len(roots)), responder_seat,
                     history_batch_size=args.root_batch).reshape(len(roots), -1)
             phases['first_choice'] += time.perf_counter() - t
             for bi, at in enumerate(batch):
@@ -299,14 +322,16 @@ def worker(args, wid, tasks, results):
                 troot = time.perf_counter()
                 before = phases.copy()
                 first = choices[bi] if choices is not None else None
+                fixed_rows=(engine.fixed_first_policy.second_row(sum(1<<c for c in root))
+                            if hasattr(engine,'fixed_first_policy') else None)
                 if first is not None:
                     saved_actions[at] = first
                 active = np.ones(len(pairs), dtype=bool)
                 out = np.empty(len(pairs), np.float32)
                 if first is not None:
-                    active = first[pairs[:, 0]] != CALL
+                    active = first[pairs[:, responder_seat]] != CALL
                     truth = engine.truth[root[-1]].cpu().numpy()
-                    out[~active] = np.where(truth[pairs[~active, 0], pairs[~active, 1]], -1., 1.)
+                    out[~active] = np.where(truth[pairs[~active, 0], pairs[~active, 1]], -1., 1.)*(1 if responder_seat==0 else -1)
                 h0 = np.repeat(pairs[active, 0], args.reps).astype(np.uint8)
                 h1 = np.repeat(pairs[active, 1], args.reps).astype(np.uint8)
                 t = time.perf_counter()
@@ -325,7 +350,7 @@ def worker(args, wid, tasks, results):
                 t = time.perf_counter()
                 if len(h0):
                     payoff = rollout(engine, root, h0, h1, uniforms,
-                                     first_choices=first, cached=args.mode == 'cached',
+                                     first_choices=first, first_probs=fixed_rows, cached=args.mode == 'cached',
                                      dedup=args.dedup, stats=counters,
                                      shared_replicas=args.reps if args.shared_replicas else 0,
                                      terminal_shortcut=args.terminal_shortcut,
@@ -337,7 +362,7 @@ def worker(args, wid, tasks, results):
                         all_draws[np.repeat(active, args.reps)] = uniforms
                     ref = rollout(engine, root, np.repeat(pairs[:, 0], args.reps).astype(np.uint8),
                                   np.repeat(pairs[:, 1], args.reps).astype(np.uint8), all_draws,
-                                  first_choices=None, cached=False, dedup=False)
+                                  first_choices=None, first_probs=fixed_rows, cached=False, dedup=False)
                     differences=np.abs(out-ref.reshape(-1,args.reps).mean(axis=1))
                     error = float(differences.max())
                     verify_max = max(verify_max, error)
@@ -372,6 +397,11 @@ def worker(args, wid, tasks, results):
             t = time.perf_counter()
             if values is not None:
                 values.flush()
+            if args.resume_dense:
+                saved_actions.flush()
+                payload = np.asarray(values[batch]).tobytes() + np.asarray(saved_actions[batch]).tobytes()
+                write_json(Path(args.output)/'done'/f'b_{batch[0]}.json',
+                           dict(rows=batch,sha256=hashlib.sha256(payload).hexdigest()))
             if br is not None:
                 br._probs.rows.clear()
                 br._reach.cache_clear()
@@ -404,11 +434,14 @@ def worker(args, wid, tasks, results):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--blueprint', default='artifacts/cfr69_opening_rollout_bench_20261020/base_policy')
+    ap.add_argument('--defender-seat',type=int,choices=(0,1),default=1,
+                    help='1: rho/R four-claim cut; 0: mu/M three-claim cut. Values always use P1 payoff.')
     ap.add_argument('--j-policy', default='artifacts/cfr69_opening_rollout_bench_20261020/j_policy')
     ap.add_argument('--snapshot', default='artifacts/cfr69_p2_nested_meta_20261023/solve_q09/snapshot_02000')
     ap.add_argument('--base-table', default='artifacts/cfr69_nested_meta_20261021/leaf_table_bj_16')
     ap.add_argument('--output', required=True)
     ap.add_argument('--count', type=int, default=256)
+    ap.add_argument('--index-start',type=int,help='Consecutive production-history window for machine comparisons')
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--root-batch', type=int, default=8)
     ap.add_argument('--fetch-batch', type=int, default=512)
@@ -417,7 +450,8 @@ def main():
     ap.add_argument('--mode', choices=('reference', 'compact', 'cached'), default='cached')
     ap.add_argument('--draw', choices=('cpu', 'gpu'), default='cpu')
     ap.add_argument('--opponent', choices=('d1', 'b', 'j'), default='d1')
-    ap.add_argument('--opponent-policy', help='Frozen P1 network for a dense column; P2 always follows --blueprint')
+    ap.add_argument('--opponent-policy', help='Frozen opposing neural policy for a dense column; defender follows --blueprint')
+    ap.add_argument('--opponent-snapshot',help='Mu fixed opponent: use exported R/S second-decision table at the three-claim boundary')
     ap.add_argument('--dedup', action='store_true')
     ap.add_argument('--verify', action='store_true')
     ap.add_argument('--early', action='store_true')
@@ -428,7 +462,16 @@ def main():
     ap.add_argument('--terminal-shortcut', action='store_true')
     ap.add_argument('--no-values', action='store_true', help='Timing-only run; omit sampled value table')
     ap.add_argument('--compact-output', action='store_true', help='Write resumable compressed column blocks directly; no dense value file')
+    ap.add_argument('--resume-dense', action='store_true', help='Preserve and verify completed dense blocks across restarts')
     args = ap.parse_args()
+    if args.resume_dense and (args.compact_output or args.no_values):
+        ap.error('--resume-dense requires dense values')
+    if args.opponent_snapshot and (args.defender_seat!=0 or args.opponent=='d1' or args.shared_replicas):
+        ap.error('--opponent-snapshot requires a fixed mu opponent without shared-replicas')
+    depth=4 if args.defender_seat==1 else 3
+    if args.defender_seat==0 and args.compact_output:
+        ap.error('Mu outputs an M-compatible dense values.npy; omit --compact-output')
+    if not 1<=args.count<=math.comb(69,depth):ap.error('Invalid history count')
     if args.opponent=='d1' and args.opponent_policy:
         ap.error('--opponent-policy is only for fixed neural opponents')
     if args.compact_output:
@@ -439,12 +482,28 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if (out / 'metrics.json').exists():
         raise ValueError('Choose a fresh pilot directory')
-    all_roots = np.asarray(list(combinations(range(69), 4)), dtype=np.uint8)
+    resume_existing = args.resume_dense and (out/'dense_identity.json').exists()
+    if args.resume_dense:
+        files = [Path(args.blueprint)/n for n in ('metadata.json','blobs.npz')]
+        if args.opponent_policy:
+            files += [Path(args.opponent_policy)/n for n in ('metadata.json','blobs.npz')]
+        for folder in ([args.snapshot] if args.opponent=='d1' else []) + ([args.opponent_snapshot] if args.opponent_snapshot else []):
+            files += [p for p in Path(folder).iterdir() if p.name in ('opening.npy','response.npy','p1_tables.pt.zst','p2_first.npy','p2_second_packed.npy')]
+        identity = dict(settings={k:v for k,v in vars(args).items() if k not in ('output','workers')},
+                        hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
+        if resume_existing and json.loads((out/'dense_identity.json').read_text())!=identity:
+            raise ValueError('Dense continuation identity changed')
+        if not resume_existing and (out/'values.npy').exists():
+            raise ValueError('Refusing to replace an existing dense file without a resume manifest')
+    all_roots = np.asarray(list(combinations(range(69), depth)), dtype=np.uint8)
     rng = np.random.default_rng(args.seed)
     edges = np.linspace(0, len(all_roots), args.count + 1, dtype=int)
     idx = np.asarray([rng.integers(lo, hi) for lo, hi in zip(edges[:-1], edges[1:])])
     if args.early:
         idx = np.arange(args.count)
+    if args.index_start is not None:
+        if args.index_start<0 or args.index_start+args.count>len(all_roots):ap.error('Invalid history window')
+        idx=np.arange(args.index_start,args.index_start+args.count)
     np.save(out / 'indices.npy', idx)
     np.save(out / 'panel.npy', all_roots[idx])
     pairs = np.load(Path(args.base_table) / 'hand_pairs.npy')
@@ -467,16 +526,21 @@ def main():
         if args.opponent_policy:args.store_source['opponent_policy']=args.opponent_policy
         writer = column_writer(args,pairs)
     if not args.no_values:
-        values = np.lib.format.open_memmap(out / 'values.npy', mode='w+', dtype=np.float16,
+        values = np.lib.format.open_memmap(out / 'values.npy', mode='r+' if resume_existing else 'w+', dtype=np.float16,
                                           shape=(args.count, len(pairs)))
+        if values.shape != (args.count,len(pairs)) or values.dtype != np.float16:raise ValueError('Dense shape mismatch')
         values.flush()
         del values
     existing_actions = (out/'first_actions.npy').exists()
     actions = np.lib.format.open_memmap(out / 'first_actions.npy', mode='r+' if existing_actions else 'w+', dtype=np.int16,
                                        shape=(args.count, 126))
-    if not args.compact_output or not existing_actions: actions[:] = -2
+    if not (args.compact_output or resume_existing) or not existing_actions: actions[:] = -2
     actions.flush()
     del actions
+    if args.resume_dense:
+        write_json(out/'dense_identity.json',identity)
+        dense_check=np.load(out/'values.npy',mmap_mode='r')
+        action_check=np.load(out/'first_actions.npy',mmap_mode='r')
     write_json(out / 'config.json', vars(args))
     ctx = mp.get_context('spawn')
     tasks, results = ctx.Queue(), ctx.Queue()
@@ -484,7 +548,13 @@ def main():
     for lo in range(0, args.count, args.root_batch):
         batch = list(range(lo,min(lo+args.root_batch,args.count)))
         manifest = out/'column'/f'b_{int(idx[lo])}.json'
-        if args.compact_output and manifest.exists():
+        dense_marker=out/'done'/f'b_{lo}.json'
+        if args.resume_dense and dense_marker.exists():
+            block=json.loads(dense_marker.read_text())
+            digest=hashlib.sha256(np.asarray(dense_check[batch]).tobytes()+np.asarray(action_check[batch]).tobytes()).hexdigest()
+            if block['rows']!=batch or block['sha256']!=digest:raise ValueError('Dense block verification failed')
+            reused+=len(batch)
+        elif args.compact_output and manifest.exists():
             block = json.loads(manifest.read_text())
             if block['public'] != idx[batch].tolist() or hashlib.sha256((manifest.parent/block['file']).read_bytes()).hexdigest()!=block['sha256']:
                 raise ValueError('Saved continuation block is inconsistent')
@@ -528,7 +598,7 @@ def main():
         phases = {k: sum(s['phase_seconds'][k] for s in summaries) for k in summaries[0]['phase_seconds']}
         stats = {'wall_seconds': wall, 'roots_per_second': (args.count-reused) / wall,
                  'reused_roots':reused,
-                 'full_column_hours': wall / (args.count-reused) * math.comb(69, 4) / 3600 if args.count>reused else None,
+                 'full_column_hours': wall / (args.count-reused) * math.comb(69, depth) / 3600 if args.count>reused else None,
                  'phase_worker_seconds': phases,
                  'active_pair_fraction': float(np.mean([r['active_pair_fraction'] for r in records])) if records else None,
                  'responder_network_seconds': sum(s['responder_network_seconds'] for s in summaries),

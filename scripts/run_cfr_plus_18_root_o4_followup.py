@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -38,6 +39,22 @@ ARMS = {
 }
 SNAPSHOT_S = 15 * 60
 RAMP_S = 10 * 3600  # Original ramp reaches K=32,768 at minute 600.
+
+def make_trainer(arm, *, allow_exact=False, traversal_batch_size=512,
+                 regret_capacity=4_000_000, strategy_capacity=None):
+    cls = ExactAverageTabularDiscountTrainer if arm=='ramp_exact' else TabularDiscountTrainer
+    trainer=cls(
+        replace(SPEC,allow_exact=allow_exact),device='cpu',seed=17,update_rule='cfr_plus',
+        regret_hidden_sizes=(),strategy_hidden_sizes=(256,256),
+        learning_rate=1e-3,batch_size=1024,regret_buffer_capacity=regret_capacity,
+        strategy_buffer_capacity=ARMS[arm][1] if strategy_capacity is None else strategy_capacity,
+        regret_train_steps=0,strategy_train_steps=6,use_regret_network=False,use_strategy_network=True,
+        strategy_weighting='linear',regret_target_mode='aggregate_then_clip',
+        regret_increment_reach_mode='none',regret_accumulation_mode='cumulative',
+        traversal_backend='gpu_native',traversal_batch_size=traversal_batch_size,
+        device_replay=True,fused_optimizer=False,validation_fraction=0.0)
+    trainer.activate_regret_table()
+    return trainer
 
 
 def roots_for(arm: str, measured_s: float, target_s: float) -> int:
@@ -137,6 +154,10 @@ def run_train(args: argparse.Namespace) -> None:
                 "regret_representation": "tabular", "average_kind": "online_plus_o4",
                 "reservoir_capacity": ARMS[args.arm][1], "schedule": "linear_measured_time",
                 "snapshot_minutes": 15, "fit_steps_per_player": 5000}
+    if args.allow_exact:
+        expected.update(allow_exact=True,spec=replace(SPEC,allow_exact=True).to_dict())
+    if args.traversal_batch_size!=512:expected['traversal_batch_size']=args.traversal_batch_size
+    if args.first_snapshot_minutes!=15:expected['first_snapshot_minutes']=args.first_snapshot_minutes
     if ckpt.exists():
         actual = json.loads(manifest.read_text(encoding="utf-8"))
         old_target = actual.get("target_hours")
@@ -150,6 +171,8 @@ def run_train(args: argparse.Namespace) -> None:
         cls = (ExactAverageTabularDiscountTrainer if args.arm == "ramp_exact"
                else TabularDiscountTrainer)
         trainer = cls.load_fork_checkpoint(ckpt)
+        if trainer.spec!=replace(SPEC,allow_exact=args.allow_exact):
+            raise ValueError('Checkpoint belongs to a different game variant')
         progress = trainer._experiment_progress
         if progress is None or progress["iteration"] != trainer.iteration:
             raise ValueError("Checkpoint and progress disagree")
@@ -166,25 +189,10 @@ def run_train(args: argparse.Namespace) -> None:
             raise RuntimeError(f"Manifest exists without checkpoint: {run}")
         cls = (ExactAverageTabularDiscountTrainer if args.arm == "ramp_exact"
                else TabularDiscountTrainer)
-        trainer = cls(
-            SPEC, device="cpu", seed=17, update_rule="cfr_plus",
-            regret_hidden_sizes=(), strategy_hidden_sizes=(256, 256),
-            learning_rate=1e-3, batch_size=1024,
-            regret_buffer_capacity=4_000_000,
-            strategy_buffer_capacity=ARMS[args.arm][1],
-            regret_train_steps=0, strategy_train_steps=6,
-            use_regret_network=False, use_strategy_network=True,
-            strategy_weighting="linear",
-            regret_target_mode="aggregate_then_clip",
-            regret_increment_reach_mode="none",
-            regret_accumulation_mode="cumulative",
-            traversal_backend="gpu_native", traversal_batch_size=512,
-            device_replay=True, fused_optimizer=False,
-            validation_fraction=0.0,
-        )
-        trainer.activate_regret_table()
+        trainer = make_trainer(args.arm,allow_exact=args.allow_exact,
+                               traversal_batch_size=args.traversal_batch_size)
         progress = {"iteration": 0, "measured_training_s": 0.0,
-                    "next_snapshot_s": float(SNAPSHOT_S), "pending_snapshot": None,
+                    "next_snapshot_s": args.first_snapshot_minutes*60, "pending_snapshot": None,
                     "cumulative_roots_per_player": 0}
         atomic_json(manifest, {**expected, "created_utc": utc()})
         save_checkpoint(trainer, run, progress)
@@ -230,7 +238,7 @@ def run_train(args: argparse.Namespace) -> None:
         if progress["measured_training_s"] >= progress["next_snapshot_s"]:
             label = f"{int(progress['next_snapshot_s']/60):04d}m"
             progress["pending_snapshot"] = label
-            progress["next_snapshot_s"] += SNAPSHOT_S
+            progress["next_snapshot_s"] = (int(progress['next_snapshot_s']//SNAPSHOT_S)+1)*SNAPSHOT_S
             # Freeze before the checkpoint; a restart can regenerate the
             # shared-memory file from that checkpoint if necessary.
             directory = run / "policy_snapshots" / label
@@ -315,12 +323,20 @@ def run_eval(args: argparse.Namespace) -> None:
                         "policy_dir": ready["policy_dir"],
                         "p_first": score["p_first"], "p_second": score["p_second"],
                         "exploitability": score["exploitability"],
+                        "cumulative_roots_per_player": next((json.loads(line)['cumulative_roots_per_player']
+                            for line in (run/'training.jsonl').read_text().splitlines()
+                            if json.loads(line).get('iteration')==ready['iteration']),None),
                         "evaluation_s": score["evaluation_s"], "utc": utc(),
                     })
                     found = True
                     print(f"[eval] {arm} {key} x={score['exploitability']:.6g}", flush=True)
         if found:
-            render_plots(root)
+            try:
+                render_plots(root)
+            except ModuleNotFoundError as exc:
+                if exc.name != 'matplotlib':
+                    raise
+                print('[plot skipped] matplotlib unavailable; JSON scores and live dashboard remain available',flush=True)
         if not found:
             time.sleep(10)
 
@@ -370,7 +386,12 @@ def main() -> None:
     parser.add_argument("--hours", type=float, default=10.0)
     parser.add_argument("--extend-from-hours", type=float)
     parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument('--allow-exact',action='store_true',help='18e: both CALL and EXACT terminal actions')
+    parser.add_argument('--traversal-batch-size',type=int,default=512)
+    parser.add_argument('--first-snapshot-minutes',type=float,default=15)
     args = parser.parse_args()
+    if args.hours<=0 or args.traversal_batch_size<=0 or not 1<=args.first_snapshot_minutes<=15:
+        parser.error('Positive hours/batch and first snapshot between 1 and 15 minutes required')
     if args.command == "train":
         if args.arm is None:
             parser.error("train requires --arm")

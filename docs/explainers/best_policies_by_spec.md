@@ -1,6 +1,21 @@
 # Best policies by spec
 
-**Status: index (updated 9 October 2026).** For every spec with exact exploitability, this lists the best **tabular** policy and the best **neural** policy, with paths and the method that made them. The 30-claim spec has its own [section](#30-claim-spec-one-exact-result-other-scores-are-lower-bounds): one policy has now been evaluated exactly, while the other scores remain depth-2 lower bounds. The 69-claim policies have no exact evaluation.
+**Updated 27 October 2026.** Selected saved policies and best recorded results, with their evaluation limits. The small-spec archive is retained below; 18e and mu are archived, their VMs were destroyed with approval, and rho continues.
+
+## Quick selection
+
+| Game / use | Policy | Evidence and qualification |
+| --- | --- | --- |
+| Ordinary 18 claims: lowest recorded exact score | **ramp8m**, 885-minute O4 | **0.00029145** exact exploitability. Tabular regrets, neural average; not fully neural training. |
+| Ordinary 18 claims: fully neural training | **O_inverse_P_adaptive**, update 17,500 | **0.00070785** exact. The later adaptive-LR run supersedes the old 0.000826 entry. |
+| **18e**, with EXACT | **ramp8m**, 135-minute O4 | **0.00108028** exact at update 17,989; best published snapshot before pausing at update 19,767. Laptop backup below. |
+| 30 claims | **5090 LR fork**, 1,110-minute O4 | **0.017200** exact; selected snapshot, not proof that every later fork is worse. |
+| 69 claims: reproducible neural baseline | **B**, D8M update 42,752 | About **0.084** two-seat D1 discovered exploitability; no exact evaluation. |
+| 69 claims: completed P1 reference | **M10+B**, final update 6,000 | P1 wins **48.8246% [48.6899, 48.9593]** against its own D1. M08–M10 are close; M10 is the selected reference, not a proven unique winner. |
+| 69 claims: completed P2 reference | **R06+B**, final update 2,000 | P2 wins **47.8048% [47.4680, 48.1417]** against optimized first two P1 decisions + own frozen D1. Selected using the matched Q/R audit. |
+| 69 claims: modestly improved P1 candidate | **Mu11 + S1**, final update 4,000 | **48.9804% [48.8603, 49.1005]** against optimized first P2 decision + own D1. Matched M10: **48.8243%**; paired gain **+0.1561 points [+0.0275, +0.2846]**. Saved attackers have different construction approximations; this is not exact exploitability. |
+
+For 69 claims, percentages are **target-player wins**, so higher is better. The P1 and P2 optimized-early tests have different cutoffs; do not rank seats by these percentages or combine them into an exact exploitability. [69-claim details and files](#69-claim-policies-by-seat) below also explain S and rho.
 
 ## How to read it
 
@@ -9,15 +24,15 @@
 - **claim kinds:** `h` rank-high, `p` pair, `2p` two pair, `t` trips, `fh` full house, `q` quads;
 - `ss` means suit symmetry, so hands are rank multisets.
 
-"Claims" is the number of distinct claims (the action count, apart from call). "Hand types" is the number of distinct rank multisets a player can hold.
+"Claims" counts distinct claims, excluding CALL and optional EXACT. "Hand types" counts distinct rank multisets a player can hold. [EXACT](exact_action.md) is an additional terminal action, not another claim.
 
-**Exploitability** = p_first + p_second − 1: the exact best responder's win rate moving first, plus its win rate moving second, minus 1. It is 0 at equilibrium, and equals OpenSpiel's NashConv/2 for ±1 payoffs. All values are **exact**, from the dense best-response solver (`best_response_dense`), for the **saved** policy. That is the final policy of each run, not the best point of its curve.
-- The main table's tabular values are each run's final logged evaluation, recorded when the policy was saved.
-- The 18-claim entries and the Deep CFR policies were re-evaluated from the saved files on 5 October, and matched.
+**Exact exploitability** = p_first + p_second − 1: the exact best responder's win rate moving first, plus its win rate moving second, minus 1. It is 0 at equilibrium, and equals OpenSpiel's NashConv/2 for ±1 payoffs. The small-spec table uses exact saved-policy evaluations; 30 and 69 claims have separately labelled metrics. A saved policy may be a selected intermediate snapshot, rather than a run's final policy.
 
-**Paths** are relative to the repo root, under `artifacts/` (not tracked by git). Every policy loads with `liars_poker.serialization.load_policy`. Tabular policies are `DenseTabularPolicy`; neural ones are `NeuralPolicy` and are compiled to a dense table for exact evaluation (`compile_neural_to_dense`).
+The historical small-spec tabular rows use their final logged evaluations. Subsequent 18-claim rows identify the selected snapshot. Restricted-responder scores and their Monte Carlo CIs do not measure the unobserved gap to an exact best response.
 
-## The table
+**Paths** are relative to the repo root, under `artifacts/` (not tracked by git). Standalone serialized policies load with `liars_poker.serialization.load_policy`. Tabular policies are `DenseTabularPolicy`; neural ones are `NeuralPolicy`. The 69-claim composites require their early tables **and** the matching suffix through the experiment's policy wrapper. Loading only their neural network gives a different policy. VM paths below are explicitly labelled; an artifact path is not a guarantee of a local copy.
+
+## Historical small-spec table
 
 | Spec | Claims | Hand types | Best tabular: method | Exploitability | Tabular path | Best neural: method | Exploitability | Neural path | Other runs on this spec |
 | --- | ---: | ---: | --- | ---: | --- | --- | ---: | --- | --- |
@@ -57,7 +72,7 @@
 | `r5_s4_h2_hpt_ss` | 15 | 15 | FSP, 10,000 it. | **0.004248** | `artifacts/benchmark_runs/fsp_runs/r5_s4_h2_hpt_ss___20260103-112955/policy` | – | – | – | – |
 | `r5_s4_h3_hpt_ss` | 15 | 35 | FSP, 47,750 it. | **0.004976** | `artifacts/benchmark_runs/fsp_runs/r5_s4_h3_hpt_ss___20260104-002215/policy` | – | – | – | – |
 | `r5_s4_h4_hpt_ss` | 15 | 70 | FSP, 36,350 it. | **0.004051** | `artifacts/benchmark_runs/fsp_runs/r5_s4_h4_hpt_ss___20260104-002357/policy` | – | – | – | – |
-| `r4_s4_h2_hp2pt_ss` | 18 | 10 | Sampled tabular CFR+, K ramped by time, exact average (ramp-exact arm, 16,608 it.) | **0.000449** | `artifacts/cfr_plus_18_root_o4_followup/r4_s4_h2_hp2pt_ss___20261003-030754/ramp_exact/1200m/exact_policy` | Neural CFR+ (6 October recipe, O_inverse_P) | **0.000826** | `artifacts/cfr_plus_18_combined_recipe/main_20261006/O_inverse_P/16500/average_policy` | Full-tree CFR+ 0.001971 (`artifacts/benchmark_runs/cfr_plus_runs/r4_s4_h2_hp2pt_ss___20260108-213016/policy`); FSP 0.01776 |
+| `r4_s4_h2_hp2pt_ss` | 18 | 10 | Sampled tabular CFR+, K ramped by time, exact average (ramp-exact arm, 16,608 it.) | **0.000449** | `artifacts/cfr_plus_18_root_o4_followup/r4_s4_h2_hp2pt_ss___20261003-030754/ramp_exact/1200m/exact_policy` | Fully neural CFR+, O_inverse_P_adaptive, 17,500 it. | **0.000708** | `artifacts/vm_20261012_final_backup/cfr_plus_18_adaptive_stage1/O_inverse_P_adaptive/policy_snapshots/17500/average_policy` | Best overall is hybrid ramp8m, **0.000291**; see below. Full-tree CFR+ 0.001971; FSP 0.01776. |
 | `r4_s4_h3_hp2pt_ss` | 18 | 20 | CFR+, 6,600 it. | **0.000984** | `artifacts/benchmark_runs/cfr_plus_runs/r4_s4_h3_hp2pt_ss___20260108-213001/policy` | – | – | – | FSP 0.05155 |
 | `r4_s4_h4_hp2pt_ss` | 18 | 35 | CFR+, 9,050 it. | **0.000911** | `artifacts/benchmark_runs/cfr_plus_runs/r4_s4_h4_hp2pt_ss___20260108-192548/policy` | – | – | – | CFR 0.003059; FSP 0.1027 |
 | `r6_s4_h2_hpt_ss` | 18 | 21 | FSP, 7,003 it. | **0.006584** | `artifacts/benchmark_runs/fsp_runs/r6_s4_h2_hpt_ss___20260103-234539/policy` | – | – | – | FSP 0.01631 |
@@ -73,13 +88,25 @@
 | Ramp-exact: sampled tabular CFR+ with an exact average | Tabular | **0.000449**, best table | `artifacts/cfr_plus_18_root_o4_followup/r4_s4_h2_hp2pt_ss___20261003-030754/ramp_exact/1200m/exact_policy` |
 | Root-schedule ramp, exact average (Part B, 1,140 min) | Tabular | 0.000707 | `artifacts/cfr_plus_18_root_schedules/r4_s4_h2_hp2pt_ss___20261002-000859/ramp_up/1140m/average_policy` |
 | Full-tree CFR+, 10,350 it. (January) | Tabular | 0.001971 | `artifacts/benchmark_runs/cfr_plus_runs/r4_s4_h2_hp2pt_ss___20260108-213016/policy` |
-| **O_inverse_P**: fully neural, call averaging + 1/t regret learning-rate decay + rebalanced roots, 16,500 it. | Neural | **0.000826**, best neural | `artifacts/cfr_plus_18_combined_recipe/main_20261006/O_inverse_P/16500/average_policy` |
+| **O_inverse_P_adaptive**: call averaging + rebalanced roots + adaptive regret LR, 17,500 it. | Neural | **0.000708**, best fully neural recorded | `artifacts/vm_20261012_final_backup/cfr_plus_18_adaptive_stage1/O_inverse_P_adaptive/policy_snapshots/17500/average_policy` |
+| O_inverse_P: fully neural, call averaging + 1/t regret learning-rate decay + rebalanced roots, 16,500 it. | Neural | 0.000826 | `artifacts/cfr_plus_18_combined_recipe/main_20261006/O_inverse_P/16500/average_policy` |
 | O_inverse: fully neural, call averaging + 1/t regret learning-rate decay, 17,000 it. | Neural | 0.000881 | `artifacts/cfr_plus_18_regret_schedules/r4_s4_h2_hp2pt_ss___20261005-173319/O_inverse/17000/average_policy` |
 | P: fully neural, rebalanced roots, 15,000 it. (best of the run: 0.00156 at 18,000) | Neural | 0.001820 | `artifacts/cfr_plus_18_neural_recipe_ablations/r4_s4_h2_hp2pt_ss___20261005-051513/P/15000/average_policy` |
 | Neural CFR+ June reference (optimised) | Neural | 0.0241 | `artifacts/deep_cfr_plus_reference_runs/r4_s4_h2_hp2pt_ss___optimized_24r6s___20260621-201555/policy` |
 | Deep CFR June reference | Neural | 0.0837 | `artifacts/deep_cfr_reference_runs/r4_s4_h2_hp2pt_ss___20260620-115102/policy` |
 
-Every policy in this table was re-evaluated exactly on 5 October. The Deep CFR June reference's saved policy scores 0.0837; its run logged a best of 0.0815 earlier in training. The VM holds more snapshots of the running arms; this list will need updating when they finish.
+The [adaptive-controller result](../experiments/18_claim/2026-10-12_10-00-00_18_claim_adaptive_regret_lr_controller.md) is 0.000707846 at update 17,500. Its final point improves on the older fixed schedule, but the unmatched historical control and modest last-five-snapshot gain do not establish a general benefit from the controller. Ramp8m remains the overall recorded minimum; see the [method comparison](claim_exact_reference_comparison.md). Ramp8m and adaptive-A policy directories were verified locally for this update. The Deep CFR June reference's saved policy scores 0.0837; its run logged a best of 0.0815 earlier in training.
+
+## 18e: ordinary 18 claims plus EXACT
+
+Same 4 ranks, 4 suits, 2 cards per player and 10 hand types as ordinary 18, with `allow_exact=True`. There are **20 action outputs**: 18 claims, CALL and EXACT. EXACT wins when the last claim is the highest true configured claim; this is a different game, so its score is not a direct comparison with ordinary 18.
+
+The [ramp8m run](../experiments/18_claim/2026-10-27_00-12-00_18e_ramp8m.md) uses tabular sampled regrets, an 8M strategy reservoir per player, increasing roots and neural O4 averaging. Its best published O4 score is **0.0010802804**, at **135 measured training minutes / update 17,989**. Both seat best responses are exact; no sampling CI is needed. The user paused training at **172.2126 minutes / update 19,767** for laptop archival and eventual VM retirement. The last published O4 (165 minutes) scored 0.0011606987; the best and latest training states are distinct.
+
+- **Best policy in the laptop backup:** `artifacts/cfr18e_archive_20261027/files/artifacts/cfr18e_ramp8m_20261027/ramp8m/policy_snapshots/0135m/average_policy/`.
+- **Resumable checkpoint:** `artifacts/cfr18e_archive_20261027/files/artifacts/cfr18e_ramp8m_20261027/ramp8m/latest_checkpoint.pt`, at update 19,767. Backup README includes restoration steps; `local_verification.json` records checksums and load checks.
+- **Recorded evaluation:** [all snapshot scores before pausing](../data/cfr18e_paused_evaluations_20261027.json). Instance 57888713 was destroyed with approval on 27 October; dashboard 18804 is retired. The verified laptop archive is the retained copy.
+- The [15-minute probability-tail audit](../experiments/18_claim/2026-10-27_00-53-10_18e_o4_probability_tail_audit.md) tested postprocessing, but did not replace the saved policy. Its 0.005421 thresholded result is an audit result, not the latest policy recommendation.
 
 ## 30-claim spec (one exact result; other scores are lower bounds)
 
@@ -100,7 +127,46 @@ The 1,110-minute policy has **exact exploitability 0.017200** (`p_first = 0.5125
 - **The 1,110-min pick is flattered by selection.** It is the lowest of the fork's snapshots, chosen after seeing them all. On shared shards, every fork snapshot from 840 to 1,350 min is within about 0.002 of it, inside the paired noise. Its true depth-2 score is probably nearer 0.013.
 - The W512 entry was scored on 30 shards in the [precise checkpoint evaluation](../experiments/30_claim/2026-10-03_17-30-00_30_claim_precise_checkpoint_br.md), with the same responder. See the [5090 run report](../experiments/30_claim/2026-10-06_16-30-00_30_claim_rtx5090_current_run.md) for the full trajectory. A second fork (regret-fit LR `5e-5` from 960 min) was evaluated separately; its 1,050-minute depth-2 score was 0.01364 ± 0.00307.
 
-## How each was made
+## 69-claim policies by seat
+
+Spec `r6_s4_h4_hp2ptfhq_ss`: 6 ranks, 4 suits, 4 cards per player, 126 hand types; rank-high, pair, two pair, trips, full house and quads. **No exact exploitability is available.** M10+B and R06+B remain reproducible references. Mu11+S has a modest positive matched P1 result and is preserved as a candidate; rho continues the corresponding P2 experiment with S later play.
+
+### References, candidates and scores
+
+| Policy | What is played | Evidence / use |
+| --- | --- | --- |
+| **B** | D8M O4 neural policy throughout | Baseline for both seats, approximately 0.084 two-seat D1 discovered exploitability. [Recipe and archive](69_claim_neural_cfr_plus_recipe_and_lessons.md). |
+| **M10+B** | Learned P1 opening and first response, then B | Original final test: **48.8246% [48.6899, 48.9593] P1 wins** vs own fresh D1, 524,288 games. [M02–M10 trajectory](../experiments/69_claim/2026-10-23_06-16-00_69_claim_nested_m09_continuation.md#outcome-review-recorded-26-october-2026). |
+| **R06+B** | Learned P2 first two decisions, then B | **47.8048% [47.4680, 48.1417] P2 wins** vs optimized first two P1 decisions + own frozen D1, 65,536 games. [R results](../experiments/69_claim/2026-10-24_16-57-57_69_claim_r_two_decision_meta_loop.md#outcome-review-recorded-26-october-2026) and [matched Q/R selection](../experiments/69_claim/2026-10-25_15-45-00_69_claim_qr_common_attack_and_p2_selection.md). |
+| **S**, hybrid update 13,500 | Trainable early tables and neural suffix, now frozen | Own D1: **48.358% P1 / 49.344% P2 wins**. Stronger optimized-early + own-D1 tests give **46.861% P1 / 45.094% P2**. S2's D1 gain does not survive the stronger test; use S as the documented continuation experiment, not as an established replacement for R06. [Final report](../experiments/69_claim/2026-10-26_05-34-18_69_claim_fully_trainable_hybrid_cfr.md). |
+| **Mu11 (μ11)** | Learned P1 first two decisions, then frozen S1 | Own D1 **49.2488% [49.1290, 49.3687]**; optimized-first + own D1 **48.9804% [48.8603, 49.1005]**, 524,288 games. Small positive paired advantage over M10; mu now paused. [Matched final review](../experiments/69_claim/2026-10-27_04-38-24_69_claim_mu11_m10_matched_final_review.md). |
+| **Rho (ρ)** | Learn P2's first two decisions, then frozen S2 | Initial continuation columns are being built; no rho01 result in this review. Its S2 baseline is **45.094% [44.790, 45.397]** against optimized early + own D1. Remains at **2k** updates per solve. [Report](../experiments/69_claim/2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md). |
+
+The [M10 stronger-attack audit](../experiments/69_claim/2026-10-26_22-14-19_69_claim_two_optimized_p2_decisions.md) found P1 wins of 48.691% (D1), 48.498% (one optimized P2 decision) and 48.671% (two). The paired intervals did not demonstrate a stronger attack from the second optimized decision. These fresh 65,536-game results use a different evaluation stream from the original M10 final row above.
+
+Mu's historical index-time scores are archived [here](../data/experiment_monitor_review_20261027/mu_18802_index_update.json). The subsequent [matched panel](../data/cfr69_mu11_m10_matched_20261027.json) supports a small mu11 advantage against the measured attackers. Replay CIs do not include attacker construction error, and the different P1/P2 cutoffs still prevent comparing their distance to equilibrium.
+
+### Playable files and loading
+
+| Policy | Required files, relative to repository root | Availability checked / source |
+| --- | --- | --- |
+| B | `artifacts/cfr69_plateau_D8M_42752i/average_policy/` | Verified local. Its `blobs.npz` matches the nested-run copy at `artifacts/cfr69_opening_rollout_bench_20261020/base_policy/`. |
+| M10+B | `artifacts/cfr69_nested_meta_20261021/solve_m10/snapshot_06000/` (`opening.npy`, `response.npy`) **plus B** | Tables and B verified local. |
+| R06+B | `artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000/` (`p2_first.npy`, `p2_second_packed.npy`) **plus B** | Documented original 5090 run location; no copy at this exact local path. |
+| S | `artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/`: `average_policy/`, `p1_tables.pt.zst`, `p2_tables.pt.zst` | Documented original 5090 snapshot; not at this exact local path. Both early-table files are part of complete S. |
+| Mu | `artifacts/cfr69_mu_meta_20261026/solve_muNN/snapshot_02000/` through mu07, `snapshot_04000/` from mu08 **plus S1's neural suffix** | Laptop: `artifacts/cfr69_mu_archive_20261027/mu_snapshots_logs_resume.tar.zst`, kept compressed; paths shown are archive members. Selected scored candidate: `solve_mu11/snapshot_04000/`; mu12 is also retained. Keep `frozen_s.json`. VM 57859537 was destroyed; unarchived continuation columns require rebuilding. |
+| Rho | `artifacts/cfr69_rho_meta_20261026/solve_rNN/snapshot_02000/` **plus S2's neural suffix** | Expected output on original 5090; not yet a scored candidate. Keep `frozen_s.json`. |
+
+Use the composite loaders exercised by [the suffix-policy wrapper](../../scripts/cfr69_neural_suffix_policy.py), [R evaluation](../../scripts/evaluate_cfr69_r.py) and [mu evaluation](../../scripts/evaluate_cfr69_mu.py). The tables replace the named player's first **two decisions**, not the first two public claims. The suffix network applies from that player's third decision onward. See [remote experiment records](../../REMOTE_EXPERIMENTS.md) for current machine locations; VM addresses and tunnel availability can change.
+
+### Superseded recommendations
+
+- **P22+B** remains a useful historical opening-only control (45.9225% P1 wins vs corrected own D1). It predates the joint two-decision M solves.
+- Early guarded/unguarded response-table scores were inflated by an evaluator that bypassed saved response tables. Use the [corrected rescore](../experiments/69_claim/2026-10-21_04-46-00_69_claim_corrected_depth_one_rescore.md), not their withdrawn 49–54% figures, to judge those policies.
+- **Q** optimizes only P2's first decision; **R** optimizes its first two. The matched audit supports R06 over Q08. Plain P1 D1 at the opening was too weak to judge P2 reliably; optimized early play + own frozen D1 is the principal P2 diagnostic.
+- Fixed B/J win rates answer a different question from resistance to a tailored attacker. M/R's progress against attackers did not imply improvement against every fixed policy.
+
+## How each was made (historical small-game recipes)
 
 ### Tabular
 
@@ -129,15 +195,13 @@ The 1,110-minute policy has **exact exploitability 0.017200** (`p_first = 0.5125
      - plus an **O4 refit** at each snapshot: warm-started from the online network, 5,000 steps, batch 16,384, cosine `1e-3` → `1e-5`.
 
      The saved neural policy is the O4 refit. Section 1 of the [recipe explainer](neural_recipe_lessons_and_30_claim_plan.md#1-where-we-started-the-recipe-before-5-october-arm-c) explains step by step how strategy records, the reservoir, the online network and O4 fit together.
-  6. **Not yet combined with the above:**
-     - rebalanced player roots (arm P: player 1 at 0.6K, player 2 at 3K), which helps player 2;
-     - claim-probability input features, with a small effect.
+  6. **Later combinations:** O_inverse_P added rebalanced roots (player 1 at 0.6K, player 2 at 3K); adaptive-A then adjusted the regret learning rate per seat. Claim-probability features were a separate small-effect ablation, not part of the selected adaptive policy.
 
   See the [recipe explainer](neural_recipe_lessons_and_30_claim_plan.md) for the evidence behind each component.
 
 ## Gaps and caveats
 
-- **Neural policies exist for only three specs.** Since June, neural work has covered 18, 30 and 69 claims. Exact evaluation is available for 18 claims and one selected 30-claim policy, but not for the remaining 30-claim policies or 69 claims.
+- **Evaluation coverage differs by game.** Ordinary 18, 18e and smaller archived games can be evaluated exactly; one selected 30-claim policy also has an exact result. The 69-claim ranking remains attacker-dependent.
 - **Several January CFR+ runs on vast.ai** (listed as "Done" in `bluff_poker.xlsx`) are not in `artifacts/benchmark_runs`; their policies don't appear to be saved locally. For example `r6_s4_h2_hpt`, `r5_s4_h3_hpt`, `r5_s4_h4_hpt` and `r9_s4_h2_hp` have only FSP locally.
 - **Exploitabilities on small specs are not comparable across specs.** Small specs reach 10⁻⁴ easily, so a larger number on a bigger spec doesn't mean a worse method.
-- **The 18-claim neural entries** come from finished runs; the combined arm (O_inverse_P) was paused at 17,697 iterations.
+- **Availability is separate from a historical score.** Selected local paths were checked above, but the full January archive was not re-audited, and no new policy evaluations or training jobs were launched for this index update.

@@ -250,3 +250,17 @@ No such additional experiment was launched in this review.
   **2,048 / 4,096**. Dashboard remains port **18800**.
 - At the final VM check, **4.2 GiB disk space remained**. No historical
   artifacts were deleted by this analysis.
+
+## Later results and current interpretation — 27 October
+
+This report's figures and behavior tables remain the **10,500-update** audit.
+The run later paused at 13,514, after publishing **13,500** as S. The
+[main report's final-results section](2026-10-26_05-34-18_69_claim_fully_trainable_hybrid_cfr.md#final-snapshot-and-documentation-review--27-october)
+now contains all eight final whole-game scores, paired CIs, archived dashboard
+history, and the subsequent stronger attacker results.
+
+The key qualification to the earlier P2 interpretation is now measured:
+S2 wins **45.094% [44.790, 45.397]** against optimized early play + own D1,
+versus the historical R06 result **47.805% [47.468, 48.142]**. Thus improvement
+against direct D1 did not establish improvement against this stronger attack.
+No new behavior measurements were run for this documentation update.

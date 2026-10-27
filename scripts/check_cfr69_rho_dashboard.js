@@ -8,7 +8,7 @@ vm.createContext(context);vm.runInContext(script,context);
 setImmediate(()=>{
     if(nodes.error.textContent.startsWith('Dashboard connection:'))throw Error(nodes.error.textContent);
     if(!nodes.scores.innerHTML.includes('S 13500'))throw Error('Missing baseline');
-    const score={p2_win:.48,p2_win_ci95:[.477,.483],games:65536};
+    const score=html.includes('MU SERIES')?{p1_win:.48,p1_win_ci95:[.477,.483],games:65536}:{p2_win:.48,p2_win_ci95:[.477,.483],games:65536};
     data.baseline_early=score;data.rounds=[{tag:'RHO01',final:{D1:score},optimized:score,curve:[{update:2000,...score}]}];
     context.fixture=data;vm.runInContext('render(fixture)',context);
     if(!nodes.diagnostics.innerHTML.includes('48.0000%'))throw Error('Missing diagnostic numbers');

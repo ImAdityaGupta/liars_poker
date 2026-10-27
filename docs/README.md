@@ -1,16 +1,17 @@
 # Liar's Poker solver: documentation
 
-Start here. **30-claim scaling links updated 11 October 2026.**
+Start here. **Updated 27 October 2026.**
 
 | If you want… | Go to |
 | --- | --- |
-| **The best policy for any spec**, with its path, exact exploitability and how it was made | [Best policies by spec](explainers/best_policies_by_spec.md) |
-| **The current neural CFR+ recipe**: what each component does, why it is there, and the plan for 30 claims | [What moved the neural recipe, and a 30-claim plan](explainers/neural_recipe_lessons_and_30_claim_plan.md) |
+| **Which policy to use**, its files and how its strength was measured | [Best policies by spec](explainers/best_policies_by_spec.md) |
 | **Every experiment**: what it tested, what it found, current beliefs and next steps | [Experiment index](experiments/README.md) |
+| **69-claim neural CFR+**: the recipe that produced B and what hit the plateau | [Recipe and lessons](explainers/69_claim_neural_cfr_plus_recipe_and_lessons.md) |
+| **69-claim directions**: early tables, learned later play, stronger attacks and the proposed 117-claim game | [Research roadmap](experiments/69_claim/2026-10-26_06-04-00_69_and_117_claim_research_roadmap.md) |
+| **Current continuation experiments**: two early decisions with frozen hybrid S later | [Mu (P1)](experiments/69_claim/2026-10-26_20-20-33_69_claim_mu_frozen_hybrid_suffix.md), [rho (P2)](experiments/69_claim/2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md) |
+| **18e**: the EXACT action and the new ramp8m run | [Rules](explainers/exact_action.md), [experiment and exact evaluation](experiments/18_claim/2026-10-27_00-12-00_18e_ramp8m.md) |
 | **Background notes and proposals**: how the methods work, evaluation, search at play time | [Explainer index](explainers/README.md) |
-| How sampled and neural runs compare with exact CFR+ on the 18-claim spec | [Exact reference comparison](explainers/claim_exact_reference_comparison.md) |
-| How partial-expansion 30-claim runs compare by roots and claim-edge work | [30-claim recursive-Q work comparison](explainers/30_claim_recursive_q_work_comparison.md) |
-| What to test next at 69 claims, with cheap matches to reject weak candidates | [69-claim compute allocation screen](experiments/69_claim/2026-10-13_14-45-41_69_claim_compute_allocation_screen.md) |
+| The 18/30-claim foundations and method comparisons | [Neural recipe history](explainers/neural_recipe_lessons_and_30_claim_plan.md), [18-claim exact reference](explainers/claim_exact_reference_comparison.md), [30-claim work comparison](explainers/30_claim_recursive_q_work_comparison.md) |
 | How to run experiments on the remote GPU | [Remote experiments](../REMOTE_EXPERIMENTS.md) |
 
 ## Layout
@@ -24,6 +25,7 @@ Policies and checkpoints live in `artifacts/` (not tracked by git) locally, and 
 
 ## Conventions
 
-- **Exploitability** is the exact best responder's win rate moving first, plus its win rate moving second, minus 1 (0 at equilibrium; NashConv/2 for ±1 payoffs). Exact evaluation was completed for one selected 30-claim policy; most other 30-claim scores and the 69-claim scores are lower bounds from approximate best responses.
-- **Spec names**, for example `r4_s4_h2_hp2pt_ss`: ranks, suits, hand size, then the claim kinds (`h` rank-high, `p` pair, `2p` two pair, `t` trips, `fh` full house, `q` quads), with `ss` for suit symmetry. The "18-claim spec" is `r4_s4_h2_hp2pt_ss`, and the "30-claim spec" is `r5_s4_h3_hp2ptq_ss`.
-- Almost every run uses one seed (17). Treat small differences as unresolved unless they persist across snapshots.
+- **Exact exploitability** is the best responder's win rate moving first plus its win rate moving second minus 1 (NashConv/2 for ±1 payoffs). Available for small games, 18e and one selected 30-claim policy; not for 69 claims.
+- **69-claim scores** usually report the named player's win rate against a restricted attacker: higher is better. D1 and optimized early play + frozen D1 are different tests; neither certifies equilibrium. CIs cover sampling noise, not missed exploits.
+- **Spec names** encode ranks, suits, hand size and claim families; `ss` means suit symmetry. **18e** adds EXACT to ordinary 18 claims: it wins when the last claim is the highest true configured claim.
+- Most training comparisons use one seed. Small differences need matched evaluation and uncertainty, not just the best point on a curve.

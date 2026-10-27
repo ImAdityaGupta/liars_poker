@@ -1,6 +1,6 @@
-# 69 claims: how the nested meta policies M01–M10 play
+# 69 claims: how the nested meta policies M01–M10 and mu02 play
 
-This note began with M02, the second iteration; later sections add M07, M08, M09 and M10, J, and a breakdown of what P1 holds when it claims. Where a comparison included M08, it now includes M10, the last of the series, as well.
+This note began with M02, the second iteration; later sections add M07, M08, M09 and M10, J, and a breakdown of what P1 holds when it claims. Where a comparison included M08, it now includes M10, the last of the series, as well. The opening, claim-support, call and first-response figures also include mu02, from the [mu series](#mu02-the-m-recipe-with-the-hybrid-suffix-26-october-claude), which plays the hybrid suffix instead of B after P1's first two decisions.
 
 The [self-contained HTML version](2026-10-22_02-04-36_69_claim_nested_m02_policy_comparison.html) covers only the M01/M02 sections, up to *Next meta iteration*.
 
@@ -115,7 +115,7 @@ Gains are in percentage points, paired against pure B on the same games. "Openin
 
 ### Opening: high-card openings are gone
 
-![Opening claim distributions for B, J, P22, M02, M07, M08 and M10](cfr69_nested_m08_opening_comparison.png)
+![Opening claim distributions for B, J, P22, M02, M07, M08, M10 and mu02](cfr69_nested_m08_opening_comparison.png)
 
 | Opening | B | J | P22 | M02 | M07 | M08 | M10 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -267,6 +267,95 @@ Like every earlier solve, both started again from scratch, not from the previous
 - **Against fixed opponents it keeps M08's profile:** +0.22 points against B and −0.71 against J, relative to pure B.
 - **More of the same is unlikely to move the depth-one score.** That means more responders in the menu, or longer solves that start again. The two open checks from the M08 section still apply: an attacker that plans more than one step, and a paired comparison of the opening against P22's.
 - **M10 is the M-series P1 used downstream:** in the Q and R evaluations and as the fixed P1 in the later neural-suffix and hybrid runs.
+
+## mu02: the M recipe with the hybrid suffix (26 October; Claude)
+
+The [mu series](2026-10-26_20-20-33_69_claim_mu_frozen_hybrid_suffix.md) reruns the M recipe with one change: after its first two decisions P1 plays S1, the frozen hybrid average policy at update 13,500, instead of B.
+
+- **What is solved:** the tabular opening and first response, by nested CFR+ against a P2 menu of B, J, the full hybrid P2 (S2), CALL and D1(S1), plus one fresh depth-one responder per round. Each round restarts from scratch and runs 2,000 updates.
+- **mu02** is the second round; its menu adds D1(mu01).
+- **Data:** mu01–mu03 and S1's own opening and first-response tables were copied read-only from the mu VM's `cfr69_mu_meta_20261026` to `artifacts/cfr69_mu_meta_20261026/`. mu03 finished during this analysis; its optimized-first-reply score was still being built.
+
+The opening, claim-support, call and first-response figures in this note now include mu02 (orange), from the same scripts. S1, mu01 and mu03 appear only in the tables below, to keep the figures at eight policies. The per-hand numbers below are exact over the deal distribution, like the rest of this note.
+
+### Scores
+
+P1 win rates.
+
+| P1 | Own fresh depth-one P2 | Own optimized first reply, then depth-one | Fixed B | Fixed J | Full S2 | Opening claim true |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S1 (complete hybrid P1) | 48.60% [48.28, 48.92] | 46.86% [46.55, 47.17] | 50.06% [49.78, 50.34] | 53.04% [52.77, 53.32] | 49.86% [49.58, 50.14] | — |
+| mu01 | 48.13% [47.79, 48.46] | 46.69% [46.37, 47.01] | 50.59% [50.31, 50.88] | 53.52% [53.25, 53.80] | 50.14% [49.85, 50.42] | — |
+| **mu02** | **48.90%** [48.56, 49.23] | **48.56%** [48.22, 48.89] | 50.29% [50.00, 50.57] | 52.95% [52.67, 53.22] | 49.87% [49.59, 50.16] | 63.9% |
+| mu03 | 49.00% [48.67, 49.34] | pending | 50.19% [49.90, 50.47] | 52.87% [52.60, 53.14] | 49.84% [49.56, 50.13] | — |
+| M10 | 48.82% [48.69, 48.96] | — (M09: 48.70% [48.58, 48.82]) | 50.09% | 52.71% | — | 61.0% |
+
+- **Sample sizes.** Every mu and S1 score uses 65,536 games. M10's fixed-opponent scores use 262,144 games, and its fresh-responder score 64 × 8,192. No two rows are paired.
+- **Each P1 keeps its own later play.** The mu policies and S1 continue with S1; M10 continues with B. Each depth-one responder is built against its own P1, suffix included.
+- **The optimized first reply** holds P1's tables fixed, chooses P2's first reply to maximize its value against that P1, then plays the frozen depth-one responder. This is the construction of the [M09 audit](2026-10-24_02-52-30_69_claim_m09_optimized_early_r9_attack.md), so the M09 number is the comparable one; M10 has none. R06's 47.80% is not comparable, because its attacker optimizes two P1 decisions.
+
+What the scores show:
+
+- **mu02 is the first mu policy that the optimized first reply barely exploits.** It costs mu02 0.3 points over plain depth-one, against 1.7 points for S1 and 1.4 for mu01. These gaps compare unpaired runs; M09's paired gap was 0.25 points.
+- **On every score mu02 matches M10.** That holds against the fresh responder (48.90% against 48.82%), the optimized first reply (48.56% against M09's 48.70%), fixed B (50.29% against 50.09%) and fixed J (52.95% against 52.71%). All the differences are inside the intervals of unpaired runs. So far the hybrid suffix hasn't produced a measurable gain over the B-suffix M series.
+
+### Openings: high card is fading round by round
+
+| P1 | High card | Of which 6h | Pair | Two pair | Trips | Opening hand information | Opening distance from mu02 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B | 48.4% | 19.0% | 50.8% | 0.6% | 0.2% | 0.54 bits | 43.2% |
+| S1 | 58.3% | 17.5% | 41.3% | 0.2% | 0.2% | 0.40 bits | 51.6% |
+| mu01 | 18.4% | 11.0% | 80.0% | 0.4% | 1.1% | 0.84 bits | 12.0% |
+| **mu02** | **9.9%** | **6.3%** | **86.6%** | **1.5%** | **2.0%** | **0.90 bits** | — |
+| mu03 | 6.1% | 3.9% | 89.1% | 2.5% | 2.2% | 0.95 bits | 5.9% |
+| M10 | 0.5% | 0.2% | 92.2% | 4.0% | 3.2% | 1.06 bits | 18.5% |
+
+"Opening distance" is the deal-weighted total-variation distance between the two openings.
+
+- **mu02 still opens high card, but less each round.** The share goes 58% (S1), 18% (mu01), 10% (mu02), 6% (mu03), roughly halving each round. The M series fell at about the same pace from M03 on: 14.6%, 6.5%, 4.0%.
+- **Two-thirds of it is 6h,** the highest high card. 1h to 5h are each under 1%. B and S1 also favour 6h, the rung just below 11.
+- **Almost every hand opens high at the same rate.**
+  - By hand class: no pair 10.4%, one pair 9.5%, two pair 15.8%, trips 3.4%.
+  - Across hands, the middle 80% of deal mass opens high 6–13% of the time.
+  - The exceptions are low two pairs: 1122 opens high 29% of the time, and two pairs made only of 1s to 4s 21–29%. Hands above 13% are 6% of deals.
+  - Holding a 6 makes no difference: no-pair hands open high 10.6% of the time with a 6 and 10.1% without.
+  - So the high-card opening is a hand-independent mix laid over an M10-like opening. It is not a value claim. Its pattern across hands correlates 0.83 with mu01's and 0.64 with S1's.
+- **The rest of the opening is M10's, slightly blurred.** For one-pair hands (shares of that hand's openings):
+
+| Pair held | S1: high / own pair / other pair | mu02 | M10 |
+| --- | --- | --- | --- |
+| 11 | 58 / 13 / 28 | 11 / 4 / 77 | 1 / 0 / 86 |
+| 22 | 60 / 15 / 24 | 12 / 15 / 68 | 1 / 2 / 85 |
+| 33 | 62 / 25 / 13 | 11 / 68 / 19 | 1 / 66 / 28 |
+| 44 | 58 / 34 / 7 | 9 / 83 / 7 | 0 / 96 / 2 |
+| 55 | 56 / 38 / 7 | 8 / 88 / 5 | 0 / 98 / 2 |
+| 66 | 51 / 43 / 5 | 6 / 92 / 2 | 0 / 99 / 0 |
+
+- **Low pairs bluff a higher pair; 33 and up claim their own,** as in M10. Higher pairs open high less often.
+- **Strong hands claim their own hand less than in M10.** Two-pair hands open two pair 8% of the time (M10 23%), and trips hands open trips 19% (M10 31%); most of the rest is a pair.
+- **Openings are true about as often as M10's within each family:** high card 83% and pair 62% ([claim-support figure](#what-p1-holds-when-it-claims-23-october-claude)). Overall mu02's opening is true 63.9% of the time against M10's 61.0%, because high-card claims are usually true.
+
+### First response: between M10 and S1, and still moving
+
+- **Its distance from the others,** weighted by mu02's own roots with B as P2, is 19% from M10, 17.5% from S1, 15% from mu01 and 8.5% from mu03.
+- **At M08's roots (the call and first-response figures), mu02 plays much like M10.**
+  - Overall: calls 55.1% (M10 55.5%), raises true 48.3% (47.7%).
+  - After P2 raises to a pair, it calls 47.5% of the time (M10 49.4%, B 45.9%). Its calls win as often as M10's at every claim family.
+- **After its own high-card openings it responds almost exactly like S1.**
+  - These roots are 10% of mu02's first-response reach. It calls 20% of the time and raises mostly to a pair (46% of responses) or two pair (29%).
+  - At the same roots M10 calls 21%, raises to two pair 24% and to trips 6%. M10 rarely reaches these roots (0.5% of its openings), so its rows there carry little weight in its training.
+
+### What this means
+
+- **mu02 does open high card, but it looks like a habit being trained out, not a new idea.** The high-card share halves each round, is spread almost evenly over hands, and sits mostly on 6h. That is the B and S1 pattern shrinking.
+- **Its menu, not its starting point, drives the decline.** Every round restarts from scratch. The S1 fallback only fills unvisited rows, and opening rows are always visited.
+  - In the M series, high-card openings also survived until the menu held responders that punished them: 42.5% at M02, 14.6% at M03, 0.5% by M10. mu01's menu already contained D1(S1), which may be why it starts at 18% rather than near 43%.
+  - This analysis doesn't prove that mechanism.
+- **The S1 suffix hasn't changed where the opening is heading.** mu03 continues towards M10's opening, and mu02's scores match M10's.
+- **Next checks:**
+  - mu03's optimized-first-reply score;
+  - whether later rounds reach M10's 0.5% high card;
+  - a paired comparison of mu02 or mu03 against M10, to resolve differences of 0.1–0.2 points.
 
 ## J alongside B and the M series (23 October; Claude)
 

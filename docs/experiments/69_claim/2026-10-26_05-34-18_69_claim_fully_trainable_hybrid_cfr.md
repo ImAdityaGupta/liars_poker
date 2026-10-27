@@ -1,5 +1,10 @@
 # Fully trainable hybrid CFR+: both openings and suffixes
 
+**Current state (reviewed 27 October):** paused at 13,514; published S is
+13,500. Port 18800 remains a results monitor. See the final-results section
+below for all eight whole-game scores, CIs and the stronger rho baseline;
+earlier launch/overnight descriptions are historical.
+
 ## Question and authorization
 
 The user selected this experiment instead of continuing the suffix recipe screen
@@ -202,3 +207,68 @@ Verified through the actual localhost tunnel: **42,982 bytes in 1.57 seconds**,
 28 evaluation snapshots including update 12,000, and successful rendering of
 scores and CI graphics. Training was not paused; progress at update 12,148
 was confirmed. Only the dashboard process was restarted.
+
+## Final snapshot and documentation review — 27 October
+
+Port **18800** is this experiment. It is **paused at update 13,514**;
+the last published and evaluated average is **13,500**, subsequently frozen
+as **S** for rho/mu. The dashboard remains available as a results monitor,
+not evidence of ongoing hybrid training. Total measured training time was
+**7.35 hours**, with **107.873 billion sampled claim edges**. The latest update
+took 2.03 seconds, with traversal batches 2,048 / 4,096.
+
+### Final published whole-game scores
+
+65,536 deals per cell. Each row is the **named player's win rate**; higher is
+better. Changes and their CIs are the saved paired comparisons against the
+initial M10+B (P1) / R06+B (P2) policies. CIs cover evaluation sampling only.
+
+| Seat / opponent | Initial win | S at 13,500, 95% CI | Paired change, pp, 95% CI |
+| --- | ---: | --- | --- |
+| P1 / own fresh D1 | 49.079% | 48.358% [48.038, 48.678] | -0.721 [-1.118, -0.323] |
+| P1 / B | 50.140% | 49.911% [49.631, 50.191] | -0.229 [-0.541, +0.083] |
+| P1 / J | 52.788% | 52.835% [52.559, 53.111] | +0.047 [-0.257, +0.351] |
+| P1 / R06+B | 50.718% | 50.459% [50.183, 50.735] | -0.259 [-0.572, +0.054] |
+| P2 / own fresh D1 | 48.198% | 49.344% [49.014, 49.675] | +1.146 [+0.802, +1.490] |
+| P2 / B | 49.627% | 50.296% [50.020, 50.573] | +0.669 [+0.438, +0.901] |
+| P2 / J | 51.744% | 52.872% [52.595, 53.148] | +1.128 [+0.916, +1.339] |
+| P2 / M10+B | 49.282% | 50.034% [49.743, 50.325] | +0.752 [+0.584, +0.921] |
+
+P1 remains worse against its own fresh D1, while P2 improves against D1 and
+all three fixed opponents. The earlier 10,500 behavior figures remain useful
+but describe that checkpoint, not 13,500; the separate same-state suffix audit
+uses 12,500. Neither is silently relabelled as the final policy.
+
+### Stronger evaluation changes the interpretation
+
+The subsequent rho baseline evaluates this same S2 against **optimized P1 first
+two decisions + its own frozen full D1 continuation**:
+
+**S2 wins 45.094% [44.790, 45.397]**, n=65,536.
+
+Historical R06's corresponding score is **47.8048% [47.4680, 48.1417]**.
+This historical comparison is unpaired, but it clearly cautions against claiming
+that S2 is less exploitable than R06 solely from the direct-D1 improvement.
+The stronger attacker exposes weakness hidden by the direct-D1 opening.
+
+For S1, mu's separate baseline gives **46.861% [46.548, 47.174]**
+against optimized P2 first response + own D1. The P1 and P2 diagnostics optimize
+different numbers of attacker decisions and are not interchangeable estimates
+of exact exploitability. The [rho report](2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md)
+and [mu report](2026-10-26_20-20-33_69_claim_mu_frozen_hybrid_suffix.md) track the
+subsequent early-table reoptimization with S continuations.
+
+### Documentation and evidence map
+
+- This file: recipe, correctness, launch, final 13,500 scores and run state.
+- [Overnight results](2026-10-26_13-49-32_69_claim_hybrid_overnight_results.md):
+  10,500 strength trajectory, opening probabilities, cross-play and game lengths.
+- [Suffix behavior](2026-10-26_15-20-50_69_claim_hybrid_suffix_behavior.md):
+  12,500 versus B at identical third-and-later decision inputs, calls/entropy/raises.
+- [Archived dashboard evidence](../../data/experiment_monitor_review_20261027/hybrid_18800.json):
+  **all published evaluation snapshots**, final training state and last update.
+  [Stronger baseline evidence](../../data/experiment_monitor_review_20261027/rho_18801.json).
+
+This review reads existing results only. It does not restart hybrid training or
+run additional games. Old paragraphs referring to resumed training describe
+the earlier 26 October audits; the current state is the pause recorded above.

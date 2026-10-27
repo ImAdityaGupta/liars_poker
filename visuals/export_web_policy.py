@@ -64,7 +64,9 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".bin").write_bytes(blob.astype(blob.dtype.newbyteorder("<")).tobytes())
     meta = {
-        "spec": {"ranks": spec.ranks, "suits": spec.suits, "hand_size": spec.hand_size, "claim_kinds": list(spec.claim_kinds)},
+        # (allow_exact: a last output column for EXACT, after CALL and the claims)
+        "spec": {"ranks": spec.ranks, "suits": spec.suits, "hand_size": spec.hand_size, "claim_kinds": list(spec.claim_kinds),
+                 **({"allow_exact": True} if getattr(spec, "allow_exact", False) else {})},
         "claims": [claim_label(rules, i) for i in range(len(rules.claims))],
         "input_dim": policy.encoder.input_dim,
         "action_dim": policy.encoder.action_dim,
@@ -82,7 +84,7 @@ def main():
         for _ in range(a.n_tests):
             history, last = [], None
             for _ in range(rng.randrange(0, 6)):
-                raises = [x for x in rules.legal_actions_from_last(last) if x != CALL]
+                raises = [x for x in rules.legal_actions_from_last(last) if x not in rules.terminal_actions]
                 if not raises:
                     break
                 last = rng.choice(raises[: max(1, len(raises) // 2)])

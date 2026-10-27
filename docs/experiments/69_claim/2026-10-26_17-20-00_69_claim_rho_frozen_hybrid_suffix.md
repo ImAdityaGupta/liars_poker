@@ -1,5 +1,16 @@
 # Rho: two learned P2 decisions with a frozen hybrid suffix
 
+**27 October storage recovery:** Initial B/J/S and D1(S) continuation columns
+completed, but rho01's CFR stage waited with **4.18 GiB free** against an
+**8.36 GiB** launch requirement. With explicit approval, only **18 intermediate
+solver checkpoints** were deleted: M01-M09 and Q01-Q08 plus Q smoke. This freed
+**8.66 GiB**, bringing free space to **12.85 GiB**. Playable snapshots, logs,
+M10/Q09 checkpoints and all rho inputs were preserved. The existing runner
+automatically launched rho01's **2,000-update** solve, initially loading its
+saved columns; no duplicate runner or settings change. Exact audit:
+`approved_mq_checkpoint_cleanup_20261027.json` in the run directory, copied locally
+under `artifacts/cfr69_rho_maintenance_20261027/`.
+
 ## Question and hypothesis
 
 Can reoptimizing P2's early decisions around the learned hybrid continuation improve on R06, whose early decisions were optimized around B?
@@ -110,3 +121,58 @@ The control evaluator explicitly uses B for the B and M+B opponents. Passing S a
 - `scripts/tunnel_cfr69_rho_dashboard.ps1`: hidden local tunnel.
 
 The core rollout, CFR+, replay and backward-optimization implementations are the existing R paths, extended to distinguish the frozen defender suffix from fixed opponent networks.
+
+## Runtime check, 26 October evening
+
+The user reported slower-than-expected progress. A read-only production check
+found the runner healthy, all eight column workers active, and GPU utilization
+98%. It was building the initial **B1 versus S2** column, not still building D1(S).
+
+| Completed stage | Measured elapsed |
+| --- | ---: |
+| Full D1(S) column, 864,501 histories | 2 h 18 min |
+| Optimized early attacker construction | 12 min 3 s |
+| Independent optimized-attacker replay | 1 min 50 s |
+| Remaining S whole-game controls | 27 s |
+
+B's column reached **279,200 / 864,501 (32.3%)** after **1.48 hours**. Recent
+5/15/30-minute rates were **54.38 / 52.94 / 54.12 histories/s**. At those rates,
+approximately **three hours remain for B alone**. Public-history costs change,
+so this is a current-rate extrapolation, not a guaranteed finish time. J and S1
+columns follow; their full durations are not measured yet.
+
+The completed D1 column averaged 104.65 histories/s. Its first decision called
+immediately on approximately **92.86% of compatible hand pairs**, averaged across
+public histories. Those payoffs were exact and required no rollout. The fixed
+policy path integrates call probabilities and samples conditional raises, keeping
+trajectories until their remaining mass is below 1e-12. A small nonzero raise
+probability can therefore still incur a continuation rollout. This explains why
+fixed B can be more expensive than D1 despite avoiding responder search. It does
+not establish that the implementation is optimal: fixed-policy trajectory work
+is the next performance target, distinct from D1 scoring.
+
+The earlier roughly 2–3-hour estimate described a D1 column, not this entire
+four-column startup. That distinction was insufficiently clear. B/J/S are
+one-time setup costs; subsequent rounds normally add one new D1 column, plus
+CFR and evaluation. No run was paused or algorithm changed by this check.
+
+The stronger hybrid baseline is now available: **S2 wins 45.0938%
+[44.7904%, 45.3972%]** against optimized early play + own frozen D1, n=65,536.
+Its in-table prediction was 44.6750%; the independent replay is the reported
+score. Historical R06's corresponding score is 47.8048%, with the limitations
+of a historical, unpaired comparison noted above.
+
+## Status review, 27 October
+
+The temporary two-decision fixed-target evaluation ended after M10 at the
+user's request. Rho resumed on its original VM **55757575**, PID **1140224**,
+from **380,352 / 864,501** saved B-column histories; advancement to **382,240**
+was verified. No rho01 policy had been solved at this review: initial B/J/S
+columns still precede it. The [M10 report](2026-10-26_22-14-19_69_claim_two_optimized_p2_decisions.md)
+records the evaluation results and process handoff. Mu continues separately.
+
+The S2 baseline above is now also cross-linked in the
+[hybrid final-results report](2026-10-26_05-34-18_69_claim_fully_trainable_hybrid_cfr.md),
+so the direct-D1 P2 improvement is not presented without its stronger-attacker
+qualification. [Archived dashboard baseline evidence](../../data/experiment_monitor_review_20261027/rho_18801.json)
+is saved locally. Dashboard: **http://localhost:18801**.

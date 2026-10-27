@@ -1,0 +1,89 @@
+{
+  "now": 1793060702.4628122,
+  "status": {
+    "status": "running",
+    "stage": "column_b",
+    "meta": 0,
+    "started": 1793060454.6384673,
+    "updated": 1793060454.6384676,
+    "progress": "artifacts/cfr69_rho_meta_20261026/column_b/progress.json",
+    "pid": 1140224,
+    "menu_options": 5,
+    "error": null
+  },
+  "baseline": {
+    "B": {
+      "p2_win": 0.5057234374130939,
+      "p2_win_ci95": [
+        0.5029595462947489,
+        0.5084873285314389
+      ],
+      "games": 65536,
+      "seconds": 1.2169458866119385,
+      "seed": 20269000,
+      "snapshot": "artifacts/cfr69_rho_meta_20261026/seed_s",
+      "early_policy": null
+    },
+    "J": {
+      "p2_win": 0.5289564764819001,
+      "p2_win_ci95": [
+        0.5261947334738661,
+        0.5317182194899341
+      ],
+      "games": 65536,
+      "seconds": 0.5023794174194336,
+      "seed": 20269000,
+      "snapshot": "artifacts/cfr69_rho_meta_20261026/seed_s",
+      "early_policy": null
+    },
+    "M02": {
+      "p2_win": 0.5037661486247194,
+      "p2_win_ci95": [
+        0.5009689552878921,
+        0.5065633419615466
+      ],
+      "games": 65536,
+      "seconds": 0.678375244140625,
+      "seed": 20269000,
+      "snapshot": "artifacts/cfr69_rho_meta_20261026/seed_s",
+      "early_policy": null
+    },
+    "M10": {
+      "p2_win": 0.5042805583946228,
+      "p2_win_ci95": [
+        0.501371265979418,
+        0.5071898508098277
+      ],
+      "games": 65536,
+      "seconds": 0.5624010562896729,
+      "seed": 20269000,
+      "snapshot": "artifacts/cfr69_rho_meta_20261026/seed_s",
+      "early_policy": null
+    },
+    "D1": {
+      "p2_win": 0.5003946867557723,
+      "p2_win_ci95": [
+        0.4971299142082679,
+        0.5036594593032766
+      ],
+      "games": 65536,
+      "seconds": 20.874593019485474,
+      "seed": 20269000,
+      "snapshot": "artifacts/cfr69_rho_meta_20261026/seed_s",
+      "early_policy": null
+    }
+  },
+  "baseline_early": {
+    "p2_win": 0.45093799713872684,
+    "p2_win_ci95": [
+      0.4479043416228125,
+      0.4539716526546412
+    ],
+    "games": 65536,
+    "seconds": 106.36219191551208,
+    "seed": 20269000,
+    "snapshot": "artifacts/cfr69_rho_meta_20261026/seed_s",
+    "early_policy": "artifacts/cfr69_rho_meta_20261026/evaluation_s/optimized_early_d1/early_policy.npz"
+  },
+  "rounds": []
+}

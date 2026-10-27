@@ -1,5 +1,182 @@
 # Running experiments on rented machines
 
+**Rho disk wait cleared, 27 October:** User approved deleting only the older
+M01-M09 solver `checkpoint.pt` files and Q01-Q08 plus Q smoke `checkpoint.pt`
+files. **18 files / 8.66 GiB** removed; free space rose from **4.18 to 12.85 GiB**.
+All playable snapshots/logs, M10 and Q09 checkpoints, and current rho inputs are
+preserved. Existing runner **1140224** automatically left its 8.36 GiB storage
+gate and launched **rho01 CFR, 2,000 updates**, child PID **1172321**. No duplicate
+runner or manual restart. Exact deletion audit:
+`artifacts/cfr69_rho_meta_20261026/approved_mq_checkpoint_cleanup_20261027.json`
+on the VM; local copy under `artifacts/cfr69_rho_maintenance_20261027/`.
+Dashboard: **http://localhost:18801**.
+
+**Mu destroyed; rho dashboard restored, 27 October:** With explicit user
+approval, **57859537** was destroyed and verified absent from a fresh Vast
+listing. **55757575 is the sole remaining instance and continues rho training.**
+Its dashboard server was healthy; the missing local tunnel was restored using
+`scripts/tunnel_cfr69_rho_dashboard.ps1` (hidden helper PID **26276**).
+**http://localhost:18801** returns live data. Training was not restarted or
+modified. Mu's verified 366 MiB laptop archive remains intact; unarchived
+continuation columns and older checkpoints are now gone with the VM. Future
+meta iterations require rebuilding those columns. Evidence: the archive folder's
+`destruction.json` and `instances_after_destruction.json`. Earlier stop/storage
+notes below are historical.
+
+**Mu GPU released, 27 October:** With user authorization, instance **57859537**
+was **stopped** and verified `actual_status: exited`; it was not destroyed.
+Original rho instance **55757575** remains running and advancing. Mu dashboard
+18802 is now offline intentionally. The full remote mu run is retained on disk.
+
+The corrected laptop backup is
+`artifacts/cfr69_mu_archive_20261027/mu_snapshots_logs_resume.tar.zst`:
+**383,435,874 bytes / 365.67 MiB**, SHA-256
+`42707efd55d50a01db08604a067fa7ddb70272e162a3fa273b0fe2e2477f1da7`.
+It contains final mu01-mu12 snapshots, latest mu12 checkpoint (4k), logs/results,
+small metadata and the required S suffix. It stays compressed: **do not bulk
+extract or load the checkpoint on the laptop**. An initial overbroad archival
+attempt caused memory pressure; its local archive and partial extraction were
+removed after the compact backup verified. No remote artifacts were deleted.
+Continuation tables and older checkpoints remain on the stopped VM; advancing
+meta iterations requires those columns or rebuilding them. Storage charges
+continue while the instance exists. Recovery details, checksum verification and
+stop evidence are in the backup folder. Earlier mu running notes are historical.
+
+**18e instance destroyed, 27 October 03:52 UTC:** With explicit user approval,
+**57888713** was destroyed and verified absent from a fresh Vast listing.
+The verified laptop backup is `artifacts/cfr18e_archive_20261027/`; deletion
+confirmation is `destruction.json` there. **55757575 and 57859537 remain**;
+neither was changed. The old 18e SSH endpoint and dashboard 18804 are retired.
+The archival and launch notes below are historical.
+
+**18e paused for archival, 27 October:** User requested pausing ramp8m and
+downloading its best O4, resumable checkpoint and logs in preparation for
+destroying **57888713**. Clean pause: **19,767 updates / 172.2126 training
+minutes**; trainer, fitter and evaluator exited. Best O4 is **0135m**, update
+**17,989**, exact exploitability **0.001080280395158395**. The newer rolling
+checkpoint restores successfully and has both 8M reservoirs, with no pending
+shared-memory refit. Full archive is **359,564,543 bytes**, SHA-256
+`5d0ef12fc3e0b0e0513f27d7d80d6a0d5ef790da9a238892073af5437175811b`.
+Local destination: `artifacts/cfr18e_archive_20261027/`; **transfer and extraction
+verified**: archive SHA-256, all 200 manifest-listed file hashes, and a local
+load/action query of the best O4 passed. The 201st archived file is the manifest
+itself. Evidence: `local_verification.json`. Resume steps
+are in its README. The instance was subsequently destroyed with explicit
+approval; see the verified destruction record above. Other VMs are unchanged.
+
+**Mu schedule update, 27 October:** User requested 4,000 CFR+ updates for future
+mu rounds. On **57859537**, mu07's 2k solve was already complete; the runner
+paused after its evaluation and resumed with `solve_schedule.json` applying
+**4k from mu08 onward** (`2x1000,3x3000`, batch 32,768). Completed mu01–mu07
+remain at 2k. Future final policies/responders use `snapshot_04000`.
+Dashboard **18802** now resolves targets dynamically. Rho stays at 2k.
+See the mu experiment's schedule-increase section and per-round `solve_plan.json`.
+
+**Latest handoff, 27 October:** User accepted the M10 fixed-target result and
+ended the remaining B/S evaluation queue. On original trainer **55757575**,
+the scoped stop ended queue PID 1136018 and its workers; all M10 results and
+9,101 partial B roots are preserved. **Rho is resumed**, PID **1140224**,
+stage `column_b`, from 380,352 saved histories; verified advancing at
+382,240/864,501, original eight-worker configuration. Dashboard **localhost:18801**.
+Fixed-target dashboard 18803 remains available with status `stopped`.
+See `user_finish_handoff.json` and `rho_resume.json` in
+`artifacts/cfr69_two_reply_attack_20261026` and the M10 results/handoff sections
+in its experiment report. Mu and 18e are untouched. Earlier pause/run notes
+below are historical.
+
+**18e ramp8m, 27 October:** New authorized RTX 5090 instance **57888713**,
+**$0.68333/hour**, 150 GB disk, about 64 GB RAM, 24 allocated CPU threads.
+Direct SSH **122.117.118.68:35153**, key `~/.ssh/arena_key`, workspace
+`/root/liars_poker`, Python `/venv/main/bin/python`. Dedicated run
+`artifacts/cfr18e_ramp8m_20261027`; dashboard **localhost:18804**; tmux
+`cfr18e_ramp8m` and `cfr18e_dashboard`. Read `supervisor.json` and train/fit/eval
+logs before launching anything. The recipe uses CPU tabular updates and GPU O4
+refits, 20 measured training hours, full exact exploitability after snapshots.
+Local tunnel `scripts/tunnel_cfr18e_ramp8m.ps1`. Existing 69-claim VMs are untouched.
+See `docs/experiments/18_claim/2026-10-27_00-12-00_18e_ramp8m.md` for checks and launch state.
+Do not stop or destroy this VM without permission.
+
+**Latest task, 26 October evening:** User authorized pausing rho to evaluate
+two optimized P2 decisions against M10+B, B and S1. Rho is paused with
+380,352/864,501 B-column histories saved. On original trainer **55757575**,
+`artifacts/cfr69_two_reply_attack_20261026` is running in tmux `cfr69_two_reply`;
+dashboard **localhost:18803**, hidden local tunnel PID **32580**. Eight workers,
+64 range samples/action, then 65,536 paired evaluation games. Queue automatically
+resumes rho after all three targets (or a caught failure). Read both status files
+before starting anything else. Mu continues on **57859537**. Neither VM was stopped.
+See `docs/experiments/69_claim/2026-10-26_22-14-19_69_claim_two_optimized_p2_decisions.md`.
+
+**Attacker speed update:** Exact certain-CALL and terminal-node shortcuts are
+enabled in the queue (`config.json: exact_shortcuts=true`). The scoped restart
+preserved **13,682 M10 roots**; new queue PID **1136018** was verified progressing
+at 13,732 roots. Rho stays paused, mu is unaffected. Checks across M10/B/S passed;
+details and timings are in the experiment report and `shortcut_checks.json`.
+
+**Latest state, 26 October cleanup:** The user explicitly authorized destroying
+all old benchmark instances while preserving trainer **55757575**. Instances
+**57851016**, **57850939**, and **57856782** are now destroyed and absent from
+the fresh Vast listing. Their small result archives remain local. Older notes
+below describe their historical endpoints, not live machines.
+
+Newly authorized lower-cost candidate: **57859537**, RTX 5090, Ryzen 5950X,
+32 effective CPU threads, 64 GB RAM, **150 GB disk**, **$0.56167/hour**.
+Its acceptance benchmark is complete: **36.92 histories/s** versus the original's
+39.00 on the matched window, about 10% more cost per history. Direct SSH is
+**115.79.58.131:25028**. **Mu is now running**, launched 26 October at 20:23 UTC
+with explicit user approval. Workspace `/root/liars_poker`, Python
+`/venv/main/bin/python`, run `artifacts/cfr69_mu_meta_20261026`, tmux `cfr69_mu`.
+First stage is D1(S1)'s full three-claim column, then the optimized-first-response
+baseline, B/J/full-S2 columns, and automatic mu01/mu02/... menu expansion.
+Dashboard **http://localhost:18802**, tmux `cfr69_mu_dashboard`; local hidden
+tunnel PID **35156**, `scripts/tunnel_cfr69_mu_dashboard.ps1`. Checks passed;
+initial production check showed 224/52,394 histories and 83% GPU utilization.
+See `docs/experiments/69_claim/2026-10-26_20-20-33_69_claim_mu_frozen_hybrid_suffix.md`.
+Do not destroy trainer **55757575**.
+Provisioning/benchmark automation has completed (former local Python PID
+**28928**, `scripts/provision_cfr69_value_benchmark.py`). Read
+`artifacts/cfr69_machine_bench_20261026/value5090/status.json` and `provision.log`
+before attempting manual setup or launching work. It waited for provider startup,
+copies the frozen bundle directly from the trainer, validates its checksum,
+runs the bounded benchmark, and copies results back. It never rents, stops or
+destroys an instance. Do not deploy a competing benchmark while it is active.
+
+## 26 October: bounded rho machine comparison
+
+The existing 5090 instance **55757575**, direct SSH `175.155.64.241:19239`,
+continues rho at `/root/liars_poker/artifacts/cfr69_rho_meta_20261026`.
+It was not paused or benchmarked separately for this comparison.
+
+Two additional benchmark instances were **stopped with explicit user approval**
+after their results were saved; Vast reports `exited`:
+
+- **57851016**, RTX 3090, direct SSH `222.230.13.166:55164`, $0.30778/hour.
+- **57850939**, RTX 6000D, direct SSH `93.91.156.93:44060`, $1.39222/hour.
+
+Both use `/root/liars_poker` and `/venv/main/bin/python`. Results are under
+`artifacts/cfr69_machine_benchmark`; small evidence archives are copied locally
+to `artifacts/cfr69_machine_bench_20261026/{3090,6000d}`. The optimized mu builder
+is checked on these workers; it has not been copied over the active 5090
+builder. No permanent evaluator or new full-column job was launched there.
+Keep following the user's instruction to obtain permission before stopping or
+destroying rented instances. See the
+[comparison report](docs/experiments/69_claim/2026-10-26_18-00-00_69_claim_mu_port_and_machine_benchmarks.md)
+before assigning work; this 6000D did not outperform the existing 5090 on the
+matched continuation workload.
+
+Follow-up candidate **57856782** is a second RTX 5090 with Ryzen 9950X,
+32 effective CPU threads, about 190 GB RAM and 150 GB disk, at **$0.92167/hour**.
+Direct SSH is `222.230.13.166:58509`; workspace `/root/liars_poker`, Python
+`/venv/main/bin/python`. Its short rho benchmark is complete; no long mu run has been
+assigned. The user questioned the 71% premium over the original 5090; measure
+cost per completed history before recommending long use. The first attempted
+7950X offer was unavailable and created no instance. Check current Vast state
+if this endpoint stops working.
+Measured throughput was 39.15 histories/s versus the original's 39.00 on the
+same 2,048-history completion window. It did not justify the 71% price premium.
+Results are saved locally in `artifacts/cfr69_machine_bench_20261026/5090_records.tar.gz`.
+It is idle, with a stop-permission question pending; do not infer permission
+from the earlier approval for the 3090 and 6000D.
+
 **Agent access:** Read this file before diagnosing a VM. The SSH key lives outside
 the workspace, so a sandboxed shell can report `Permission denied` even when the
 VM is healthy. Use the documented key and current direct SSH address with an

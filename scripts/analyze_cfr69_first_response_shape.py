@@ -1,4 +1,4 @@
-"""How P1's first response depends on its opening and P2's raise: B, J, M02, M07, M08 and M10.
+"""How P1's first response depends on its opening and P2's raise: B, J, M02, M07, M08, M10 and mu02.
 
 Exact over the ordered deal distribution. Roots are weighted by M08's opening and B's reply as P2, the same weighting
 as analyze_cfr69_claim_support.py. Also records how B and J, playing P2, reply to each family of M08's openings.

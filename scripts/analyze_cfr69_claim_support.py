@@ -1,4 +1,4 @@
-"""How much of each claim P1 holds when it opens, raises or calls: B, J, P22, M02, M07, M08 and M10.
+"""How much of each claim P1 holds when it opens, raises or calls: B, J, P22, M02, M07, M08, M10 and mu02.
 
 Exact over the ordered deal distribution; P2's first reply is B, and first responses are weighted by M08's opening.
 For a single-rank claim (high card, pair, trips, quads) "held" is the number of cards of that rank in P1's hand, so a
@@ -33,7 +33,10 @@ from scripts.plot_cfr69_nested_m02_policy import COLORS, FAMILY_COLORS, SHORT_NA
 A = ROOT / "artifacts"
 META = A / "cfr69_nested_meta_20261021"
 SNAPSHOTS = {"M02": META / "solve_m02/snapshot_01000", "M07": META / "solve_m07/snapshot_02000",
-             "M08": META / "solve_m08/snapshot_04000", "M10": META / "solve_m10/snapshot_06000"}
+             "M08": META / "solve_m08/snapshot_04000", "M10": META / "solve_m10/snapshot_06000",
+             # mu02 keeps P1's first two decisions and then plays the frozen hybrid S1 suffix, not B; copied from the
+             # mu VM's cfr69_mu_meta_20261026.
+             "mu02": A / "cfr69_mu_meta_20261026/solve_mu02/snapshot_02000"}
 OUTPUT = ROOT / "docs/figures/cfr69_nested_claim_support.json"
 OPENING_FIGURE = ROOT / "docs/experiments/69_claim/cfr69_nested_m08_opening_comparison.png"
 SUPPORT_FIGURE = ROOT / "docs/experiments/69_claim/cfr69_nested_claim_support.png"
