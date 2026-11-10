@@ -1,5 +1,8 @@
 # Rho: two learned P2 decisions with a frozen hybrid suffix
 
+**Final result (written up 29 October):** rho07 extended 5k scores **48.7711% [48.7436%, 48.7986%] P2 wins** against optimized early play + its own frozen D1. All requested evaluation is complete. [Full results and figures](2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md#final-results-completed-5k-diagnostic-29-october-write-up).
+
+
 **27 October storage recovery:** Initial B/J/S and D1(S) continuation columns
 completed, but rho01's CFR stage waited with **4.18 GiB free** against an
 **8.36 GiB** launch requirement. With explicit approval, only **18 intermediate
@@ -176,3 +179,111 @@ The S2 baseline above is now also cross-linked in the
 so the direct-D1 P2 improvement is not presented without its stronger-attacker
 qualification. [Archived dashboard baseline evidence](../../data/experiment_monitor_review_20261027/rho_18801.json)
 is saved locally. Dashboard: **http://localhost:18801**.
+# 28 October follow-up: extend rho07
+
+The rho08 continuation builder is paused while we reconstruct and extend rho07
+to 5,000 CFR+ updates, increasing deals per update fourfold after 2,000. The menu
+and S suffix stay fixed. Snapshots and batched evaluations run every 500 updates.
+Original results remain intact. See the
+[extended-solve report](2026-10-28_15-11-08_rho07_extended_cfr.md) for the missing
+historical regret checkpoint, reconstruction check, schedule and evaluation scope.
+
+## Final results: completed 5k diagnostic (29 October write-up)
+
+**Best measured rho policy: reconstructed rho07 at 5,000 updates, 48.7711% [48.7436, 48.7986] P2 wins**
+against optimized early play plus its **own** frozen D1 continuation, over
+**4,194,304 games**. The target keeps S13500 as its P2 neural suffix.
+
+Relative to original rho07: **+0.3477 pp [+0.3231, +0.3722]**. Relative to R06+B:
+**+0.7736 pp [+0.7481, +0.7992]**. These paired intervals use saved matched counter-stream
+samples, with each defender facing its own attacker; they are not head-to-head scores.
+
+![Rho meta-iteration results with direct and optimized-start attackers](../../figures/rho_final_meta_20261029.png)
+
+| Target policy | P2 wins vs direct own D1 [95% CI] | P2 wins vs optimized early + own D1 [95% CI] |
+| --- | --- | --- |
+| R06 | 48.6562% [48.6025, 48.7099] | 47.9974% [47.9705, 48.0244] |
+| rho01 | 49.2942% [49.2395, 49.3489] | 46.3355% [46.3058, 46.3652] |
+| rho02 | 49.1146% [49.0593, 49.1699] | 47.9924% [47.9641, 48.0207] |
+| rho03 | 49.0033% [48.9467, 49.0600] | 48.3176% [48.2908, 48.3445] |
+| rho04 | 48.9794% [48.9250, 49.0337] | 48.3989% [48.3721, 48.4257] |
+| rho05 | 48.9696% [48.9153, 49.0238] | 48.4179% [48.3910, 48.4448] |
+| rho06 | 49.0020% [48.9472, 49.0568] | 48.4253% [48.3978, 48.4529] |
+| rho07 | 49.0293% [48.9762, 49.0825] | 48.4234% [48.3970, 48.4499] |
+| **rho07 extended 5k** | **49.3498% [49.3215, 49.3780]** | **48.7711% [48.7436, 48.7986]** |
+
+Original policies use their 2,000-update snapshots. All optimized-start rows
+have 4,194,304 games. Direct-D1 rows have 1,048,576, except extended 5k
+(4,194,304). All percentages are from **P2's perspective**.
+
+### What the series established
+
+1. **S alone was vulnerable to a better opening attacker.** Its original
+   optimized-start replay was 45.0938% [44.7904%, 45.3972%], n=65,536.
+   This lower-precision baseline is historical; it was not rerun here.
+2. **Reoptimizing early P2 decisions with S2 continuations helped.** Rho01
+   through rho04 improved substantially under the stronger diagnostic, even
+   while the direct-D1 score fell. Direct D1 alone would misread this trend.
+3. **Late menu expansion plateaued.** Original rho07 minus rho06 was
+   -0.0019 pp [-0.0224, +0.0186] on matched samples. No measurable gain.
+4. **More CFR+ computation on the existing menu still helped.** The final
+   stronger diagnostic confirms a gain beyond that meta-iteration plateau.
+   It does not isolate extra updates from increased deals/update or
+   reconstruction differences, because all three changed together.
+
+![Rho07 fixed-menu extension and final stronger-attacker comparison](../../figures/rho_final_extension_20261029.png)
+
+### What the final diagnostic actually did
+
+Freeze the exact extended 5k policy. Build a **new continuation column for
+D1 of that policy**, covering 864,501 four-claim histories with 16 rollout
+replicates. Optimize the attacker's first two P1 decisions by exact backward
+induction over those sampled continuation values. Thereafter the attacker
+uses that frozen D1 policy. Independently replay the resulting complete
+attacker against the frozen target. No new defender or menu iteration ran.
+
+The table predicted **48.7625%** P2 wins;
+the independent replay gave **48.7711% [48.7436, 48.7986]**. The close agreement is reassuring
+for this diagnostic, but does not bound exploits outside this attacker class.
+Scalar/native parity on 128 matched trajectories had maximum score error
+**2.99e-07**, with policy-row error **0**. Saved
+input hashes identify the exact suffix, target tables and optimized attacker.
+
+| Final diagnostic stage | Measured elapsed |
+| --- | ---: |
+| New own-D1 continuation column | 129.07 min |
+| Early backward optimization | 11.53 min |
+| 4,194,304-game replay scoring | 29.98 s |
+| Entire pipeline, including startup/checks | 141.53 min |
+
+The expensive operation remains continuation construction, not high-sample
+replay. The column used eight workers and averaged 111.63 histories/second.
+
+### Interpretation and limits
+
+- The best measured P2 candidate in this comparison is **rho07 extended 5k + S2**.
+- This supports insufficient optimization of the fixed menu as one contributor
+  to the plateau; it does not prove additional meta iterations would be useless.
+- The extension is a **reconstructed run**, not an exact resume of original
+  rho07. Its reconstructed 2k policy differs from the original. Intermediate
+  extension checkpoints only have direct-D1 scores, so there is no measured
+  stronger-attacker learning curve within that reconstructed run.
+- CIs describe game-sampling noise conditional on the frozen policies.
+  They exclude continuation Monte Carlo error, attacker optimization error
+  and attacks outside optimized early play plus D1. These are not exact
+  exploitability measurements. R06 uses B suffix; rho uses S2, so that
+  comparison does not isolate suffix quality from early policy optimization.
+- Meta iterations remain stopped. The evaluation pipeline is complete;
+  this write-up launched no new training or evaluation.
+
+### Reproducibility and artifact locations
+
+- Final policy: `artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000`.
+- Neural suffix: `artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy`.
+- New attacker and scores: `artifacts/cfr69_rho07_5k_diagnostic_20261028/`
+  (`optimized_early/early_policy.npz`, `replay/rho07_ext_05000/optimized/`).
+- [Final evidence, hashes, paired differences and timings](../../data/rho07_final_report_evidence_20261029.json).
+- [Original-series precision scores](../../data/rho_tensor_precision_20261028.json).
+- [Paired intermediate-checkpoint comparisons](../../data/rho_paired_late_comparisons_20261028.json).
+- Figure/report generator: `scripts/report_rho_final.py`; PNG and SVG figures
+  are saved under `docs/figures/rho_final_*_20261029.*`.

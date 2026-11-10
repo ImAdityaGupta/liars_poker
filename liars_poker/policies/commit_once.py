@@ -158,7 +158,7 @@ class CommitOnceMixture(Policy):
         tab = TabularPolicy()
         tab.bind_rules(rules)
 
-        hands = possible_starting_hands(spec)
+        hands_by_player = [possible_starting_hands(spec, pid) for pid in (0, 1)]
 
         def histories(history: Tuple[int, ...]) -> List[Tuple[int, ...]]:
             yield history
@@ -178,7 +178,7 @@ class CommitOnceMixture(Policy):
             if history and is_terminal_action(history[-1]):
                 continue
             pid = len(history) % 2
-            for hand in hands:
+            for hand in hands_by_player[pid]:
                 infoset = InfoSet(pid=pid, hand=hand, history=history)
                 if infoset in seen:
                     continue

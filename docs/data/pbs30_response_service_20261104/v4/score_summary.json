@@ -1,0 +1,13 @@
+{
+  "phase": "score",
+  "results": [
+    {
+      "kind": "warm_replay",
+      "seconds": 35.89928659499856,
+      "score_max_error": 0.0,
+      "newly_solved_mean_rows": 0,
+      "note": "Identical games used for timing only; not additional statistical samples"
+    }
+  ],
+  "complete": true
+}

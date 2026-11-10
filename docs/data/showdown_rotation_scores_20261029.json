@@ -1,0 +1,534 @@
+{
+  "retrieved_utc": "2026-10-29T22:08:22.657701+00:00",
+  "rows": [
+    {
+      "game": "2v3",
+      "latest": {
+        "snapshot": "00012500i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v3/snapshots/00012500i/average_policy",
+        "iteration": 12500,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 2,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true,
+          "hand_size_p2": 3
+        },
+        "training_min": 186.49555575847626,
+        "cumulative_sampled_claim_edges": 34497337401,
+        "policy_sha256": "6b4f0528e9f50ac0091385021f52cfca5a1bb54a69b31afb379b3c774c16b4ad",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.4526265511906055,
+        "p_second": 0.5555312303711645,
+        "seat_ci95": [
+          [
+            0.451895225453228,
+            0.453357876927983
+          ],
+          [
+            0.5548170947121008,
+            0.5562453660302281
+          ]
+        ],
+        "exploitability_estimate": 0.008157781561769939,
+        "low": 0.007135613731275881,
+        "high": 0.009179949392263997,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 1.0338523310492747,
+        "updated_unix": 1793226330.3955925,
+        "target_p1_win": 0.4444687696288355,
+        "target_p2_win": 0.5473734488093944,
+        "target_p1_ci95": [
+          0.4437546339697719,
+          0.44518290528789917
+        ],
+        "target_p2_ci95": [
+          0.546642123072017,
+          0.548104774546772
+        ]
+      }
+    },
+    {
+      "game": "2v3-hybrid",
+      "latest": {
+        "snapshot": "00015000i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v3-hybrid/snapshots/00015000i/average_policy",
+        "iteration": 15000,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 2,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true,
+          "hand_size_p2": 3
+        },
+        "training_min": 240.65089407162256,
+        "cumulative_sampled_claim_edges": 56453865527,
+        "policy_sha256": "04a009ee8ab6e1c6ebee8608be4d3ab1a65b8217efb35f8aba160755a567cf94",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.4483848998351606,
+        "p_second": 0.553359154847103,
+        "seat_ci95": [
+          [
+            0.4476958348457644,
+            0.4490739648245568
+          ],
+          [
+            0.5526590792299226,
+            0.5540592304642833
+          ]
+        ],
+        "exploitability_estimate": 0.0017440546822635739,
+        "low": 0.0007617530842896649,
+        "high": 0.0027263562802374826,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 0.60507766995579,
+        "updated_unix": 1793295925.191158,
+        "target_p1_win": 0.44664084515289704,
+        "target_p2_win": 0.5516151001648394,
+        "target_p1_ci95": [
+          0.4459407695357167,
+          0.44734092077007737
+        ],
+        "target_p2_ci95": [
+          0.5509260351754433,
+          0.5523041651542355
+        ]
+      }
+    },
+    {
+      "game": "2v4",
+      "latest": {
+        "snapshot": "00010000i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v4/snapshots/00010000i/average_policy",
+        "iteration": 10000,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 2,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true,
+          "hand_size_p2": 4
+        },
+        "training_min": 143.58629153717678,
+        "cumulative_sampled_claim_edges": 24699442407,
+        "policy_sha256": "6422e3c81b1f2ef62de6c86408d9a548b0137c4afc83744c66f2cd503b84cd68",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.3858421889069998,
+        "p_second": 0.6318074465282784,
+        "seat_ci95": [
+          [
+            0.38519771267183867,
+            0.3864866651421609
+          ],
+          [
+            0.6310420303774604,
+            0.6325728626790963
+          ]
+        ],
+        "exploitability_estimate": 0.0176496354352782,
+        "low": 0.016649029867823965,
+        "high": 0.018650241002732434,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 1.7876065539894626,
+        "updated_unix": 1793235560.245238,
+        "target_p1_win": 0.36819255347172164,
+        "target_p2_win": 0.6141578110930002,
+        "target_p1_ci95": [
+          0.3674271373209037,
+          0.36895796962253957
+        ],
+        "target_p2_ci95": [
+          0.6135133348578391,
+          0.6148022873281613
+        ]
+      }
+    },
+    {
+      "game": "2v4-hybrid",
+      "latest": {
+        "snapshot": "00010500i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v4-hybrid/snapshots/00010500i/average_policy",
+        "iteration": 10500,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 2,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true,
+          "hand_size_p2": 4
+        },
+        "training_min": 181.77607381627118,
+        "cumulative_sampled_claim_edges": 41944713612,
+        "policy_sha256": "8f7edebf744a4dd103980b5325e686614bc95210aaf60a67785da713d99e5261",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.3806223835253961,
+        "p_second": 0.6280316837491243,
+        "seat_ci95": [
+          [
+            0.38011536374226673,
+            0.3811294033085255
+          ],
+          [
+            0.6272787081549709,
+            0.6287846593432778
+          ]
+        ],
+        "exploitability_estimate": 0.00865406727452056,
+        "low": 0.007746300065443666,
+        "high": 0.009561834483597455,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 0.9138919080141932,
+        "updated_unix": 1793309675.6048872,
+        "target_p1_win": 0.3719683162508757,
+        "target_p2_win": 0.6193776164746039,
+        "target_p1_ci95": [
+          0.37121534065672224,
+          0.3727212918450291
+        ],
+        "target_p2_ci95": [
+          0.6188705966914745,
+          0.6198846362577333
+        ]
+      }
+    },
+    {
+      "game": "3v2",
+      "latest": {
+        "snapshot": "00011500i",
+        "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00011500i/average_policy",
+        "iteration": 11500,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 3,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true,
+          "hand_size_p2": 2
+        },
+        "training_min": 167.75057772458823,
+        "cumulative_sampled_claim_edges": 30447498070,
+        "policy_sha256": "6cce1322308ded4296a8fe18caa5c591cde5b9aed480fff3d7002ec11c909782",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 4194304,
+        "p_first": 0.5946317047834664,
+        "p_second": 0.40595557204718635,
+        "seat_ci95": [
+          [
+            0.594219159877435,
+            0.5950442496894978
+          ],
+          [
+            0.4056630217784137,
+            0.406248122315959
+          ]
+        ],
+        "exploitability_estimate": 0.0005872768306527387,
+        "low": 8.153088726674858e-05,
+        "high": 0.0010930227740387289,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 2.142788885976188,
+        "updated_unix": 1793229440.2621949,
+        "target_p1_win": 0.5940444279528136,
+        "target_p2_win": 0.4053682952165336,
+        "target_p1_ci95": [
+          0.5937518776840409,
+          0.5943369782215864
+        ],
+        "target_p2_ci95": [
+          0.40495575031050224,
+          0.405780840122565
+        ]
+      }
+    },
+    {
+      "game": "3v3",
+      "latest": {
+        "snapshot": "00013000i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/3v3/snapshots/00013000i/average_policy",
+        "iteration": 13000,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 3,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true
+        },
+        "training_min": 195.30428197578584,
+        "cumulative_sampled_claim_edges": 35448349943,
+        "policy_sha256": "4d8fcbdeffb0b750a237058e02e4c472ecabb7d5efa4fdb5217e0523cabe35ba",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.5211634334678317,
+        "p_second": 0.49726997596835004,
+        "seat_ci95": [
+          [
+            0.5204667212223966,
+            0.5218601457132668
+          ],
+          [
+            0.4965278959589203,
+            0.4980120559777798
+          ]
+        ],
+        "exploitability_estimate": 0.01843340943618177,
+        "low": 0.017415524033332058,
+        "high": 0.01945129483903148,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 1.5249041260103695,
+        "updated_unix": 1793234664.1305163,
+        "target_p1_win": 0.5027300240316499,
+        "target_p2_win": 0.47883656653216833,
+        "target_p1_ci95": [
+          0.5019879440222201,
+          0.5034721040410797
+        ],
+        "target_p2_ci95": [
+          0.4781398542867332,
+          0.47953327877760343
+        ]
+      }
+    },
+    {
+      "game": "3v3-hybrid",
+      "latest": {
+        "snapshot": "00009500i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/3v3-hybrid/snapshots/00009500i/average_policy",
+        "iteration": 9500,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 3,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true
+        },
+        "training_min": 149.74349842707744,
+        "cumulative_sampled_claim_edges": 34454539287,
+        "policy_sha256": "7de218da520cf0dc90917d116299078b5dc51436d746ccba5f50e5ec3d830063",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.5139262092798949,
+        "p_second": 0.4937959701286846,
+        "seat_ci95": [
+          [
+            0.5132779372481884,
+            0.5145744813116013
+          ],
+          [
+            0.4931559601904264,
+            0.4944359800669428
+          ]
+        ],
+        "exploitability_estimate": 0.007722179408579333,
+        "low": 0.006811207757998426,
+        "high": 0.00863315105916024,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 0.8275243160314858,
+        "updated_unix": 1793306229.962532,
+        "target_p1_win": 0.5062040298713154,
+        "target_p2_win": 0.48607379072010515,
+        "target_p1_ci95": [
+          0.5055640199330572,
+          0.5068440398095736
+        ],
+        "target_p2_ci95": [
+          0.48542551868839867,
+          0.4867220627518116
+        ]
+      }
+    },
+    {
+      "game": "4v2",
+      "latest": {
+        "snapshot": "00010500i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/4v2/snapshots/00010500i/average_policy",
+        "iteration": 10500,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 4,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true,
+          "hand_size_p2": 2
+        },
+        "training_min": 178.20405321056703,
+        "cumulative_sampled_claim_edges": 27390615554,
+        "policy_sha256": "fd29bc7dbc78b16de25f19a344588f0d0faa6fe5257f7a34698f5070f60b0e44",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.6437724721143502,
+        "p_second": 0.37850454020530333,
+        "seat_ci95": [
+          [
+            0.6430263890134795,
+            0.6445185552152208
+          ],
+          [
+            0.3778339147070387,
+            0.37917516570356796
+          ]
+        ],
+        "exploitability_estimate": 0.022277012319653622,
+        "low": 0.021273828113075648,
+        "high": 0.023280196526231596,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 2.763291727984324,
+        "updated_unix": 1793244266.4348075,
+        "target_p1_win": 0.6214954597946967,
+        "target_p2_win": 0.3562275278856498,
+        "target_p1_ci95": [
+          0.620824834296432,
+          0.6221660852929614
+        ],
+        "target_p2_ci95": [
+          0.35548144478477917,
+          0.3569736109865205
+        ]
+      }
+    },
+    {
+      "game": "4v2-hybrid",
+      "latest": {
+        "snapshot": "00010500i",
+        "policy": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/4v2-hybrid/snapshots/00010500i/average_policy",
+        "iteration": 10500,
+        "spec": {
+          "ranks": 6,
+          "suits": 4,
+          "hand_size": 4,
+          "claim_kinds": [
+            "RankHigh",
+            "Pair",
+            "TwoPair",
+            "Trips",
+            "FullHouse",
+            "Quads"
+          ],
+          "suit_symmetry": true,
+          "hand_size_p2": 2
+        },
+        "training_min": 155.42609984880934,
+        "cumulative_sampled_claim_edges": 39645087813,
+        "policy_sha256": "7b7fc71971bbafb6813be8eb6d93f463f5c27b86130691ccd96903b0b094e65b",
+        "seed": 20261028,
+        "depth": 1,
+        "method": "tensor_d1_call_splitmix64_v1",
+        "device": "cuda",
+        "games_per_seat": 1048576,
+        "p_first": 0.6329640858986373,
+        "p_second": 0.3717572789663961,
+        "seat_ci95": [
+          [
+            0.632288393151382,
+            0.6336397786458926
+          ],
+          [
+            0.3711835484014414,
+            0.3723310095313508
+          ]
+        ],
+        "exploitability_estimate": 0.004721364865033273,
+        "low": 0.0038349521790587123,
+        "high": 0.0056077775510078335,
+        "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+        "last_block_s": 1.2044042350025848,
+        "updated_unix": 1793311356.5474505,
+        "target_p1_win": 0.6282427210336039,
+        "target_p2_win": 0.3670359141013627,
+        "target_p1_ci95": [
+          0.6276689904686492,
+          0.6288164515985586
+        ],
+        "target_p2_ci95": [
+          0.3663602213541074,
+          0.36771160684861803
+        ]
+      }
+    }
+  ]
+}

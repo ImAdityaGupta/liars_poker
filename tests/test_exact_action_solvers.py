@@ -283,12 +283,10 @@ def test_learned_baselines_cannot_override_exact_terminal(opponent_mode):
 
 
 def test_unported_backends_fail_explicitly():
-    from liars_poker.algo.br_limited_batched import BatchedLimitedBestResponse
     from liars_poker.algo.br_neural import NeuralBRTrainer
 
     spec = tiny_spec()
     for construct in (
-        lambda: BatchedLimitedBestResponse(DenseTabularPolicy(spec)),
         lambda: NeuralBRTrainer(spec, DenseTabularPolicy(spec)),
     ):
         with pytest.raises(NotImplementedError, match="Exact"):

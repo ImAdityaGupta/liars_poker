@@ -1,0 +1,809 @@
+﻿{
+    "config":  {
+                   "source":  "artifacts/pbs55_20261105/main",
+                   "previous":  "artifacts/pbs55_speed_20261107",
+                   "out":  "artifacts/pbs55_round_speed_20261107",
+                   "rounds":  3,
+                   "episodes":  128,
+                   "fit_steps":  2000,
+                   "eval_games":  256,
+                   "seed":  570271
+               },
+    "benchmarks":  [
+                       {
+                           "kind":  "shared",
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  8,
+                           "updates":  64,
+                           "seconds":  0.26178601098945364,
+                           "repeats":  [
+                                           0.26218805101234466,
+                                           0.26178601098945364
+                                       ],
+                           "setup_seconds":  0.04879565502051264,
+                           "peak_gib":  0.8925862312316895,
+                           "ms_root_update":  0.5113008027137766
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  8,
+                           "updates":  64,
+                           "seconds":  0.14668311399873346,
+                           "repeats":  [
+                                           0.14697793999221176,
+                                           0.14668311399873346
+                                       ],
+                           "setup_seconds":  0.04615043196827173,
+                           "peak_gib":  0.6728763580322266,
+                           "ms_root_update":  0.2864904570287763
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  8,
+                           "updates":  64,
+                           "seconds":  0.09162563900463283,
+                           "repeats":  [
+                                           0.0919337670202367,
+                                           0.09162563900463283
+                                       ],
+                           "setup_seconds":  0.04291831504087895,
+                           "peak_gib":  0.5714941024780273,
+                           "ms_root_update":  0.1789563261809235
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  16,
+                           "updates":  64,
+                           "seconds":  0.4249665529932827,
+                           "repeats":  [
+                                           0.4249665529932827,
+                                           0.42522174498299137
+                                       ],
+                           "setup_seconds":  0.050986659014597535,
+                           "peak_gib":  1.3672432899475098,
+                           "ms_root_update":  0.4150063994075026
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  16,
+                           "updates":  64,
+                           "seconds":  0.19603379705222324,
+                           "repeats":  [
+                                           0.19631112302886322,
+                                           0.19603379705222324
+                                       ],
+                           "setup_seconds":  0.04738936299690977,
+                           "peak_gib":  0.9033551216125488,
+                           "ms_root_update":  0.19143925493381175
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  16,
+                           "updates":  64,
+                           "seconds":  0.09389505599392578,
+                           "repeats":  [
+                                           0.09406378999119624,
+                                           0.09389505599392578
+                                       ],
+                           "setup_seconds":  0.05033867299789563,
+                           "peak_gib":  0.6801614761352539,
+                           "ms_root_update":  0.09169439061906814
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  32,
+                           "updates":  64,
+                           "seconds":  0.9132858240045607,
+                           "repeats":  [
+                                           0.9136311010224745,
+                                           0.9132858240045607
+                                       ],
+                           "setup_seconds":  0.059934874007012695,
+                           "peak_gib":  2.2067785263061523,
+                           "ms_root_update":  0.4459403437522269
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  32,
+                           "updates":  64,
+                           "seconds":  0.3068695400143042,
+                           "repeats":  [
+                                           0.30702362302690744,
+                                           0.3068695400143042
+                                       ],
+                           "setup_seconds":  0.051515053026378155,
+                           "peak_gib":  1.262627124786377,
+                           "ms_root_update":  0.14983864258510948
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  32,
+                           "updates":  64,
+                           "seconds":  0.10306896001566201,
+                           "repeats":  [
+                                           0.10330973600503057,
+                                           0.10306896001566201
+                                       ],
+                           "setup_seconds":  0.041690309008117765,
+                           "peak_gib":  0.8045635223388672,
+                           "ms_root_update":  0.05032664063264747
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  64,
+                           "updates":  64,
+                           "seconds":  2.1084853290230967,
+                           "repeats":  [
+                                           2.1084853290230967,
+                                           2.1085918030003086
+                                       ],
+                           "setup_seconds":  0.09858560201246291,
+                           "peak_gib":  3.7997617721557617,
+                           "ms_root_update":  0.5147669260310295
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  64,
+                           "updates":  64,
+                           "seconds":  0.6224482120014727,
+                           "repeats":  [
+                                           0.6226424329797737,
+                                           0.6224482120014727
+                                       ],
+                           "setup_seconds":  0.056105618015863,
+                           "peak_gib":  1.8960037231445312,
+                           "ms_root_update":  0.15196489550817205
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  64,
+                           "updates":  64,
+                           "seconds":  0.12821539299329743,
+                           "repeats":  [
+                                           0.1283639359753579,
+                                           0.12821539299329743
+                                       ],
+                           "setup_seconds":  0.043600138975307345,
+                           "peak_gib":  0.9568772315979004,
+                           "ms_root_update":  0.031302586180004255
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  128,
+                           "updates":  64,
+                           "seconds":  4.176393243018538,
+                           "repeats":  [
+                                           4.176753046980593,
+                                           4.176393243018538
+                                       ],
+                           "setup_seconds":  0.17427596001653,
+                           "peak_gib":  6.887853145599365,
+                           "ms_root_update":  0.5098136282981613
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  128,
+                           "updates":  64,
+                           "seconds":  1.4732377090258524,
+                           "repeats":  [
+                                           1.4736981079913676,
+                                           1.4732377090258524
+                                       ],
+                           "setup_seconds":  0.07797074399422854,
+                           "peak_gib":  3.066836357116699,
+                           "ms_root_update":  0.17983858752756987
+                       },
+                       {
+                           "kind":  "shared",
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  128,
+                           "updates":  64,
+                           "seconds":  0.17369562498060986,
+                           "repeats":  [
+                                           0.17398905102163553,
+                                           0.17369562498060986
+                                       ],
+                           "setup_seconds":  0.04577253799652681,
+                           "peak_gib":  1.1713347434997559,
+                           "ms_root_update":  0.021203079221265853
+                       }
+                   ],
+    "comparisons":  [
+                        {
+                            "last":  8,
+                            "actor":  0,
+                            "compact":  {
+                                            "kind":  "compact",
+                                            "last":  8,
+                                            "actor":  0,
+                                            "batch":  8,
+                                            "updates":  512,
+                                            "seconds":  2.4184366209665313,
+                                            "repeats":  [
+                                                            2.4186948610004038,
+                                                            2.4184366209665313
+                                                        ],
+                                            "setup_seconds":  0.46190540603129193,
+                                            "peak_gib":  0.46799707412719727,
+                                            "ms_root_update":  0.5904386281656571
+                                        },
+                            "shared_full":  {
+                                                "kind":  "shared_full",
+                                                "last":  8,
+                                                "actor":  0,
+                                                "batch":  8,
+                                                "updates":  512,
+                                                "seconds":  2.3109492610092275,
+                                                "repeats":  [
+                                                                2.311417405027896,
+                                                                2.3109492610092275
+                                                            ],
+                                                "setup_seconds":  0.05395646399119869,
+                                                "peak_gib":  0.5208601951599121,
+                                                "ms_root_update":  0.5641965969260809
+                                            },
+                            "optimized":  {
+                                              "kind":  "shared",
+                                              "last":  8,
+                                              "actor":  0,
+                                              "batch":  8,
+                                              "updates":  512,
+                                              "seconds":  2.0761598109966144,
+                                              "repeats":  [
+                                                              2.0761598109966144,
+                                                              2.07722932001343
+                                                          ],
+                                              "setup_seconds":  0.048541541036684066,
+                                              "peak_gib":  0.5800862312316895,
+                                              "ms_root_update":  0.5068749538565953
+                                          },
+                            "unused_seat_backup_bitwise":  true,
+                            "shared_mass_target_rmse":  0.014097045175731182,
+                            "shared_mass_target_max_error":  0.1485309898853302,
+                            "shared_mass_sampled_root_tv":  0.08997654169797897,
+                            "speedup":  1.1648605315241194
+                        },
+                        {
+                            "last":  32,
+                            "actor":  0,
+                            "compact":  {
+                                            "kind":  "compact",
+                                            "last":  32,
+                                            "actor":  0,
+                                            "batch":  8,
+                                            "updates":  512,
+                                            "seconds":  1.37713805900421,
+                                            "repeats":  [
+                                                            1.3778433889965527,
+                                                            1.37713805900421
+                                                        ],
+                                            "setup_seconds":  0.05101362202549353,
+                                            "peak_gib":  0.3545551300048828,
+                                            "ms_root_update":  0.3362153464365747
+                                        },
+                            "shared_full":  {
+                                                "kind":  "shared_full",
+                                                "last":  32,
+                                                "actor":  0,
+                                                "batch":  8,
+                                                "updates":  512,
+                                                "seconds":  1.3333066799677908,
+                                                "repeats":  [
+                                                                1.333530892035924,
+                                                                1.3333066799677908
+                                                            ],
+                                                "setup_seconds":  0.048018243978731334,
+                                                "peak_gib":  0.38114404678344727,
+                                                "ms_root_update":  0.32551432616401144
+                                            },
+                            "optimized":  {
+                                              "kind":  "shared",
+                                              "last":  32,
+                                              "actor":  0,
+                                              "batch":  8,
+                                              "updates":  512,
+                                              "seconds":  1.161642159044277,
+                                              "repeats":  [
+                                                              1.1618070320109837,
+                                                              1.161642159044277
+                                                          ],
+                                              "setup_seconds":  0.04316773102618754,
+                                              "peak_gib":  0.42287635803222656,
+                                              "ms_root_update":  0.28360404273541917
+                                          },
+                            "unused_seat_backup_bitwise":  true,
+                            "shared_mass_target_rmse":  0.001997181447222829,
+                            "shared_mass_target_max_error":  0.041165173053741455,
+                            "shared_mass_sampled_root_tv":  0.010428342968225479,
+                            "speedup":  1.1855097099241205
+                        },
+                        {
+                            "last":  56,
+                            "actor":  0,
+                            "compact":  {
+                                            "kind":  "compact",
+                                            "last":  56,
+                                            "actor":  0,
+                                            "batch":  8,
+                                            "updates":  512,
+                                            "seconds":  0.8762104469933547,
+                                            "repeats":  [
+                                                            0.8766075150342658,
+                                                            0.8762104469933547
+                                                        ],
+                                            "setup_seconds":  0.04983645101310685,
+                                            "peak_gib":  0.3211994171142578,
+                                            "ms_root_update":  0.213918566160487
+                                        },
+                            "shared_full":  {
+                                                "kind":  "shared_full",
+                                                "last":  56,
+                                                "actor":  0,
+                                                "batch":  8,
+                                                "updates":  512,
+                                                "seconds":  0.8510654429555871,
+                                                "repeats":  [
+                                                                0.8514415620011277,
+                                                                0.8510654429555871
+                                                            ],
+                                                "setup_seconds":  0.047998546971939504,
+                                                "peak_gib":  0.3514089584350586,
+                                                "ms_root_update":  0.20777964915907887
+                                            },
+                            "optimized":  {
+                                              "kind":  "shared",
+                                              "last":  56,
+                                              "actor":  0,
+                                              "batch":  8,
+                                              "updates":  512,
+                                              "seconds":  0.725006201013457,
+                                              "repeats":  [
+                                                              0.7252778679830953,
+                                                              0.725006201013457
+                                                          ],
+                                              "setup_seconds":  0.04687376297079027,
+                                              "peak_gib":  0.38399410247802734,
+                                              "ms_root_update":  0.17700346704430103
+                                          },
+                            "unused_seat_backup_bitwise":  true,
+                            "shared_mass_target_rmse":  4.90586826344952E-05,
+                            "shared_mass_target_max_error":  0.0012150406837463379,
+                            "shared_mass_sampled_root_tv":  0.00015477171109523624,
+                            "speedup":  1.2085557968587515
+                        },
+                        {
+                            "last":  32,
+                            "actor":  1,
+                            "compact":  {
+                                            "kind":  "compact",
+                                            "last":  32,
+                                            "actor":  1,
+                                            "batch":  8,
+                                            "updates":  512,
+                                            "seconds":  1.3747356520034373,
+                                            "repeats":  [
+                                                            1.3751214549993165,
+                                                            1.3747356520034373
+                                                        ],
+                                            "setup_seconds":  0.050945210037752986,
+                                            "peak_gib":  0.5420551300048828,
+                                            "ms_root_update":  0.3356288212899017
+                                        },
+                            "shared_full":  {
+                                                "kind":  "shared_full",
+                                                "last":  32,
+                                                "actor":  1,
+                                                "batch":  8,
+                                                "updates":  512,
+                                                "seconds":  1.3297734649968334,
+                                                "repeats":  [
+                                                                1.330197200004477,
+                                                                1.3297734649968334
+                                                            ],
+                                                "setup_seconds":  0.04827529902104288,
+                                                "peak_gib":  0.5686440467834473,
+                                                "ms_root_update":  0.3246517248527425
+                                            },
+                            "optimized":  {
+                                              "kind":  "shared",
+                                              "last":  32,
+                                              "actor":  1,
+                                              "batch":  8,
+                                              "updates":  512,
+                                              "seconds":  1.1610360969789326,
+                                              "repeats":  [
+                                                              1.1610360969789326,
+                                                              1.1611261169891804
+                                                          ],
+                                              "setup_seconds":  0.04307716601761058,
+                                              "peak_gib":  0.6103763580322266,
+                                              "ms_root_update":  0.2834560783639972
+                                          },
+                            "unused_seat_backup_bitwise":  true,
+                            "shared_mass_target_rmse":  0.0007969631697051227,
+                            "shared_mass_target_max_error":  0.012964010238647461,
+                            "shared_mass_sampled_root_tv":  0.0017351070418953896,
+                            "speedup":  1.1840593548990943
+                        }
+                    ],
+    "rounds":  [
+                   {
+                       "variant":  "wide",
+                       "round":  1,
+                       "collection":  {
+                                          "seconds":  436.21518876304617,
+                                          "targets":  180,
+                                          "episodes":  128,
+                                          "fallbacks":  13,
+                                          "impossible_joint":  0,
+                                          "groups":  52,
+                                          "scheduler":  "ascending latest claim",
+                                          "duplicate_belief_rows_reused":  0
+                                      },
+                       "fit":  {
+                                   "seconds":  10.838592333020642,
+                                   "selected_step":  0,
+                                   "rmse":  {
+                                                "all":  0.23528572198049919,
+                                                "early":  0.04406324424468904,
+                                                "middle":  0.12346514014263259,
+                                                "late":  0.279943520624848
+                                            },
+                                   "optimizer_step":  29000.0,
+                                   "rows":  2532
+                               },
+                       "training_seconds":  447.0569696879829,
+                       "save_seconds":  0.5346737609943375,
+                       "peak_gib":  5.807796478271484,
+                       "batch":  8
+                   },
+                   {
+                       "variant":  "wide",
+                       "round":  2,
+                       "collection":  {
+                                          "seconds":  449.94065198500175,
+                                          "targets":  190,
+                                          "episodes":  128,
+                                          "fallbacks":  26,
+                                          "impossible_joint":  0,
+                                          "groups":  56,
+                                          "scheduler":  "ascending latest claim",
+                                          "duplicate_belief_rows_reused":  0
+                                      },
+                       "fit":  {
+                                   "seconds":  11.435302404977847,
+                                   "selected_step":  0,
+                                   "rmse":  {
+                                                "all":  0.2341541521341655,
+                                                "early":  0.04631827256309671,
+                                                "middle":  0.12476465800115032,
+                                                "late":  0.2826208864097102
+                                            },
+                                   "optimizer_step":  29000.0,
+                                   "rows":  1911
+                               },
+                       "training_seconds":  461.37901067797793,
+                       "save_seconds":  0.5584663649788126,
+                       "peak_gib":  6.7949652671813965,
+                       "batch":  8
+                   },
+                   {
+                       "variant":  "wide",
+                       "round":  3,
+                       "collection":  {
+                                          "seconds":  450.40533817198593,
+                                          "targets":  178,
+                                          "episodes":  128,
+                                          "fallbacks":  22,
+                                          "impossible_joint":  0,
+                                          "groups":  53,
+                                          "scheduler":  "ascending latest claim",
+                                          "duplicate_belief_rows_reused":  0
+                                      },
+                       "fit":  {
+                                   "seconds":  11.51534390397137,
+                                   "selected_step":  0,
+                                   "rmse":  {
+                                                "all":  0.23552493439865957,
+                                                "early":  0.052912376360047,
+                                                "middle":  0.13724880309902,
+                                                "late":  0.2846052554989278
+                                            },
+                                   "optimizer_step":  29000.0,
+                                   "rows":  1280
+                               },
+                       "training_seconds":  461.92406098905485,
+                       "save_seconds":  0.5597512070089579,
+                       "peak_gib":  6.726098537445068,
+                       "batch":  8
+                   },
+                   {
+                       "variant":  "compact_shared",
+                       "round":  1,
+                       "collection":  {
+                                          "seconds":  61.534277716011275,
+                                          "targets":  162,
+                                          "episodes":  128,
+                                          "fallbacks":  24,
+                                          "impossible_joint":  0,
+                                          "groups":  43,
+                                          "scheduler":  "ascending latest claim",
+                                          "duplicate_belief_rows_reused":  0
+                                      },
+                       "fit":  {
+                                   "seconds":  11.40640949702356,
+                                   "selected_step":  0,
+                                   "rmse":  {
+                                                "all":  0.2426461791219148,
+                                                "early":  0.07803520030136028,
+                                                "middle":  0.15254999860553506,
+                                                "late":  0.282544608324244
+                                            },
+                                   "optimizer_step":  0,
+                                   "rows":  2512
+                               },
+                       "training_seconds":  72.94396030402277,
+                       "save_seconds":  0.06409821304259822,
+                       "peak_gib":  3.5755224227905273,
+                       "batch":  8
+                   },
+                   {
+                       "variant":  "compact_shared",
+                       "round":  2,
+                       "collection":  {
+                                          "seconds":  64.92716653703246,
+                                          "targets":  157,
+                                          "episodes":  128,
+                                          "fallbacks":  31,
+                                          "impossible_joint":  0,
+                                          "groups":  46,
+                                          "scheduler":  "ascending latest claim",
+                                          "duplicate_belief_rows_reused":  0
+                                      },
+                       "fit":  {
+                                   "seconds":  11.447328549984377,
+                                   "selected_step":  0,
+                                   "rmse":  {
+                                                "all":  0.25986736814175565,
+                                                "early":  0.09495478924130893,
+                                                "middle":  0.19232664721142287,
+                                                "late":  0.3046208682579194
+                                            },
+                                   "optimizer_step":  0,
+                                   "rows":  1863
+                               },
+                       "training_seconds":  76.37777488701977,
+                       "save_seconds":  0.06643986800918356,
+                       "peak_gib":  4.2564568519592285,
+                       "batch":  8
+                   },
+                   {
+                       "variant":  "compact_shared",
+                       "round":  3,
+                       "collection":  {
+                                          "seconds":  57.986178965016734,
+                                          "targets":  142,
+                                          "episodes":  128,
+                                          "fallbacks":  31,
+                                          "impossible_joint":  0,
+                                          "groups":  42,
+                                          "scheduler":  "ascending latest claim",
+                                          "duplicate_belief_rows_reused":  0
+                                      },
+                       "fit":  {
+                                   "seconds":  11.43055887601804,
+                                   "selected_step":  0,
+                                   "rmse":  {
+                                                "all":  0.2760254878629656,
+                                                "early":  0.12358293152590415,
+                                                "middle":  0.2381580615040085,
+                                                "late":  0.3142848772132317
+                                            },
+                                   "optimizer_step":  0,
+                                   "rows":  1199
+                               },
+                       "training_seconds":  69.41996356000891,
+                       "save_seconds":  0.06441482901573181,
+                       "peak_gib":  4.381068229675293,
+                       "batch":  8
+                   }
+               ],
+    "evaluations":  [
+                        {
+                            "variant":  "wide",
+                            "seconds":  1109.204326970037,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  51.45183629872289,
+                                              "ci95":  [
+                                                           49.956467505935045,
+                                                           52.94720509151073
+                                                       ],
+                                              "variance":  0.014901309963806932,
+                                              "standard_error":  0.007629432616264516,
+                                              "raw_win_percent":  51.53665416495401,
+                                              "raw_variance":  0.02461291600262654,
+                                              "control_means":  [
+                                                                    -0.004216967370812937,
+                                                                    -0.0003104782458263135
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  45.32053292480136,
+                                              "ci95":  [
+                                                           43.96652941136928,
+                                                           46.67453643823344
+                                                       ],
+                                              "variance":  0.012217079646056844,
+                                              "standard_error":  0.006908181190979978,
+                                              "raw_win_percent":  45.979854882214866,
+                                              "raw_variance":  0.03757176733472141,
+                                              "control_means":  [
+                                                                    -0.009177949188318333,
+                                                                    -0.004992045916704737
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "games_per_seat":  256,
+                            "seed":  7570272
+                        },
+                        {
+                            "variant":  "compact_shared",
+                            "seconds":  132.86815792304697,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  49.101969500118194,
+                                              "ci95":  [
+                                                           47.55767447813623,
+                                                           50.64626452210016
+                                                       ],
+                                              "variance":  0.015892358949892778,
+                                              "standard_error":  0.007879056234601875,
+                                              "raw_win_percent":  49.190348766079694,
+                                              "raw_variance":  0.03424758666878295,
+                                              "control_means":  [
+                                                                    -0.018899345911705494,
+                                                                    0.0011048708275574752
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  45.32208779988698,
+                                              "ci95":  [
+                                                           43.86782613369826,
+                                                           46.77634946607569
+                                                       ],
+                                              "variance":  0.014093307746745394,
+                                              "standard_error":  0.007419702378513858,
+                                              "raw_win_percent":  46.1789603858946,
+                                              "raw_variance":  0.03224070990151236,
+                                              "control_means":  [
+                                                                    -0.015597475041819301,
+                                                                    -0.003401146907519297
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "games_per_seat":  256,
+                            "seed":  7570272
+                        }
+                    ],
+    "source_round":  59,
+    "verified":  true,
+    "batch_predictions":  [
+                              {
+                                  "batch":  8,
+                                  "predicted_collection_seconds":  94.4198998484062
+                              },
+                              {
+                                  "batch":  16,
+                                  "predicted_collection_seconds":  126.22469518700382
+                              },
+                              {
+                                  "batch":  32,
+                                  "predicted_collection_seconds":  227.40330802631797
+                              },
+                              {
+                                  "batch":  64,
+                                  "predicted_collection_seconds":  484.780391727807
+                              },
+                              {
+                                  "batch":  128,
+                                  "predicted_collection_seconds":  989.4541394424741
+                              }
+                          ],
+    "selected_batch":  8,
+    "paired_quality":  [
+                           {
+                               "seat":  0,
+                               "delta_pp":  -2.3498667986047015,
+                               "ci95":  [
+                                            -4.562553864992882,
+                                            -0.1371797322165209
+                                        ],
+                               "trajectories":  256
+                           },
+                           {
+                               "seat":  1,
+                               "delta_pp":  0.0015548750856187767,
+                               "ci95":  [
+                                            -1.6556903203931292,
+                                            1.6588000705643666
+                                        ],
+                               "trajectories":  256
+                           }
+                       ],
+    "totals":  {
+                   "wide":  {
+                                "rounds":  3,
+                                "seconds":  1372.0129326879978,
+                                "collection_seconds":  1336.5611789200339,
+                                "fitting_seconds":  33.78923864196986,
+                                "targets":  548,
+                                "episodes":  384
+                            },
+                   "compact_shared":  {
+                                          "rounds":  3,
+                                          "seconds":  218.93665166111896,
+                                          "collection_seconds":  184.44762321806047,
+                                          "fitting_seconds":  34.28429692302598,
+                                          "targets":  461,
+                                          "episodes":  384
+                                      }
+               },
+    "whole_round_speedup":  6.2667119565328315
+}

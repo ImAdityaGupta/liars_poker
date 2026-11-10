@@ -15,7 +15,7 @@ import torch
 from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
 from liars_poker.core import card_rank, possible_starting_hands
 from liars_poker.env import rules_for_spec
-from liars_poker.algo.terminal_payoffs import exact_truth_matrices
+from liars_poker.algo.terminal_payoffs import claim_truth_matrices, exact_truth_matrices
 from liars_poker.infoset import CALL, EXACT, is_terminal_action
 from liars_poker.policies.base import Policy
 from liars_poker.policies.neural import NeuralPolicy
@@ -36,33 +36,44 @@ class LimitedBestResponse:
         self.rules = rules_for_spec(self.spec)
         self.depth = depth
         self.epsilon = epsilon
-        self.hands = tuple(possible_starting_hands(self.spec))
-        self.n = len(self.hands)
+        first_hands = tuple(possible_starting_hands(self.spec, 0))
+        second_hands = tuple(possible_starting_hands(self.spec, 1)) if self.spec.asymmetric_hands else first_hands
+        self.hands_by_player = (first_hands, second_hands)
+        self.hand_counts = tuple(map(len, self.hands_by_player))
         self.k = len(self.rules.claims)
         self.network_queries = 0
         self.network_rows = 0
         self.network_query_s = 0.0
-        self.blockers = np.array([[adjustment_factor(opponent.spec, a, b)
-                                   for b in self.hands] for a in self.hands], dtype=np.float64)
-        self.hand_weights = np.array([adjustment_factor(opponent.spec, (), hand)
-                                      for hand in self.hands], dtype=np.float64)
-        ranks = np.array([[sum(card_rank(card, opponent.spec) == r for card in hand)
-                           for r in range(opponent.spec.ranks + 1)] for hand in self.hands])
-        self.truth = []
-        for kind, value in self.rules.claims:
-            if kind == "TwoPair":
-                a, b = self.rules.two_pair_ranks[value]
-                true = ((ranks[:, a, None] + ranks[None, :, a] >= 2)
-                        & (ranks[:, b, None] + ranks[None, :, b] >= 2))
-            elif kind == "FullHouse":
-                a, b = self.rules.full_house_ranks[value]
-                true = ((ranks[:, a, None] + ranks[None, :, a] >= 3)
-                        & (ranks[:, b, None] + ranks[None, :, b] >= 2))
-            else:
-                need = {"RankHigh": 1, "Pair": 2, "Trips": 3, "Quads": 4}[kind]
-                true = ranks[:, value, None] + ranks[None, :, value] >= need
-            self.truth.append(true)
-        self.exact_truth = exact_truth_matrices(self.truth) if self.spec.allow_exact else None
+        self.blockers_by_player = []
+        self.hand_weights_by_player = []
+        ranks = []
+        for pid, hands in enumerate(self.hands_by_player):
+            if pid == 1 and not self.spec.asymmetric_hands:
+                self.blockers_by_player.append(self.blockers_by_player[0])
+                self.hand_weights_by_player.append(self.hand_weights_by_player[0])
+                ranks.append(ranks[0])
+                continue
+            self.blockers_by_player.append(np.array([
+                [adjustment_factor(self.spec, own, opponent_hand)
+                 for opponent_hand in self.hands_by_player[1 - pid]] for own in hands
+            ], dtype=np.float64))
+            self.hand_weights_by_player.append(np.array([
+                adjustment_factor(self.spec, (), hand) for hand in hands
+            ], dtype=np.float64))
+            ranks.append(np.array([[sum(card_rank(card, self.spec) == rank for card in hand)
+                                    for rank in range(self.spec.ranks + 1)] for hand in hands]))
+        truth = claim_truth_matrices(self.rules, ranks[0], ranks[1])
+        self.truth_by_player = (truth, [matrix.T for matrix in truth])
+        exact_truth = exact_truth_matrices(truth) if self.spec.allow_exact else None
+        self.exact_truth_by_player = ((exact_truth, [matrix.T for matrix in exact_truth])
+                                     if exact_truth is not None else (None, None))
+        if not self.spec.asymmetric_hands:
+            self.hands = self.hands_by_player[0]
+            self.n = self.hand_counts[0]
+            self.blockers = self.blockers_by_player[0]
+            self.hand_weights = self.hand_weights_by_player[0]
+            self.truth = truth
+            self.exact_truth = exact_truth
         self.plan_nodes = 0
         self.eval_nodes = 0
         self.skipped_search_branches = 0
@@ -84,12 +95,15 @@ class LimitedBestResponse:
 
     def _probs_uncached(self, hid: int) -> np.ndarray:
         """One policy query for every opponent hand at this public history."""
+        actor = hid.bit_count() & 1
+        hands = self.hands_by_player[actor]
+        hand_count = self.hand_counts[actor]
         if isinstance(self.opponent, DenseTabularPolicy):
             return self.opponent.S[hid]
         custom_probs = getattr(self.opponent, "probabilities_for_hid", None)
         if callable(custom_probs):
             row = np.asarray(custom_probs(hid), dtype=np.float64)
-            if row.shape != (self.n, self.rules.action_count):
+            if row.shape != (hand_count, self.rules.action_count):
                 raise ValueError("Custom policy returned an invalid probability table")
             if np.any(row < -1e-8) or not np.all(np.isfinite(row)):
                 raise ValueError("Custom policy returned invalid probabilities")
@@ -97,7 +111,7 @@ class LimitedBestResponse:
         start = time.perf_counter()
         policy = self.opponent
         history = tuple(i for i in range(self.k) if (hid >> i) & 1)
-        x = torch.from_numpy(policy.encoder.encode_hands(self.hands, history)).to(policy.device)
+        x = torch.from_numpy(policy.encoder.encode_hands(hands, history)).to(policy.device)
         legal = self._actions(hid)
         cols = [self.rules.action_column(action) for action in legal]
         with torch.inference_mode():
@@ -110,10 +124,10 @@ class LimitedBestResponse:
                                     torch.full_like(positive, 1.0 / len(cols)))
             else:
                 probs = torch.softmax(selected, dim=1)
-            row = np.zeros((self.n, self.rules.action_count), dtype=np.float32)
+            row = np.zeros((hand_count, self.rules.action_count), dtype=np.float32)
             row[:, cols] = probs.cpu().numpy()
         self.network_queries += 1
-        self.network_rows += self.n
+        self.network_rows += hand_count
         self.network_query_s += time.perf_counter() - start
         return row
 
@@ -121,7 +135,7 @@ class LimitedBestResponse:
         if isinstance(self.opponent, DenseTabularPolicy):
             return self.opponent.L_pid1[hid] if seat == 0 else self.opponent.L_pid0[hid]
         if hid == 0:
-            return np.ones(self.n, dtype=np.float64)
+            return np.ones(self.hand_counts[1 - seat], dtype=np.float64)
         action = self._last_claim(hid)
         prev = hid ^ (1 << action)
         reach = self._reach(prev, seat)
@@ -131,8 +145,8 @@ class LimitedBestResponse:
 
     def _win(self, hid: int, hand: int, seat: int, caller: int,
              reach: np.ndarray, action: int = CALL) -> float:
-        mass = self.blockers[hand] * reach
-        truth = (self.exact_truth if action == EXACT else self.truth)[self._last_claim(hid)][hand]
+        mass = self.blockers_by_player[seat][hand] * reach
+        truth = (self.exact_truth_by_player[seat] if action == EXACT else self.truth_by_player[seat])[self._last_claim(hid)][hand]
         return float(np.dot(mass, truth if (caller != seat) == (action == CALL) else ~truth))
 
     def _next_opponent(self, hid: int, hand: int, seat: int,
@@ -140,12 +154,12 @@ class LimitedBestResponse:
         """Value after our claim; opponent acts at hid."""
         reach = self._reach(hid, seat)
         S = self._probs(hid)
-        baseline_mass = float(np.dot(self.blockers[hand], reach))
+        baseline_mass = float(np.dot(self.blockers_by_player[seat][hand], reach))
         total = 0.0
         for action in self._actions(hid):
             col = self.rules.action_column(action)
             weighted = reach * S[:, col]
-            branch_mass = float(np.dot(self.blockers[hand], weighted))
+            branch_mass = float(np.dot(self.blockers_by_player[seat][hand], weighted))
             if branch_mass <= 0:
                 continue
             if planning:
@@ -212,9 +226,10 @@ class LimitedBestResponse:
         if seat not in (0, 1):
             raise ValueError("seat must be 0 or 1")
         start = time.perf_counter()
-        values = np.array([self._evaluate(0, i, seat) for i in range(self.n)])
-        initial_mass = self.blockers @ np.ones(self.n)
-        p = float(np.dot(self.hand_weights, values / initial_mass) / self.hand_weights.sum())
+        values = np.array([self._evaluate(0, index, seat) for index in range(self.hand_counts[seat])])
+        initial_mass = self.blockers_by_player[seat].sum(axis=1)
+        weights = self.hand_weights_by_player[seat]
+        p = float(np.dot(weights, values / initial_mass) / weights.sum())
         return {"seat": seat, "p": p, "elapsed_s": time.perf_counter() - start,
                 "plan_nodes": self.plan_nodes, "eval_nodes": self.eval_nodes,
                 "search_branches": self.search_branches,

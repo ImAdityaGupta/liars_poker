@@ -168,20 +168,37 @@ class GPUDeepCFRPlusTraverser:
             if not self.spec.suit_symmetry:
                 raise ValueError("Call averaging currently requires rank-multiset hands")
             from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
-            hands = possible_starting_hands(self.spec)
-            counts = [[sum(card_rank(card, self.spec) == rank for card in hand)
-                       for rank in range(1, self.spec.ranks + 1)] for hand in hands]
-            self.opponent_hand_counts = torch.tensor(counts, dtype=torch.float32, device=self.device)
-            base = self.spec.hand_size + 1
-            self.hand_powers = base ** torch.arange(self.spec.ranks, device=self.device)
-            lookup = torch.full((base ** self.spec.ranks,), -1, dtype=torch.long, device=self.device)
-            keys = (self.opponent_hand_counts.long() * self.hand_powers).sum(dim=1)
-            lookup[keys] = torch.arange(len(hands), device=self.device)
-            self.hand_lookup = lookup
-            blockers = torch.tensor([[adjustment_factor(self.spec, own, opp) for opp in hands]
-                                     for own in hands], dtype=torch.float32, device=self.device)
-            self.opponent_prior = blockers / blockers.sum(dim=1, keepdim=True)
-            both = self.opponent_hand_counts[:, None, :] + self.opponent_hand_counts[None, :, :]
+            hands_by_player = [possible_starting_hands(self.spec, 0)]
+            hands_by_player.append(possible_starting_hands(self.spec, 1)
+                                   if self.spec.asymmetric_hands else hands_by_player[0])
+            self.hand_counts_by_player = []
+            self.hand_powers_by_player = []
+            self.hand_lookup_by_player = []
+            self.opponent_prior_by_player = []
+            for pid, hands in enumerate(hands_by_player):
+                if pid == 1 and not self.spec.asymmetric_hands:
+                    self.hand_counts_by_player.append(self.hand_counts_by_player[0])
+                    self.hand_powers_by_player.append(self.hand_powers_by_player[0])
+                    self.hand_lookup_by_player.append(self.hand_lookup_by_player[0])
+                    self.opponent_prior_by_player.append(self.opponent_prior_by_player[0])
+                    continue
+                counts = [[sum(card_rank(card, self.spec) == rank for card in hand)
+                           for rank in range(1, self.spec.ranks + 1)] for hand in hands]
+                counts = torch.tensor(counts, dtype=torch.float32, device=self.device)
+                base = self.spec.hand_size_for(pid) + 1
+                powers = base ** torch.arange(self.spec.ranks, device=self.device)
+                lookup = torch.full((base ** self.spec.ranks,), -1, dtype=torch.long, device=self.device)
+                keys = (counts.long() * powers).sum(dim=1)
+                lookup[keys] = torch.arange(len(hands), device=self.device)
+                self.hand_counts_by_player.append(counts)
+                self.hand_powers_by_player.append(powers)
+                self.hand_lookup_by_player.append(lookup)
+                blockers = torch.tensor([
+                    [adjustment_factor(self.spec, own, opp) for opp in hands_by_player[1 - pid]]
+                    for own in hands
+                ], dtype=torch.float32, device=self.device)
+                self.opponent_prior_by_player.append(blockers / blockers.sum(dim=1, keepdim=True))
+            both = self.hand_counts_by_player[0][:, None, :] + self.hand_counts_by_player[1][None, :, :]
             truth = []
             for kind, rank in self.rules.claims:
                 if kind == "TwoPair":
@@ -194,11 +211,21 @@ class GPUDeepCFRPlusTraverser:
                     threshold = {"RankHigh": 1, "Pair": 2, "Trips": 3, "Quads": 4}[kind]
                     holds = both[:, :, rank - 1] >= threshold
                 truth.append(holds)
-            self.truth_by_hand = torch.stack(truth)
+            truth = torch.stack(truth)
+            self.truth_by_player = (truth, truth.transpose(1, 2))
             if self.spec.allow_exact:
                 claim_ids = torch.arange(self.k, device=self.device)[:, None, None]
-                highest_by_hand = torch.where(self.truth_by_hand, claim_ids, -1).amax(dim=0)
-                self.exact_by_hand = highest_by_hand[None, :, :] == claim_ids
+                highest_by_hand = torch.where(truth, claim_ids, -1).amax(dim=0)
+                exact = highest_by_hand[None, :, :] == claim_ids
+                self.exact_by_player = (exact, exact.transpose(1, 2))
+            if not self.spec.asymmetric_hands:
+                self.opponent_hand_counts = self.hand_counts_by_player[0]
+                self.hand_powers = self.hand_powers_by_player[0]
+                self.hand_lookup = self.hand_lookup_by_player[0]
+                self.opponent_prior = self.opponent_prior_by_player[0]
+                self.truth_by_hand = truth
+                if self.spec.allow_exact:
+                    self.exact_by_hand = exact
 
         deck_ranks = [
             card_rank(card, self.spec) - 1 for card in generate_deck(self.spec)
@@ -280,7 +307,7 @@ class GPUDeepCFRPlusTraverser:
         batch_size: int,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         deck_size = int(self.deck_ranks.numel())
-        draw_count = 2 * self.spec.hand_size
+        draw_count = self.spec.total_cards
         order = torch.rand(
             (batch_size, deck_size),
             device=self.device,
@@ -289,8 +316,8 @@ class GPUDeepCFRPlusTraverser:
             batch_size,
             draw_count,
         )
-        p1_ranks = ranks[:, : self.spec.hand_size]
-        p2_ranks = ranks[:, self.spec.hand_size :]
+        p1_ranks = ranks[:, : self.spec.hand_size_for(0)]
+        p2_ranks = ranks[:, self.spec.hand_size_for(0) :]
 
         p1_counts = torch.zeros(
             (batch_size, self.ranks),
@@ -300,7 +327,7 @@ class GPUDeepCFRPlusTraverser:
         p2_counts = torch.zeros_like(p1_counts)
         ones = torch.ones_like(p1_ranks, dtype=torch.float32)
         p1_counts.scatter_add_(1, p1_ranks, ones)
-        p2_counts.scatter_add_(1, p2_ranks, ones)
+        p2_counts.scatter_add_(1, p2_ranks, torch.ones_like(p2_ranks, dtype=torch.float32))
         return p1_counts, p2_counts, p1_counts + p2_counts
 
     def _features(
@@ -368,9 +395,9 @@ class GPUDeepCFRPlusTraverser:
             values.index_add_(0, child_parents, child_weights * residuals)
         return values
 
-    def _hand_ids(self, counts: torch.Tensor) -> torch.Tensor:
-        keys = (counts.long() * self.hand_powers).sum(dim=1)
-        ids = self.hand_lookup.index_select(0, keys)
+    def _hand_ids(self, counts: torch.Tensor, pid: int = 0) -> torch.Tensor:
+        keys = (counts.long() * self.hand_powers_by_player[pid]).sum(dim=1)
+        ids = self.hand_lookup_by_player[pid].index_select(0, keys)
         if (ids < 0).any():
             raise ValueError("Encountered an unknown hand type")
         return ids
@@ -378,16 +405,16 @@ class GPUDeepCFRPlusTraverser:
     def _averaged_call_values(self, traverser: int, caller: int,
                               last_claim: torch.Tensor, deal_idx: torch.Tensor,
                               own_counts: torch.Tensor, posterior: torch.Tensor) -> torch.Tensor:
-        own = self._hand_ids(own_counts.index_select(0, deal_idx))
-        truth = self.truth_by_hand[last_claim.clamp_min(0), own].float()
+        own = self._hand_ids(own_counts.index_select(0, deal_idx), traverser)
+        truth = self.truth_by_player[traverser][last_claim.clamp_min(0), own].float()
         chance_true = (posterior * truth).sum(dim=1)
         return (1 - 2 * chance_true) if caller == traverser else (2 * chance_true - 1)
 
     def _averaged_exact_values(self, traverser: int, caller: int,
                                last_claim: torch.Tensor, deal_idx: torch.Tensor,
                                own_counts: torch.Tensor, posterior: torch.Tensor) -> torch.Tensor:
-        own = self._hand_ids(own_counts.index_select(0, deal_idx))
-        truth = self.exact_by_hand[last_claim.clamp_min(0), own].float()
+        own = self._hand_ids(own_counts.index_select(0, deal_idx), traverser)
+        truth = self.exact_by_player[traverser][last_claim.clamp_min(0), own].float()
         chance_exact = (posterior * truth).sum(dim=1)
         return (2 * chance_exact - 1) if caller == traverser else (1 - 2 * chance_exact)
 
@@ -403,7 +430,7 @@ class GPUDeepCFRPlusTraverser:
         shallow_rows = shallow.nonzero(as_tuple=False).squeeze(1)
         deep_rows = (~shallow).nonzero(as_tuple=False).squeeze(1)
         output = torch.empty(
-            (len(sampled_cols), self.opponent_hand_counts.shape[0]),
+            (len(sampled_cols), self.hand_counts_by_player[actor].shape[0]),
             device=self.device, dtype=torch.float32,
         )
         if deep_rows.numel():
@@ -457,13 +484,14 @@ class GPUDeepCFRPlusTraverser:
 
     def _all_hand_probabilities(self, actor: int, histories: torch.Tensor,
                                 last_claim: torch.Tensor) -> torch.Tensor:
-        n = self.opponent_hand_counts.shape[0]
+        hand_counts = self.hand_counts_by_player[actor]
+        n = hand_counts.shape[0]
         output = []
         histories_per_batch = max(1, self.call_averaging_row_cap // n)
         for start in range(0, len(last_claim), histories_per_batch):
             end = min(start + histories_per_batch, len(last_claim))
             history = self.history.features(self.history.select(histories, torch.arange(start, end, device=self.device)))
-            base = torch.cat((self.opponent_hand_counts[None, :, :].expand(end - start, -1, -1),
+            base = torch.cat((hand_counts[None, :, :].expand(end - start, -1, -1),
                               history[:, None, :].expand(-1, n, -1)), dim=2)
             features = self.encoder.extend_torch(base.reshape(-1, self.encoder.base_input_dim))
             mask = self.legal_masks.index_select(0, last_claim[start:end] + 1)
@@ -1229,7 +1257,8 @@ class GPUDeepCFRPlusTraverser:
         )
         if self.call_averaging:
             own_counts = p1_counts if traverser == 0 else p2_counts
-            current_posterior = self.opponent_prior.index_select(0, self._hand_ids(own_counts))
+            current_posterior = self.opponent_prior_by_player[traverser].index_select(
+                0, self._hand_ids(own_counts, traverser))
 
         layers: List[Dict[str, torch.Tensor | int | str]] = []
         strategy_features: List[torch.Tensor] = []

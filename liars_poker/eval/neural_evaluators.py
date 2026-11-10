@@ -67,16 +67,18 @@ def evaluate_saved_policy_exact(
     load_policy_s = time.perf_counter() - start
 
     start = time.perf_counter()
-    dense = compile_policy_to_dense(policy, batch_size=compile_batch_size)
-    dense_compile_s = time.perf_counter() - start
+    if spec.asymmetric_hands:
+        from liars_poker.algo.br_exact import best_response_exact
 
-    start = time.perf_counter()
-    _, meta = best_response_dense(
-        spec,
-        dense,
-        debug=False,
-        store_state_values=False,
-    )
+        dense_compile_s = 0.0
+        _, meta = best_response_exact(spec, policy)
+    else:
+        dense = compile_policy_to_dense(policy, batch_size=compile_batch_size)
+        dense_compile_s = time.perf_counter() - start
+        start = time.perf_counter()
+        _, meta = best_response_dense(
+            spec, dense, debug=False, store_state_values=False,
+        )
     exact_br_s = time.perf_counter() - start
     p_first, p_second = meta["computer"].exploitability()
     predicted_avg = 0.5 * (p_first + p_second)
@@ -91,6 +93,7 @@ def evaluate_saved_policy_exact(
             "policy_dir": str(policy_dir),
             "load_policy_s": load_policy_s,
             "dense_compile_s": dense_compile_s,
+            "exact_backend": "reference" if spec.asymmetric_hands else "dense",
             "exact_br_s": exact_br_s,
             "evaluation_s": time.perf_counter() - total_start,
         }

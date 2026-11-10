@@ -1,0 +1,409 @@
+{
+  "rotation": {
+    "stage": "running",
+    "next_index": 0,
+    "visit": 24,
+    "updated_unix": 1793251315.6104946,
+    "allocation": "2v3-hybrid",
+    "error": null,
+    "visit_started_unix": 1793251315.610407,
+    "visit_deadline_unix": 1793254915.610407,
+    "traversal_batch": 4096,
+    "evaluation_settings": {
+      "trajectory_batch": 32768,
+      "inference_rows": 65536,
+      "seconds": 0.48621980799362063,
+      "games_both_seats_per_s": 134786.7752867441
+    },
+    "traversal_inference_rows": 65536,
+    "intended_edges_per_update": 4000000,
+    "publication_interval": 500
+  },
+  "queue": {
+    "allocations": [
+      "2v3-hybrid",
+      "2v4-hybrid",
+      "4v2-hybrid",
+      "3v3-hybrid"
+    ],
+    "dispositions": {
+      "3v2": "done",
+      "2v3": "parked",
+      "2v4": "paused",
+      "3v3": "paused",
+      "4v2": "paused"
+    }
+  },
+  "free_gib": 122.13525009155273,
+  "games": {
+    "2v3-hybrid": {
+      "batch": 4096,
+      "cold_sweep": [
+        {
+          "batch": 256,
+          "actual_batch": 256,
+          "edges_per_s": 982098.8673508753,
+          "peak_GiB": 11.628606796264648
+        },
+        {
+          "batch": 512,
+          "actual_batch": 512,
+          "edges_per_s": 992339.957930476,
+          "peak_GiB": 11.627639293670654
+        },
+        {
+          "batch": 1024,
+          "actual_batch": 1024,
+          "edges_per_s": 1027260.8006001675,
+          "peak_GiB": 11.629451274871826
+        },
+        {
+          "batch": 2048,
+          "actual_batch": 1259,
+          "edges_per_s": 1041064.9939767616,
+          "peak_GiB": 12.761047840118408
+        }
+      ],
+      "evaluation": {
+        "correctness_max_score_error": 3.179946750364593e-09,
+        "sweep": [
+          {
+            "trajectory_batch": 2048,
+            "inference_rows": 65536,
+            "seconds": 1.7851958340033889,
+            "games_both_seats_per_s": 36710.81836048896
+          },
+          {
+            "trajectory_batch": 8192,
+            "inference_rows": 65536,
+            "seconds": 0.8529884690069593,
+            "games_both_seats_per_s": 76831.0503379915
+          },
+          {
+            "trajectory_batch": 32768,
+            "inference_rows": 65536,
+            "seconds": 0.48621980799362063,
+            "games_both_seats_per_s": 134786.7752867441
+          }
+        ],
+        "updates": [
+          {
+            "seconds": 3.391004176985007,
+            "edges": [
+              1988535,
+              265640
+            ]
+          },
+          {
+            "seconds": 1.4012438060017303,
+            "edges": [
+              1199777,
+              90875
+            ]
+          },
+          {
+            "seconds": 1.3870438600424677,
+            "edges": [
+              1153543,
+              145257
+            ]
+          }
+        ]
+      },
+      "iteration": 7191,
+      "latest_training": {
+        "iteration": 7191,
+        "iteration_s": 1.0185618069954216,
+        "roots_by_player": [
+          6694,
+          6693
+        ],
+        "sampled_claim_edges_by_player": [
+          3063702,
+          907414
+        ],
+        "traversal_batch_size": 4096
+      },
+      "publication": {
+        "stage": "training_and_o4",
+        "boundary": 7500,
+        "updated_unix": 1793251317.8836813,
+        "continuous": true
+      },
+      "checkpoint_exists": true
+    },
+    "2v4-hybrid": {
+      "batch": 1024,
+      "cold_sweep": [
+        {
+          "batch": 256,
+          "actual_batch": 256,
+          "edges_per_s": 1061128.4134638892,
+          "peak_GiB": 12.346454620361328
+        },
+        {
+          "batch": 512,
+          "actual_batch": 512,
+          "edges_per_s": 1057181.807759237,
+          "peak_GiB": 12.345437049865723
+        },
+        {
+          "batch": 1024,
+          "actual_batch": 1024,
+          "edges_per_s": 1096302.3669900333,
+          "peak_GiB": 12.346917629241943
+        },
+        {
+          "batch": 2048,
+          "actual_batch": 1259,
+          "edges_per_s": 1109780.9239893218,
+          "peak_GiB": 13.36119556427002
+        }
+      ],
+      "evaluation": {
+        "correctness_max_score_error": 1.355951462223004e-09,
+        "sweep": [
+          {
+            "trajectory_batch": 2048,
+            "inference_rows": 65536,
+            "seconds": 6.054638267960399,
+            "games_both_seats_per_s": 21648.196671566588
+          },
+          {
+            "trajectory_batch": 8192,
+            "inference_rows": 65536,
+            "seconds": 3.1244111720006913,
+            "games_both_seats_per_s": 41950.94460504989
+          },
+          {
+            "trajectory_batch": 32768,
+            "inference_rows": 65536,
+            "seconds": 1.9100250490009785,
+            "games_both_seats_per_s": 68623.18379989626
+          },
+          {
+            "trajectory_batch": 65536,
+            "inference_rows": 65536,
+            "seconds": 1.558026985032484,
+            "games_both_seats_per_s": 84126.91260111083
+          }
+        ],
+        "updates": [
+          {
+            "seconds": 3.4142250809818506,
+            "edges": [
+              1988535,
+              275524
+            ]
+          },
+          {
+            "seconds": 1.595814996981062,
+            "edges": [
+              1349734,
+              93537
+            ]
+          },
+          {
+            "seconds": 1.5822856730083004,
+            "edges": [
+              1390281,
+              105957
+            ]
+          }
+        ]
+      },
+      "iteration": null,
+      "latest_training": {
+        "iteration": null,
+        "iteration_s": null,
+        "roots_by_player": null,
+        "sampled_claim_edges_by_player": null,
+        "traversal_batch_size": null
+      },
+      "publication": {},
+      "checkpoint_exists": false
+    },
+    "4v2-hybrid": {
+      "batch": 2048,
+      "cold_sweep": [
+        {
+          "batch": 256,
+          "actual_batch": 256,
+          "edges_per_s": 867161.9090149866,
+          "peak_GiB": 11.420508861541748
+        },
+        {
+          "batch": 512,
+          "actual_batch": 512,
+          "edges_per_s": 890763.1044518575,
+          "peak_GiB": 11.42481517791748
+        },
+        {
+          "batch": 1024,
+          "actual_batch": 1024,
+          "edges_per_s": 926499.8744915737,
+          "peak_GiB": 11.368205070495605
+        },
+        {
+          "batch": 2048,
+          "actual_batch": 1259,
+          "edges_per_s": 968362.7662813326,
+          "peak_GiB": 13.272161960601807
+        }
+      ],
+      "evaluation": {
+        "correctness_max_score_error": 3.944220811069599e-09,
+        "sweep": [
+          {
+            "trajectory_batch": 2048,
+            "inference_rows": 65536,
+            "seconds": 6.75321602798067,
+            "games_both_seats_per_s": 19408.82676593315
+          },
+          {
+            "trajectory_batch": 8192,
+            "inference_rows": 65536,
+            "seconds": 4.5097523700096644,
+            "games_both_seats_per_s": 29064.123536281684
+          },
+          {
+            "trajectory_batch": 32768,
+            "inference_rows": 65536,
+            "seconds": 3.029128769005183,
+            "games_both_seats_per_s": 43270.52759894597
+          },
+          {
+            "trajectory_batch": 65536,
+            "inference_rows": 65536,
+            "seconds": 2.4512912780046463,
+            "games_both_seats_per_s": 53470.59371364987
+          }
+        ],
+        "updates": [
+          {
+            "seconds": 3.366124927008059,
+            "edges": [
+              1988535,
+              229618
+            ]
+          },
+          {
+            "seconds": 1.3241276670014486,
+            "edges": [
+              1048309,
+              174863
+            ]
+          },
+          {
+            "seconds": 1.2033273680135608,
+            "edges": [
+              914844,
+              199852
+            ]
+          }
+        ]
+      },
+      "iteration": null,
+      "latest_training": {
+        "iteration": null,
+        "iteration_s": null,
+        "roots_by_player": null,
+        "sampled_claim_edges_by_player": null,
+        "traversal_batch_size": null
+      },
+      "publication": {},
+      "checkpoint_exists": false
+    },
+    "3v3-hybrid": {
+      "batch": 1024,
+      "cold_sweep": [
+        {
+          "batch": 256,
+          "actual_batch": 256,
+          "edges_per_s": 943240.6565448556,
+          "peak_GiB": 11.655384540557861
+        },
+        {
+          "batch": 512,
+          "actual_batch": 512,
+          "edges_per_s": 988407.1236727607,
+          "peak_GiB": 11.647108554840088
+        },
+        {
+          "batch": 1024,
+          "actual_batch": 1024,
+          "edges_per_s": 1013373.1289225871,
+          "peak_GiB": 11.646793842315674
+        },
+        {
+          "batch": 2048,
+          "actual_batch": 1259,
+          "edges_per_s": 1034247.0192729576,
+          "peak_GiB": 13.008943557739258
+        }
+      ],
+      "evaluation": {
+        "correctness_max_score_error": 5.860650298394887e-10,
+        "sweep": [
+          {
+            "trajectory_batch": 2048,
+            "inference_rows": 65536,
+            "seconds": 4.980273030989338,
+            "games_both_seats_per_s": 26318.235804425844
+          },
+          {
+            "trajectory_batch": 8192,
+            "inference_rows": 65536,
+            "seconds": 2.884276512020733,
+            "games_both_seats_per_s": 45443.63186183233
+          },
+          {
+            "trajectory_batch": 32768,
+            "inference_rows": 65536,
+            "seconds": 1.8794821029878221,
+            "games_both_seats_per_s": 69738.360259794
+          },
+          {
+            "trajectory_batch": 65536,
+            "inference_rows": 65536,
+            "seconds": 1.5829444010159932,
+            "games_both_seats_per_s": 82802.6555549728
+          }
+        ],
+        "updates": [
+          {
+            "seconds": 3.3485827010008506,
+            "edges": [
+              1988535,
+              229510
+            ]
+          },
+          {
+            "seconds": 1.4761330899782479,
+            "edges": [
+              1203363,
+              162893
+            ]
+          },
+          {
+            "seconds": 1.5165282579837367,
+            "edges": [
+              1242105,
+              196005
+            ]
+          }
+        ]
+      },
+      "iteration": null,
+      "latest_training": {
+        "iteration": null,
+        "iteration_s": null,
+        "roots_by_player": null,
+        "sampled_claim_edges_by_player": null,
+        "traversal_batch_size": null
+      },
+      "publication": {},
+      "checkpoint_exists": false
+    }
+  }
+}

@@ -1,0 +1,864 @@
+﻿{
+    "config":  {
+                   "round":  49,
+                   "checkpoint":  "artifacts/pbs55_weighted_overnight_20261107/round0049.pt",
+                   "sha256":  "e6aae3816cda4a021e48e729055b3b49792f5a94847de743151a5512c4e32200",
+                   "budgets":  [
+                                   128,
+                                   256,
+                                   512,
+                                   1024,
+                                   2048,
+                                   4096
+                               ],
+                   "games_per_seat":  128,
+                   "seed":  2026110749,
+                   "opponent":  "showdown_5v5_74000",
+                   "depth":  2,
+                   "batches":  [
+                                   8,
+                                   8,
+                                   8
+                               ],
+                   "coefficients":  [
+                                        [
+                                            0.11508707630875038,
+                                            1.1687138200267433
+                                        ],
+                                        [
+                                            0.43626886708882084,
+                                            0.5186583061835794
+                                        ]
+                                    ],
+                   "numerical_policy":  "fixed batch8, alternating CFR+",
+                   "private_iterates":  "P(t)=2t/[T(T+1)], same inverse-CDF uniforms across budgets",
+                   "stopping":  "fixed trajectory count; research training stays paused",
+                   "metric":  "fixed-opponent win rate, not exploitability",
+                   "reuse_from":  "artifacts/pbs55_search_budget_round49_20261107"
+               },
+    "evaluations":  [
+                        {
+                            "updates":  128,
+                            "seats":  [
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  52.000872070341785,
+                                              "ci95":  [
+                                                           50.52885000834089,
+                                                           53.47289413234269
+                                                       ],
+                                              "variance":  0.00721982157773391,
+                                              "standard_error":  0.007510316642861749,
+                                              "raw_win_percent":  53.403348108565076,
+                                              "raw_variance":  0.026490422863929098,
+                                              "control_means":  [
+                                                                    -0.001935180763119342,
+                                                                    -0.011809602872464272
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  38.497324841142536,
+                                              "ci95":  [
+                                                           35.953071033096016,
+                                                           41.04157864918905
+                                                       ],
+                                              "variance":  0.021568437950051485,
+                                              "standard_error":  0.012980886775747534,
+                                              "raw_win_percent":  37.82050662490195,
+                                              "raw_variance":  0.048913950359547535,
+                                              "control_means":  [
+                                                                    0.008419701854940577,
+                                                                    0.005967181738008843
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "balanced_win_percent":  45.24909845574216,
+                            "balanced_ci95":  [
+                                                  43.77939811291912,
+                                                  46.718798798565196
+                                              ],
+                            "seconds":  18.38516120100394,
+                            "solve_seconds":  17.14371488528559,
+                            "opening_seconds":  0.801505064999219,
+                            "search_queries":  423
+                        },
+                        {
+                            "updates":  256,
+                            "seats":  [
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  49.98895964838841,
+                                              "ci95":  [
+                                                           48.25429959479489,
+                                                           51.723619701981924
+                                                       ],
+                                              "variance":  0.010025974182534219,
+                                              "standard_error":  0.008850306395885318,
+                                              "raw_win_percent":  49.58928026091793,
+                                              "raw_variance":  0.02232307554513452,
+                                              "control_means":  [
+                                                                    0.011207192739370856,
+                                                                    0.0023162135865219795
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  35.54339064436101,
+                                              "ci95":  [
+                                                           32.59878618477416,
+                                                           38.48799510394786
+                                                       ],
+                                              "variance":  0.028890280461203687,
+                                              "standard_error":  0.015023492140749228,
+                                              "raw_win_percent":  34.51894206504613,
+                                              "raw_variance":  0.051092918922513185,
+                                              "control_means":  [
+                                                                    0.013150933992573678,
+                                                                    0.008690003929973726
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "balanced_win_percent":  42.76617514637471,
+                            "balanced_ci95":  [
+                                                  41.05739334894182,
+                                                  44.47495694380759
+                                              ],
+                            "seconds":  30.759446637996007,
+                            "solve_seconds":  29.58941091626184,
+                            "opening_seconds":  0.31697830598568544,
+                            "search_queries":  429
+                        },
+                        {
+                            "updates":  512,
+                            "seats":  [
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  50.04319386312782,
+                                              "ci95":  [
+                                                           48.32332472112218,
+                                                           51.76306300513347
+                                                       ],
+                                              "variance":  0.009855726332772098,
+                                              "standard_error":  0.00877484256125328,
+                                              "raw_win_percent":  48.66311471803183,
+                                              "raw_variance":  0.025271121740145064,
+                                              "control_means":  [
+                                                                    0.04167236480668562,
+                                                                    0.0077049151538918365
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  35.858490455098625,
+                                              "ci95":  [
+                                                           32.796935400101425,
+                                                           38.920045510095825
+                                                       ],
+                                              "variance":  0.03123071838327005,
+                                              "standard_error":  0.015620178852026543,
+                                              "raw_win_percent":  35.08718402407408,
+                                              "raw_variance":  0.050786484020288805,
+                                              "control_means":  [
+                                                                    0.013853077896034207,
+                                                                    0.003218685001177858
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "balanced_win_percent":  42.95084215911322,
+                            "balanced_ci95":  [
+                                                  41.19506104943567,
+                                                  44.70662326879077
+                                              ],
+                            "seconds":  61.92146961198887,
+                            "solve_seconds":  60.67531457892619,
+                            "opening_seconds":  0.5085081180441193,
+                            "search_queries":  435
+                        },
+                        {
+                            "updates":  1024,
+                            "seats":  [
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  51.89811383486622,
+                                              "ci95":  [
+                                                           50.21023094072403,
+                                                           53.585996729008414
+                                                       ],
+                                              "variance":  0.009492540322658295,
+                                              "standard_error":  0.008611647419092814,
+                                              "raw_win_percent":  52.31110089296362,
+                                              "raw_variance":  0.02645247290618962,
+                                              "control_means":  [
+                                                                    -0.004216438490244338,
+                                                                    -0.003118481992976423
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  43.04511627077861,
+                                              "ci95":  [
+                                                           40.36473185626248,
+                                                           45.725500685294726
+                                                       ],
+                                              "variance":  0.02393822777036553,
+                                              "standard_error":  0.013675430686306765,
+                                              "raw_win_percent":  43.27700230000736,
+                                              "raw_variance":  0.04143285768917697,
+                                              "control_means":  [
+                                                                    -0.0008523783851478459,
+                                                                    -0.0037539052525632057
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "balanced_win_percent":  47.471615052822415,
+                            "balanced_ci95":  [
+                                                  45.887837190090494,
+                                                  49.055392915554336
+                                              ],
+                            "seconds":  124.12642172403866,
+                            "solve_seconds":  122.98033315117937,
+                            "opening_seconds":  1.4851750989910215,
+                            "search_queries":  454
+                        },
+                        {
+                            "updates":  2048,
+                            "seats":  [
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  49.81357386293601,
+                                              "ci95":  [
+                                                           48.13980627392833,
+                                                           51.4873414519437
+                                                       ],
+                                              "variance":  0.009334437124573451,
+                                              "standard_error":  0.008539630556161672,
+                                              "raw_win_percent":  50.036469713681555,
+                                              "raw_variance":  0.02244032339652097,
+                                              "control_means":  [
+                                                                    0.007463153532119734,
+                                                                    -0.0026421104761469643
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  45.15702800430328,
+                                              "ci95":  [
+                                                           43.58124495825179,
+                                                           46.73281105035477
+                                                       ],
+                                              "variance":  0.008273526724609166,
+                                              "standard_error":  0.008039709418630072,
+                                              "raw_win_percent":  44.01700679446482,
+                                              "raw_variance":  0.027524354500013073,
+                                              "control_means":  [
+                                                                    0.022105843509069488,
+                                                                    0.0033858915854681456
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "balanced_win_percent":  47.48530093361964,
+                            "balanced_ci95":  [
+                                                  46.33588911118219,
+                                                  48.63471275605709
+                                              ],
+                            "seconds":  244.6650870590238,
+                            "solve_seconds":  243.52103673655074,
+                            "opening_seconds":  1.653197495965287,
+                            "search_queries":  455
+                        },
+                        {
+                            "updates":  4096,
+                            "seats":  [
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  49.47636621680108,
+                                              "ci95":  [
+                                                           48.018537636213296,
+                                                           50.93419479738886
+                                                       ],
+                                              "variance":  0.007081263374855824,
+                                              "standard_error":  0.007437900921366264,
+                                              "raw_win_percent":  49.26407300035775,
+                                              "raw_variance":  0.018916504930539223,
+                                              "control_means":  [
+                                                                    0.006239570762166071,
+                                                                    0.0012020378162055476
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  128,
+                                              "trajectories":  128,
+                                              "win_percent":  45.12101014871711,
+                                              "ci95":  [
+                                                           43.33833179064271,
+                                                           46.90368850679151
+                                                       ],
+                                              "variance":  0.010588728457632085,
+                                              "standard_error":  0.009095297745277538,
+                                              "raw_win_percent":  44.67046319603471,
+                                              "raw_variance":  0.027453487237945808,
+                                              "control_means":  [
+                                                                    0.008026404047925094,
+                                                                    0.0019353769409860598
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "balanced_win_percent":  47.29868818275909,
+                            "balanced_ci95":  [
+                                                  46.147253610288146,
+                                                  48.45012275523004
+                                              ],
+                            "seconds":  491.73492328997236,
+                            "solve_seconds":  490.58241224486846,
+                            "opening_seconds":  3.1828978849807754,
+                            "search_queries":  449
+                        }
+                    ],
+    "paired":  [
+                   {
+                       "candidate_updates":  256,
+                       "baseline_updates":  128,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -2.0119124219533755,
+                                         "standard_error_pp":  1.069825220499753,
+                                         "ci95":  [
+                                                      -4.108769854132891,
+                                                      0.0849450102261402
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -2.95393419678152,
+                                         "standard_error_pp":  1.1208491437122532,
+                                         "ci95":  [
+                                                      -5.1507985184575364,
+                                                      -0.7570698751055036
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  -2.4829233093674477,
+                       "balanced_standard_error_pp":  0.774730405589234,
+                       "balanced_ci95":  [
+                                             -4.001394904322346,
+                                             -0.9644517144125491
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  512,
+                       "baseline_updates":  128,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -1.957678207213965,
+                                         "standard_error_pp":  0.9991001144251368,
+                                         "ci95":  [
+                                                      -3.915914431487233,
+                                                      0.0005580170593031397
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -2.63883438604391,
+                                         "standard_error_pp":  1.7144610885616935,
+                                         "ci95":  [
+                                                      -5.99917811962483,
+                                                      0.7215093475370096
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  -2.2982562966289373,
+                       "balanced_standard_error_pp":  0.9921665513960432,
+                       "balanced_ci95":  [
+                                             -4.242902737365181,
+                                             -0.3536098558926928
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  512,
+                       "baseline_updates":  256,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  0.05423421473941077,
+                                         "standard_error_pp":  0.9827561134650052,
+                                         "ci95":  [
+                                                      -1.8719677676519995,
+                                                      1.980436197130821
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  0.3150998107376099,
+                                         "standard_error_pp":  1.3007014287543095,
+                                         "ci95":  [
+                                                      -2.2342749896208365,
+                                                      2.8644746110960564
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  0.18466701273851033,
+                       "balanced_standard_error_pp":  0.815112535990636,
+                       "balanced_ci95":  [
+                                             -1.4129535578031363,
+                                             1.782287583280157
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  1024,
+                       "baseline_updates":  128,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -0.10275823547556329,
+                                         "standard_error_pp":  0.9696997480041861,
+                                         "ci95":  [
+                                                      -2.003369741563768,
+                                                      1.7978532706126416
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  4.547791429636076,
+                                         "standard_error_pp":  1.8710391947391491,
+                                         "ci95":  [
+                                                      0.8805546079473441,
+                                                      8.215028251324808
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  2.2225165970802565,
+                       "balanced_standard_error_pp":  1.05369650155174,
+                       "balanced_ci95":  [
+                                             0.1572714540388458,
+                                             4.287761740121667
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  1024,
+                       "baseline_updates":  256,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  1.9091541864778117,
+                                         "standard_error_pp":  1.15595080936227,
+                                         "ci95":  [
+                                                      -0.3565093998722373,
+                                                      4.17481777282786
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  7.501725626417596,
+                                         "standard_error_pp":  1.7792466379323293,
+                                         "ci95":  [
+                                                      4.014402216070231,
+                                                      10.989049036764962
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  4.705439906447704,
+                       "balanced_standard_error_pp":  1.0608888811108805,
+                       "balanced_ci95":  [
+                                             2.6260976994703777,
+                                             6.784782113425029
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  1024,
+                       "baseline_updates":  512,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  1.8549199717384013,
+                                         "standard_error_pp":  1.01419426351067,
+                                         "ci95":  [
+                                                      -0.13290078474251188,
+                                                      3.8427407282193142
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  7.186625815679987,
+                                         "standard_error_pp":  1.6408332470169267,
+                                         "ci95":  [
+                                                      3.9705926515268106,
+                                                      10.402658979833163
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  4.520772893709194,
+                       "balanced_standard_error_pp":  0.964484804008604,
+                       "balanced_ci95":  [
+                                             2.63038267785233,
+                                             6.411163109566058
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  2048,
+                       "baseline_updates":  128,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -2.18729820740578,
+                                         "standard_error_pp":  1.1079360412082384,
+                                         "ci95":  [
+                                                      -4.358852848173927,
+                                                      -0.015743566637632433
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  6.659703163160749,
+                                         "standard_error_pp":  1.5531366011265897,
+                                         "ci95":  [
+                                                      3.6155554249526336,
+                                                      9.703850901368865
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  2.2362024778774847,
+                       "balanced_standard_error_pp":  0.9539071722614363,
+                       "balanced_ci95":  [
+                                             0.3665444202450696,
+                                             4.105860535509899
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  2048,
+                       "baseline_updates":  256,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -0.1753857854524048,
+                                         "standard_error_pp":  1.0919808594869316,
+                                         "ci95":  [
+                                                      -2.3156682700467908,
+                                                      1.9648966991419812
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  9.613637359942269,
+                                         "standard_error_pp":  1.7014428241968582,
+                                         "ci95":  [
+                                                      6.278809424516426,
+                                                      12.948465295368111
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  4.719125787244932,
+                       "balanced_standard_error_pp":  1.0108572947623218,
+                       "balanced_ci95":  [
+                                             2.7378454895107818,
+                                             6.7004060849790825
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  2048,
+                       "baseline_updates":  512,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -0.22962000019181536,
+                                         "standard_error_pp":  1.1802518890774614,
+                                         "ci95":  [
+                                                      -2.5429137027836393,
+                                                      2.083673702400009
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  9.298537549204658,
+                                         "standard_error_pp":  1.6347855890672718,
+                                         "ci95":  [
+                                                      6.094357794632806,
+                                                      12.50271730377651
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  4.5344587745064215,
+                       "balanced_standard_error_pp":  1.0081565409068354,
+                       "balanced_ci95":  [
+                                             2.558471954329024,
+                                             6.510445594683819
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  2048,
+                       "baseline_updates":  1024,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -2.0845399719302167,
+                                         "standard_error_pp":  1.1093760271495552,
+                                         "ci95":  [
+                                                      -4.258916985143345,
+                                                      0.08983704128291148
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  2.111911733524673,
+                                         "standard_error_pp":  1.4797499921749062,
+                                         "ci95":  [
+                                                      -0.7883982511381431,
+                                                      5.012221718187489
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  0.013685880797228211,
+                       "balanced_standard_error_pp":  0.9247128214959179,
+                       "balanced_ci95":  [
+                                             -1.7987512493347708,
+                                             1.8261230109292272
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  4096,
+                       "baseline_updates":  128,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -2.5245058535407017,
+                                         "standard_error_pp":  0.8904406011981829,
+                                         "ci95":  [
+                                                      -4.26976943188914,
+                                                      -0.7792422751922632
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  6.6236853075745765,
+                                         "standard_error_pp":  1.4562460081552981,
+                                         "ci95":  [
+                                                      3.7694431315901924,
+                                                      9.477927483558961
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  2.0495897270169374,
+                       "balanced_standard_error_pp":  0.8534542900077342,
+                       "balanced_ci95":  [
+                                             0.3768193186017783,
+                                             3.7223601354320968
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  4096,
+                       "baseline_updates":  256,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -0.5125934315873267,
+                                         "standard_error_pp":  0.8031529877774632,
+                                         "ci95":  [
+                                                      -2.086773287631155,
+                                                      1.0615864244565012
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  9.577619504356097,
+                                         "standard_error_pp":  1.6133576864076982,
+                                         "ci95":  [
+                                                      6.4154384389970085,
+                                                      12.739800569715186
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  4.532513036384385,
+                       "balanced_standard_error_pp":  0.9011073390649234,
+                       "balanced_ci95":  [
+                                             2.7663426518171352,
+                                             6.298683420951635
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  4096,
+                       "baseline_updates":  512,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -0.5668276463267369,
+                                         "standard_error_pp":  0.9995083814558016,
+                                         "ci95":  [
+                                                      -2.5258640739801077,
+                                                      1.3922087813266342
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  9.262519693618486,
+                                         "standard_error_pp":  1.7134594853138223,
+                                         "ci95":  [
+                                                      5.904139102403395,
+                                                      12.620900284833578
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  4.347846023645875,
+                       "balanced_standard_error_pp":  0.991836732079971,
+                       "balanced_ci95":  [
+                                             2.4038460287691317,
+                                             6.291846018522619
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  4096,
+                       "baseline_updates":  1024,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -2.4217476180651385,
+                                         "standard_error_pp":  0.9519646667326366,
+                                         "ci95":  [
+                                                      -4.287598364861106,
+                                                      -0.5558968712691708
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  2.0758938779385003,
+                                         "standard_error_pp":  1.4538955754696143,
+                                         "ci95":  [
+                                                      -0.7737414499819439,
+                                                      4.925529205858945
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  -0.17292687006331908,
+                       "balanced_standard_error_pp":  0.8689144191284751,
+                       "balanced_ci95":  [
+                                             -1.8759991315551303,
+                                             1.5301453914284922
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   },
+                   {
+                       "candidate_updates":  4096,
+                       "baseline_updates":  2048,
+                       "seats":  [
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -0.33720764613492193,
+                                         "standard_error_pp":  0.9748681132210679,
+                                         "ci95":  [
+                                                      -2.247949148048215,
+                                                      1.5735338557783711
+                                                  ]
+                                     },
+                                     {
+                                         "games":  128,
+                                         "delta_pp":  -0.03601785558617291,
+                                         "standard_error_pp":  1.1563862626899868,
+                                         "ci95":  [
+                                                      -2.3025349304585467,
+                                                      2.230499219286201
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  -0.18661275086054743,
+                       "balanced_standard_error_pp":  0.7562402109636395,
+                       "balanced_ci95":  [
+                                             -1.668843564349281,
+                                             1.295618062628186
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients"
+                   }
+               ],
+    "status":  {
+                   "round":  49,
+                   "updates":  4096,
+                   "kind":  "comparison_complete_training_paused",
+                   "seconds":  111.43146411504131,
+                   "total_evaluation_seconds":  971.5925095240236,
+                   "utc":  "2026-11-07T16:43:37Z"
+               }
+}

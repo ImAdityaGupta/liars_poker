@@ -81,7 +81,7 @@ def save_policy(policy: "Policy", directory: str) -> None:
     payload, blobs = _collect_payload(policy, prefix="")
 
     meta = {
-        "format_version": 2 if spec.allow_exact else FORMAT_VERSION,
+        "format_version": 3 if spec.asymmetric_hands else (2 if spec.allow_exact else FORMAT_VERSION),
         "spec": _spec_to_dict(spec),
         "root": payload,
     }
@@ -132,7 +132,7 @@ def load_policy(directory: str) -> Tuple["Policy", GameSpec]:
         meta = json.load(handle)
 
     format_version = meta.get("format_version")
-    if format_version not in (FORMAT_VERSION, 2):
+    if format_version not in (FORMAT_VERSION, 2, 3):
         raise ValueError(f"Unsupported format_version {format_version}, expected {FORMAT_VERSION}")
 
     spec = _spec_from_dict(meta["spec"])
@@ -145,6 +145,9 @@ def load_policy(directory: str) -> Tuple["Policy", GameSpec]:
 
     policy = _instantiate(meta["root"], blobs)
     policy.bind_rules(rules_for_spec(spec))
+    if (Path(directory) / 'hybrid_prefix.pt').exists():
+        from liars_poker.training.hybrid_prefix import attach_published_prefix
+        policy = attach_published_prefix(policy, directory)
     return policy, spec
 
 

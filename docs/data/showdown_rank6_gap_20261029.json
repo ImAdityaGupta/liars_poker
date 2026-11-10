@@ -1,0 +1,10 @@
+{
+  "p1_policy": "Mu11+S1",
+  "p2_policy": "rho07 extended 5000 + S2",
+  "gap": 0.02273844587758289,
+  "ci95_conservative": [
+    0.022186154214140774,
+    0.02329073754102501
+  ],
+  "method": "Sum of marginal standard errors; allows unknown covariance."
+}

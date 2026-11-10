@@ -1,0 +1,350 @@
+{
+  "average_vs_exact_linear_mixture_max_abs_error": 5.960464477539063e-08,
+  "qualification": "Positive incoming hand factors; zero-factor rows need raw weighted action sums.",
+  "expected_distinct_opening_iterates_in_128_iid_draws": 109.21890724766104,
+  "opening_sampling_coverage_fraction": 0.21331817821808796,
+  "geometry": [
+    {
+      "defender": 1,
+      "attacker_histories": 1,
+      "solve_calls": 1,
+      "search_rows": 1,
+      "solved_blocks": 1,
+      "materialized_behavior_histories": 31,
+      "behavior_at_attacker_nodes": 1,
+      "states": 31,
+      "calls": [
+        {
+          "last": -1,
+          "rows": 1,
+          "trace": true
+        }
+      ]
+    },
+    {
+      "defender": 0,
+      "attacker_histories": 1,
+      "solve_calls": 30,
+      "search_rows": 233,
+      "solved_blocks": 30,
+      "materialized_behavior_histories": 30,
+      "behavior_at_attacker_nodes": 1,
+      "states": 31,
+      "calls": [
+        {
+          "last": -1,
+          "rows": 1,
+          "trace": true
+        },
+        {
+          "last": 1,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 2,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 3,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 4,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 5,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 6,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 7,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 8,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 9,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 10,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 11,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 12,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 13,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 14,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 15,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 16,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 17,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 18,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 19,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 20,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 21,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 22,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 23,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 24,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 25,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 26,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 27,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 28,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 29,
+          "rows": 8,
+          "trace": false
+        }
+      ]
+    },
+    {
+      "defender": 0,
+      "attacker_histories": 30,
+      "solve_calls": 30,
+      "search_rows": 3481,
+      "solved_blocks": 436,
+      "materialized_behavior_histories": 465,
+      "behavior_at_attacker_nodes": 30,
+      "states": 466,
+      "calls": [
+        {
+          "last": -1,
+          "rows": 1,
+          "trace": true
+        },
+        {
+          "last": 1,
+          "rows": 8,
+          "trace": false
+        },
+        {
+          "last": 2,
+          "rows": 16,
+          "trace": false
+        },
+        {
+          "last": 3,
+          "rows": 24,
+          "trace": false
+        },
+        {
+          "last": 4,
+          "rows": 32,
+          "trace": false
+        },
+        {
+          "last": 5,
+          "rows": 40,
+          "trace": false
+        },
+        {
+          "last": 6,
+          "rows": 48,
+          "trace": false
+        },
+        {
+          "last": 7,
+          "rows": 56,
+          "trace": false
+        },
+        {
+          "last": 8,
+          "rows": 64,
+          "trace": false
+        },
+        {
+          "last": 9,
+          "rows": 72,
+          "trace": false
+        },
+        {
+          "last": 10,
+          "rows": 80,
+          "trace": false
+        },
+        {
+          "last": 11,
+          "rows": 88,
+          "trace": false
+        },
+        {
+          "last": 12,
+          "rows": 96,
+          "trace": false
+        },
+        {
+          "last": 13,
+          "rows": 104,
+          "trace": false
+        },
+        {
+          "last": 14,
+          "rows": 112,
+          "trace": false
+        },
+        {
+          "last": 15,
+          "rows": 120,
+          "trace": false
+        },
+        {
+          "last": 16,
+          "rows": 128,
+          "trace": false
+        },
+        {
+          "last": 17,
+          "rows": 136,
+          "trace": false
+        },
+        {
+          "last": 18,
+          "rows": 144,
+          "trace": false
+        },
+        {
+          "last": 19,
+          "rows": 152,
+          "trace": false
+        },
+        {
+          "last": 20,
+          "rows": 160,
+          "trace": false
+        },
+        {
+          "last": 21,
+          "rows": 168,
+          "trace": false
+        },
+        {
+          "last": 22,
+          "rows": 176,
+          "trace": false
+        },
+        {
+          "last": 23,
+          "rows": 184,
+          "trace": false
+        },
+        {
+          "last": 24,
+          "rows": 192,
+          "trace": false
+        },
+        {
+          "last": 25,
+          "rows": 200,
+          "trace": false
+        },
+        {
+          "last": 26,
+          "rows": 208,
+          "trace": false
+        },
+        {
+          "last": 27,
+          "rows": 216,
+          "trace": false
+        },
+        {
+          "last": 28,
+          "rows": 224,
+          "trace": false
+        },
+        {
+          "last": 29,
+          "rows": 232,
+          "trace": false
+        }
+      ]
+    }
+  ],
+  "note": "Uniform mock used only to count dependency structure, not predict learned-policy speed."
+}

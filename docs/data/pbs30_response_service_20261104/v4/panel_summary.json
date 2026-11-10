@@ -1,0 +1,150 @@
+{
+  "phase": "panel",
+  "results": [
+    {
+      "kind": "panel_result",
+      "label": "exact512",
+      "seconds": 601.2438636780134,
+      "stats": [
+        {
+          "claim": 0,
+          "opening_mass": 0.47178537966382555,
+          "weighted_rmse": 0.0,
+          "max_error": 0.0,
+          "action_agreement": 1.0,
+          "reference_objective_loss": 0.0
+        },
+        {
+          "claim": 4,
+          "opening_mass": 0.4251234947522818,
+          "weighted_rmse": 0.0,
+          "max_error": 0.0,
+          "action_agreement": 1.0,
+          "reference_objective_loss": 0.0
+        },
+        {
+          "claim": 10,
+          "opening_mass": 6.603201660541545e-07,
+          "weighted_rmse": 0.0,
+          "max_error": 0.0,
+          "action_agreement": 1.0,
+          "reference_objective_loss": 0.0
+        }
+      ],
+      "rows": 37376,
+      "skipped": 9652,
+      "unique_rows": 26696,
+      "mean_seconds": 548.1299290990282,
+      "capture_seconds": 1.6149329809850315
+    },
+    {
+      "kind": "panel_result",
+      "label": "legacy128",
+      "seconds": 155.4789505880035,
+      "stats": [
+        {
+          "claim": 0,
+          "opening_mass": 0.47178537966382555,
+          "weighted_rmse": 0.027642930647224152,
+          "max_error": 0.10014691110854218,
+          "action_agreement": 0.8866492882693007,
+          "reference_objective_loss": 0.0053818251479957665
+        },
+        {
+          "claim": 4,
+          "opening_mass": 0.4251234947522818,
+          "weighted_rmse": 0.031006238498108647,
+          "max_error": 0.09504471994546343,
+          "action_agreement": 0.8895083275356882,
+          "reference_objective_loss": 0.00916895947862073
+        },
+        {
+          "claim": 10,
+          "opening_mass": 6.603201660541545e-07,
+          "weighted_rmse": 0.368439196105038,
+          "max_error": 1.0,
+          "action_agreement": 0.9608826179188292,
+          "reference_objective_loss": 0.0018533597516353798
+        }
+      ],
+      "rows": 9344,
+      "skipped": 2432,
+      "unique_rows": null,
+      "mean_seconds": null,
+      "capture_seconds": null
+    },
+    {
+      "kind": "panel_result",
+      "label": "conditional32",
+      "seconds": 62.326464256999316,
+      "stats": [
+        {
+          "claim": 0,
+          "opening_mass": 0.47178537966382555,
+          "weighted_rmse": 0.027048361392642942,
+          "max_error": 0.07836972643069828,
+          "action_agreement": 0.6987380447225372,
+          "reference_objective_loss": 0.0019638165012135734
+        },
+        {
+          "claim": 4,
+          "opening_mass": 0.4251234947522818,
+          "weighted_rmse": 0.042485171068969686,
+          "max_error": 0.1665852959185513,
+          "action_agreement": 0.5979589337983118,
+          "reference_objective_loss": 0.007788498028775171
+        },
+        {
+          "claim": 10,
+          "opening_mass": 6.603201660541545e-07,
+          "weighted_rmse": 3.3399886701674705e-17,
+          "max_error": 2.220446049250313e-16,
+          "action_agreement": 1.0,
+          "reference_objective_loss": 0.0
+        }
+      ],
+      "rows": 2336,
+      "skipped": 0,
+      "unique_rows": 1736,
+      "mean_seconds": 25.348815942925285,
+      "capture_seconds": 1.5479741930030286
+    },
+    {
+      "kind": "panel_result",
+      "label": "conditional64",
+      "seconds": 93.42030523699941,
+      "stats": [
+        {
+          "claim": 0,
+          "opening_mass": 0.47178537966382555,
+          "weighted_rmse": 0.021414755084075712,
+          "max_error": 0.06652238739466479,
+          "action_agreement": 0.64373619299864,
+          "reference_objective_loss": 0.004962576369776235
+        },
+        {
+          "claim": 4,
+          "opening_mass": 0.4251234947522818,
+          "weighted_rmse": 0.025083363046082077,
+          "max_error": 0.07653140068083025,
+          "action_agreement": 0.8867273058928175,
+          "reference_objective_loss": 0.0005166897133558845
+        },
+        {
+          "claim": 10,
+          "opening_mass": 6.603201660541545e-07,
+          "weighted_rmse": 3.66987502844099e-17,
+          "max_error": 2.220446049250313e-16,
+          "action_agreement": 1.0,
+          "reference_objective_loss": 0.0
+        }
+      ],
+      "rows": 4672,
+      "skipped": 0,
+      "unique_rows": 3352,
+      "mean_seconds": 44.93892907396366,
+      "capture_seconds": 1.5528099959919928
+    }
+  ],
+  "complete": true
+}

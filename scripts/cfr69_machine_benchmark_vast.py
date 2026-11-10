@@ -16,7 +16,10 @@ def call(*args):
             if c not in '{[':continue
             try:return decoder.raw_decode(p.stdout[i:])[0]
             except json.JSONDecodeError:pass
-        raise RuntimeError('Vast returned no JSON; inspect instance state before retrying') from None
+        categories = [term for term in ('unavailable', 'not available', 'no longer', 'credit', 'balance',
+                                        'maintenance', 'invalid', '404', '400', '429', '500', '502', '503')
+                      if term in (p.stdout + p.stderr).lower()]
+        raise RuntimeError(f'Vast returned no JSON; inspect instance state before retrying; error categories={categories}') from None
 
 
 def rows(value):
@@ -34,7 +37,7 @@ def main():
     p.add_argument('--public-key-file',type=Path);a=p.parse_args()
     if a.action=='search':
         data=rows(call('search','offers',a.query,'--order','dph_total','--limit',12,'--storage',a.disk))
-        keys=('id','gpu_name','dph_total','cpu_name','cpu_cores_effective','cpu_ram','gpu_ram','disk_space','inet_up','inet_down','inet_up_cost','inet_down_cost','reliability','cuda_max_good')
+        keys=('id','gpu_name','dph_total','cpu_name','cpu_cores_effective','cpu_ram','gpu_ram','disk_space','inet_up','inet_down','inet_up_cost','inet_down_cost','reliability','cuda_max_good','duration','end_date','rental_end_date','machine_id','maintenance_start','maintenance_end')
         result=[{k:r.get(k) for k in keys} for r in data]
     elif a.action=='create':
         r=call('create','instance',a.offer,'--image','vastai/pytorch:@vastai-automatic-tag',

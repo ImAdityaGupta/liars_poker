@@ -1,6 +1,95 @@
 # Experiment index (September–October 2026)
 
-**Latest operational update, 27 October:** Mu VM **57859537 was destroyed with
+**10 November: [Fixed-policy evaluation and attacker plan](showdown_rank6/2026-11-10_17-50-05_5v5_fixed_policy_evaluation_and_attackers.md).** GPU B pauses at its saved boundary for hybrid74k rollout-control calibration and independent confirmation. Same searching policy and same match trajectories; 4/16/64 cheap rollouts, exact CALL, posterior hand sampling, batched inference. Also records the discussion of paired cheap-policy corrections and practical attackers. GPU A continues learning.
+
+**10 November: [PBS representation screen and learning](showdown_rank6/2026-11-10_11-35-00_5v5_pbs_representation_screen.md).**40 fits: claim/range features give modest gains; warm weights matter much more. Shared decoders, conditional-opponent features and policy baselines offered no clear improvement. Selected warm feature model scored51.261% balanced vs hybrid74k; paired+0.549pp includes zero. Numerical gates, batch sweeps and figures recorded. Indefinite CFR-AVG learning on18805; first round added6271 labels and improved held-out error2.1%. B continues unchanged on18810.
+
+**10 November: [Fixed-seat dual research](showdown_rank6/2026-11-10_00-40-47_5v5_fixed_seat_dual_research.md).** Shared deeper opening versus modified CFR-AVG, with fixed P1/P2 heads and no square-root inputs. A now paused for representation work; B continues. Dashboards18805/18810; cold round28 final balanced49.444%. Hybrid152k policy and152517 resume checkpoint backed up and verified locally (2.760GiB).
+
+**9 November: [Adaptive-depth CFR-AVG plan](showdown_rank6/2026-11-09_15-04-17_5v5_adaptive_depth_cfr_avg_plan.md).** Shared four-ply opening, deeper later blocks and modified CFR-AVG validation plan. Followed by the two separately configured10November runs above.
+
+**9 November: [Cold feature candidate: repeated learning](showdown_rank6/2026-11-09_11-19-04_5v5_cold_feature_continuation.md)** continues the exact cold CALL-residual checkpoint through six active hours of the warm branch's self-play/query-learning recipe. Original replay and saved Adam retained; warm pauses at a saved round boundary. Dashboard18810 overlays both curves. Tests whether repeated fresh data can recover the cold model's immediate regression despite its better historical-label fit.
+
+**9 November: [5v5 PBS pipeline research](showdown_rank6/2026-11-09_01-15-00_5v5_pbs_pipeline_research.md)** audits replay, fitting, CALL features, label drift, average-belief queries and cheap internal targets. Cold lower-RMSE model lost2.66pp; warm model preserved play. Six-hour fresh-learning continuation launched02:34UTC on18810, with both alternating half-step query distributions captured. Includes paired scores and summary figures.
+
+**8 November: [Fresh data and query learning](showdown_rank6/2026-11-08_02-55-00_5v5_fresh_data_and_query_learning.md)** launched02:56UTC: fresh network/Adam/empty replay,200k-row capacity, larger collections and labels from actual internal queries. GPU parity/smoke/batch sweeps passed;12h run on dashboard18810. Hybrid74k is evaluation only.
+
+**7-8 November: [Refresh4 stronger-target learning](showdown_rank6/2026-11-07_23-01-00_5v5_refresh4_stronger_target_learning.md)** completed round68: balanced46.751% versus starting48.694%, paired-1.943pp[-2.772,-1.114], mainly P2 deterioration. Final scores and replay/target interpretation recorded.
+
+**7 November: [Round49 neural refresh](showdown_rank6/2026-11-07_18-46-00_5v5_round49_neural_leaf_refresh.md)** completed512/seat matches. Refresh4 gives1.42× speed, balanced48.694% versus47.970% baseline (paired+0.724pp[−0.001,+1.449]); refresh8 loses P2 strength. No longer-search follow-up launched; research training stays paused.
+
+**7 November: [Round49 search-budget comparison](showdown_rank6/2026-11-07_16-09-00_5v5_round49_search_budget_comparison.md)** completed128–4096 updates at512 trajectories/seat. Balanced win46.607%→47.970% from1024→4096, paired+1.363pp[+0.467,+2.260]; P2 gains offset a P1 decline. Final table and figure recorded.
+
+**7 November: [Belief-weighted self-play and stronger search](showdown_rank6/2026-11-07_04-41-00_5v5_weighted_selfplay_and_stronger_search.md)** launched a 12h run at05:12:57UTC with the specialised solver, bounded values, weighted fitting/validation, mixed search budgets and early/deeper targets. Fresh learning gates passed; occupancy changes added1.96x collection speed. Hybrid is evaluation only. Dashboard18810.
+
+**7 November: [Specialised two-action solver and hybrid initialisation](showdown_rank6/2026-11-07_04-01-00_5v5_two_action_solver_and_hybrid_initialisation.md)** completed: **1.72x faster target collection** beyond the compact implementation; 15 tests and full-size backup checks pass. Hybrid initialisation helps the searched policy, but the hybrid itself remains stronger as P2. Six policy comparisons, CIs and batch sweeps through 1,024. Research training remains paused; results on18810.
+
+**7 November: [5v5 PBS complete-round speed](showdown_rank6/2026-11-07_02-37-00_5v5_pbs_complete_round_speed.md)** measured **6.27x faster complete rounds** and **8.35x faster matches**. The small paired74k screen flags a P1 loss of2.35pp; P2 is unchanged within uncertainty. All fits selected their starting weights. Completed03:25:56; original round59 remains paused; results on18810.
+
+**7 November: [PBS next experiments and compute scaling](showdown_rank6/2026-11-07_02-26-57_pbs_next_experiments_and_compute_scaling.md)** ranks frozen-network search comparisons, learned initialisation, stronger targets and solver optimisations. Includes a bounded sparse card-removal transform benchmark. The enabling step is now running in the complete-round comparison above.
+
+**7 November: [5v5 PBS value/search speed](showdown_rank6/2026-11-07_01-30-00_5v5_pbs_value_search_speed.md)** pauses research training for exact range-contribution caching, a616-input value model, matched fitting comparisons and GPU batch sweeps. Live progress on18810.
+
+**6 November: [5v5 PBS opening-depth comparison](showdown_rank6/2026-11-06_10-55-03_5v5_pbs_opening_depth_comparison.md)** pauses training after round29 and compares depth two throughout with a full depth-four opening, using the same network and 74k opponent. Paired 512-trajectory evaluations per seat, live CIs on dashboard18810.
+
+**5 November: [5v5 PBS continuous research](showdown_rank6/2026-11-05_15-18-00_5v5_pbs_continuous_research.md)** starts fresh depth-two neural block learning against the frozen74k showdown hybrid in both seats. Initial12h review window, no deadline; tuned batch8, exact calls,1280-trajectory initial evaluations. [Dashboard18810](http://localhost:18810).
+
+**5 November: [69-claim PBS overnight learning](69_claim/2026-11-05_02-40-00_69_claim_pbs_overnight_learning.md)** scales depth-two neural block search with GPU batch tuning, persistent Adam and fixed B/J/mu11/rho07 evaluations. Dashboard18809.
+
+**5 November: [69-claim match evaluation optimization](69_claim/2026-11-05_03-35-00_69_claim_match_evaluation_optimization.md)** measures production search cost, fixes poor batch occupancy, and tests unbiased variance reduction against independent confirmation. Training paused during these benchmarks.
+
+**4 November: [PBS30 value recipe screen](30_claim/2026-11-04_21-17-00_30_claim_value_recipe_screen.md)** tests extra fitting, bounded values, full-support search and internal query training data from the same round61 checkpoint. Completed; independent confirmation found no established improvement. Old D1 evaluations remain paused.
+
+**4 November: [PBS30 integrated D1 queries](30_claim/2026-11-04_17-35-00_30_claim_integrated_d1_response_service.md)** implements exact fresh-iterate means, conditional opening sampling and persistent attacker caches; also investigates GPU numerical repeatability and batch sensitivity.
+
+**4 November: [PBS30 range evaluation](30_claim/2026-11-04_16-30-00_30_claim_range_evaluation.md)** integrates private hands along public trajectories, preserves hidden search randomness and benchmarks precision per GPU minute against binary game scoring.
+
+**4 November: [PBS30 recipe audit](30_claim/2026-11-04_14-40-00_30_claim_pbs_recipe_audit.md)** reviews code, saved targets and ReBeL conventions; finds out-of-range values, frequent belief resets and a97% collection compute share; ranks concrete next recipes.
+
+**4 November: [30-claim PBS overnight learning](30_claim/2026-11-04_04-41-47_30_claim_pbs_overnight_learning.md)** scales repeated depth-two neural block search to30 claims, with persistent Adam, fresh-randomness D1 evaluations, GPU batch tuning and resumable overnight training. [Dashboard18808](http://localhost:18808).
+
+**4 November: [Oracle/network comparison](showdown_rank6/2026-11-04_03-10-00_pbs18_oracle_network_comparison.md)** measures current value error against terminal solves and isolates opening leaf values while holding matched terminal deployment fixed.
+
+**4 November: [Depth-two neural block learning](showdown_rank6/2026-11-04_00-40-00_pbs18_neural_block_learning.md)** trains a shared value network from repeated sampled block searches, with exact calls and no new terminal teachers. Sixteen rounds completed; round16 gap2.32338% with32 hidden seeds, independently verified.
+
+**3 November: [Depth-two matched oracle](showdown_rank6/2026-11-03_23-20-00_pbs18_depth2_matched_oracle.md)** tests shallow opening search with measured-accuracy terminal values, matching deployed continuations, and exact integration over opening iterates. Full-BR checkpoints and independent final verification are automatic.
+
+**3 November: [PBS18 deployment comparison](showdown_rank6/2026-11-03_18-00-17_pbs18_search_deployment_comparison.md)** compares depth-four/six block play, hidden sampled iterates and per-action replanning with full-BR checks and boundary-reach graphs. [Sampled per-action follow-up](showdown_rank6/2026-11-03_22-20-45_pbs18_sampled_per_action_resolving.md) tests the missing combination at both depths. [Bootstrapped value learning](showdown_rank6/2026-11-03_18-10-00_pbs18_bootstrapped_value_learning.md) tests bounded-search targets without new early terminal teachers.
+
+**3 November: [ReBeL handoff code audit](showdown_rank6/2026-11-03_23-00-00_pbs18_rebel_handoff_code_audit.md)** checks retained blocks, sampled beliefs, reach-weighted averaging and the per-action terminal-average exception against the reference implementation.
+
+**3 November: [PBS18 convergence audit](showdown_rank6/2026-11-03_15-49-25_pbs18_convergence_audit.md)** explains the shallow-search plateau, block deployment, targeted value training, and independently verified low exact gaps. [Original iterative training](showdown_rank6/2026-11-03_05-50-19_pbs18_iterative_value_training.md) and [initial pilot](showdown_rank6/2026-11-03_05-03-00_pbs18_value_and_search.md) retain the earlier recipe and hidden-randomness evaluation history.
+
+**3 November: [Late-claim coverage/projection screen](showdown_rank6/2026-11-03_03-10-00_claim_restriction_screen.md)** tests public nearest/family candidate sets against fresh unrestricted D1 on 2v2, 3v5 and 5v5, with paired CIs and coverage conditional on raising. [ReBeL implementation review](showdown_rank6/2026-11-03_03-10-00_rebel_plan_review.md) identifies range-normalization, counterfactual-value, averaging, handoff and evaluation requirements.
+
+**3 November: [ReBeL for Showdown: design and staged plan](showdown_rank6/2026-11-03_02-53-04_rebel_plan_for_showdown.md)** (Claude; proposal, for Codex review). The value network takes last claim, actor and both beliefs, with no history. Each search iteration recomputes the leaf beliefs. Play uses a sampled iteration, not the average. Stages: 18-claim with exact leaves, then a learned value network, then six-rank 2v2/2v3/3v2 with exact D1, then 3v3+ with restriction inside search. Each stage lists its checks.
+
+**3 November: [Scaling review and late-claim restriction](showdown_rank6/2026-11-03_02-10-51_scaling_review_and_late_claim_restriction.md)** (Claude; proposal, for review). The direct-D1 gap roughly doubles per card from about seven cards in play, and per-update progress is slowing (α ≈ 0.3–0.5). The tabular prefix cannot reach 13 ranks. Proposes full claims early, a small public candidate set later, and cheap coverage/projection tests first.
+
+**1 November: [2v5 CFR optimization and million-game precision](showdown_rank6/2026-11-01_05-00-00_2v5_cfr_optimization_and_precision.md).** Real-table CPU gathering dominated updates.16 gather workers give~2.9× faster CFR; deterministic update equality passed. Single-column attacks use GPU values. Rolling checkpoint shrank4.86→0.39GiB with verified lossless compression. Historical scores extended to1,048,576 games.
+
+**1 November: [Three-GPU review, graphs and storage recovery](showdown_rank6/2026-11-01_04-45-00_three_gpu_review.md).** 5v4/4v5 gaps roughly halved; 5v3/3v5 improve more slowly. 2v5 candidate1 has no clear overall gain: P2 regresses under optimized-start evaluation. Two queues hit storage limits; approved meta cleanup and resume, 5v3/3v5 still paused. Dashboards restored.
+
+**2v5 four-claim meta refinement (31 October):** [Method, first result and batch sweeps](showdown_rank6/2026-10-31_13-00-00_2v5_four_claim_meta.md). Both seats optimize two early decisions with a frozen25k suffix and growing D1 menus. The5090 is now dedicated to meta work;4v4 is parked. P2 candidate1 direct-D1 wins65.628%; stronger evaluation pending. [Meta dashboard18807](http://localhost:18807).
+
+**Fresh5v4/4v5 hybrids (31 October):** [Recipe, rental and checks](showdown_rank6/2026-10-31_01-00-00_5v4_4v5_hybrid_rotation.md). New5090 at$0.644/hour, four tabular public moves then neural; hourly alternation,1M->8M ramp, no gap stopping rule. [Dashboard18806](http://localhost:18806). Existing4v4/2v5/5v3/3v5 now stop at a completed0.5% D1 gap.
+
+**Fresh 4v4 hybrid (30 October):** [Recipe and launch checks](showdown_rank6/2026-10-30_23-15-10_fresh_4v4_hybrid.md). Four public decisions tabular, jointly trained neural suffix, default initialization. Alternates hourly with2v5 on [dashboard18804](http://localhost:18804);5v2 parked at0.370% direct-D1 gap.
+
+**Four-game Showdown hybrid rotation (29 October):** [Recipe, checks and operation](showdown_rank6/2026-10-29_05-13-16_four_hybrid_rotation.md). Resume 2v3-hybrid; fresh 2v4/4v2/3v3 hybrids, four public decisions tabular then neural, repeated 60-minute visits. Per-game sweeps and neural-baseline overlays on [dashboard 18804](http://localhost:18804).
+
+**Fresh 3v4/4v3 hybrids (29 October):** [Recipe, checks and efficiency sweeps](showdown_rank6/2026-10-29_04-05-34_3v4_4v3_hybrid_rotation.md). First four public decisions tabular, neural suffix, fresh initialization. Repeated one-hour visits on the cleared rho 5090. [Dashboard 18805](http://localhost:18805).
+
+**Rho final results (29 October):** [Full series, 5k extension and figures](69_claim/2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md#final-results-completed-5k-diagnostic-29-october-write-up). Extended rho07 achieves **48.7711% [48.7436%, 48.7986%] P2 wins** against optimized early + own D1; paired gain **+0.3477 points** over original rho07. More fixed-menu solving helped after late meta iterations plateaued.
+
+
+**Showdown rotating queue, 28 October:** [Recipe, tuning and operations](showdown_rank6/2026-10-28_01-33-43_rotating_asymmetric_neural_training.md). 2v2 paused at 4,447. Queue 2v3/3v2/2v4/4v2/3v3 receives repeated 75-minute visits, 1M then 2M edges/update, O4 + 1M-game/seat evaluation every 500 updates. [Dashboard](http://localhost:18804) includes allocation selector and CIs.
+
+**Higher-sample evaluations complete, 27 October:** [Saved-attacker replay panel](69_claim/2026-10-27_22-19-05_showdown_rank6_precision_replay.md): optimized-start target wins **M10 48.6632%**, **Mu11 48.9085%** (1M each), **R06 48.0383%** (524k). Paired Mu11 advantage **+0.2452 pp [0.1541, 0.3364]**. Only these three policies were evaluated; no rho/S2 replays. Rho training automatically resumed; no continuation tables were rebuilt.
+
+**Showdown 2v2 launched, 27 October:** [Recipe and batching checks](showdown_rank6/2026-10-27_23-24-00_2v2_batched_evaluation_and_launch_checks.md). Six ranks, 39 legal claims, 200k-edge neural CFR+; O4 publications at 250/500/1000/1500/2000, each evaluated at 1,048,576 games/seat. [Dashboard](http://localhost:18804). Training resumes automatically after evaluation.
+
+**Earlier operational update, 27 October:** Mu VM **57859537 was destroyed with
 explicit approval** after the verified compact backup. Unarchived continuation
 columns are no longer retained remotely. Rho **55757575** continues; its local
 dashboard tunnel is restored at **http://localhost:18801**. Earlier mu stop notes
@@ -18,7 +107,7 @@ below describe the preceding archival stage.
 
 **Mu port and machine comparison (26 October):** [Shared continuation builder, correctness checks and hardware measurements](69_claim/2026-10-26_18-00-00_69_claim_mu_port_and_machine_benchmarks.md). Mu supports the optimized three-claim path with correct P2 responder signs/ranges and full S's second-decision table. Matched throughput: original 5090 39.00, 3090 18.01, 6000D 37.26, expensive new 5090 39.15 histories/s. Those three test VMs were subsequently destroyed with permission. The cheaper **$0.56167/hour 5090, 150 GB disk**, was accepted and now runs mu; rho uses the original 5090. See the mu report for launch and pipeline checks.
 
-**Rho series (resumed 27 October):** [Two P2 decisions with frozen hybrid S at update 13,500](69_claim/2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md). S2's optimized-early + own-D1 baseline is **45.094% [44.790, 45.397]**, compared with historical R06's 47.805%. Initial B-column construction resumed from 380,352 saved histories after the M10 fixed-target diagnostic; J/S columns and rho01 follow. Dashboard: **localhost:18801**.
+**Rho series (28 October):** [Two P2 decisions with frozen hybrid S13500](69_claim/2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md). Rho08 continuation building is paused; the reconstructed rho07 extension completed5,000 updates. [Tensor precision replays](69_claim/2026-10-28_20-56-38_69_claim_rho_tensor_precision.md) now rescore saved optimized-start attackers and the extended direct-D1 curve. Historical R06's completed4.2M-game optimized-start score is **47.9974% [47.9705,48.0244]**. Dashboard: **localhost:18801**.
 
 **Hybrid continuation behavior (26 October):** [B versus the learned suffixes at update 12,500](69_claim/2026-10-26_15-20-50_69_claim_hybrid_suffix_behavior.md). Direct same-history/private-hand comparisons from each seat's third decision onward: about 15% action TV, slightly more calling overall, slightly larger raises and generally higher entropy. Includes matched-context graphs, public-history examples, and how a new continuation column could serve both early reoptimization and the stronger P2 diagnostic. Training resumed after the short GPU audit.
 

@@ -1,0 +1,23 @@
+{
+  "recipe": "d8m",
+  "spec": {"ranks": 6, "suits": 4, "hand_size": 2, "claim_kinds": ["RankHigh", "Pair", "TwoPair", "Trips", "FullHouse", "Quads"], "suit_symmetry": true, "allow_exact": false},
+  "device": "cuda",
+  "root_weights": [1, 1],
+  "edge_target": 2000000,
+  "edge_run_minutes": 1440,
+  "k_start": 128,
+  "k_end": 128,
+  "regret_train_steps": 24,
+  "strategy_train_steps": 6,
+  "regret_batch_size": 4096,
+  "regret_fixed_lr": 0.001,
+  "traversal_batch_size": 512,
+  "q_record_limit_per_layer": 512,
+  "snapshot_iterations": 250,
+  "first_snapshot_iteration": 0,
+  "checkpoint_minutes": 10,
+  "compressed_checkpoint": true,
+  "checkpoint_format": "zstd",
+  "o4_steps": 5000,
+  "o4_batch": 16384
+}

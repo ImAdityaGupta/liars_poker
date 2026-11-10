@@ -66,7 +66,9 @@ def main():
     meta = {
         # (allow_exact: a last output column for EXACT, after CALL and the claims)
         "spec": {"ranks": spec.ranks, "suits": spec.suits, "hand_size": spec.hand_size, "claim_kinds": list(spec.claim_kinds),
-                 **({"allow_exact": True} if getattr(spec, "allow_exact", False) else {})},
+                 **({"allow_exact": True} if getattr(spec, "allow_exact", False) else {}),
+                 # (hand_size_p2: P2's hand size when it differs from P1's; P1 opens)
+                 **({"hand_size_p2": spec.hand_size_p2} if getattr(spec, "asymmetric_hands", False) else {})},
         "claims": [claim_label(rules, i) for i in range(len(rules.claims))],
         "input_dim": policy.encoder.input_dim,
         "action_dim": policy.encoder.action_dim,
@@ -79,7 +81,7 @@ def main():
 
     if a.tests:
         rng = random.Random(0)
-        hands = possible_starting_hands(spec)
+        hands = [possible_starting_hands(spec, pid) for pid in (0, 1)]   # each seat's own size
         tests = []
         for _ in range(a.n_tests):
             history, last = [], None
@@ -90,7 +92,7 @@ def main():
                 last = rng.choice(raises[: max(1, len(raises) // 2)])
                 history.append(last)
             pid = len(history) % 2
-            hand = rng.choice(hands)
+            hand = rng.choice(hands[pid])
             probs = policy.action_probs(InfoSet(pid=pid, hand=tuple(hand), history=tuple(history)))
             tests.append({"pid": pid, "hand": list(hand), "history": history, "probs": {str(k): v for k, v in probs.items()}})
         Path(a.tests).write_text(json.dumps(tests), encoding="utf-8")

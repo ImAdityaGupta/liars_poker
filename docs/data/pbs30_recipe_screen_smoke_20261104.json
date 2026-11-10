@@ -1,0 +1,40 @@
+{
+  "baseline_policy_error": 0.0,
+  "timings": [
+    {
+      "bounded": false,
+      "epsilon": 0.0,
+      "roots": 64,
+      "seconds_128_updates": 0.5138334149960428,
+      "query_labels": 16
+    },
+    {
+      "bounded": true,
+      "epsilon": 0.0,
+      "roots": 64,
+      "seconds_128_updates": 0.5247703450004337,
+      "query_labels": 16
+    },
+    {
+      "bounded": false,
+      "epsilon": 0.0001,
+      "roots": 64,
+      "seconds_128_updates": 0.5245869289938128,
+      "query_labels": 16
+    }
+  ],
+  "collection_rows": 59,
+  "fitting_smoke": {
+    "seconds": 0.36948201899940614,
+    "selected_step": 0,
+    "rmse": {
+      "all": 0.14386664120904188,
+      "early": 0.10921800790515532,
+      "middle": 0.0,
+      "late": 0.21680572422971917
+    },
+    "optimizer_step": 0,
+    "rows": 51
+  },
+  "passed": true
+}

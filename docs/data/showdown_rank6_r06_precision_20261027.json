@@ -1,0 +1,14 @@
+{
+  "optimized_early_D1": {
+    "p2_win": 0.480383488553478,
+    "p2_win_ci95": [
+      0.47919228085295773,
+      0.4815746962539983
+    ],
+    "games": 524288,
+    "seconds": 389.7856388092041,
+    "seed": 202610279,
+    "snapshot": "artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000",
+    "early_policy": "artifacts/cfr69_r_meta_20261024/evaluation_r06/optimized_early_d1/early_policy.npz"
+  }
+}

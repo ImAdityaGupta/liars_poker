@@ -26,10 +26,13 @@ from liars_poker.algo.action_value_baseline import ActionValueFitter, ActionValu
 from liars_poker.algo.deep_cfr_plus import DeepCFRPlusTrainer
 from liars_poker.algo.regret_lr_controller import AdaptiveRegretLRController
 from liars_poker.env import rules_for_spec
+from liars_poker.core import GameSpec
 from liars_poker.training.average_policy_refit import (
     append_jsonl, atomic_json, freeze_input, publish_current, publish_online, utc,
 )
-from liars_poker.training.cfr_plus_69 import SPEC, default_q_fit_iterations, make_trainer, settings
+from liars_poker.training.cfr_plus_69 import (
+    SPEC, default_q_fit_iterations, experiment_settings, make_trainer, settings, scheduled_edge_target, q_fit_cadence,
+)
 from liars_poker.training.cfr_plus_edge_budget import allocated_roots, observe as observe_edges, target_edges
 
 
@@ -177,7 +180,7 @@ def save_snapshot(trainer: DeepCFRPlusTrainer, run: Path, progress: dict, config
             snapshot.mkdir()
     if not config.get("snapshot_iterations"):
         if config.get("edge_target"):
-            with torch.random.fork_rng(devices=[trainer.device.index or 0]):
+            with torch.random.fork_rng(devices=[trainer.device.index or 0] if trainer.device.type == "cuda" else []):
                 publish_online(trainer, snapshot, progress)
                 publish_current(trainer, snapshot, progress)
         else:
@@ -190,15 +193,15 @@ def save_snapshot(trainer: DeepCFRPlusTrainer, run: Path, progress: dict, config
             staged = snapshot / "FIT_INPUT.pt.tmp"
             freeze_input(trainer, staged, progress)
             os.replace(staged, fit_input)
-        command = [sys.executable, "-u", "-c",
-                   "import sys; from pathlib import Path; "
-                   "from liars_poker.training.average_policy_refit import fit_one; "
-                   "fit_one(Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), 2, device='cuda')",
-                   str(fit_input), str(config["o4_steps"]), str(config["o4_batch"])]
+        command = [sys.executable, "-u", "-m", "liars_poker.training.average_policy_refit",
+                   str(fit_input), "--steps", str(config["o4_steps"]), "--batch-size", str(config["o4_batch"]),
+                   "--device", str(trainer.device)]
         if trainer.device.type == "cuda":
             torch.cuda.synchronize()
             torch.cuda.empty_cache()
         subprocess.run(command, cwd=ROOT, check=True)
+    if config.get('hybrid_prefix_moves'):
+        trainer.hybrid_p2.export(snapshot / 'average_policy')
     metadata = json.loads(ready.read_text(encoding="utf-8"))
     metadata["cumulative_sampled_claim_edges"] = progress["cumulative_sampled_claim_edges"]
     atomic_json(ready, metadata)
@@ -400,6 +403,8 @@ def schedule_snapshot(progress: dict, config: dict) -> str:
 
 
 def load_run(run: Path, config: dict):
+    from scripts.showdown_fit_schedule import permitted_resume_changes
+    fit_changes=permitted_resume_changes(run,config)
     saved = run / "latest_checkpoint.pt"
     restored = saved
     gzip_checkpoint = run / "latest_checkpoint.pt.gz"
@@ -410,7 +415,7 @@ def load_run(run: Path, config: dict):
         old_settings = manifest["settings"]
         differences = {key for key in old_settings.keys() | config.keys()
                        if old_settings.get(key) != config.get(key)}
-        unsupported = differences - {"checkpoint_format", "snapshot_iterations", "q_fit_iterations"}
+        unsupported = differences - {"checkpoint_format", "snapshot_iterations", "q_fit_iterations", "device"} - fit_changes
         checkpoint_format_changed_unsafely = (
             "checkpoint_format" in differences
             and (old_settings.get("checkpoint_format") is not None
@@ -439,21 +444,35 @@ def load_run(run: Path, config: dict):
             finally:
                 if scratch == run:
                     staged.unlink(missing_ok=True)
-    claim_count = len(rules_for_spec(SPEC).claims)
-    input_dim = 2 * SPEC.ranks + claim_count
+    spec = GameSpec.from_dict(config["spec"])
+    rules = rules_for_spec(spec)
+    input_dim = 2 * spec.ranks + len(rules.claims)
+    device = config.get("device", "cuda")
     if restored.exists():
         state = torch.load(restored, map_location="cpu", weights_only=False)
+        if GameSpec.from_dict(state["spec"]) != spec:
+            raise ValueError("Checkpoint spec differs from the ordered experiment spec")
         restored_rng = (state["torch_random_state"], state["torch_cuda_random_state"]) if config.get("edge_target") else None
         sidecar_path = run / "controller_state.json"
         sidecar = json.loads(sidecar_path.read_text()) if sidecar_path.exists() else {}
         progress = reconciled_progress(state["experiment_progress"], sidecar)
         reconcile_q_fit_schedule(progress, manifest["settings"], config)
-        trainer = DeepCFRPlusTrainer.load_checkpoint(restored, device="cuda")
+        trainer = DeepCFRPlusTrainer.load_checkpoint(restored, device=device)
+        if config.get('hybrid_prefix_moves'):
+            from liars_poker.training.hybrid_prefix import HybridPrefix
+            trainer.hybrid_p2 = HybridPrefix(spec, trainer.device)
+            trainer.hybrid_p2.load_state_dict(state['hybrid_p2'])
+        if fit_changes:
+            trainer.regret_train_steps=config['regret_train_steps']
+            trainer.strategy_train_steps=config['strategy_train_steps']
         if (trainer.regret_train_steps != config["regret_train_steps"]
                 or trainer.strategy_train_steps != config["strategy_train_steps"]):
             raise ValueError("Checkpoint fitting steps do not match the fork recipe")
         replay = ActionValueReplay.from_state_dict(state["action_value_replay"])
-        fitter = ActionValueFitter(input_dim, claim_count + 1, hidden_size=256)
+        if replay.input_dim != input_dim:
+            raise ValueError("Q replay dimensions differ from the experiment spec")
+        fitter = ActionValueFitter(input_dim, rules.action_count, device=device,
+                                  hidden_size=config.get("q_hidden_size", 256))
         fitter.load_state_dict(state["action_value_fitter"])
         controller = AdaptiveRegretLRController.from_state_dict(state["regret_lr_controller"])
         if trainer.iteration != progress["iteration"]:
@@ -472,7 +491,8 @@ def load_run(run: Path, config: dict):
             raise RuntimeError("Manifest exists but checkpoint is missing")
         trainer = make_trainer(config)
         replay = ActionValueReplay(input_dim)
-        fitter = ActionValueFitter(input_dim, claim_count + 1, hidden_size=256)
+        fitter = ActionValueFitter(input_dim, rules.action_count, device=device,
+                                  hidden_size=config.get("q_hidden_size", 256))
         controller = AdaptiveRegretLRController()
         progress = {
             "iteration": 0, "measured_training_s": 0.0,
@@ -492,10 +512,11 @@ def load_run(run: Path, config: dict):
     for buffer in trainer.regret_buffers:
         buffer.require_no_overwrite = True
     trainer.action_value_record_limit_per_layer = config["q_record_limit_per_layer"]
+    progress["spec"] = spec.to_dict()
     install_q(trainer, fitter, run)
     if restored_rng is not None:
         torch.set_rng_state(restored_rng[0])
-        if restored_rng[1] is not None:
+        if restored_rng[1] is not None and trainer.device.type == "cuda":
             torch.cuda.set_rng_state_all(restored_rng[1])
     return trainer, progress, replay, fitter, controller
 
@@ -504,7 +525,19 @@ def run(args: argparse.Namespace) -> None:
     torch.set_num_threads(2)
     run_dir = args.run_dir.resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
-    config = settings(args)
+    config = experiment_settings(args)
+    if torch.device(config.get("device", "cuda")).type == "cuda":
+        # Initialize BLAS handles on the forward/autograd threads before replay
+        # buffers and traversal temporaries occupy VRAM. Lazy initialization at
+        # the first backward can otherwise fail with CUBLAS_STATUS_ALLOC_FAILED
+        # on a full-buffer checkpoint resume. Constants leave RNG unchanged.
+        device = torch.device(config.get("device", "cuda"))
+        for dtype in (torch.float32, torch.bfloat16):
+            warm = torch.ones((32, 32), device=device, dtype=dtype, requires_grad=True)
+            (warm @ warm).float().sum().backward()
+            del warm
+        torch.cuda.synchronize(device)
+        torch.cuda.empty_cache()
     if args.fork_from is not None and not (run_dir / "manifest.json").exists():
         prepare_fork(args.fork_from.resolve(), run_dir, config)
     trainer, progress, replay, fitter, controller = load_run(run_dir, config)
@@ -540,10 +573,13 @@ def run(args: argparse.Namespace) -> None:
             "event": "q_record_limit_override", "utc": utc(), "iteration": trainer.iteration,
             "limit": args.q_record_limit_override,
         })
+    trainer.traversal_inference_rows = args.traversal_inference_rows
     progress["traversal_batch_size"] = trainer.traversal_batch_size
     progress["q_record_limit_per_layer"] = trainer.action_value_record_limit_per_layer
     batch_controller = None
-    if args.adaptive_traversal_batch:
+    if args.adaptive_traversal_batch or config.get("adaptive_traversal_batch"):
+        if trainer.device.type != "cuda":
+            raise ValueError("Adaptive VRAM batching requires CUDA; use fixed CPU batches for smoke tests")
         from liars_poker.algo.traversal_batch_controller import TraversalBatchController
         state = progress.get("traversal_batch_controller")
         batch_controller = (TraversalBatchController.from_state_dict(state) if state else
@@ -588,7 +624,11 @@ def run(args: argparse.Namespace) -> None:
             break
         counts = root_counts(trainer.iteration, config, progress)
         if config.get("edge_target"):
-            target = target_edges(config, run_dir.parent / "edge_target.json")
+            scheduled_target = scheduled_edge_target(config, trainer.iteration)
+            control = run_dir / 'edge_target.json'
+            if not control.exists():
+                control = run_dir.parent / 'edge_target.json'
+            target = target_edges({**config, "edge_target": scheduled_target}, control)
             previous_target = progress["edge_controller"].get("target_edges", config["edge_target"])
             if target != previous_target:
                 append_jsonl(run_dir / "events.jsonl", {
@@ -597,6 +637,9 @@ def run(args: argparse.Namespace) -> None:
                     "old_target": previous_target, "new_target": target,
                 })
             progress["edge_controller"]["target_edges"] = target
+            if config.get("edge_schedule") and config.get("q_fit_tracks_edge_schedule") and target != previous_target:
+                progress["next_q_fit_iteration"] = next_q_fit_iteration(
+                    trainer.iteration, default_q_fit_iterations(target))
         trainer.regret_fit_learning_rate = None
         learning_rates = (
             [config["regret_fixed_lr"]] * 2
@@ -607,11 +650,12 @@ def run(args: argparse.Namespace) -> None:
                 group["lr"] = rate
         rates_used = list(learning_rates)
         trainer._action_value_records = []
-        torch.cuda.reset_peak_memory_stats()
+        if trainer.device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(trainer.device)
         start = time.perf_counter()
         if config.get("edge_target") and trainer._gpu_traverser is None:
             from liars_poker.algo.neural_cfr_plus_gpu import GPUDeepCFRPlusTraverser
-            with torch.random.fork_rng(devices=[trainer.device.index or 0]):
+            with torch.random.fork_rng(devices=[trainer.device.index or 0] if trainer.device.type == "cuda" else []):
                 trainer._gpu_traverser = GPUDeepCFRPlusTraverser(trainer)
         effective_batches = batch_controller.effective_batches(counts) if batch_controller else None
         result = trainer.run_iteration(
@@ -620,7 +664,8 @@ def run(args: argparse.Namespace) -> None:
             q_record_baseline=(progress["q_record_limit_per_layer"],
                                trainer.traversal_batch_size) if batch_controller else None,
         )
-        torch.cuda.synchronize()
+        if trainer.device.type == "cuda":
+            torch.cuda.synchronize(trainer.device)
         elapsed = time.perf_counter() - start
         if not all(math.isfinite(float(value)) for value in result["regret_loss"] + result["strategy_loss"]):
             raise FloatingPointError("Non-finite loss; previous checkpoint remains valid")
@@ -651,6 +696,8 @@ def run(args: argparse.Namespace) -> None:
             progress.get("cumulative_full_claim_edges", 0)
             + result["action_sampling"]["full_claim_edges"]
         )
+        if config.get("edge_target"):
+            progress["cumulative_intended_edges"] = progress.get("cumulative_intended_edges", 0) + target
         progress["regret_records_per_root"] = [
             max(float(previous) * 0.8, float(records) / roots)
             for previous, records, roots in zip(
@@ -659,7 +706,7 @@ def run(args: argparse.Namespace) -> None:
         ]
         if config.get("edge_target"):
             observe_edges(config, progress, result["action_sampling"]["sampled_claim_edges"], target)
-        gpu_metrics = read_gpu_telemetry() if trainer.iteration % 5 == 0 else {}
+        gpu_metrics = read_gpu_telemetry() if trainer.device.type == "cuda" and trainer.iteration % 5 == 0 else {}
         append_jsonl(run_dir / "training.jsonl", {
             "utc": utc(), "iteration": trainer.iteration,
             "measured_training_min": progress["measured_training_s"] / 60,
@@ -680,6 +727,10 @@ def run(args: argparse.Namespace) -> None:
             "regret_learning_rates": rates_used,
             "edge_controller": progress.get("edge_controller"),
             "sampled_claim_edges_by_player": result.get("sampled_claim_edges_by_player"),
+            "traversal_s_by_player": result.get("traversal_s_by_player"),
+            "regret_training_s_by_player": result.get("regret_training_s_by_player"),
+            "strategy_training_s_by_player": result.get("strategy_training_s_by_player"),
+            "cumulative_intended_edges": progress.get("cumulative_intended_edges"),
             "regret_fit_metrics": result["regret_fit_metrics"],
             "regret_loss": result["regret_loss"], "strategy_loss": result["strategy_loss"],
             "regret_records": result["new_regret_records"],
@@ -688,16 +739,16 @@ def run(args: argparse.Namespace) -> None:
             "strategy_buffer_sizes": result["strategy_buffer_sizes"],
             "action_sampling": result["action_sampling"], "timing": result["timing"],
             "gpu_peak_allocated_gib": max(
-                [torch.cuda.max_memory_allocated()] +
+                [torch.cuda.max_memory_allocated(trainer.device) if trainer.device.type == "cuda" else 0] +
                 [sample["peak_bytes"] for player in result["traversal_batch_metrics"] for sample in player]
             ) / 1024**3,
             "q_train_rows": replay.train_size, "q_validation_rows": replay.validation_size,
             "q_ready": fitter.ready,
         })
-        q_fit_iterations = config.get("q_fit_iterations")
-        if q_fit_due(progress, config):
+        q_fit_iterations = q_fit_cadence(config, target) if config.get("edge_target") else config.get("q_fit_iterations")
+        if q_fit_due(progress, {**config, "q_fit_iterations": q_fit_iterations}):
             fit_start = time.perf_counter()
-            fit_result = fitter.fit(replay, steps=config["q_fit_steps"])
+            fit_result = fitter.fit(replay, steps=config["q_fit_steps"], batch_size=config.get("q_fit_batch_size", 1024))
             if q_fit_iterations:
                 progress["next_q_fit_iteration"] = next_q_fit_iteration(
                     trainer.iteration, q_fit_iterations
@@ -761,12 +812,16 @@ def run(args: argparse.Namespace) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--config", type=Path,
+                        help="Explicit JSON spec/recipe overrides; historical defaults are unchanged without it")
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--k-start", type=int, default=1024)
     parser.add_argument("--k-end", type=int, default=4096)
     parser.add_argument("--ramp-iterations", type=int, default=20000)
     parser.add_argument("--traversal-batch-size", type=int, default=1024)
     parser.add_argument("--traversal-batch-override", type=int)
+    parser.add_argument("--traversal-inference-rows", type=int, default=0,
+                        help="Chunk neural inference within a traversal layer; 0 retains historical behavior")
     parser.add_argument("--adaptive-traversal-batch", action="store_true")
     parser.add_argument("--q-record-limit-override", type=int)
     parser.add_argument("--snapshot-minutes", type=float, default=30)

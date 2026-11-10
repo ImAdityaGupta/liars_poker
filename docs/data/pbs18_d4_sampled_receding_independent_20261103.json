@@ -1,0 +1,11 @@
+{
+  "policy": "artifacts/pbs18_20261103/sampled_receding/d4_receding_sample_256.pt",
+  "gap_percent": 15.751105241608435,
+  "p1_win": 49.27800247257316,
+  "p2_win": 34.97089228581841,
+  "seconds": 14.632672983003431,
+  "method": "independent CPU NumPy FP64 full BR",
+  "gap_percent_difference": -1.9742729122640412e-06,
+  "p1_win_difference": -1.220053796657794e-06,
+  "p2_win_difference": 2.2406523925155852e-06
+}

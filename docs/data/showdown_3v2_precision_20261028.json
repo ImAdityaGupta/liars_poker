@@ -1,0 +1,383 @@
+{
+  "summaries": [
+    {
+      "snapshot": "00011500i",
+      "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00011500i/average_policy",
+      "iteration": 11500,
+      "spec": {
+        "ranks": 6,
+        "suits": 4,
+        "hand_size": 3,
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "suit_symmetry": true,
+        "hand_size_p2": 2
+      },
+      "training_min": 167.75057772458823,
+      "cumulative_sampled_claim_edges": 30447498070,
+      "policy_sha256": "6cce1322308ded4296a8fe18caa5c591cde5b9aed480fff3d7002ec11c909782",
+      "seed": 20261028,
+      "depth": 1,
+      "method": "tensor_d1_call_splitmix64_v1",
+      "device": "cuda",
+      "games_per_seat": 4194304,
+      "p_first": 0.5946317047834664,
+      "p_second": 0.40595557204718635,
+      "seat_ci95": [
+        [
+          0.594219159877435,
+          0.5950442496894978
+        ],
+        [
+          0.4056630217784137,
+          0.406248122315959
+        ]
+      ],
+      "exploitability_estimate": 0.0005872768306527387,
+      "low": 8.153088726674858e-05,
+      "high": 0.0010930227740387289,
+      "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+      "last_block_s": 2.142788885976188,
+      "updated_unix": 1793229440.2621949
+    },
+    {
+      "snapshot": "00011000i",
+      "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00011000i/average_policy",
+      "iteration": 11000,
+      "spec": {
+        "ranks": 6,
+        "suits": 4,
+        "hand_size": 3,
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "suit_symmetry": true,
+        "hand_size_p2": 2
+      },
+      "training_min": 158.01978516949748,
+      "cumulative_sampled_claim_edges": 28447619064,
+      "policy_sha256": "dfeacddecaa91934e57c02f62ca224f6d7260916139cd31fb7c6d7e7602a24c3",
+      "seed": 20261028,
+      "depth": 1,
+      "method": "tensor_d1_call_splitmix64_v1",
+      "device": "cuda",
+      "games_per_seat": 4194304,
+      "p_first": 0.5947492555360142,
+      "p_second": 0.4060275788758723,
+      "seat_ci95": [
+        [
+          0.5943432721177822,
+          0.5951552389542463
+        ],
+        [
+          0.4057053347701845,
+          0.40634982298156014
+        ]
+      ],
+      "exploitability_estimate": 0.0007768344118865844,
+      "low": 0.0002585065238369938,
+      "high": 0.0012951622999361752,
+      "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+      "last_block_s": 2.3186414079973474,
+      "updated_unix": 1793229467.7135115
+    },
+    {
+      "snapshot": "00010500i",
+      "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00010500i/average_policy",
+      "iteration": 10500,
+      "spec": {
+        "ranks": 6,
+        "suits": 4,
+        "hand_size": 3,
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "suit_symmetry": true,
+        "hand_size_p2": 2
+      },
+      "training_min": 148.3010801441628,
+      "cumulative_sampled_claim_edges": 26447526120,
+      "policy_sha256": "e998d19d675951d008a1b6f443a2126449be67473289e676f8d20ac38d2ad789",
+      "seed": 20261028,
+      "depth": 1,
+      "method": "tensor_d1_call_splitmix64_v1",
+      "device": "cuda",
+      "games_per_seat": 4194304,
+      "p_first": 0.5943984245877789,
+      "p_second": 0.4062208622912912,
+      "seat_ci95": [
+        [
+          0.5939853511433193,
+          0.5948114980322385
+        ],
+        [
+          0.4059519250521668,
+          0.40648979953041553
+        ]
+      ],
+      "exploitability_estimate": 0.0006192868790702022,
+      "low": 0.000126380286392059,
+      "high": 0.0011121934717483453,
+      "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+      "last_block_s": 2.2591146850027144,
+      "updated_unix": 1793229496.2000813
+    },
+    {
+      "snapshot": "00010000i",
+      "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00010000i/average_policy",
+      "iteration": 10000,
+      "spec": {
+        "ranks": 6,
+        "suits": 4,
+        "hand_size": 3,
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "suit_symmetry": true,
+        "hand_size_p2": 2
+      },
+      "training_min": 138.4851794996745,
+      "cumulative_sampled_claim_edges": 24447651060,
+      "policy_sha256": "43d0cbb7ed4af9c49b254bfcaa67176b0447b336db0cbb805271e5644179da50",
+      "seed": 20261028,
+      "depth": 1,
+      "method": "tensor_d1_call_splitmix64_v1",
+      "device": "cuda",
+      "games_per_seat": 4194304,
+      "p_first": 0.5946162269986808,
+      "p_second": 0.40631341639578433,
+      "seat_ci95": [
+        [
+          0.5942060020874778,
+          0.5950264519098838
+        ],
+        [
+          0.406009047366997,
+          0.40661778542457166
+        ]
+      ],
+      "exploitability_estimate": 0.0009296433944649962,
+      "low": 0.0004188352274820834,
+      "high": 0.0014404515614479091,
+      "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+      "last_block_s": 2.2903395329485647,
+      "updated_unix": 1793229524.6423738
+    },
+    {
+      "snapshot": "00009500i",
+      "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00009500i/average_policy",
+      "iteration": 9500,
+      "spec": {
+        "ranks": 6,
+        "suits": 4,
+        "hand_size": 3,
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "suit_symmetry": true,
+        "hand_size_p2": 2
+      },
+      "training_min": 128.64757951066323,
+      "cumulative_sampled_claim_edges": 22447527792,
+      "policy_sha256": "95cfe6fcda966d9c88cffb41151edc5cf84ad302701205417c8303499bc37aeb",
+      "seed": 20261028,
+      "depth": 1,
+      "method": "tensor_d1_call_splitmix64_v1",
+      "device": "cuda",
+      "games_per_seat": 4194304,
+      "p_first": 0.5944356600869112,
+      "p_second": 0.4065283213124595,
+      "seat_ci95": [
+        [
+          0.5940315981443279,
+          0.5948397220294944
+        ],
+        [
+          0.4062271575193498,
+          0.40682948510556916
+        ]
+      ],
+      "exploitability_estimate": 0.0009639813993707058,
+      "low": 0.00046003131878294477,
+      "high": 0.0014679314799584669,
+      "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+      "last_block_s": 2.306157697981689,
+      "updated_unix": 1793229552.0275402
+    },
+    {
+      "snapshot": "00009000i",
+      "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00009000i/average_policy",
+      "iteration": 9000,
+      "spec": {
+        "ranks": 6,
+        "suits": 4,
+        "hand_size": 3,
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "suit_symmetry": true,
+        "hand_size_p2": 2
+      },
+      "training_min": 118.81134239682385,
+      "cumulative_sampled_claim_edges": 20447703772,
+      "policy_sha256": "354697337c8ca844a34a55e9f6d7213713a994f9313f83a65470c37f426eafb6",
+      "seed": 20261028,
+      "depth": 1,
+      "method": "tensor_d1_call_splitmix64_v1",
+      "device": "cuda",
+      "games_per_seat": 4194304,
+      "p_first": 0.5945503053322824,
+      "p_second": 0.40679332809197993,
+      "seat_ci95": [
+        [
+          0.5941354904252781,
+          0.5949651202392866
+        ],
+        [
+          0.4064983100634705,
+          0.4070883461204894
+        ]
+      ],
+      "exploitability_estimate": 0.0013436334242622472,
+      "low": 0.000834607841193464,
+      "high": 0.0018526590073310303,
+      "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+      "last_block_s": 2.2957634039921686,
+      "updated_unix": 1793229579.4300892
+    },
+    {
+      "snapshot": "00008500i",
+      "policy": "artifacts/showdown_rank6_rotation_20261028/3v2/snapshots/00008500i/average_policy",
+      "iteration": 8500,
+      "spec": {
+        "ranks": 6,
+        "suits": 4,
+        "hand_size": 3,
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "suit_symmetry": true,
+        "hand_size_p2": 2
+      },
+      "training_min": 109.0480429644318,
+      "cumulative_sampled_claim_edges": 18447622504,
+      "policy_sha256": "2c462907d980ea8ac3f90b680e76352eeb5699b9c11c9311b54715673f375af8",
+      "seed": 20261028,
+      "depth": 1,
+      "method": "tensor_d1_call_splitmix64_v1",
+      "device": "cuda",
+      "games_per_seat": 4194304,
+      "p_first": 0.5943784167402296,
+      "p_second": 0.4069173406624862,
+      "seat_ci95": [
+        [
+          0.5939672417493221,
+          0.5947895917311371
+        ],
+        [
+          0.40662931057622964,
+          0.40720537074874275
+        ]
+      ],
+      "exploitability_estimate": 0.0012957574027159247,
+      "low": 0.0007937352879274462,
+      "high": 0.0017977795175044033,
+      "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+      "last_block_s": 2.294196644972544,
+      "updated_unix": 1793229606.9473975
+    }
+  ],
+  "paired_gap_changes": [
+    {
+      "latest": 11500,
+      "earlier": 11000,
+      "gap_change": -0.00018955757452502592,
+      "ci95": [
+        -0.00047266200368006363,
+        9.354685463001177e-05
+      ]
+    },
+    {
+      "latest": 11500,
+      "earlier": 10500,
+      "gap_change": -3.2010041216624786e-05,
+      "ci95": [
+        -0.00031685943372357963,
+        0.00025283935129033003
+      ]
+    },
+    {
+      "latest": 11500,
+      "earlier": 10000,
+      "gap_change": -0.0003423665581884751,
+      "ci95": [
+        -0.0006348949605119569,
+        -4.9838155864993295e-05
+      ]
+    },
+    {
+      "latest": 11500,
+      "earlier": 9500,
+      "gap_change": -0.0003767045570728937,
+      "ci95": [
+        -0.0007231216442617201,
+        -3.0287469884067247e-05
+      ]
+    },
+    {
+      "latest": 11500,
+      "earlier": 9000,
+      "gap_change": -0.0007563565839627543,
+      "ci95": [
+        -0.0011288791921238103,
+        -0.00038383397580169827
+      ]
+    },
+    {
+      "latest": 11500,
+      "earlier": 8500,
+      "gap_change": -0.0007084805655077145,
+      "ci95": [
+        -0.0011103189623308612,
+        -0.0003066421686845677
+      ]
+    }
+  ],
+  "games_per_seat": 4194304
+}

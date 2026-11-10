@@ -1,0 +1,3595 @@
+{
+  "4v4-hybrid": {
+    "evaluations": [
+      {
+        "iteration": 500,
+        "cumulative_sampled_claim_edges": 482537200,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.8262788974251201,
+        "low": 0.8258289976697827,
+        "high": 0.8267287971804574,
+        "target_p1_win": 0.05776727998801612,
+        "target_p2_win": 0.11595382258686382,
+        "target_p1_ci95": [
+          0.05749481556354341,
+          0.058039744412488825
+        ],
+        "target_p2_ci95": [
+          0.11559581011885545,
+          0.11631183505487219
+        ],
+        "training_min": 5.574797409322733
+      },
+      {
+        "iteration": 1000,
+        "cumulative_sampled_claim_edges": 1473295729,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.519456611893637,
+        "low": 0.5187154403755322,
+        "high": 0.5201977834117418,
+        "target_p1_win": 0.21970496307153808,
+        "target_p2_win": 0.2608384250348249,
+        "target_p1_ci95": [
+          0.21915123538398673,
+          0.22025869075908944
+        ],
+        "target_p2_ci95": [
+          0.26034575793902004,
+          0.26133109213062977
+        ],
+        "training_min": 12.11666647766251
+      },
+      {
+        "iteration": 1500,
+        "cumulative_sampled_claim_edges": 2473023387,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.3180990357996778,
+        "low": 0.31731336200351995,
+        "high": 0.31888470959583565,
+        "target_p1_win": 0.31645992794495703,
+        "target_p2_win": 0.36544103625536517,
+        "target_p1_ci95": [
+          0.3158921302741172,
+          0.31702772561579684
+        ],
+        "target_p2_ci95": [
+          0.3648979993146714,
+          0.36598407319605897
+        ],
+        "training_min": 18.66461635788437
+      },
+      {
+        "iteration": 2000,
+        "cumulative_sampled_claim_edges": 4458760485,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.21439885421404536,
+        "low": 0.21363752352994464,
+        "high": 0.2151601848981461,
+        "target_p1_win": 0.3726470139139866,
+        "target_p2_win": 0.41295413187196794,
+        "target_p1_ci95": [
+          0.3720877690999258,
+          0.37320625872804736
+        ],
+        "target_p2_ci95": [
+          0.41243753759354485,
+          0.41347072615039104
+        ],
+        "training_min": 30.475099409462807
+      },
+      {
+        "iteration": 2500,
+        "cumulative_sampled_claim_edges": 6459035069,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.16149225321228,
+        "low": 0.16072168625272593,
+        "high": 0.16226282017183408,
+        "target_p1_win": 0.4025429560765603,
+        "target_p2_win": 0.43596479071115957,
+        "target_p1_ci95": [
+          0.4019843766032627,
+          0.40310153554985795
+        ],
+        "target_p2_ci95": [
+          0.43543397773923165,
+          0.4364956036830875
+        ],
+        "training_min": 38.91545866947854
+      },
+      {
+        "iteration": 3000,
+        "cumulative_sampled_claim_edges": 8459092302,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.13124266291596154,
+        "low": 0.1304620511009714,
+        "high": 0.13202327473095168,
+        "target_p1_win": 0.4208369230398773,
+        "target_p2_win": 0.44792041404416105,
+        "target_p1_ci95": [
+          0.4202812618609961,
+          0.42139258421875847
+        ],
+        "target_p2_ci95": [
+          0.44737214817800985,
+          0.44846867991031225
+        ],
+        "training_min": 47.36372924062307
+      },
+      {
+        "iteration": 3500,
+        "cumulative_sampled_claim_edges": 10459024613,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.1123390781418836,
+        "low": 0.11155463952674981,
+        "high": 0.11312351675701739,
+        "target_p1_win": 0.43168896437900195,
+        "target_p2_win": 0.45597195747911434,
+        "target_p1_ci95": [
+          0.4311271221898355,
+          0.4322508065681684
+        ],
+        "target_p2_ci95": [
+          0.45542452958853363,
+          0.45651938536969505
+        ],
+        "training_min": 55.77829615543597
+      },
+      {
+        "iteration": 4000,
+        "cumulative_sampled_claim_edges": 12458939932,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.09716239555672734,
+        "low": 0.09636490295068907,
+        "high": 0.09795988816276562,
+        "target_p1_win": 0.4402474961606395,
+        "target_p2_win": 0.46259010828263314,
+        "target_p1_ci95": [
+          0.4396796025216514,
+          0.44081538979962764
+        ],
+        "target_p2_ci95": [
+          0.46203020537008266,
+          0.4631500111951836
+        ],
+        "training_min": 64.19020585332376
+      },
+      {
+        "iteration": 4500,
+        "cumulative_sampled_claim_edges": 14459069933,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.08619148798259735,
+        "low": 0.08539860747540695,
+        "high": 0.08698436848978774,
+        "target_p1_win": 0.44692028273464623,
+        "target_p2_win": 0.46688822928275653,
+        "target_p1_ci95": [
+          0.44634706635435906,
+          0.4474934991149334
+        ],
+        "target_p2_ci95": [
+          0.46634043143678316,
+          0.4674360271287299
+        ],
+        "training_min": 72.5997229245278
+      },
+      {
+        "iteration": 5000,
+        "cumulative_sampled_claim_edges": 16458947933,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.07705589239686916,
+        "low": 0.07626071184195765,
+        "high": 0.07785107295178068,
+        "target_p1_win": 0.4519694418645104,
+        "target_p2_win": 0.47097466573862046,
+        "target_p1_ci95": [
+          0.45139431521996953,
+          0.4525445685090512
+        ],
+        "target_p2_ci95": [
+          0.4704255378321647,
+          0.47152379364507624
+        ],
+        "training_min": 80.96496547487914
+      },
+      {
+        "iteration": 5500,
+        "cumulative_sampled_claim_edges": 18459056046,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.07085725836149592,
+        "low": 0.07005521053600339,
+        "high": 0.07165930618698846,
+        "target_p1_win": 0.45578101677014504,
+        "target_p2_win": 0.47336172486835904,
+        "target_p1_ci95": [
+          0.455198350429471,
+          0.4563636831108191
+        ],
+        "target_p2_ci95": [
+          0.47281056187085035,
+          0.4739128878658677
+        ],
+        "training_min": 89.33708282289639
+      },
+      {
+        "iteration": 6000,
+        "cumulative_sampled_claim_edges": 20458938923,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.0660127341959158,
+        "low": 0.06521036762010943,
+        "high": 0.06681510077172217,
+        "target_p1_win": 0.4588146012264531,
+        "target_p2_win": 0.4751726645776311,
+        "target_p1_ci95": [
+          0.4582308886297559,
+          0.45939831382315033
+        ],
+        "target_p2_ci95": [
+          0.4746221450716839,
+          0.4757231840835783
+        ],
+        "training_min": 97.70662667124027
+      },
+      {
+        "iteration": 6500,
+        "cumulative_sampled_claim_edges": 22458914237,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.061850150577038576,
+        "low": 0.06103698896441021,
+        "high": 0.06266331218966693,
+        "target_p1_win": 0.46130907964410883,
+        "target_p2_win": 0.4768407697788525,
+        "target_p1_ci95": [
+          0.4607233868182278,
+          0.4618947724699899
+        ],
+        "target_p2_ci95": [
+          0.47627668137978385,
+          0.4774048581779211
+        ],
+        "training_min": 106.08615468882296
+      },
+      {
+        "iteration": 7000,
+        "cumulative_sampled_claim_edges": 24459052538,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.058493167883671315,
+        "low": 0.057678477540873845,
+        "high": 0.059307858226468786,
+        "target_p1_win": 0.46327025237589503,
+        "target_p2_win": 0.47823657974043365,
+        "target_p1_ci95": [
+          0.4626783649254763,
+          0.46386213982631375
+        ],
+        "target_p2_ci95": [
+          0.4776767676284851,
+          0.4787963918523822
+        ],
+        "training_min": 114.48612364704992
+      },
+      {
+        "iteration": 7500,
+        "cumulative_sampled_claim_edges": 26458868405,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.05506702159650234,
+        "low": 0.05425121482022983,
+        "high": 0.055882828372774855,
+        "target_p1_win": 0.4652119920746999,
+        "target_p2_win": 0.4797209863287978,
+        "target_p1_ci95": [
+          0.4646193147946508,
+          0.46580466935474896
+        ],
+        "target_p2_ci95": [
+          0.47916038456468546,
+          0.4802815880929101
+        ],
+        "training_min": 122.87882045660712
+      },
+      {
+        "iteration": 8000,
+        "cumulative_sampled_claim_edges": 28459138742,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.05295440537101603,
+        "low": 0.05213218216354882,
+        "high": 0.05377662857848325,
+        "target_p1_win": 0.46611914186743864,
+        "target_p2_win": 0.4809264527615452,
+        "target_p1_ci95": [
+          0.46551979308608304,
+          0.4667184906487942
+        ],
+        "target_p2_ci95": [
+          0.48036357440773747,
+          0.48148933111535297
+        ],
+        "training_min": 131.325262869262
+      },
+      {
+        "iteration": 8500,
+        "cumulative_sampled_claim_edges": 30458999501,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.050648368715662695,
+        "low": 0.049826078318264126,
+        "high": 0.051470659113061264,
+        "target_p1_win": 0.46728145763349893,
+        "target_p2_win": 0.48207017365083826,
+        "target_p1_ci95": [
+          0.46667784892593656,
+          0.4678850663410613
+        ],
+        "target_p2_ci95": [
+          0.4815117669658776,
+          0.4826285803357989
+        ],
+        "training_min": 139.73356674456542
+      },
+      {
+        "iteration": 9000,
+        "cumulative_sampled_claim_edges": 32458936288,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04928217275000657,
+        "low": 0.04845400604089713,
+        "high": 0.05011033945911601,
+        "target_p1_win": 0.4676957598902324,
+        "target_p2_win": 0.48302206735976094,
+        "target_p1_ci95": [
+          0.4670951615189638,
+          0.46829635826150096
+        ],
+        "target_p2_ci95": [
+          0.4824518553864504,
+          0.4835922793330715
+        ],
+        "training_min": 148.1315470942917
+      },
+      {
+        "iteration": 9500,
+        "cumulative_sampled_claim_edges": 34458978938,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04769251059662016,
+        "low": 0.046872137075371786,
+        "high": 0.04851288411786854,
+        "target_p1_win": 0.4688093549431439,
+        "target_p2_win": 0.4834981344602358,
+        "target_p1_ci95": [
+          0.4682106811540365,
+          0.4694080287322513
+        ],
+        "target_p2_ci95": [
+          0.4829372401666284,
+          0.4840590287538432
+        ],
+        "training_min": 156.53883179650293
+      },
+      {
+        "iteration": 10000,
+        "cumulative_sampled_claim_edges": 36458843875,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04681488855412175,
+        "low": 0.04598656629679663,
+        "high": 0.047643210811446866,
+        "target_p1_win": 0.4691817125644572,
+        "target_p2_win": 0.4840033988814211,
+        "target_p1_ci95": [
+          0.468582722224009,
+          0.46978070290490537
+        ],
+        "target_p2_ci95": [
+          0.48343127272922215,
+          0.48457552503362
+        ],
+        "training_min": 164.92401188053967
+      },
+      {
+        "iteration": 10500,
+        "cumulative_sampled_claim_edges": 38458952343,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04507176165245874,
+        "low": 0.04422920185483114,
+        "high": 0.045914321450086344,
+        "target_p1_win": 0.4700529257600379,
+        "target_p2_win": 0.4848753125875034,
+        "target_p1_ci95": [
+          0.4694450609840505,
+          0.4706607905360253
+        ],
+        "target_p2_ci95": [
+          0.48429186813711245,
+          0.4854587570378943
+        ],
+        "training_min": 173.32930236423465
+      },
+      {
+        "iteration": 11000,
+        "cumulative_sampled_claim_edges": 40459010105,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04281626525839055,
+        "low": 0.041985015472222796,
+        "high": 0.043647515044558306,
+        "target_p1_win": 0.47098933380253805,
+        "target_p2_win": 0.4861944009390713,
+        "target_p1_ci95": [
+          0.47038030735950853,
+          0.47159836024556756
+        ],
+        "target_p2_ci95": [
+          0.485628659833357,
+          0.48676014204478557
+        ],
+        "training_min": 181.7171179778059
+      },
+      {
+        "iteration": 11500,
+        "cumulative_sampled_claim_edges": 42459013986,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.041580423075192385,
+        "low": 0.040744813433891365,
+        "high": 0.042416032716493406,
+        "target_p1_win": 0.4717948245455381,
+        "target_p2_win": 0.4866247523792694,
+        "target_p1_ci95": [
+          0.4711878042141422,
+          0.47240184487693404
+        ],
+        "target_p2_ci95": [
+          0.4860504965217396,
+          0.4871990082367992
+        ],
+        "training_min": 190.03514124129626
+      },
+      {
+        "iteration": 12000,
+        "cumulative_sampled_claim_edges": 44458984500,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.041001309372486805,
+        "low": 0.040168151080814285,
+        "high": 0.041834467664159325,
+        "target_p1_win": 0.47243103687491395,
+        "target_p2_win": 0.48656765375259925,
+        "target_p1_ci95": [
+          0.4718216664570948,
+          0.4730404072927331
+        ],
+        "target_p2_ci95": [
+          0.4859994808626532,
+          0.4871358266425453
+        ],
+        "training_min": 198.33280141793074
+      },
+      {
+        "iteration": 12500,
+        "cumulative_sampled_claim_edges": 46459005951,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04046152395073399,
+        "low": 0.03962343435649448,
+        "high": 0.0412996135449735,
+        "target_p1_win": 0.4728333658715417,
+        "target_p2_win": 0.48670511017772433,
+        "target_p1_ci95": [
+          0.4722225790227107,
+          0.47344415272037266
+        ],
+        "target_p2_ci95": [
+          0.48613123423880744,
+          0.4872789861166412
+        ],
+        "training_min": 206.6295469764232
+      },
+      {
+        "iteration": 13000,
+        "cumulative_sampled_claim_edges": 48459015887,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03976847541858097,
+        "low": 0.0389275569811853,
+        "high": 0.040609393855976644,
+        "target_p1_win": 0.47336172977417135,
+        "target_p2_win": 0.48686979480724757,
+        "target_p1_ci95": [
+          0.4727522147076443,
+          0.4739712448406984
+        ],
+        "target_p2_ci95": [
+          0.48629045449100106,
+          0.4874491351234941
+        ],
+        "training_min": 214.94257843249943
+      }
+    ],
+    "summary": {
+      "checkpoint_id": "6691a26429154236910655b73b26ceda",
+      "cumulative_full_claim_edges": 162093285600,
+      "cumulative_intended_edges": 49748000000,
+      "cumulative_roots": [
+        48394621,
+        48394731
+      ],
+      "cumulative_sampled_claim_edges": 49706894048,
+      "edge_controller": {
+        "block_edges": 8024875,
+        "block_iterations": 2,
+        "last_iteration_edges": 4030824,
+        "last_mean_edges": 3967996.6,
+        "last_roots": [
+          3953,
+          3953
+        ],
+        "limits": [],
+        "nominal_k": 7906,
+        "observations": 13312,
+        "target_edges": 4000000,
+        "updates": 2662
+      },
+      "iteration": 13312,
+      "measured_training_s": 13207.417423553416,
+      "next_checkpoint_s": 13800,
+      "next_q_fit_iteration": 13325,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 3212.0104954948183,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        82.3994434606628,
+        14.51454591449532
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 4,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "paused",
+      "traversal_batch_size": 4096,
+      "updated_utc": "2026-10-31T10:29:52.712585+00:00",
+      "publication_loop": {
+        "stage": "paused",
+        "boundary": 13500,
+        "updated_unix": 1793442594.6638243,
+        "continuous": true
+      }
+    }
+  },
+  "2v5-hybrid": {
+    "evaluations": [
+      {
+        "iteration": 500,
+        "cumulative_sampled_claim_edges": 481960278,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.781330586825618,
+        "low": 0.7809057575095169,
+        "high": 0.7817554161417191,
+        "target_p1_win": 0.044597890602594004,
+        "target_p2_win": 0.17407152257178804,
+        "target_p1_ci95": [
+          0.04435656959906176,
+          0.04483921160612625
+        ],
+        "target_p2_ci95": [
+          0.1737218883041982,
+          0.17442115683937787
+        ],
+        "training_min": 5.669040617406911
+      },
+      {
+        "iteration": 1000,
+        "cumulative_sampled_claim_edges": 1472903508,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.3643263340257126,
+        "low": 0.3635395114572243,
+        "high": 0.36511315659420085,
+        "target_p1_win": 0.17889650614405195,
+        "target_p2_win": 0.4567771598302355,
+        "target_p1_ci95": [
+          0.17836628469979288,
+          0.17942672758831102
+        ],
+        "target_p2_ci95": [
+          0.4561958208806284,
+          0.4573584987798426
+        ],
+        "training_min": 11.641294043361752
+      },
+      {
+        "iteration": 1500,
+        "cumulative_sampled_claim_edges": 2472426439,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.21581909541368804,
+        "low": 0.21501919367675545,
+        "high": 0.21661899715062063,
+        "target_p1_win": 0.2386799610072896,
+        "target_p2_win": 0.5455009435790223,
+        "target_p1_ci95": [
+          0.23810044954446496,
+          0.23925947247011425
+        ],
+        "target_p2_ci95": [
+          0.5449495732377792,
+          0.5460523139202655
+        ],
+        "training_min": 17.717513778602004
+      },
+      {
+        "iteration": 2000,
+        "cumulative_sampled_claim_edges": 4457400591,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.13911539980147714,
+        "low": 0.1383071611334448,
+        "high": 0.13992363846950948,
+        "target_p1_win": 0.27568312573141185,
+        "target_p2_win": 0.5852014744671109,
+        "target_p1_ci95": [
+          0.2750740728889137,
+          0.27629217857391
+        ],
+        "target_p2_ci95": [
+          0.5846701512325845,
+          0.5857327977016373
+        ],
+        "training_min": 27.88172134391304
+      },
+      {
+        "iteration": 2500,
+        "cumulative_sampled_claim_edges": 6457115668,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.10010441293906913,
+        "low": 0.0992842970981532,
+        "high": 0.10092452877998506,
+        "target_p1_win": 0.29606691849151323,
+        "target_p2_win": 0.6038286685694175,
+        "target_p1_ci95": [
+          0.2954453715328732,
+          0.29668846545015326
+        ],
+        "target_p2_ci95": [
+          0.6032936271030558,
+          0.6043637100357793
+        ],
+        "training_min": 36.3024184680117
+      },
+      {
+        "iteration": 3000,
+        "cumulative_sampled_claim_edges": 8456858685,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.07913682116588516,
+        "low": 0.07831469470607132,
+        "high": 0.07995894762569901,
+        "target_p1_win": 0.30705529606193205,
+        "target_p2_win": 0.6138078827721829,
+        "target_p1_ci95": [
+          0.30642832288589683,
+          0.30768226923796727
+        ],
+        "target_p2_ci95": [
+          0.6132760965816341,
+          0.6143396689627316
+        ],
+        "training_min": 44.6561785048941
+      },
+      {
+        "iteration": 3500,
+        "cumulative_sampled_claim_edges": 10456484123,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.0629615708565634,
+        "low": 0.062140726527312784,
+        "high": 0.06378241518581401,
+        "target_p1_win": 0.3135795734826927,
+        "target_p2_win": 0.623458855660744,
+        "target_p1_ci95": [
+          0.31294412658761694,
+          0.3142150203777685
+        ],
+        "target_p2_ci95": [
+          0.6229392474849025,
+          0.6239784638365855
+        ],
+        "training_min": 52.97520901353952
+      },
+      {
+        "iteration": 4000,
+        "cumulative_sampled_claim_edges": 12456336489,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.05392888758565828,
+        "low": 0.053112490853247,
+        "high": 0.05474528431806956,
+        "target_p1_win": 0.31737124298196395,
+        "target_p2_win": 0.6286998694323778,
+        "target_p1_ci95": [
+          0.3167319773487489,
+          0.318010508615179
+        ],
+        "target_p2_ci95": [
+          0.628192086924918,
+          0.6292076519398374
+        ],
+        "training_min": 61.25374337693405
+      },
+      {
+        "iteration": 4500,
+        "cumulative_sampled_claim_edges": 14456261252,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04654095788628032,
+        "low": 0.045716173927720254,
+        "high": 0.04736574184484039,
+        "target_p1_win": 0.32052970311731477,
+        "target_p2_win": 0.632929338996405,
+        "target_p1_ci95": [
+          0.3198888757952101,
+          0.32117053043941945
+        ],
+        "target_p2_ci95": [
+          0.6324101002059221,
+          0.6334485777868879
+        ],
+        "training_min": 69.51227833933663
+      },
+      {
+        "iteration": 5000,
+        "cumulative_sampled_claim_edges": 16456098004,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04103209423585574,
+        "low": 0.040209210194199055,
+        "high": 0.04185497827751243,
+        "target_p1_win": 0.32310720662366765,
+        "target_p2_win": 0.6358606991404767,
+        "target_p1_ci95": [
+          0.3224633869024678,
+          0.3237510263448675
+        ],
+        "target_p2_ci95": [
+          0.6353482205432578,
+          0.6363731777376955
+        ],
+        "training_min": 77.73589881503139
+      },
+      {
+        "iteration": 5500,
+        "cumulative_sampled_claim_edges": 18456006488,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03859452058717916,
+        "low": 0.03778267575705952,
+        "high": 0.0394063654172988,
+        "target_p1_win": 0.32460820153341063,
+        "target_p2_win": 0.6367972778794102,
+        "target_p1_ci95": [
+          0.32396620222705985,
+          0.3252502008397614
+        ],
+        "target_p2_ci95": [
+          0.6363003584504913,
+          0.637294197308329
+        ],
+        "training_min": 85.94766158616015
+      },
+      {
+        "iteration": 6000,
+        "cumulative_sampled_claim_edges": 20456022810,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03631089572490187,
+        "low": 0.03550167565625074,
+        "high": 0.037120115793553,
+        "target_p1_win": 0.3257983816649057,
+        "target_p2_win": 0.6378907226101924,
+        "target_p1_ci95": [
+          0.32515398029907827,
+          0.32644278303073315
+        ],
+        "target_p2_ci95": [
+          0.6374012494247905,
+          0.6383801957955944
+        ],
+        "training_min": 94.17537961619286
+      },
+      {
+        "iteration": 6500,
+        "cumulative_sampled_claim_edges": 22455925645,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03294573044719007,
+        "low": 0.032152858676502624,
+        "high": 0.033738602217877514,
+        "target_p1_win": 0.326929570454633,
+        "target_p2_win": 0.6401246990981769,
+        "target_p1_ci95": [
+          0.32628677068471224,
+          0.32757237022455377
+        ],
+        "target_p2_ci95": [
+          0.6396605287624781,
+          0.6405888694338757
+        ],
+        "training_min": 102.36907028734956
+      },
+      {
+        "iteration": 7000,
+        "cumulative_sampled_claim_edges": 24455910785,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.031259756371049274,
+        "low": 0.03046947668794544,
+        "high": 0.03205003605415311,
+        "target_p1_win": 0.3278008999925014,
+        "target_p2_win": 0.6409393436364494,
+        "target_p1_ci95": [
+          0.32716019843927213,
+          0.32844160154573065
+        ],
+        "target_p2_ci95": [
+          0.6404766952848732,
+          0.6414019919880257
+        ],
+        "training_min": 110.5473799365398
+      },
+      {
+        "iteration": 7500,
+        "cumulative_sampled_claim_edges": 26455930281,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.02926301484763494,
+        "low": 0.028466643705458473,
+        "high": 0.030059385989811404,
+        "target_p1_win": 0.3283938156762357,
+        "target_p2_win": 0.6423431694761292,
+        "target_p1_ci95": [
+          0.3277500716940993,
+          0.3290375596583721
+        ],
+        "target_p2_ci95": [
+          0.6418743404224705,
+          0.642811998529788
+        ],
+        "training_min": 118.75269588243295
+      },
+      {
+        "iteration": 8000,
+        "cumulative_sampled_claim_edges": 28455868286,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.02736689583479124,
+        "low": 0.02657936773747033,
+        "high": 0.028154423932112146,
+        "target_p1_win": 0.32905823503350917,
+        "target_p2_win": 0.6435748691316996,
+        "target_p1_ci95": [
+          0.32841819705787156,
+          0.3296982730091468
+        ],
+        "target_p2_ci95": [
+          0.6431160097918016,
+          0.6440337284715976
+        ],
+        "training_min": 126.94472659163876
+      },
+      {
+        "iteration": 8500,
+        "cumulative_sampled_claim_edges": 30455821294,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.026506677041397975,
+        "low": 0.025715940276639673,
+        "high": 0.027297413806156277,
+        "target_p1_win": 0.329408528401949,
+        "target_p2_win": 0.6440847945566531,
+        "target_p1_ci95": [
+          0.3287650180415107,
+          0.3300520387623873
+        ],
+        "target_p2_ci95": [
+          0.6436252741031921,
+          0.6445443150101141
+        ],
+        "training_min": 135.12578802558517
+      },
+      {
+        "iteration": 9000,
+        "cumulative_sampled_claim_edges": 32455857635,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.024341666079021884,
+        "low": 0.023549340646170775,
+        "high": 0.025133991511872993,
+        "target_p1_win": 0.32999933594312336,
+        "target_p2_win": 0.6456589979778546,
+        "target_p1_ci95": [
+          0.329354822438205,
+          0.3306438494480417
+        ],
+        "target_p2_ci95": [
+          0.6451981488338601,
+          0.6461198471218492
+        ],
+        "training_min": 143.2909398965169
+      },
+      {
+        "iteration": 9500,
+        "cumulative_sampled_claim_edges": 34606066181,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.024399885455781645,
+        "low": 0.023607636619287532,
+        "high": 0.025192134292275757,
+        "target_p1_win": 0.33052309864308116,
+        "target_p2_win": 0.6450770159011372,
+        "target_p1_ci95": [
+          0.3298788476227865,
+          0.3311673496633758
+        ],
+        "target_p2_ci95": [
+          0.6446159314817783,
+          0.6455381003204963
+        ],
+        "training_min": 151.98191286335543
+      },
+      {
+        "iteration": 10000,
+        "cumulative_sampled_claim_edges": 38606574807,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.022070824703078085,
+        "low": 0.02126571014190752,
+        "high": 0.02287593926424865,
+        "target_p1_win": 0.33117541917305293,
+        "target_p2_win": 0.646753756123869,
+        "target_p1_ci95": [
+          0.3305222169228149,
+          0.33182862142329095
+        ],
+        "target_p2_ci95": [
+          0.6462830797202828,
+          0.6472244325274552
+        ],
+        "training_min": 167.23964159259728
+      },
+      {
+        "iteration": 10500,
+        "cumulative_sampled_claim_edges": 42606540962,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.020362518392622153,
+        "low": 0.019552170164737776,
+        "high": 0.02117286662050653,
+        "target_p1_win": 0.33159794103418705,
+        "target_p2_win": 0.6480395405731907,
+        "target_p1_ci95": [
+          0.3309463853435416,
+          0.3322494967248325
+        ],
+        "target_p2_ci95": [
+          0.6475577320713739,
+          0.6485213490750075
+        ],
+        "training_min": 182.5468248484113
+      },
+      {
+        "iteration": 11000,
+        "cumulative_sampled_claim_edges": 46606617582,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.019224233085726183,
+        "low": 0.01840708472705385,
+        "high": 0.02004138144439852,
+        "target_p1_win": 0.3318420248245628,
+        "target_p2_win": 0.6489337420897111,
+        "target_p1_ci95": [
+          0.3311907553522082,
+          0.33249329429691743
+        ],
+        "target_p2_ci95": [
+          0.6484402043358768,
+          0.6494272798435454
+        ],
+        "training_min": 197.80497280539905
+      },
+      {
+        "iteration": 11500,
+        "cumulative_sampled_claim_edges": 50606593664,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.018302717984371775,
+        "low": 0.017489933044513736,
+        "high": 0.019115502924229814,
+        "target_p1_win": 0.3322373097675476,
+        "target_p2_win": 0.6494599722480807,
+        "target_p1_ci95": [
+          0.33158558784340064,
+          0.3328890316916946
+        ],
+        "target_p2_ci95": [
+          0.6489742996299044,
+          0.649945644866257
+        ],
+        "training_min": 213.08250410754312
+      },
+      {
+        "iteration": 12000,
+        "cumulative_sampled_claim_edges": 54606661589,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.0178759790670322,
+        "low": 0.017059562378787592,
+        "high": 0.018692395755276807,
+        "target_p1_win": 0.33270529074817534,
+        "target_p2_win": 0.6494187301847925,
+        "target_p1_ci95": [
+          0.33205099600004273,
+          0.33335958549630795
+        ],
+        "target_p2_ci95": [
+          0.6489304325384635,
+          0.6499070278311214
+        ],
+        "training_min": 228.34124669912853
+      },
+      {
+        "iteration": 12500,
+        "cumulative_sampled_claim_edges": 58606601604,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.016921419349201994,
+        "low": 0.01610269262012697,
+        "high": 0.01774014607827702,
+        "target_p1_win": 0.33274549972789425,
+        "target_p2_win": 0.6503330809229038,
+        "target_p1_ci95": [
+          0.3320887340237645,
+          0.333402265432024
+        ],
+        "target_p2_ci95": [
+          0.6498442330255156,
+          0.6508219288202919
+        ],
+        "training_min": 243.5659958872401
+      },
+      {
+        "iteration": 13000,
+        "cumulative_sampled_claim_edges": 62606330712,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01623564070600847,
+        "low": 0.015415917502966227,
+        "high": 0.017055363909050714,
+        "target_p1_win": 0.3329109010461414,
+        "target_p2_win": 0.6508534582478502,
+        "target_p1_ci95": [
+          0.3322534431945675,
+          0.3335683588977153
+        ],
+        "target_p2_ci95": [
+          0.6503638713781226,
+          0.6513430451175777
+        ],
+        "training_min": 258.7440883199335
+      },
+      {
+        "iteration": 13500,
+        "cumulative_sampled_claim_edges": 66606498944,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.015280590452547926,
+        "low": 0.014462762067216153,
+        "high": 0.0160984188378797,
+        "target_p1_win": 0.33316369376531907,
+        "target_p2_win": 0.6515557157821331,
+        "target_p1_ci95": [
+          0.33250764104671693,
+          0.3338197464839212
+        ],
+        "target_p2_ci95": [
+          0.6510674145449146,
+          0.6520440170193517
+        ],
+        "training_min": 273.97774579730077
+      },
+      {
+        "iteration": 14000,
+        "cumulative_sampled_claim_edges": 70606300268,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.015246706016588618,
+        "low": 0.014421407360000306,
+        "high": 0.01607200467317693,
+        "target_p1_win": 0.33340537218104527,
+        "target_p2_win": 0.651347921802366,
+        "target_p1_ci95": [
+          0.3327472638970589,
+          0.33406348046503165
+        ],
+        "target_p2_ci95": [
+          0.6508499144137512,
+          0.6518459291909808
+        ],
+        "training_min": 289.1634638154608
+      },
+      {
+        "iteration": 14500,
+        "cumulative_sampled_claim_edges": 74606273621,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01485048344531581,
+        "low": 0.014027120033417176,
+        "high": 0.015673846857214443,
+        "target_p1_win": 0.33367349266851454,
+        "target_p2_win": 0.6514760238861695,
+        "target_p1_ci95": [
+          0.3330160275278903,
+          0.3343309578091388
+        ],
+        "target_p2_ci95": [
+          0.6509803759295336,
+          0.6519716718428055
+        ],
+        "training_min": 304.40137978655014
+      },
+      {
+        "iteration": 15000,
+        "cumulative_sampled_claim_edges": 78606172482,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.014334852324835001,
+        "low": 0.01350498004399708,
+        "high": 0.015164724605672922,
+        "target_p1_win": 0.3338062905979642,
+        "target_p2_win": 0.6518588570772009,
+        "target_p1_ci95": [
+          0.3331449125788031,
+          0.3344676686171253
+        ],
+        "target_p2_ci95": [
+          0.6513575915604598,
+          0.652360122593942
+        ],
+        "training_min": 319.6467807600779
+      },
+      {
+        "iteration": 15500,
+        "cumulative_sampled_claim_edges": 82605976582,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.014094034528878474,
+        "low": 0.013260812960951645,
+        "high": 0.014927256096805303,
+        "target_p1_win": 0.3338255601136627,
+        "target_p2_win": 0.6520804053574589,
+        "target_p1_ci95": [
+          0.33315969490698716,
+          0.33449142532033826
+        ],
+        "target_p2_ci95": [
+          0.6515795244257023,
+          0.6525812862892155
+        ],
+        "training_min": 334.78459576200305
+      },
+      {
+        "iteration": 16000,
+        "cumulative_sampled_claim_edges": 86606208829,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.013799812923792398,
+        "low": 0.012956747213084988,
+        "high": 0.014642878634499808,
+        "target_p1_win": 0.3340876063908308,
+        "target_p2_win": 0.6521125806853769,
+        "target_p1_ci95": [
+          0.33342431547263696,
+          0.33475089730902463
+        ],
+        "target_p2_ci95": [
+          0.6515921914556535,
+          0.6526329699151003
+        ],
+        "training_min": 349.9313912563511
+      },
+      {
+        "iteration": 16500,
+        "cumulative_sampled_claim_edges": 90606109408,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.013928272940008313,
+        "low": 0.013079681040820326,
+        "high": 0.0147768648391963,
+        "target_p1_win": 0.3340160992431558,
+        "target_p2_win": 0.6520556278168359,
+        "target_p1_ci95": [
+          0.3333477211727942,
+          0.33468447731351736
+        ],
+        "target_p2_ci95": [
+          0.6515327712720484,
+          0.6525784843616234
+        ],
+        "training_min": 365.05469819884166
+      },
+      {
+        "iteration": 17000,
+        "cumulative_sampled_claim_edges": 94606013326,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.012604478485671144,
+        "low": 0.011776666966141996,
+        "high": 0.013432290005200293,
+        "target_p1_win": 0.3342590713980411,
+        "target_p2_win": 0.6531364501162877,
+        "target_p1_ci95": [
+          0.33358998357983516,
+          0.3349281592162471
+        ],
+        "target_p2_ci95": [
+          0.6526490145786077,
+          0.653623885653968
+        ],
+        "training_min": 380.2332670403955
+      },
+      {
+        "iteration": 17500,
+        "cumulative_sampled_claim_edges": 98606064013,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.012576485945810845,
+        "low": 0.011743145497667364,
+        "high": 0.013409826393954325,
+        "target_p1_win": 0.334243030918538,
+        "target_p2_win": 0.6531804831356511,
+        "target_p1_ci95": [
+          0.33357423123783003,
+          0.334911830599246
+        ],
+        "target_p2_ci95": [
+          0.6526833279389602,
+          0.6536776383323422
+        ],
+        "training_min": 395.42531727890986
+      },
+      {
+        "iteration": 18000,
+        "cumulative_sampled_claim_edges": 102606181546,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.0124353039238565,
+        "low": 0.011589151206690563,
+        "high": 0.013281456641022437,
+        "target_p1_win": 0.3345465207848075,
+        "target_p2_win": 0.653018175291336,
+        "target_p1_ci95": [
+          0.3338765251144149,
+          0.3352165164552001
+        ],
+        "target_p2_ci95": [
+          0.6525013772433303,
+          0.6535349733393415
+        ],
+        "training_min": 410.6016044712897
+      },
+      {
+        "iteration": 18500,
+        "cumulative_sampled_claim_edges": 106606063019,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.012192877906142874,
+        "low": 0.011344306267297287,
+        "high": 0.01304144954498846,
+        "target_p1_win": 0.3343970582337671,
+        "target_p2_win": 0.65341006386009,
+        "target_p1_ci95": [
+          0.3337245442847038,
+          0.3350695721828304
+        ],
+        "target_p2_ci95": [
+          0.6528925710441319,
+          0.6539275566760482
+        ],
+        "training_min": 425.875127495218
+      },
+      {
+        "iteration": 19000,
+        "cumulative_sampled_claim_edges": 110606180936,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.012001540465091942,
+        "low": 0.011146420519631361,
+        "high": 0.012856660410552523,
+        "target_p1_win": 0.33450642205335657,
+        "target_p2_win": 0.6534920374815514,
+        "target_p1_ci95": [
+          0.3338336000719281,
+          0.33517924403478505
+        ],
+        "target_p2_ci95": [
+          0.6529642679272655,
+          0.6540198070358374
+        ],
+        "training_min": 441.10444388857576
+      },
+      {
+        "iteration": 19500,
+        "cumulative_sampled_claim_edges": 114605989154,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01154822838759273,
+        "low": 0.010689062315733936,
+        "high": 0.012407394459451522,
+        "target_p1_win": 0.33456767157299183,
+        "target_p2_win": 0.6538841000394153,
+        "target_p1_ci95": [
+          0.3338969239522551,
+          0.33523841919372854
+        ],
+        "target_p2_ci95": [
+          0.6533471978431921,
+          0.6544210022356386
+        ],
+        "training_min": 456.30342653696425
+      },
+      {
+        "iteration": 20000,
+        "cumulative_sampled_claim_edges": 118605953822,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.011827863212705791,
+        "low": 0.010967608467693702,
+        "high": 0.012688117957717881,
+        "target_p1_win": 0.3346703680082438,
+        "target_p2_win": 0.6535017687790505,
+        "target_p1_ci95": [
+          0.3339978819513746,
+          0.335342854065113
+        ],
+        "target_p2_ci95": [
+          0.65296529815578,
+          0.654038239402321
+        ],
+        "training_min": 471.5242477460745
+      },
+      {
+        "iteration": 20500,
+        "cumulative_sampled_claim_edges": 122605951866,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.011718906711617905,
+        "low": 0.01085650454417148,
+        "high": 0.01258130887906433,
+        "target_p1_win": 0.3349286336349523,
+        "target_p2_win": 0.6533524596534299,
+        "target_p1_ci95": [
+          0.3342533277086238,
+          0.33560393956128076
+        ],
+        "target_p2_ci95": [
+          0.6528160834754709,
+          0.6538888358313889
+        ],
+        "training_min": 486.70127920935045
+      },
+      {
+        "iteration": 21000,
+        "cumulative_sampled_claim_edges": 126605969139,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01142500058152729,
+        "low": 0.01056419788081297,
+        "high": 0.012285803282241608,
+        "target_p1_win": 0.3350931585436058,
+        "target_p2_win": 0.6534818408748668,
+        "target_p1_ci95": [
+          0.3344205357451907,
+          0.33576578134202084
+        ],
+        "target_p2_ci95": [
+          0.6529446631941975,
+          0.6540190185555362
+        ],
+        "training_min": 501.85925096410597
+      },
+      {
+        "iteration": 21500,
+        "cumulative_sampled_claim_edges": 130606010108,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01095315391797791,
+        "low": 0.01009733675435091,
+        "high": 0.011808971081604908,
+        "target_p1_win": 0.33515371044782427,
+        "target_p2_win": 0.6538931356341979,
+        "target_p1_ci95": [
+          0.33448033733416904,
+          0.3358270835614795
+        ],
+        "target_p2_ci95": [
+          0.6533649390161049,
+          0.6544213322522909
+        ],
+        "training_min": 517.118968344866
+      },
+      {
+        "iteration": 22000,
+        "cumulative_sampled_claim_edges": 134606139653,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.010693487898533194,
+        "low": 0.009832357297925167,
+        "high": 0.01155461849914122,
+        "target_p1_win": 0.33525501953318426,
+        "target_p2_win": 0.6540514925682825,
+        "target_p1_ci95": [
+          0.3345832937033453,
+          0.33592674536302325
+        ],
+        "target_p2_ci95": [
+          0.6535126694796619,
+          0.6545903156569031
+        ],
+        "training_min": 532.4351239916325
+      },
+      {
+        "iteration": 22500,
+        "cumulative_sampled_claim_edges": 138606098994,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01005780531146061,
+        "low": 0.009200842631668975,
+        "high": 0.010914767991252246,
+        "target_p1_win": 0.3351640512021431,
+        "target_p2_win": 0.6547781434863964,
+        "target_p1_ci95": [
+          0.33449903352886645,
+          0.33582906887541975
+        ],
+        "target_p2_ci95": [
+          0.654237646928789,
+          0.6553186400440036
+        ],
+        "training_min": 547.7595566868239
+      },
+      {
+        "iteration": 23000,
+        "cumulative_sampled_claim_edges": 142606064262,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.010350448846122573,
+        "low": 0.009476455461300532,
+        "high": 0.011224442230944614,
+        "target_p1_win": 0.33518660111899823,
+        "target_p2_win": 0.6544629500348793,
+        "target_p1_ci95": [
+          0.33452077158268123,
+          0.3358524306553152
+        ],
+        "target_p2_ci95": [
+          0.6538967915188427,
+          0.6550291085509157
+        ],
+        "training_min": 563.0585989963031
+      },
+      {
+        "iteration": 23500,
+        "cumulative_sampled_claim_edges": 146606137706,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.00988750297190144,
+        "low": 0.009028423193461685,
+        "high": 0.010746582750341196,
+        "target_p1_win": 0.33536043555254946,
+        "target_p2_win": 0.6547520614755492,
+        "target_p1_ci95": [
+          0.3346883525761225,
+          0.3360325185289764
+        ],
+        "target_p2_ci95": [
+          0.6542169703258176,
+          0.6552871526252808
+        ],
+        "training_min": 578.392783991552
+      },
+      {
+        "iteration": 24000,
+        "cumulative_sampled_claim_edges": 150606015541,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01030610998735848,
+        "low": 0.009451724743562899,
+        "high": 0.011160495231154062,
+        "target_p1_win": 0.33551022434001143,
+        "target_p2_win": 0.6541836656726301,
+        "target_p1_ci95": [
+          0.3348420615120059,
+          0.33617838716801696
+        ],
+        "target_p2_ci95": [
+          0.6536511878983642,
+          0.654716143446896
+        ],
+        "training_min": 593.6943703385613
+      },
+      {
+        "iteration": 24500,
+        "cumulative_sampled_claim_edges": 154606309842,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.01050133078641391,
+        "low": 0.009641895244848334,
+        "high": 0.011360766327979485,
+        "target_p1_win": 0.3354935861514393,
+        "target_p2_win": 0.6540050830621467,
+        "target_p1_ci95": [
+          0.33482478033980134,
+          0.3361623919630773
+        ],
+        "target_p2_ci95": [
+          0.6534653347537422,
+          0.6545448313705511
+        ],
+        "training_min": 608.9029103801857
+      },
+      {
+        "iteration": 25000,
+        "cumulative_sampled_claim_edges": 158606061067,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.010298719676216095,
+        "low": 0.009442438647324868,
+        "high": 0.011155000705107321,
+        "target_p1_win": 0.33546190436159284,
+        "target_p2_win": 0.654239375962191,
+        "target_p1_ci95": [
+          0.33479217202555633,
+          0.33613163669762935
+        ],
+        "target_p2_ci95": [
+          0.65370582577851,
+          0.654772926145872
+        ],
+        "training_min": 624.0642817200783
+      }
+    ],
+    "summary": {
+      "checkpoint_id": "7e98f7dc6d0b45d0b040fb2795ef150e",
+      "cumulative_full_claim_edges": 497579260625,
+      "cumulative_intended_edges": 160596000000,
+      "cumulative_roots": [
+        188538615,
+        188538995
+      ],
+      "cumulative_sampled_claim_edges": 160526005266,
+      "edge_controller": {
+        "block_edges": 0,
+        "block_iterations": 0,
+        "last_iteration_edges": 7975933,
+        "last_mean_edges": 7987519.0,
+        "last_roots": [
+          9552,
+          9551
+        ],
+        "limits": [],
+        "nominal_k": 19133,
+        "observations": 25240,
+        "target_edges": 8000000,
+        "updates": 5048
+      },
+      "iteration": 25240,
+      "measured_training_s": 37880.50653328339,
+      "next_checkpoint_s": 38400,
+      "next_q_fit_iteration": 25248,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 6215.04766491882,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        71.6550460636516,
+        10.138100722437441
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 2,
+        "hand_size_p2": 5,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "running",
+      "traversal_batch_size": 8192,
+      "updated_utc": "2026-10-31T11:20:23.311658+00:00",
+      "publication_loop": {
+        "stage": "training_and_o4",
+        "boundary": 25500,
+        "updated_unix": 1793445094.3600247,
+        "continuous": true
+      }
+    }
+  },
+  "5v3-hybrid": {
+    "evaluations": [
+      {
+        "iteration": 500,
+        "cumulative_sampled_claim_edges": 481931826,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.7839195145334519,
+        "low": 0.7833800076781067,
+        "high": 0.7844590213887971,
+        "target_p1_win": 0.10656310693048143,
+        "target_p2_win": 0.10951737853606669,
+        "target_p1_ci95": [
+          0.10613647290754247,
+          0.1069897409534204
+        ],
+        "target_p2_ci95": [
+          0.10918714974047883,
+          0.10984760733165455
+        ],
+        "training_min": 6.133965465255702
+      },
+      {
+        "iteration": 1000,
+        "cumulative_sampled_claim_edges": 1472713843,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.4251306199689804,
+        "low": 0.42435296589839794,
+        "high": 0.42590827403956283,
+        "target_p1_win": 0.3399427227847214,
+        "target_p2_win": 0.23492665724629835,
+        "target_p1_ci95": [
+          0.33932676756384395,
+          0.3405586780055988
+        ],
+        "target_p2_ci95": [
+          0.23445195205423996,
+          0.23540136243835674
+        ],
+        "training_min": 13.28492417098023
+      },
+      {
+        "iteration": 1500,
+        "cumulative_sampled_claim_edges": 2473271773,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.25647331636130155,
+        "low": 0.25569796941856604,
+        "high": 0.25724866330403706,
+        "target_p1_win": 0.435016500040488,
+        "target_p2_win": 0.3085101835982105,
+        "target_p1_ci95": [
+          0.4344606725998372,
+          0.4355723274811387
+        ],
+        "target_p2_ci95": [
+          0.3079696109963992,
+          0.30905075620002176
+        ],
+        "training_min": 20.545716813998297
+      },
+      {
+        "iteration": 2000,
+        "cumulative_sampled_claim_edges": 4459438864,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.1690410715148638,
+        "low": 0.1682581303650629,
+        "high": 0.1698240126646647,
+        "target_p1_win": 0.48799540177692136,
+        "target_p2_win": 0.3429635267082147,
+        "target_p1_ci95": [
+          0.48746729947077116,
+          0.48852350408307155
+        ],
+        "target_p2_ci95": [
+          0.3423855087168941,
+          0.34354154469953535
+        ],
+        "training_min": 33.31992528870081
+      },
+      {
+        "iteration": 2500,
+        "cumulative_sampled_claim_edges": 6459490559,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.12874924066946458,
+        "low": 0.12796151708272077,
+        "high": 0.1295369642562084,
+        "target_p1_win": 0.5123836610593646,
+        "target_p2_win": 0.3588670982711707,
+        "target_p1_ci95": [
+          0.5118691653574061,
+          0.5128981567613232
+        ],
+        "target_p2_ci95": [
+          0.3582706063418215,
+          0.3594635902005199
+        ],
+        "training_min": 42.62855228145296
+      },
+      {
+        "iteration": 3000,
+        "cumulative_sampled_claim_edges": 8459374435,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.10529239121809764,
+        "low": 0.10449635659426974,
+        "high": 0.10608842584192553,
+        "target_p1_win": 0.5262824431995436,
+        "target_p2_win": 0.3684251655823587,
+        "target_p1_ci95": [
+          0.5257725084762388,
+          0.5267923779228485
+        ],
+        "target_p2_ci95": [
+          0.36781390647175116,
+          0.36903642469296627
+        ],
+        "training_min": 51.98063443014398
+      },
+      {
+        "iteration": 3500,
+        "cumulative_sampled_claim_edges": 10459355243,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.08906865602199598,
+        "low": 0.08828104772353923,
+        "high": 0.08985626432045274,
+        "target_p1_win": 0.5370270661880164,
+        "target_p2_win": 0.37390427778998747,
+        "target_p1_ci95": [
+          0.5365247623890528,
+          0.5375293699869801
+        ],
+        "target_p2_ci95": [
+          0.37329763314495656,
+          0.3745109224350184
+        ],
+        "training_min": 60.97304644555164
+      },
+      {
+        "iteration": 4000,
+        "cumulative_sampled_claim_edges": 12459303118,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.07749251727621997,
+        "low": 0.07669933186240299,
+        "high": 0.07828570269003696,
+        "target_p1_win": 0.5446641228263284,
+        "target_p2_win": 0.37784335989745166,
+        "target_p1_ci95": [
+          0.5441632753337042,
+          0.5451649703189525
+        ],
+        "target_p2_ci95": [
+          0.3772283030790812,
+          0.37845841671582214
+        ],
+        "training_min": 70.01640271561531
+      },
+      {
+        "iteration": 4500,
+        "cumulative_sampled_claim_edges": 14459133746,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.06935958152138588,
+        "low": 0.06856422986094633,
+        "high": 0.07015493318182543,
+        "target_p1_win": 0.5500403903797818,
+        "target_p2_win": 0.3806000280988323,
+        "target_p1_ci95": [
+          0.5495414385941493,
+          0.5505393421654143
+        ],
+        "target_p2_ci95": [
+          0.3799806482643381,
+          0.38121940793332654
+        ],
+        "training_min": 79.04283360821816
+      },
+      {
+        "iteration": 5000,
+        "cumulative_sampled_claim_edges": 16459055674,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.0634819642893909,
+        "low": 0.06268926523201832,
+        "high": 0.06427466334676349,
+        "target_p1_win": 0.5538721193647624,
+        "target_p2_win": 0.38264591634584677,
+        "target_p1_ci95": [
+          0.5533770113277953,
+          0.5543672274017296
+        ],
+        "target_p2_ci95": [
+          0.38202685267602765,
+          0.3832649800156659
+        ],
+        "training_min": 88.08781164822479
+      },
+      {
+        "iteration": 5500,
+        "cumulative_sampled_claim_edges": 18459175145,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.05788744275360247,
+        "low": 0.05709112156828041,
+        "high": 0.05868376393892453,
+        "target_p1_win": 0.5574460761095172,
+        "target_p2_win": 0.3846664811368804,
+        "target_p1_ci95": [
+          0.5569501504471928,
+          0.5579420017718417
+        ],
+        "target_p2_ci95": [
+          0.3840434360601478,
+          0.385289526213613
+        ],
+        "training_min": 97.03215675673758
+      },
+      {
+        "iteration": 6000,
+        "cumulative_sampled_claim_edges": 22429966020,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.05284443007713979,
+        "low": 0.052036170194880015,
+        "high": 0.05365268995939957,
+        "target_p1_win": 0.5611248703778782,
+        "target_p2_win": 0.38603069954498215,
+        "target_p1_ci95": [
+          0.5606187417910358,
+          0.5616309989647205
+        ],
+        "target_p2_ci95": [
+          0.3854005266394621,
+          0.3866608724505022
+        ],
+        "training_min": 113.56248837116485
+      },
+      {
+        "iteration": 6500,
+        "cumulative_sampled_claim_edges": 26430178076,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04823610512175236,
+        "low": 0.04741500821193206,
+        "high": 0.04905720203157266,
+        "target_p1_win": 0.5641191662970841,
+        "target_p2_win": 0.3876447285811634,
+        "target_p1_ci95": [
+          0.5636016677893472,
+          0.5646366648048211
+        ],
+        "target_p2_ci95": [
+          0.38700723706764617,
+          0.3882822200946806
+        ],
+        "training_min": 129.26363678357254
+      },
+      {
+        "iteration": 7000,
+        "cumulative_sampled_claim_edges": 30430141380,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04457602136816985,
+        "low": 0.04374514892499643,
+        "high": 0.04540689381134327,
+        "target_p1_win": 0.5666010521404992,
+        "target_p2_win": 0.388822926491331,
+        "target_p1_ci95": [
+          0.5660766665507341,
+          0.5671254377302641
+        ],
+        "target_p2_ci95": [
+          0.38817843539746566,
+          0.3894674175851963
+        ],
+        "training_min": 144.94667073697784
+      },
+      {
+        "iteration": 7500,
+        "cumulative_sampled_claim_edges": 34430221990,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.041211474282916605,
+        "low": 0.040382697824336365,
+        "high": 0.042040250741496844,
+        "target_p1_win": 0.5685545326732171,
+        "target_p2_win": 0.3902339930438663,
+        "target_p1_ci95": [
+          0.5680298951583571,
+          0.5690791701880771
+        ],
+        "target_p2_ci95": [
+          0.38959241226461994,
+          0.39087557382311267
+        ],
+        "training_min": 160.72161606548664
+      },
+      {
+        "iteration": 8000,
+        "cumulative_sampled_claim_edges": 38430134507,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.038411812558089675,
+        "low": 0.03759236050418329,
+        "high": 0.03923126461199606,
+        "target_p1_win": 0.5706744508852952,
+        "target_p2_win": 0.390913736556615,
+        "target_p1_ci95": [
+          0.5701476553662284,
+          0.5712012464043621
+        ],
+        "target_p2_ci95": [
+          0.390286051803142,
+          0.39154142131008796
+        ],
+        "training_min": 176.4435143305144
+      },
+      {
+        "iteration": 8500,
+        "cumulative_sampled_claim_edges": 42430361522,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.036292309476962714,
+        "low": 0.03546296727274603,
+        "high": 0.037121651681179396,
+        "target_p1_win": 0.5723009948243372,
+        "target_p2_win": 0.3914066956987001,
+        "target_p1_ci95": [
+          0.5717725437220066,
+          0.5728294459266678
+        ],
+        "target_p2_ci95": [
+          0.39076751816143795,
+          0.3920458732359623
+        ],
+        "training_min": 192.4148306065084
+      },
+      {
+        "iteration": 9000,
+        "cumulative_sampled_claim_edges": 46430229976,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.034900185920145654,
+        "low": 0.034072848608825215,
+        "high": 0.03572752323146609,
+        "target_p1_win": 0.5732205006439457,
+        "target_p2_win": 0.39187931343590865,
+        "target_p1_ci95": [
+          0.5726878552561596,
+          0.5737531460317318
+        ],
+        "target_p2_ci95": [
+          0.3912462447843603,
+          0.392512382087457
+        ],
+        "training_min": 208.10285542085768
+      },
+      {
+        "iteration": 9500,
+        "cumulative_sampled_claim_edges": 50430363277,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.0331758942066811,
+        "low": 0.032346643511233744,
+        "high": 0.034005144902128456,
+        "target_p1_win": 0.5744747001538315,
+        "target_p2_win": 0.3923494056394873,
+        "target_p1_ci95": [
+          0.5739417402845148,
+          0.5750076600231482
+        ],
+        "target_p2_ci95": [
+          0.39171410217373426,
+          0.3929847091052403
+        ],
+        "training_min": 223.79300367965672
+      },
+      {
+        "iteration": 10000,
+        "cumulative_sampled_claim_edges": 54430219179,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03167539395960439,
+        "low": 0.030847678927317927,
+        "high": 0.03250310899189086,
+        "target_p1_win": 0.5755550833968539,
+        "target_p2_win": 0.3927695226435417,
+        "target_p1_ci95": [
+          0.5750262981854208,
+          0.5760838686082871
+        ],
+        "target_p2_ci95": [
+          0.3921327351006024,
+          0.393406310186481
+        ],
+        "training_min": 239.5497508802296
+      },
+      {
+        "iteration": 10500,
+        "cumulative_sampled_claim_edges": 58430607038,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.030976796559209152,
+        "low": 0.03014593797075612,
+        "high": 0.031807655147662185,
+        "target_p1_win": 0.5758084912208893,
+        "target_p2_win": 0.39321471221990156,
+        "target_p1_ci95": [
+          0.5752749792434149,
+          0.5763420031983637
+        ],
+        "target_p2_ci95": [
+          0.3925777734756746,
+          0.39385165096412855
+        ],
+        "training_min": 255.1537449953767
+      },
+      {
+        "iteration": 11000,
+        "cumulative_sampled_claim_edges": 62430497510,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.02986833778756015,
+        "low": 0.02903712313993064,
+        "high": 0.03069955243518966,
+        "target_p1_win": 0.5765355939784584,
+        "target_p2_win": 0.3935960682339813,
+        "target_p1_ci95": [
+          0.5760014565476113,
+          0.5770697314093056
+        ],
+        "target_p2_ci95": [
+          0.3929591891281835,
+          0.3942329473397791
+        ],
+        "training_min": 270.7768703581144
+      },
+      {
+        "iteration": 11500,
+        "cumulative_sampled_claim_edges": 66430358171,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.028449090271285282,
+        "low": 0.02761386685044542,
+        "high": 0.029284313692125145,
+        "target_p1_win": 0.5776105030797463,
+        "target_p2_win": 0.39394040664896846,
+        "target_p1_ci95": [
+          0.5770748588081357,
+          0.5781461473513569
+        ],
+        "target_p2_ci95": [
+          0.3932995608196068,
+          0.3945812524783301
+        ],
+        "training_min": 286.3865923529336
+      },
+      {
+        "iteration": 12000,
+        "cumulative_sampled_claim_edges": 70430362799,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.027379198861005705,
+        "low": 0.026542377948324043,
+        "high": 0.028216019773687366,
+        "target_p1_win": 0.5783706480695602,
+        "target_p2_win": 0.3942501530694341,
+        "target_p1_ci95": [
+          0.5778374952703313,
+          0.578903800868789
+        ],
+        "target_p2_ci95": [
+          0.39360515901320126,
+          0.394895147125667
+        ],
+        "training_min": 301.99645985279545
+      },
+      {
+        "iteration": 12500,
+        "cumulative_sampled_claim_edges": 74430565845,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.026967904362596995,
+        "low": 0.02612431779275441,
+        "high": 0.02781149093243958,
+        "target_p1_win": 0.5785838850946178,
+        "target_p2_win": 0.3944482105427852,
+        "target_p1_ci95": [
+          0.5780449635438383,
+          0.5791228066453973
+        ],
+        "target_p2_ci95": [
+          0.3937992098779749,
+          0.39509721120759556
+        ],
+        "training_min": 317.61984882494437
+      },
+      {
+        "iteration": 13000,
+        "cumulative_sampled_claim_edges": 78430754737,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.025943423277034805,
+        "low": 0.025097962405567734,
+        "high": 0.026788884148501876,
+        "target_p1_win": 0.5793905397968117,
+        "target_p2_win": 0.39466603692615354,
+        "target_p1_ci95": [
+          0.5788465731482968,
+          0.5799345064453265
+        ],
+        "target_p2_ci95": [
+          0.394018808704824,
+          0.3953132651474831
+        ],
+        "training_min": 333.2634845588046
+      },
+      {
+        "iteration": 13500,
+        "cumulative_sampled_claim_edges": 82430846584,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.02554793698663116,
+        "low": 0.024707447239542,
+        "high": 0.026388426733720317,
+        "target_p1_win": 0.5797935959823927,
+        "target_p2_win": 0.3946584670309762,
+        "target_p1_ci95": [
+          0.5792529856244708,
+          0.5803342063403145
+        ],
+        "target_p2_ci95": [
+          0.3940149117063385,
+          0.39530202235561385
+        ],
+        "training_min": 348.9668229531807
+      },
+      {
+        "iteration": 14000,
+        "cumulative_sampled_claim_edges": 86430797076,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.02472534093017309,
+        "low": 0.0238913380630377,
+        "high": 0.025559343797308478,
+        "target_p1_win": 0.580162720769684,
+        "target_p2_win": 0.3951119383001429,
+        "target_p1_ci95": [
+          0.5796195787349976,
+          0.5807058628043702
+        ],
+        "target_p2_ci95": [
+          0.39447904216921237,
+          0.39574483443107344
+        ],
+        "training_min": 364.6565440745869
+      },
+      {
+        "iteration": 14500,
+        "cumulative_sampled_claim_edges": 90430748396,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.023573397472766544,
+        "low": 0.022740330398110943,
+        "high": 0.024406464547422145,
+        "target_p1_win": 0.5810234415118365,
+        "target_p2_win": 0.3954031610153971,
+        "target_p1_ci95": [
+          0.5804834845431841,
+          0.5815633984804888
+        ],
+        "target_p2_ci95": [
+          0.3947687737339365,
+          0.39603754829685767
+        ],
+        "training_min": 380.3431949954169
+      },
+      {
+        "iteration": 15000,
+        "cumulative_sampled_claim_edges": 94430818061,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.023141229131202534,
+        "low": 0.02230841737692199,
+        "high": 0.023974040885483078,
+        "target_p1_win": 0.5811366315603037,
+        "target_p2_win": 0.39572213930849387,
+        "target_p1_ci95": [
+          0.5805939263951403,
+          0.5816793367254671
+        ],
+        "target_p2_ci95": [
+          0.39509043801692256,
+          0.3963538406000652
+        ],
+        "training_min": 395.81071817879564
+      },
+      {
+        "iteration": 15500,
+        "cumulative_sampled_claim_edges": 98430555073,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.023032128144638175,
+        "low": 0.022195366503294806,
+        "high": 0.023868889785981545,
+        "target_p1_win": 0.581265080161433,
+        "target_p2_win": 0.39570279169392897,
+        "target_p1_ci95": [
+          0.5807225062439543,
+          0.5818076540789117
+        ],
+        "target_p2_ci95": [
+          0.39506578024309347,
+          0.39633980314476447
+        ],
+        "training_min": 411.45532866548746
+      },
+      {
+        "iteration": 16000,
+        "cumulative_sampled_claim_edges": 102430528835,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.022562791162489937,
+        "low": 0.021725362238899575,
+        "high": 0.0234002200860803,
+        "target_p1_win": 0.5816367479789576,
+        "target_p2_win": 0.39580046085855247,
+        "target_p1_ci95": [
+          0.5810960724140651,
+          0.58217742354385
+        ],
+        "target_p2_ci95": [
+          0.3951609632935892,
+          0.39643995842351576
+        ],
+        "training_min": 427.1175807082249
+      },
+      {
+        "iteration": 16500,
+        "cumulative_sampled_claim_edges": 106430312812,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.021726563499564255,
+        "low": 0.020888358892462287,
+        "high": 0.022564768106666223,
+        "target_p1_win": 0.5820535301914005,
+        "target_p2_win": 0.39621990630903525,
+        "target_p1_ci95": [
+          0.58150962718832,
+          0.5825974331944808
+        ],
+        "target_p2_ci95": [
+          0.3955821316728141,
+          0.3968576809452564
+        ],
+        "training_min": 442.7253690003728
+      }
+    ],
+    "summary": {
+      "checkpoint_id": "70d7b485821248cea8fde1245a9d588f",
+      "cumulative_full_claim_edges": 360741169508,
+      "cumulative_intended_edges": 107656000000,
+      "cumulative_roots": [
+        101764865,
+        101764860
+      ],
+      "cumulative_sampled_claim_edges": 107590511176,
+      "edge_controller": {
+        "block_edges": 0,
+        "block_iterations": 0,
+        "last_iteration_edges": 7982393,
+        "last_mean_edges": 7996621.0,
+        "last_roots": [
+          7558,
+          7559
+        ],
+        "limits": [],
+        "nominal_k": 15123,
+        "observations": 16645,
+        "target_edges": 8000000,
+        "updates": 3329
+      },
+      "iteration": 16645,
+      "measured_training_s": 26835.914000657387,
+      "next_checkpoint_s": 27000,
+      "next_q_fit_iteration": 16656,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 4339.32758396212,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        79.0042339243186,
+        12.620320148167748
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 5,
+        "hand_size_p2": 3,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "running",
+      "traversal_batch_size": 4096,
+      "updated_utc": "2026-10-31T11:10:51.243626+00:00",
+      "publication_loop": {
+        "stage": "training_and_o4",
+        "boundary": 17000,
+        "updated_unix": 1793444725.8475122,
+        "continuous": true
+      }
+    }
+  },
+  "3v5-hybrid": {
+    "evaluations": [
+      {
+        "iteration": 500,
+        "cumulative_sampled_claim_edges": 483044994,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.8207382329764443,
+        "low": 0.8203467326975178,
+        "high": 0.8211297332553709,
+        "target_p1_win": 0.05007599700209653,
+        "target_p2_win": 0.12918577002145915,
+        "target_p1_ci95": [
+          0.049828431333051926,
+          0.05032356267114113
+        ],
+        "target_p2_ci95": [
+          0.12888248186160123,
+          0.12948905818131706
+        ],
+        "training_min": 6.197207378176972
+      },
+      {
+        "iteration": 1000,
+        "cumulative_sampled_claim_edges": 1474153208,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.5331794111302555,
+        "low": 0.5325859739507628,
+        "high": 0.5337728483097481,
+        "target_p1_win": 0.15077295919199762,
+        "target_p2_win": 0.3160476296777469,
+        "target_p1_ci95": [
+          0.15031515647038685,
+          0.1512307619136084
+        ],
+        "target_p2_ci95": [
+          0.3156700262427916,
+          0.3164252331127022
+        ],
+        "training_min": 12.858293761716535
+      },
+      {
+        "iteration": 1500,
+        "cumulative_sampled_claim_edges": 2473757432,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.33244875350703307,
+        "low": 0.3316345452579285,
+        "high": 0.3332629617561376,
+        "target_p1_win": 0.22679966354789094,
+        "target_p2_win": 0.4407515829450759,
+        "target_p1_ci95": [
+          0.2262778262821733,
+          0.22732150081360858
+        ],
+        "target_p2_ci95": [
+          0.44012658619226974,
+          0.441376579697882
+        ],
+        "training_min": 18.91046418091282
+      },
+      {
+        "iteration": 2000,
+        "cumulative_sampled_claim_edges": 4459323760,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.22795467673452063,
+        "low": 0.22713306080989734,
+        "high": 0.22877629265914393,
+        "target_p1_win": 0.2773699334804972,
+        "target_p2_win": 0.49467538978498216,
+        "target_p1_ci95": [
+          0.2768210701869973,
+          0.2779187967739971
+        ],
+        "target_p2_ci95": [
+          0.494063996447888,
+          0.4952867831220763
+        ],
+        "training_min": 29.756265945080667
+      },
+      {
+        "iteration": 2500,
+        "cumulative_sampled_claim_edges": 6459365812,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.16803842220192444,
+        "low": 0.16725761797289881,
+        "high": 0.16881922643095007,
+        "target_p1_win": 0.30847540327192613,
+        "target_p2_win": 0.5234861745261494,
+        "target_p1_ci95": [
+          0.3079157528667176,
+          0.3090350536771347
+        ],
+        "target_p2_ci95": [
+          0.5229417053644752,
+          0.5240306436878237
+        ],
+        "training_min": 39.47703031323229
+      },
+      {
+        "iteration": 3000,
+        "cumulative_sampled_claim_edges": 8459350626,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.13392659435926935,
+        "low": 0.13319131130349396,
+        "high": 0.13466187741504473,
+        "target_p1_win": 0.3282019952069285,
+        "target_p2_win": 0.5378714104338022,
+        "target_p1_ci95": [
+          0.32763030889827527,
+          0.32877368151558173
+        ],
+        "target_p2_ci95": [
+          0.5374090080802087,
+          0.5383338127873956
+        ],
+        "training_min": 48.96568631810757
+      },
+      {
+        "iteration": 3500,
+        "cumulative_sampled_claim_edges": 10459293141,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.11290532869268377,
+        "low": 0.11217737533532102,
+        "high": 0.11363328205004652,
+        "target_p1_win": 0.33993269684320215,
+        "target_p2_win": 0.5471619744641141,
+        "target_p1_ci95": [
+          0.3393491535902924,
+          0.3405162400961119
+        ],
+        "target_p2_ci95": [
+          0.54672678098705,
+          0.5475971679411782
+        ],
+        "training_min": 58.5492751519351
+      },
+      {
+        "iteration": 4000,
+        "cumulative_sampled_claim_edges": 12459408504,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.09779863813563927,
+        "low": 0.097055836357074,
+        "high": 0.09854143991420454,
+        "target_p1_win": 0.3485544122330688,
+        "target_p2_win": 0.5536469496312919,
+        "target_p1_ci95": [
+          0.3479646766772717,
+          0.34914414778886593
+        ],
+        "target_p2_ci95": [
+          0.5531953231745067,
+          0.5540985760880771
+        ],
+        "training_min": 68.10501546263694
+      },
+      {
+        "iteration": 4500,
+        "cumulative_sampled_claim_edges": 14459247796,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.08511424179724902,
+        "low": 0.08437002007041197,
+        "high": 0.08585846352408608,
+        "target_p1_win": 0.355642984419021,
+        "target_p2_win": 0.55924277378373,
+        "target_p1_ci95": [
+          0.35505014046120675,
+          0.3562358283768352
+        ],
+        "target_p2_ci95": [
+          0.558792882663147,
+          0.559692664904313
+        ],
+        "training_min": 77.59031562600285
+      },
+      {
+        "iteration": 5000,
+        "cumulative_sampled_claim_edges": 16459177947,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.07578432669063173,
+        "low": 0.07503514006926794,
+        "high": 0.07653351331199552,
+        "target_p1_win": 0.3609646396416687,
+        "target_p2_win": 0.5632510336676997,
+        "target_p1_ci95": [
+          0.3603619374720235,
+          0.3615673418113139
+        ],
+        "target_p2_ci95": [
+          0.5628060272763573,
+          0.5636960400590418
+        ],
+        "training_min": 87.09014802430757
+      },
+      {
+        "iteration": 5500,
+        "cumulative_sampled_claim_edges": 18459159906,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.06911706058985878,
+        "low": 0.06835749400264629,
+        "high": 0.06987662717707127,
+        "target_p1_win": 0.3645146589403716,
+        "target_p2_win": 0.5663682804697696,
+        "target_p1_ci95": [
+          0.3639064420899336,
+          0.3651228757908096
+        ],
+        "target_p2_ci95": [
+          0.5659132929279039,
+          0.5668232680116352
+        ],
+        "training_min": 96.53070011790842
+      },
+      {
+        "iteration": 6000,
+        "cumulative_sampled_claim_edges": 20459053447,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.06354142376547012,
+        "low": 0.06278542350311872,
+        "high": 0.06429742402782151,
+        "target_p1_win": 0.36752670397376164,
+        "target_p2_win": 0.5689318722607682,
+        "target_p1_ci95": [
+          0.36691724044019924,
+          0.36813616750732403
+        ],
+        "target_p2_ci95": [
+          0.5684845573851682,
+          0.5693791871363683
+        ],
+        "training_min": 105.90337116525819
+      },
+      {
+        "iteration": 6500,
+        "cumulative_sampled_claim_edges": 24349991427,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.05790081127784941,
+        "low": 0.05713040184061624,
+        "high": 0.05867122071508257,
+        "target_p1_win": 0.3703590377007806,
+        "target_p2_win": 0.57174015102137,
+        "target_p1_ci95": [
+          0.36974382990037946,
+          0.37097424550118174
+        ],
+        "target_p2_ci95": [
+          0.5712764161150888,
+          0.572203885927651
+        ],
+        "training_min": 122.98974781387174
+      },
+      {
+        "iteration": 7000,
+        "cumulative_sampled_claim_edges": 28350262207,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.05244246418226717,
+        "low": 0.051668767209417446,
+        "high": 0.05321616115511689,
+        "target_p1_win": 0.37357917260766826,
+        "target_p2_win": 0.5739783632100646,
+        "target_p1_ci95": [
+          0.3729604212535126,
+          0.37419792396182394
+        ],
+        "target_p2_ci95": [
+          0.5735138701880207,
+          0.5744428562321084
+        ],
+        "training_min": 139.74214590055246
+      },
+      {
+        "iteration": 7500,
+        "cumulative_sampled_claim_edges": 32349989309,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04855206291430392,
+        "low": 0.047774888311926555,
+        "high": 0.04932923751668128,
+        "target_p1_win": 0.3755186926714654,
+        "target_p2_win": 0.5759292444142308,
+        "target_p1_ci95": [
+          0.3748971597614741,
+          0.37614022558145677
+        ],
+        "target_p2_ci95": [
+          0.5754626640841931,
+          0.5763958247442684
+        ],
+        "training_min": 156.53454209670113
+      },
+      {
+        "iteration": 8000,
+        "cumulative_sampled_claim_edges": 36350035980,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.045582314731161144,
+        "low": 0.04480106190711206,
+        "high": 0.046363567555210226,
+        "target_p1_win": 0.37717858854013264,
+        "target_p2_win": 0.5772390967287062,
+        "target_p1_ci95": [
+          0.37655099757441235,
+          0.37780617950585293
+        ],
+        "target_p2_ci95": [
+          0.5767738166465719,
+          0.5777043768108407
+        ],
+        "training_min": 173.28542092035835
+      },
+      {
+        "iteration": 8500,
+        "cumulative_sampled_claim_edges": 40349764805,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.04287303596142755,
+        "low": 0.04209576881658821,
+        "high": 0.04365030310626689,
+        "target_p1_win": 0.3788183167354119,
+        "target_p2_win": 0.5783086473031606,
+        "target_p1_ci95": [
+          0.378185052291373,
+          0.37945158117945077
+        ],
+        "target_p2_ci95": [
+          0.577857958543191,
+          0.5787593360631301
+        ],
+        "training_min": 190.01818832322024
+      },
+      {
+        "iteration": 9000,
+        "cumulative_sampled_claim_edges": 44349665978,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.041140620769997804,
+        "low": 0.0403614326576585,
+        "high": 0.04191980888233711,
+        "target_p1_win": 0.38037876471486076,
+        "target_p2_win": 0.5784806145151414,
+        "target_p1_ci95": [
+          0.3797457892995979,
+          0.3810117401301236
+        ],
+        "target_p2_ci95": [
+          0.5780262179503617,
+          0.5789350110799212
+        ],
+        "training_min": 206.72197806490584
+      },
+      {
+        "iteration": 9500,
+        "cumulative_sampled_claim_edges": 48349907768,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03889038021141311,
+        "low": 0.03810778961672715,
+        "high": 0.03967297080609907,
+        "target_p1_win": 0.38136400664412096,
+        "target_p2_win": 0.579745613144466,
+        "target_p1_ci95": [
+          0.38072696049249366,
+          0.38200105279574825
+        ],
+        "target_p2_ci95": [
+          0.5792910581537467,
+          0.5802001681351852
+        ],
+        "training_min": 223.4014181354704
+      },
+      {
+        "iteration": 10000,
+        "cumulative_sampled_claim_edges": 52349747876,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.036486833248368544,
+        "low": 0.03571450438048385,
+        "high": 0.03725916211625324,
+        "target_p1_win": 0.38252928533792563,
+        "target_p2_win": 0.5809838814137059,
+        "target_p1_ci95": [
+          0.3818925436544235,
+          0.38316602702142777
+        ],
+        "target_p2_ci95": [
+          0.5805467865628339,
+          0.581420976264578
+        ],
+        "training_min": 240.08052858066125
+      },
+      {
+        "iteration": 10500,
+        "cumulative_sampled_claim_edges": 56349708377,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03411763249173272,
+        "low": 0.03334358565246416,
+        "high": 0.03489167933100128,
+        "target_p1_win": 0.38357961453061495,
+        "target_p2_win": 0.5823027529776523,
+        "target_p1_ci95": [
+          0.3829389600751456,
+          0.3842202689860843
+        ],
+        "target_p2_ci95": [
+          0.5818683448998396,
+          0.582737161055465
+        ],
+        "training_min": 256.72966464989196
+      },
+      {
+        "iteration": 11000,
+        "cumulative_sampled_claim_edges": 60349566457,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03378866980570905,
+        "low": 0.03301295861246248,
+        "high": 0.03456438099895562,
+        "target_p1_win": 0.3841144341088262,
+        "target_p2_win": 0.5820968960854649,
+        "target_p1_ci95": [
+          0.38347347905343776,
+          0.3847553891642146
+        ],
+        "target_p2_ci95": [
+          0.5816599699220231,
+          0.5825338222489067
+        ],
+        "training_min": 273.33187506481386
+      },
+      {
+        "iteration": 11500,
+        "cumulative_sampled_claim_edges": 64349577606,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.0325877261729699,
+        "low": 0.0318086748078726,
+        "high": 0.0333667775380672,
+        "target_p1_win": 0.3847962447408353,
+        "target_p2_win": 0.5826160290861948,
+        "target_p1_ci95": [
+          0.38415511608963604,
+          0.38543737339203454
+        ],
+        "target_p2_ci95": [
+          0.582173451316677,
+          0.5830586068557126
+        ],
+        "training_min": 289.96703322093623
+      },
+      {
+        "iteration": 12000,
+        "cumulative_sampled_claim_edges": 68349453551,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.03151400113416081,
+        "low": 0.030730182782961808,
+        "high": 0.032297819485359806,
+        "target_p1_win": 0.3853602585168967,
+        "target_p2_win": 0.5831257403489426,
+        "target_p1_ci95": [
+          0.3847170588913784,
+          0.386003458142415
+        ],
+        "target_p2_ci95": [
+          0.5826777833762214,
+          0.5835736973216638
+        ],
+        "training_min": 306.5466124169373
+      },
+      {
+        "iteration": 12500,
+        "cumulative_sampled_claim_edges": 72349226269,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.030040425534980875,
+        "low": 0.029257925799732316,
+        "high": 0.030822925270229434,
+        "target_p1_win": 0.38600131551963257,
+        "target_p2_win": 0.5839582589453866,
+        "target_p1_ci95": [
+          0.3853597105048784,
+          0.38664292053438676
+        ],
+        "target_p2_ci95": [
+          0.5835103205113285,
+          0.5844061973794447
+        ],
+        "training_min": 323.14126659841276
+      },
+      {
+        "iteration": 13000,
+        "cumulative_sampled_claim_edges": 76349267909,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.029672968244275566,
+        "low": 0.028887501563926686,
+        "high": 0.030458434924624446,
+        "target_p1_win": 0.3863795351393936,
+        "target_p2_win": 0.5839474966163308,
+        "target_p1_ci95": [
+          0.38573964366972346,
+          0.38701942660906374
+        ],
+        "target_p2_ci95": [
+          0.5834919784355941,
+          0.5844030147970676
+        ],
+        "training_min": 339.7255409233738
+      },
+      {
+        "iteration": 13500,
+        "cumulative_sampled_claim_edges": 80349669083,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.02871979242144107,
+        "low": 0.027932406294998793,
+        "high": 0.02950717854788335,
+        "target_p1_win": 0.3869886341600103,
+        "target_p2_win": 0.5842915734185486,
+        "target_p1_ci95": [
+          0.3863427299664751,
+          0.38763453835354544
+        ],
+        "target_p2_ci95": [
+          0.5838412572131024,
+          0.5847418896239949
+        ],
+        "training_min": 356.3090702673265
+      },
+      {
+        "iteration": 14000,
+        "cumulative_sampled_claim_edges": 84349657763,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.027874290975452798,
+        "low": 0.027084909145369974,
+        "high": 0.028663672805535622,
+        "target_p1_win": 0.38727264950610296,
+        "target_p2_win": 0.5848530595184442,
+        "target_p1_ci95": [
+          0.38663108374208544,
+          0.3879142152701205
+        ],
+        "target_p2_ci95": [
+          0.584393149696734,
+          0.5853129693401544
+        ],
+        "training_min": 372.95716893421485
+      },
+      {
+        "iteration": 14500,
+        "cumulative_sampled_claim_edges": 88349716475,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.026997709935498992,
+        "low": 0.02620300356145095,
+        "high": 0.027792416309547034,
+        "target_p1_win": 0.3878322550503118,
+        "target_p2_win": 0.5851700350141892,
+        "target_p1_ci95": [
+          0.3871862513165244,
+          0.38847825878409925
+        ],
+        "target_p2_ci95": [
+          0.5847071771560024,
+          0.585632892872376
+        ],
+        "training_min": 389.5616735417396
+      },
+      {
+        "iteration": 15000,
+        "cumulative_sampled_claim_edges": 92349815989,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.026284627995218024,
+        "low": 0.025492727340020897,
+        "high": 0.02707652865041515,
+        "target_p1_win": 0.38800103236156724,
+        "target_p2_win": 0.5857143396432147,
+        "target_p1_ci95": [
+          0.3873582850346925,
+          0.388643779688442
+        ],
+        "target_p2_ci95": [
+          0.5852517571948912,
+          0.5861769220915383
+        ],
+        "training_min": 406.19387276042255
+      },
+      {
+        "iteration": 15500,
+        "cumulative_sampled_claim_edges": 96349816416,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.02552959654653386,
+        "low": 0.024732636992002278,
+        "high": 0.026326556101065445,
+        "target_p1_win": 0.3883322140296547,
+        "target_p2_win": 0.5861381894238114,
+        "target_p1_ci95": [
+          0.3876870293984489,
+          0.38897739866086045
+        ],
+        "target_p2_ci95": [
+          0.5856703418811064,
+          0.5866060369665164
+        ],
+        "training_min": 422.83848989411877
+      },
+      {
+        "iteration": 16000,
+        "cumulative_sampled_claim_edges": 100349554302,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.024817064454651483,
+        "low": 0.02402852238916644,
+        "high": 0.025605606520136527,
+        "target_p1_win": 0.3885422940600044,
+        "target_p2_win": 0.586640641485344,
+        "target_p1_ci95": [
+          0.3878995767487622,
+          0.3891850113712466
+        ],
+        "target_p2_ci95": [
+          0.5861837902547788,
+          0.5870974927159093
+        ],
+        "training_min": 439.4734857699058
+      },
+      {
+        "iteration": 16500,
+        "cumulative_sampled_claim_edges": 104349598901,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.023547601855681277,
+        "low": 0.02275250650041214,
+        "high": 0.024342697210950413,
+        "target_p1_win": 0.38920316026591784,
+        "target_p2_win": 0.5872492378784009,
+        "target_p1_ci95": [
+          0.38855610852109546,
+          0.3898502120107402
+        ],
+        "target_p2_ci95": [
+          0.5867871765583439,
+          0.5877112991984581
+        ],
+        "training_min": 456.09035412389784
+      },
+      {
+        "iteration": 17000,
+        "cumulative_sampled_claim_edges": 108349581248,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.023106569508090313,
+        "low": 0.022310629355658716,
+        "high": 0.02390250966052191,
+        "target_p1_win": 0.38932131183182583,
+        "target_p2_win": 0.587572118660084,
+        "target_p1_ci95": [
+          0.3886755068163632,
+          0.38996711684728846
+        ],
+        "target_p2_ci95": [
+          0.5871068696856023,
+          0.5880373676345656
+        ],
+        "training_min": 472.65171304582617
+      },
+      {
+        "iteration": 17500,
+        "cumulative_sampled_claim_edges": 112349732487,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.022955927465400316,
+        "low": 0.022160604654370843,
+        "high": 0.02375125027642979,
+        "target_p1_win": 0.3894136750131574,
+        "target_p2_win": 0.5876303975214423,
+        "target_p1_ci95": [
+          0.3887625212292001,
+          0.3900648287971147
+        ],
+        "target_p2_ci95": [
+          0.587173738870608,
+          0.5880870561722766
+        ],
+        "training_min": 489.26192869284813
+      }
+    ],
+    "summary": {
+      "checkpoint_id": "85a88bdb32244914a8775022e26b1cb9",
+      "cumulative_full_claim_edges": 365612569553,
+      "cumulative_intended_edges": 113284000000,
+      "cumulative_roots": [
+        106698005,
+        106698040
+      ],
+      "cumulative_sampled_claim_edges": 113229876776,
+      "edge_controller": {
+        "block_edges": 0,
+        "block_iterations": 0,
+        "last_iteration_edges": 8046093,
+        "last_mean_edges": 8038997.8,
+        "last_roots": [
+          7594,
+          7594
+        ],
+        "limits": [],
+        "nominal_k": 15114,
+        "observations": 17610,
+        "target_edges": 8000000,
+        "updates": 3522
+      },
+      "iteration": 17610,
+      "measured_training_s": 29575.597133899108,
+      "next_checkpoint_s": 30000,
+      "next_q_fit_iteration": 17616,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 4790.91226493381,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        89.96062681063998,
+        17.357650776929155
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 3,
+        "hand_size_p2": 5,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "paused",
+      "traversal_batch_size": 4096,
+      "updated_utc": "2026-10-31T10:49:34.986085+00:00",
+      "publication_loop": {
+        "stage": "paused",
+        "boundary": 18000,
+        "updated_unix": 1793443777.1876953,
+        "continuous": true
+      }
+    }
+  },
+  "5v4-hybrid": {
+    "evaluations": [
+      {
+        "iteration": 500,
+        "cumulative_sampled_claim_edges": 483694445,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.8139609902745399,
+        "low": 0.8135084232326799,
+        "high": 0.8144135573164,
+        "target_p1_win": 0.07743095687197354,
+        "target_p2_win": 0.10860805285348651,
+        "target_p1_ci95": [
+          0.07711711999439408,
+          0.07774479374955301
+        ],
+        "target_p2_ci95": [
+          0.10828198025167968,
+          0.10893412545529335
+        ],
+        "training_min": 5.28035348036016
+      },
+      {
+        "iteration": 1000,
+        "cumulative_sampled_claim_edges": 1474739060,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.581062434864517,
+        "low": 0.5803939130892297,
+        "high": 0.5817309566398043,
+        "target_p1_win": 0.20971194101901314,
+        "target_p2_win": 0.20922562411646994,
+        "target_p1_ci95": [
+          0.20918662256851672,
+          0.21023725946950955
+        ],
+        "target_p2_ci95": [
+          0.20881214873679022,
+          0.20963909949614967
+        ],
+        "training_min": 11.707018283040574
+      },
+      {
+        "iteration": 1500,
+        "cumulative_sampled_claim_edges": 2474773146,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.4070528776527489,
+        "low": 0.40632448320513326,
+        "high": 0.4077812721003645,
+        "target_p1_win": 0.30378597527694784,
+        "target_p2_win": 0.28916114707030316,
+        "target_p1_ci95": [
+          0.303230710957326,
+          0.30434123959656967
+        ],
+        "target_p2_ci95": [
+          0.2886897236866318,
+          0.2896325704539745
+        ],
+        "training_min": 17.99388889030864
+      },
+      {
+        "iteration": 2000,
+        "cumulative_sampled_claim_edges": 4461286128,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.29503917469596175,
+        "low": 0.2943109822424295,
+        "high": 0.295767367149494,
+        "target_p1_win": 0.36044661276145384,
+        "target_p2_win": 0.3445142125425845,
+        "target_p1_ci95": [
+          0.3599116777289142,
+          0.3609815477939935
+        ],
+        "target_p2_ci95": [
+          0.3440201389040012,
+          0.34500828618116786
+        ],
+        "training_min": 29.24988696190218
+      },
+      {
+        "iteration": 2500,
+        "cumulative_sampled_claim_edges": 6462064706,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.22748158604495594,
+        "low": 0.22675053575784232,
+        "high": 0.22821263633206956,
+        "target_p1_win": 0.3965085006483553,
+        "target_p2_win": 0.37600991330668876,
+        "target_p1_ci95": [
+          0.3959987424017689,
+          0.3970182588949417
+        ],
+        "target_p2_ci95": [
+          0.3754859084857891,
+          0.3765339181275884
+        ],
+        "training_min": 38.31690495790293
+      },
+      {
+        "iteration": 3000,
+        "cumulative_sampled_claim_edges": 8462361519,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.1874310397226404,
+        "low": 0.18669983876361912,
+        "high": 0.1881622406816617,
+        "target_p1_win": 0.42020113736775977,
+        "target_p2_win": 0.39236782290959993,
+        "target_p1_ci95": [
+          0.41970712501608665,
+          0.4206951497194329
+        ],
+        "target_p2_ci95": [
+          0.3918287434730898,
+          0.39290690234611003
+        ],
+        "training_min": 47.33969971301655
+      },
+      {
+        "iteration": 3500,
+        "cumulative_sampled_claim_edges": 10463035615,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.1652631102378863,
+        "low": 0.16454368575835654,
+        "high": 0.16598253471741609,
+        "target_p1_win": 0.43387042827765754,
+        "target_p2_win": 0.40086646148445626,
+        "target_p1_ci95": [
+          0.43338404922009277,
+          0.4343568073352223
+        ],
+        "target_p2_ci95": [
+          0.40033636055622734,
+          0.4013965624126852
+        ],
+        "training_min": 56.483841389619435
+      },
+      {
+        "iteration": 4000,
+        "cumulative_sampled_claim_edges": 12463101239,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.15130690825670023,
+        "low": 0.15058454073059788,
+        "high": 0.1520292757828026,
+        "target_p1_win": 0.4421888032171125,
+        "target_p2_win": 0.40650428852618725,
+        "target_p1_ci95": [
+          0.44170556798659666,
+          0.44267203844762837
+        ],
+        "target_p2_ci95": [
+          0.40596735412166884,
+          0.40704122293070566
+        ],
+        "training_min": 65.70108207068407
+      },
+      {
+        "iteration": 4500,
+        "cumulative_sampled_claim_edges": 16434536214,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.13510187343520297,
+        "low": 0.1343749864532095,
+        "high": 0.13582876041719644,
+        "target_p1_win": 0.45236426921901995,
+        "target_p2_win": 0.4125338573457771,
+        "target_p1_ci95": [
+          0.4518742128375959,
+          0.45285432560044403
+        ],
+        "target_p2_ci95": [
+          0.4119970059439748,
+          0.41307070874757934
+        ],
+        "training_min": 82.93160554051089
+      },
+      {
+        "iteration": 5000,
+        "cumulative_sampled_claim_edges": 20435066275,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.12295011821456514,
+        "low": 0.12221287084788549,
+        "high": 0.1236873655812448,
+        "target_p1_win": 0.45915345380179573,
+        "target_p2_win": 0.41789642798363913,
+        "target_p1_ci95": [
+          0.45865813166009706,
+          0.4596487759434944
+        ],
+        "target_p2_ci95": [
+          0.4173503605376042,
+          0.41844249542967404
+        ],
+        "training_min": 99.78572445778796
+      },
+      {
+        "iteration": 5500,
+        "cumulative_sampled_claim_edges": 24435024926,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.11378352915059708,
+        "low": 0.11304544806566993,
+        "high": 0.11452161023552423,
+        "target_p1_win": 0.46451814869929553,
+        "target_p2_win": 0.4216983221501074,
+        "target_p1_ci95": [
+          0.46401836032734,
+          0.46501793707125105
+        ],
+        "target_p2_ci95": [
+          0.4211552058907436,
+          0.42224143840947115
+        ],
+        "training_min": 117.84162763662947
+      },
+      {
+        "iteration": 6000,
+        "cumulative_sampled_claim_edges": 28435136788,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.10581910817727147,
+        "low": 0.10507437345377503,
+        "high": 0.10656384290076791,
+        "target_p1_win": 0.4693677958942728,
+        "target_p2_win": 0.42481309592845573,
+        "target_p1_ci95": [
+          0.46886539925164694,
+          0.46987019253689866
+        ],
+        "target_p2_ci95": [
+          0.4242633437826122,
+          0.42536284807429925
+        ],
+        "training_min": 135.3680512322113
+      }
+    ],
+    "summary": {
+      "checkpoint_id": "96f5bfa712134863874865415324c5ad",
+      "cumulative_full_claim_edges": 91433271276,
+      "cumulative_intended_edges": 29500000000,
+      "cumulative_roots": [
+        21440945,
+        21441005
+      ],
+      "cumulative_sampled_claim_edges": 29435143778,
+      "edge_controller": {
+        "block_edges": 0,
+        "block_iterations": 0,
+        "last_iteration_edges": 8042820,
+        "last_mean_edges": 8044762.0,
+        "last_roots": [
+          5552,
+          5551
+        ],
+        "limits": [],
+        "nominal_k": 11041,
+        "observations": 6125,
+        "target_edges": 8000000,
+        "updates": 1225
+      },
+      "iteration": 6125,
+      "measured_training_s": 8383.345774310641,
+      "next_checkpoint_s": 8400,
+      "next_q_fit_iteration": 6132,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 1893.322751443833,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        116.90615994236312,
+        28.735002702215816
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 5,
+        "hand_size_p2": 4,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "paused",
+      "traversal_batch_size": 8192,
+      "updated_utc": "2026-10-31T10:33:04.200748+00:00",
+      "publication_loop": {
+        "stage": "paused",
+        "boundary": 6500,
+        "updated_unix": 1793442787.2543454,
+        "continuous": true
+      }
+    }
+  },
+  "4v5-hybrid": {
+    "evaluations": [
+      {
+        "iteration": 500,
+        "cumulative_sampled_claim_edges": 484033455,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.8108540015565213,
+        "low": 0.8104142655028173,
+        "high": 0.8112937376102254,
+        "target_p1_win": 0.06304820907022479,
+        "target_p2_win": 0.1260977893732539,
+        "target_p1_ci95": [
+          0.06277277399126746,
+          0.06332364414918212
+        ],
+        "target_p2_ci95": [
+          0.12575500180900012,
+          0.12644057693750765
+        ],
+        "training_min": 6.091491083924969
+      },
+      {
+        "iteration": 1000,
+        "cumulative_sampled_claim_edges": 1475452882,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.6192470055828068,
+        "low": 0.6186760715444656,
+        "high": 0.619817939621148,
+        "target_p1_win": 0.14435541159363197,
+        "target_p2_win": 0.23639758282356138,
+        "target_p1_ci95": [
+          0.14393850917296025,
+          0.14477231401430368
+        ],
+        "target_p2_ci95": [
+          0.2360075084104366,
+          0.23678765723668616
+        ],
+        "training_min": 12.726987539138644
+      },
+      {
+        "iteration": 1500,
+        "cumulative_sampled_claim_edges": 2475242043,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.4368276407190468,
+        "low": 0.43612748641622723,
+        "high": 0.43752779502186634,
+        "target_p1_win": 0.22411961421254234,
+        "target_p2_win": 0.33905274506841077,
+        "target_p1_ci95": [
+          0.22362634030326178,
+          0.2246128881218229
+        ],
+        "target_p2_ci95": [
+          0.33855585785970055,
+          0.339549632277121
+        ],
+        "training_min": 18.955434245724852
+      },
+      {
+        "iteration": 2000,
+        "cumulative_sampled_claim_edges": 4461032866,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.319098530136376,
+        "low": 0.3183986797613222,
+        "high": 0.31979838051142984,
+        "target_p1_win": 0.2746441423063014,
+        "target_p2_win": 0.4062573275573227,
+        "target_p1_ci95": [
+          0.2741227376888379,
+          0.27516554692376494
+        ],
+        "target_p2_ci95": [
+          0.40579050020984764,
+          0.40672415490479774
+        ],
+        "training_min": 30.105455783133706
+      },
+      {
+        "iteration": 2500,
+        "cumulative_sampled_claim_edges": 6461901627,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.24743056291367704,
+        "low": 0.2467727008158194,
+        "high": 0.2480884250115347,
+        "target_p1_win": 0.3072765963253926,
+        "target_p2_win": 0.44529284076093023,
+        "target_p1_ci95": [
+          0.3067547273094521,
+          0.30779846534133315
+        ],
+        "target_p2_ci95": [
+          0.44489229704296807,
+          0.4456933844788924
+        ],
+        "training_min": 39.401720379075655
+      },
+      {
+        "iteration": 3000,
+        "cumulative_sampled_claim_edges": 8462445033,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.2052749216799825,
+        "low": 0.20462935472278387,
+        "high": 0.20592048863718115,
+        "target_p1_win": 0.3304230235448721,
+        "target_p2_win": 0.4643020547751454,
+        "target_p1_ci95": [
+          0.32990952927306005,
+          0.3309365178166841
+        ],
+        "target_p2_ci95": [
+          0.4639107999617016,
+          0.46469330958858923
+        ],
+        "training_min": 48.8651842775289
+      },
+      {
+        "iteration": 3500,
+        "cumulative_sampled_claim_edges": 10462821190,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.17632311412161084,
+        "low": 0.17566218151629345,
+        "high": 0.17698404672692822,
+        "target_p1_win": 0.3471827599006181,
+        "target_p2_win": 0.4764941259777712,
+        "target_p1_ci95": [
+          0.34667346013393685,
+          0.3476920596672993
+        ],
+        "target_p2_ci95": [
+          0.47607288298800166,
+          0.4769153689675407
+        ],
+        "training_min": 58.242436053572845
+      },
+      {
+        "iteration": 4000,
+        "cumulative_sampled_claim_edges": 12463032102,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.15712856649936646,
+        "low": 0.1564474859452872,
+        "high": 0.15780964705344572,
+        "target_p1_win": 0.3598127226454575,
+        "target_p2_win": 0.48305871085517604,
+        "target_p1_ci95": [
+          0.35930395838580775,
+          0.36032148690510724
+        ],
+        "target_p2_ci95": [
+          0.4826059088573359,
+          0.4835115128530162
+        ],
+        "training_min": 67.62991090977253
+      },
+      {
+        "iteration": 4500,
+        "cumulative_sampled_claim_edges": 16434062399,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.14099409510023486,
+        "low": 0.14028303264120212,
+        "high": 0.1417051575592676,
+        "target_p1_win": 0.37066510971382727,
+        "target_p2_win": 0.488340795185938,
+        "target_p1_ci95": [
+          0.37014706516073437,
+          0.37118315426692017
+        ],
+        "target_p2_ci95": [
+          0.48785372264343896,
+          0.488827867728437
+        ],
+        "training_min": 84.86122422140713
+      },
+      {
+        "iteration": 5000,
+        "cumulative_sampled_claim_edges": 20434695707,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.129618279160006,
+        "low": 0.12888915396342948,
+        "high": 0.13034740435658254,
+        "target_p1_win": 0.3786873241399895,
+        "target_p2_win": 0.4916943967000045,
+        "target_p1_ci95": [
+          0.37816181565395757,
+          0.37921283262602146
+        ],
+        "target_p2_ci95": [
+          0.4911889618541627,
+          0.49219983154584623
+        ],
+        "training_min": 105.77766581277052
+      },
+      {
+        "iteration": 5500,
+        "cumulative_sampled_claim_edges": 24434488601,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.12155754863340151,
+        "low": 0.12081595556355935,
+        "high": 0.12229914170324367,
+        "target_p1_win": 0.3843120779523279,
+        "target_p2_win": 0.4941303734142707,
+        "target_p1_ci95": [
+          0.38377856236035446,
+          0.38484559354430137
+        ],
+        "target_p2_ci95": [
+          0.49361527983601605,
+          0.4946454669925253
+        ],
+        "training_min": 129.07139300699345
+      },
+      {
+        "iteration": 6000,
+        "cumulative_sampled_claim_edges": 28434291613,
+        "games_per_seat": 1048576,
+        "exploitability_estimate": 0.11252810456486162,
+        "low": 0.11177979389387918,
+        "high": 0.11327641523584406,
+        "target_p1_win": 0.3895124934004436,
+        "target_p2_win": 0.4979594020346948,
+        "target_p1_ci95": [
+          0.388976905223562,
+          0.3900480815773252
+        ],
+        "target_p2_ci95": [
+          0.4974367987768683,
+          0.4984820052925213
+        ],
+        "training_min": 146.83798482894588
+      }
+    ],
+    "summary": {
+      "checkpoint_id": "4f79af5f86b8452b918ec80867bb97c4",
+      "cumulative_full_claim_edges": 88898337080,
+      "cumulative_intended_edges": 29380000000,
+      "cumulative_roots": [
+        21494180,
+        21493960
+      ],
+      "cumulative_sampled_claim_edges": 29314403342,
+      "edge_controller": {
+        "block_edges": 0,
+        "block_iterations": 0,
+        "last_iteration_edges": 7998849,
+        "last_mean_edges": 8005776.2,
+        "last_roots": [
+          5647,
+          5647
+        ],
+        "limits": [],
+        "nominal_k": 11286,
+        "observations": 6110,
+        "target_edges": 8000000,
+        "updates": 1222
+      },
+      "iteration": 6110,
+      "measured_training_s": 9047.894273953512,
+      "next_checkpoint_s": 9600,
+      "next_q_fit_iteration": 6120,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 1805.6889711469412,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        121.69364264211086,
+        26.37825394014521
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 4,
+        "hand_size_p2": 5,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "running",
+      "traversal_batch_size": 2048,
+      "updated_utc": "2026-10-31T11:20:41.726804+00:00",
+      "publication_loop": {
+        "stage": "training_and_o4",
+        "boundary": 6500,
+        "updated_unix": 1793445311.2074265,
+        "continuous": true
+      }
+    }
+  }
+}

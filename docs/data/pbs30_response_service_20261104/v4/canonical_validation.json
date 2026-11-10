@@ -1,0 +1,22 @@
+[
+  {
+    "request_rows": 1,
+    "mean_error": 0.0,
+    "actual_average_error": 2.980232238769531e-07
+  },
+  {
+    "request_rows": 4,
+    "mean_error": 0.0,
+    "actual_average_error": 5.364418029785156e-07
+  },
+  {
+    "request_rows": 32,
+    "mean_error": 0.0,
+    "actual_average_error": 5.364418029785156e-07
+  },
+  {
+    "request_rows": 128,
+    "mean_error": 0.0,
+    "actual_average_error": 5.364418029785156e-07
+  }
+]

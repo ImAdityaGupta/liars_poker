@@ -1,0 +1,74 @@
+[
+  {
+    "iteration": 8,
+    "kind": "policy_evaluation",
+    "seconds": 63.76507983299962,
+    "gap_percent": 12.585634231567383,
+    "p1_win": 44.97519302368164,
+    "p2_win": 42.43917465209961,
+    "oracle_calls": 17,
+    "oracle_cache_hits": 7,
+    "accepted_leaf_gap_max": 0.01904107630252838,
+    "oracle_seconds": 63.20671239600051,
+    "root_updates_per_second": 0.12546039437379414,
+    "network_error_on_current_leaves": {
+      "weighted_rmse": 0.041433077305555344,
+      "all_hand_rmse": 0.0737113282084465,
+      "max_abs": 0.44258978962898254
+    }
+  },
+  {
+    "iteration": 32,
+    "kind": "policy_evaluation",
+    "seconds": 260.43424876399513,
+    "gap_percent": 4.990738868713379,
+    "p1_win": 51.191375732421875,
+    "p2_win": 43.8178825378418,
+    "oracle_calls": 65,
+    "oracle_cache_hits": 31,
+    "accepted_leaf_gap_max": 0.019959360361099243,
+    "oracle_seconds": 258.8746084600134,
+    "root_updates_per_second": 0.12287167482585756,
+    "network_error_on_current_leaves": {
+      "weighted_rmse": 0.08193853497505188,
+      "all_hand_rmse": 0.10911063849925995,
+      "max_abs": 1.0089280605316162
+    }
+  },
+  {
+    "iteration": 64,
+    "kind": "policy_evaluation",
+    "seconds": 529.4271763860015,
+    "gap_percent": 3.429656744003296,
+    "p1_win": 51.901573181152344,
+    "p2_win": 44.66876983642578,
+    "oracle_calls": 129,
+    "oracle_cache_hits": 63,
+    "accepted_leaf_gap_max": 0.019959360361099243,
+    "oracle_seconds": 526.6166189370342,
+    "root_updates_per_second": 0.12088534259862761,
+    "network_error_on_current_leaves": {
+      "weighted_rmse": 0.06686192750930786,
+      "all_hand_rmse": 0.0979028046131134,
+      "max_abs": 0.8665404319763184
+    }
+  },
+  {
+    "iteration": 128,
+    "kind": "policy_evaluation",
+    "seconds": 1084.1339177359987,
+    "gap_percent": 2.3683807849884033,
+    "p1_win": 52.41401672363281,
+    "p2_win": 45.21760177612305,
+    "oracle_calls": 257,
+    "oracle_cache_hits": 127,
+    "accepted_leaf_gap_max": 0.019959360361099243,
+    "oracle_seconds": 1079.0749033710308,
+    "root_updates_per_second": 0.11806658824352982,
+    "network_error_on_current_leaves": {
+      "weighted_rmse": 0.08813206851482391,
+      "all_hand_rmse": 0.11305271089076996,
+      "max_abs": 1.3039977550506592
+    }
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "phase": "panel",
+  "config": {
+    "phase": "panel",
+    "out": "artifacts/pbs30_20261104/response_service_v7",
+    "checkpoint": "artifacts/pbs30_20261104/main/round0061.pt",
+    "updates": 512,
+    "leaf_budget": 262144,
+    "canonical_batch": 64,
+    "calibrate": false,
+    "reference": "artifacts/pbs30_20261104/response_service_v5",
+    "claims": [
+      0,
+      4,
+      10
+    ],
+    "budgets": [
+      64
+    ],
+    "particles": 64,
+    "games": 32,
+    "blocks": 4
+  },
+  "results": [
+    {
+      "kind": "panel_result",
+      "label": "conditional64",
+      "seconds": 93.68428584400681,
+      "stats": [
+        {
+          "claim": 0,
+          "opening_mass": 0.47178537966382555,
+          "weighted_rmse": 0.02141284268924963,
+          "max_error": 0.06652174800196933,
+          "action_agreement": 0.64373619299864,
+          "reference_objective_loss": 0.004946686245819589
+        },
+        {
+          "claim": 4,
+          "opening_mass": 0.4251234947522818,
+          "weighted_rmse": 0.025087710251183927,
+          "max_error": 0.07653436070691863,
+          "action_agreement": 0.8867273058928175,
+          "reference_objective_loss": 0.0005226515565653783
+        },
+        {
+          "claim": 10,
+          "opening_mass": 6.603201660541545e-07,
+          "weighted_rmse": 3.566581118585791e-17,
+          "max_error": 1.6653345369377348e-16,
+          "action_agreement": 1.0,
+          "reference_objective_loss": 0.0
+        }
+      ],
+      "rows": 4672,
+      "skipped": 0,
+      "unique_rows": 3352,
+      "mean_seconds": 47.91546977500548,
+      "capture_seconds": 1.5752829050034052
+    }
+  ],
+  "complete": true
+}

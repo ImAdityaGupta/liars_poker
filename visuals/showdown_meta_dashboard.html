@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2v5 · Continuation refinement</title>
+<style>
+:root{color-scheme:dark}body{background:#0b1220;color:#e2e8f0;font:16px/1.5 system-ui;max-width:1380px;margin:18px auto;padding:0 22px}h1{font-size:32px;margin-bottom:8px}h2{font-size:21px;margin:0}.muted{color:#94a3b8}.cards{display:flex;gap:16px;flex-wrap:wrap}.card{background:#142035;border:1px solid #23334b;border-radius:12px;padding:22px;margin:12px 0}.charts>.card{flex:1 1 520px;min-width:340px}.cards:not(.charts)>.card{flex:1;min-width:280px}.big{font-size:24px;font-weight:650}.summary{font-size:17px;line-height:1.6}.badge{display:inline-block;border-radius:20px;background:#203349;padding:5px 11px;font-size:13px}.good{color:#6ee7b7}.active{color:#7dd3fc}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid #2a3850}th{font-size:13px;color:#94a3b8}td{font-size:14px}progress{width:100%;height:14px;accent-color:#38bdf8;margin:12px 0}canvas{display:block;width:100%;height:340px;touch-action:none;cursor:crosshair}.chart-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.chart-controls{display:flex;gap:5px;flex-wrap:wrap}.chart-controls button,button{background:#203349;color:#e2e8f0;border:1px solid #42536b;border-radius:7px;padding:8px 10px;font:600 14px system-ui;cursor:pointer}.chart-controls button:hover,button:hover{background:#2c4662;border-color:#69adff}.chart-controls button:focus-visible,button:focus-visible{outline:2px solid #69adff;outline-offset:2px}.tablewrap{overflow:auto}.nowrap{white-space:nowrap}a{color:#7dd3fc}details>summary{cursor:pointer;color:#94a3b8}#error{color:#fca5a5}small{color:#94a3b8}.done{opacity:.85}.task-current{background:#19334b}#freshness{font-size:13px}
+</style><style>canvas{touch-action:none;cursor:crosshair}button{background:#203349;color:#e2e8f0;border:1px solid #42536b;border-radius:7px;padding:7px 11px;cursor:pointer}button:hover{background:#2c4662}</style></head><body>
+<h1>2v5 · Continuation refinement</h1>
+<p class="muted">Two early decisions per player, then the frozen 25k suffix. Separate P1 and P2 meta loops.</p>
+<div class="cards"><section class="card"><span class="badge" id="allocation">Connecting</span><h2 style="margin-top:18px" id="stage">Loading progress…</h2><div class="big" id="count">—</div><progress id="progress" max="1" value="0"></progress><div id="schedule" class="muted"></div><div id="storage" class="muted"></div></section>
+<section class="card"><h2>What has actually finished?</h2><div class="summary" id="milestones">Loading saved artifacts…</div><div id="freshness" class="muted"></div><div id="error"></div></section></div>
+<section class="card"><h2>Whole-game results · each target player's win rate</h2><p class="muted">These are different attackers. Compare like-for-like columns. “Pending” means the stronger evaluation has not run yet; a baseline attack is not a score for the new candidate.</p>
+<div class="tablewrap"><table><thead><tr><th>Target</th><th>Policy</th><th>Own receding D1 · 95% CI</th><th>Optimized early + own D1 · 95% CI</th></tr></thead><tbody id="comparisons"></tbody></table></div></section>
+<section class="card"><span class="muted">Both axes use logarithmic scales. X is scheduled CFR+ candidate-solve root deals across both seats (zero-work baselines are horizontal reference lines); it excludes continuation-table and evaluation work. Scroll to zoom, drag to pan, double-click to reset.</span> <button id="resetCharts">Reset chart zoom</button></section>
+<div class="cards charts"><section class="card"><div class="chart-heading"><h2>P1 performance</h2><div class="chart-controls"><button data-chart="0" data-action="xin">X +</button><button data-chart="0" data-action="xout">X −</button><button data-chart="0" data-action="yin">Y +</button><button data-chart="0" data-action="yout">Y −</button><button data-chart="0" data-action="left">←</button><button data-chart="0" data-action="right">→</button><button data-chart="0" data-action="reset">Reset</button></div></div><canvas id="chart0" aria-label="P1 win rate by cumulative CFR root deals" tabindex="0"></canvas></section><section class="card"><div class="chart-heading"><h2>P2 performance</h2><div class="chart-controls"><button data-chart="1" data-action="xin">X +</button><button data-chart="1" data-action="xout">X −</button><button data-chart="1" data-action="yin">Y +</button><button data-chart="1" data-action="yout">Y −</button><button data-chart="1" data-action="left">←</button><button data-chart="1" data-action="right">→</button><button data-chart="1" data-action="reset">Reset</button></div></div><canvas id="chart1" aria-label="P2 win rate by cumulative CFR root deals" tabindex="0"></canvas></section></div>
+<p class="muted">Blue: own D1. Orange, dashed: optimized early + own D1. Error bars are 95% sampling intervals. Iteration 0 is the frozen baseline; root counts derive from the configured solve schedule: 2,000 updates × 32,768 deals per traverser × two traversers per seat solve. Each marker is placed after its P2/P1 solve in the saved order.</p>
+<section class="card"><h2>Step-by-step progress</h2><p class="muted">Shared values are built once. Within each meta round, P2 runs first, then P1. Completed work is retained across pauses.</p>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>State</th><th>Completed / target</th><th>Active compute time</th></tr></thead><tbody id="tasks"></tbody></table></div></section>
+<details class="card"><summary>Implementation and saved-artifact details</summary><p>8 continuation rollouts per compatible hand pair; exact CALL integration. Candidates use 2,000 CFR+ updates at 32,768 deals per traverser; optimized-attacker solves use 1,000 updates. Candidate, optimized-attacker and baseline direct-D1 evaluations use 1,048,576 games. Historical scores were extended using their saved sample streams. Optimization is approximate: the orange attacker is not guaranteed to outperform direct D1.</p><pre id="technical"></pre></details>
+<section class="card"><h2>Queued longer solve · unchanged continuation values</h2><p id="followupState" class="muted">No follow-up queued.</p><div class="tablewrap"><table><thead><tr><th>Comparison</th><th>Target wins · 95% CI</th></tr></thead><tbody id="followupScores"></tbody></table></div><p class="muted">Final meta-round policy extended from 2k to 8k updates; 4k/8k snapshots. Saved attackers retain their original early tables and D1 continuation policies. These are fixed-attacker comparisons, not a fresh optimized-start diagnostic for the extended policy.</p></section>
+<script>
+const el=id=>document.getElementById(id),num=n=>Number(n||0).toLocaleString(),pct=n=>(100*n).toFixed(3)+'%',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),chartViews=new Map();
+function score(r){return r?`<strong>${pct(r.win_rate)}</strong> [${pct(r.low)}, ${pct(r.high)}]<br><small>${num(r.games)} games</small>`:'<span class="muted">Pending</span>'}
+const chartRanges=new Map(),metaDrags=new Map();let currentScores=[];
+
+function axisTicks(lo,hi,pixels){
+ const ticks=[];if(!(lo>0&&hi>lo))return ticks;
+ if(hi/lo>=10){
+  for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)for(let m=1;m<=9;m++){
+   const value=m*10**e;if(value>=lo&&value<=hi)ticks.push({value,major:[1,2,5].includes(m),step:10**e});
+  }
+ }else{
+  const wanted=(hi-lo)/Math.max(4,Math.floor(pixels/85)),unit=10**Math.floor(Math.log10(wanted));
+  const step=[1,2,2.5,5,10].map(v=>v*unit).find(v=>v>=wanted),minor=step/5;
+  for(let i=Math.ceil(lo/minor);i<=Math.floor(hi/minor)&&ticks.length<200;i++)ticks.push({value:i*minor,major:i%5===0,step});
+ }
+ return ticks;
+}
+function tickLabel(value,step,percent=false){
+ const scale=percent?100:value>=1e9?1e-9:value>=1e6?1e-6:value>=1e3?1e-3:1;
+ const suffix=percent?'%':value>=1e9?'B':value>=1e6?'M':value>=1e3?'k':'';
+ const digits=Math.max(0,Math.min(10,-Math.floor(Math.log10(step*scale))+1));
+ return Number((value*scale).toFixed(digits)).toLocaleString(undefined,{maximumFractionDigits:digits})+suffix;
+}
+
+function chart(rows,seat){
+  const canvas=el('chart'+seat),dpr=Math.min(2,window.devicePixelRatio||1),width=Math.max(320,canvas.clientWidth||600),height=340;
+  if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)}
+  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+  const rowsForSeat=rows.filter(r=>r.target===seat),rootCount=r=>Math.max(0,2*r.iteration-(r.target===0?0:1))*131072000;
+  if(!rowsForSeat.length){ctx.fillStyle='#aab8ca';ctx.font='15px system-ui';ctx.fillText('Waiting for first scored policy',78,150);return}
+  const valid=rowsForSeat.filter(r=>r.win_rate>0&&r.low>0),maxRoot=Math.max(1e6,...valid.map(rootCount)),bounds=valid.flatMap(r=>[r.low,r.high]);
+  const lo=Math.min(...bounds),hi=Math.max(...bounds),pad=Math.max((hi-lo)*.2,.0002);
+  let ymin=Math.max(lo-pad,lo/2),ymax=hi+pad;
+  const positiveRoots=valid.map(rootCount).filter(v=>v>0);
+  const defaults=[Math.min(...(positiveRoots.length?positiveRoots:[1e6]))/1.2,maxRoot*1.2,ymin,ymax];chartRanges.set(seat,defaults);
+  const view=chartViews.get(seat)||defaults,[xmin,xmax,viewYMin,viewYMax]=view;
+  const left=78,right=width-24,top=22,bottom=height-58,tx=v=>Math.log10(v);
+  const X=v=>left+(tx(v)-tx(xmin))/(tx(xmax)-tx(xmin))*(right-left);
+  const Y=v=>bottom-(Math.log10(v)-Math.log10(viewYMin))/(Math.log10(viewYMax)-Math.log10(viewYMin))*(bottom-top);
+  ctx.font='12px system-ui';
+  const tickInfo={};
+  for(const axis of ['x','y']){
+    const ticks=axisTicks(axis==='x'?xmin:viewYMin,axis==='x'?xmax:viewYMax,axis==='x'?right-left:bottom-top);
+    tickInfo[axis]=ticks.filter(t=>t.major).map(t=>tickLabel(t.value,t.step,axis==='y'));
+    for(const {value:v,major,step} of ticks){
+      ctx.strokeStyle=major?'#52657e':'#2a3b53';ctx.lineWidth=major?1.15:.65;ctx.beginPath();
+      if(axis==='x'){ctx.moveTo(X(v),top);ctx.lineTo(X(v),bottom)}else{ctx.moveTo(left,Y(v));ctx.lineTo(right,Y(v))}ctx.stroke();
+      if(major){ctx.fillStyle='#c6d2e2';if(axis==='x'){ctx.textAlign='center';ctx.fillText(tickLabel(v,step),X(v),bottom+20);ctx.textAlign='left'}else ctx.fillText(tickLabel(v,step,true),25,Y(v)+4)}
+    }
+  }
+  canvas.dataset.ticks=JSON.stringify(tickInfo);
+  ctx.save();ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+  for(const baseline of valid.filter(r=>r.iteration===0)){
+    ctx.strokeStyle=baseline.strong?'#fb923c':'#38bdf8';ctx.globalAlpha=.5;ctx.setLineDash([3,5]);
+    ctx.beginPath();ctx.moveTo(left,Y(baseline.win_rate));ctx.lineTo(right,Y(baseline.win_rate));ctx.stroke();
+  }
+  ctx.globalAlpha=1;ctx.setLineDash([]);
+  for(const stronger of [false,true]){
+    const series=valid.filter(r=>r.strong===stronger&&r.iteration>0).sort((a,b)=>a.iteration-b.iteration);
+    ctx.strokeStyle=stronger?'#fb923c':'#38bdf8';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.5;ctx.setLineDash(stronger?[7,5]:[]);ctx.beginPath();
+    series.forEach((r,i)=>{const px=X(rootCount(r)),py=Y(r.win_rate);if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py)});ctx.stroke();ctx.setLineDash([]);
+    for(const r of series){const px=X(rootCount(r));ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(px,Y(r.low));ctx.lineTo(px,Y(r.high));ctx.moveTo(px-5,Y(r.low));ctx.lineTo(px+5,Y(r.low));ctx.moveTo(px-5,Y(r.high));ctx.lineTo(px+5,Y(r.high));ctx.stroke();ctx.beginPath();ctx.arc(px,Y(r.win_rate),5,0,2*Math.PI);ctx.fill()}
+  }
+  ctx.restore();
+  ctx.fillStyle='#d2dceb';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Scheduled CFR+ candidate root deals · cumulative across both seats',width/2,height-10);ctx.save();ctx.translate(18,(top+bottom)/2);ctx.rotate(-Math.PI/2);ctx.fillText('Target win rate',0,0);ctx.restore();ctx.textAlign='left';
+  const zoomPair=(a,b,fn,inv,f,t)=>{const aa=fn(a),bb=fn(b),center=aa+(bb-aa)*t,span=(bb-aa)*f;return [inv(center-t*span),inv(center+(1-t)*span)]};
+  const shiftPair=(a,b,d,fn,inv)=>{const aa=fn(a),bb=fn(b),shift=(bb-aa)*d;return [inv(aa-shift),inv(bb-shift)]};
+  canvas.onwheel=e=>{e.preventDefault();const v=chartViews.get(seat)||defaults,rect=canvas.getBoundingClientRect(),fx=Math.max(0,Math.min(1,(e.clientX-rect.left-left)/(right-left))),fy=1-Math.max(0,Math.min(1,(e.clientY-rect.top-top)/(bottom-top))),factor=Math.exp(Math.max(-1,Math.min(1,e.deltaY/550))),xx=zoomPair(v[0],v[1],tx,z=>10**z,factor,fx),yy=zoomPair(v[2],v[3],Math.log10,z=>10**z,factor,fy);chartViews.set(seat,[...xx,...yy]);chart(rows,seat)};
+  canvas.onpointerdown=e=>{metaDrags.set(seat,{x:e.clientX,y:e.clientY,view:chartViews.get(seat)||defaults});canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{const drag=metaDrags.get(seat);if(!drag)return;const dx=(e.clientX-drag.x)/(right-left),dy=(e.clientY-drag.y)/(bottom-top),v=drag.view,xx=shiftPair(v[0],v[1],dx,tx,z=>10**z),yy=shiftPair(v[2],v[3],-dy,Math.log10,z=>10**z);chartViews.set(seat,[...xx,...yy]);chart(rows,seat)};
+  canvas.onpointerup=canvas.onpointercancel=()=>metaDrags.delete(seat);canvas.ondblclick=()=>{chartViews.delete(seat);chart(rows,seat)};
+}
+function chartAction(seat,action){
+  if(action==='reset'){chartViews.delete(seat);chart(currentScores,seat);return}
+  const v=chartViews.get(seat)||chartRanges.get(seat);if(!v)return;let [x0,x1,y0,y1]=v;
+  const zoom=(a,b,f,fn,inv)=>{const aa=fn(a),bb=fn(b),m=(aa+bb)/2,h=(bb-aa)*f/2;return [inv(m-h),inv(m+h)]};
+  const pan=(a,b,d,fn,inv)=>{const aa=fn(a),bb=fn(b),s=(bb-aa)*d;return [inv(aa+s),inv(bb+s)]};
+  const tx=v=>Math.log10(v),itx=v=>10**v,ly=v=>Math.log10(v),ily=v=>10**v;
+  if(action==='xin'||action==='xout')[x0,x1]=zoom(x0,x1,action==='xin'?.7:1.43,tx,itx);
+  if(action==='yin'||action==='yout')[y0,y1]=zoom(y0,y1,action==='yin'?.7:1.43,ly,ily);
+  if(action==='left'||action==='right')[x0,x1]=pan(x0,x1,action==='left'?.2:-.2,tx,itx);x0=Math.max(Number.MIN_VALUE,x0);
+  chartViews.set(seat,[x0,x1,y0,y1]);chart(currentScores,seat);
+}
+document.querySelectorAll('[data-chart]').forEach(button=>button.addEventListener('click',()=>chartAction(Number(button.dataset.chart),button.dataset.action)));
+el('resetCharts').addEventListener('click',()=>{chartViews.clear();chart(currentScores,0);chart(currentScores,1)});function render(d){currentScores=d.scores;let t=d.current,r=d.rotation,active=r.stage==='running'&&r.allocation==='meta';el('allocation').textContent=active?'2v5 meta · running':`Meta ${r.stage||'waiting'}`;el('stage').textContent=t?t.label:'All scheduled work complete';el('count').textContent=t?`${num(t.done)} / ${num(t.total)} ${t.unit} · ${(100*t.done/t.total).toFixed(1)}%`:'Complete';el('progress').max=t?t.total:1;el('progress').value=t?t.done:1;el('schedule').textContent=r.meta_only?'This GPU is dedicated to 2v5. 4v4 is parked.':'GPU is shared with 4v4.';let cs=d.columns.filter(c=>c.complete),ss=d.solves.filter(s=>s.complete&&!s.name.startsWith('attack_')),es=d.scores.filter(s=>s.iteration>0&&!s.strong);el('milestones').innerHTML=`<strong>${cs.length}</strong> continuation columns complete<br><strong>${ss.length}</strong> candidate policies fully solved<br><strong>${es.length}</strong> candidates evaluated against own D1<br><strong>${d.scores.filter(s=>s.strong).length}</strong> stronger-attacker evaluations complete`;el('freshness').textContent='Data checked '+new Date(d.now*1000).toLocaleTimeString();el('error').textContent=d.status.error||((r.stage==='error'||r.stage==='resource_limit')?'Run requires attention: '+r.stage:'');el('comparisons').innerHTML=d.comparisons.map(c=>`<tr><td>P${c.target+1}</td><td>${esc(c.label)}</td><td>${score(c.direct)}</td><td>${score(c.strong)}</td></tr>`).join('');el('tasks').innerHTML=d.tasks.map(q=>`<tr class="${q.state==='In progress'?'task-current':q.complete?'done':''}"><td>${esc(q.label)}</td><td class="${q.complete?'good':q.state==='In progress'?'active':''}">${esc(q.state)}</td><td class="nowrap">${num(q.done)} / ${num(q.total)} ${q.unit}</td><td>${q.seconds?(q.seconds/60).toFixed(1)+' min':'—'}</td></tr>`).join('');el('technical').textContent=JSON.stringify({stage:d.status,allocation:r},null,2);chart(d.scores,0);chart(d.scores,1)}
+function renderFollowup(d){let f=d.followup||{},q=f.queue||{},s=f.status||{},m=f.more_meta||{};el('followupState').textContent=[q.stage||'Not queued',q.seat===undefined?'':`P${q.seat+1}`,s.solve||'',s.cfr_iteration===undefined?'':`${num(s.cfr_iteration)} / ${num(s.cfr_updates)} updates`,q.error||'',m.stage?`Then meta rounds ${m.first_round}–${m.last_round}, BOTH seats: ${m.stage}`:'',m.error||''].filter(Boolean).join(' · ');el('followupScores').innerHTML=(f.scores||[]).map(r=>`<tr><td>${esc(r.name)}</td><td>${score(r)}</td></tr>`).join('')}
+function renderScheduledWork(d){
+  const f=d.followup||{},q=f.queue||{},s=f.status||{},m=f.more_meta||{};
+  const pending=x=>Boolean(x.stage)&&x.stage!=='complete';
+  const more=pending(m)?`Normal meta rounds ${m.first_round}–${m.last_round}, both seats: ${m.stage.replaceAll('_',' ')}`:'';
+  if(more)el('schedule').textContent+=' '+more+'.';
+  if(d.current)return;
+  if(pending(q)){
+    const running=['solving','evaluating'].includes(q.stage);
+    el('allocation').textContent=`2v5 longer-solve comparison · ${q.stage.replaceAll('_',' ')}`;
+    el('stage').textContent=running?`${q.seat===undefined?'':`P${q.seat+1}: `}${q.stage==='solving'?'extend CFR+ solve to 8,000 updates':'evaluate extended policy'}`:'Longer-solve follow-up: '+q.stage.replaceAll('_',' ');
+    const solving=q.stage==='solving'&&s.stage==='cfr',evaluating=q.stage==='evaluating'&&['evaluation','optimized_replay'].includes(s.stage);
+    const done=solving?s.cfr_iteration:evaluating?s.games_done:0,total=solving?s.cfr_updates:evaluating?s.games_total:0;
+    el('count').textContent=total?`${num(done)} / ${num(total)} ${solving?'updates':'games'} · ${(100*done/total).toFixed(1)}%`:s.evaluation||s.stage||q.stage;
+    el('progress').max=total||1;el('progress').value=total?done:0;
+    el('error').textContent=q.error||s.error||(['blocked','stopped','paused','error','disk_space_required'].includes(q.stage)?'Follow-up requires attention: '+q.stage:'');
+  }else if(pending(m)){
+    el('allocation').textContent='2v5 normal meta continuation';
+    el('stage').textContent=more;el('count').textContent='Awaiting next worker status';
+    el('progress').max=1;el('progress').value=0;
+    el('error').textContent=m.error||(['error','stopped','paused','disk_space_required'].includes(m.stage)?'Meta queue requires attention: '+m.stage:'');
+  }
+  el('technical').textContent=JSON.stringify({stage:d.status,allocation:d.rotation,longerSolve:q,longerSolveProgress:s,normalMetaQueue:m},null,2);
+}
+function showStorage(d){const s=d.storage;if(!s)return;el('storage').textContent=`Disk: ${s.free_gib.toFixed(1)} GiB free / ${s.total_gib.toFixed(0)} GiB · compressed policies + bounded retention`;el('storage').style.color=s.free_gib<30?'#fca5a5':'#6ee7b7'}
+async function refresh(){try{let response=await fetch('/views');if(!response.ok)throw Error('Dashboard data unavailable');let b=await response.json();if(b.client_version!==2)throw Error('Waiting for refreshed dashboard data');render(b.views.meta);renderScheduledWork(b.views.meta);renderFollowup(b.views.meta);showStorage(b.views.meta)}catch(e){el('error').textContent=String(e)}}refresh();setInterval(refresh,5000);
+</script></body></html>

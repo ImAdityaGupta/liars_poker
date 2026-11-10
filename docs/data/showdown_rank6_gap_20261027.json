@@ -1,0 +1,13 @@
+﻿{
+    "p1_policy":  "Mu11+S1",
+    "p2_policy":  "R06+B",
+    "gap":  0.03053180108599114,
+    "ci95_conservative":  [
+                              0.028491495637780105,
+                              0.032572106534202175
+                          ],
+    "formula":  "1 - (p1_win + p2_win)",
+    "ci_method":  "Conservative asymptotic normal interval: SE(gap) \u003c= SE(p1) + SE(p2), allowing shared-stream covariance; 1.96 times the SE bound.",
+    "note":  "Not an independent-samples quadrature CI. Marginal normal CIs recover SEs; R06 per-deal samples were not saved. Conditional on frozen attackers; excludes missed exploits and attacker construction error.",
+    "source":  "showdown_rank6_precision_20261027.json"
+}

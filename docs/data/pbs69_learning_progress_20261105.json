@@ -1,0 +1,823 @@
+{
+  "as_of": "2026-11-05T13:10:41Z",
+  "active": {
+    "round": 31,
+    "training_seconds": 27252.826424467872,
+    "evaluation_seconds": 3990.487697748991,
+    "targets": 16059
+  },
+  "status": {
+    "round": 31,
+    "training_seconds": 27252.826424467872,
+    "evaluation_seconds": 3990.487697748991,
+    "targets": 16059,
+    "kind": "claim_order_search_start",
+    "last": 11,
+    "queries": 498,
+    "pending": 1230,
+    "completed": 818,
+    "total": 2048,
+    "seconds": 607.3084378060012,
+    "utc": "2026-11-05T13:10:41Z"
+  },
+  "scores": [
+    {
+      "round": 3,
+      "opponent": "B",
+      "training_hours": 0.4402324375,
+      "seats": [
+        {
+          "games": 1024,
+          "trajectories": 1024,
+          "win_percent": 46.62451494858375,
+          "ci95": [
+            45.516377635079905,
+            47.7326522620876
+          ],
+          "variance": 0.032732183072507116,
+          "standard_error": 0.005653761803591059,
+          "raw_win_percent": 47.4862304576277,
+          "raw_variance": 0.06674787060553956,
+          "control_means": [
+            -0.006016958766899194,
+            -0.007096922828300655
+          ],
+          "control_coefficients": [
+            0.04741647351014689,
+            1.1740091200135163
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        },
+        {
+          "games": 1024,
+          "trajectories": 1024,
+          "win_percent": 39.46289089535476,
+          "ci95": [
+            38.528515014715744,
+            40.397266775993785
+          ],
+          "variance": 0.02327185769449248,
+          "standard_error": 0.004767223880811328,
+          "raw_win_percent": 39.24009152297668,
+          "raw_variance": 0.04598455835184741,
+          "control_means": [
+            0.006596966521060798,
+            0.0003659455702945507
+          ],
+          "control_coefficients": [
+            0.2957831398571292,
+            0.7561841845123858
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        }
+      ],
+      "seat_balanced_win_percent": 43.043702921969256,
+      "seat_balanced_ci95": [
+        42.318957002370624,
+        43.76844884156789
+      ],
+      "seconds": 1596.6957372800098
+    },
+    {
+      "round": 15,
+      "opponent": "B",
+      "training_hours": 3.474053948755819,
+      "seats": [
+        {
+          "games": 1024,
+          "trajectories": 1024,
+          "win_percent": 48.65435974315245,
+          "ci95": [
+            47.81322065178393,
+            49.495498834520966
+          ],
+          "variance": 0.01885920789079912,
+          "standard_error": 0.004291525976370004,
+          "raw_win_percent": 48.85891621284893,
+          "raw_variance": 0.03536066505482004,
+          "control_means": [
+            -0.0012209804131357704,
+            -0.0016930619001716634
+          ],
+          "control_coefficients": [
+            0.04741647351014689,
+            1.1740091200135163
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        },
+        {
+          "games": 1024,
+          "trajectories": 1024,
+          "win_percent": 45.63091967411184,
+          "ci95": [
+            44.92520259247767,
+            46.336636755746
+          ],
+          "variance": 0.013275444546378768,
+          "standard_error": 0.0036005973552763458,
+          "raw_win_percent": 45.6271104606034,
+          "raw_variance": 0.029566006257939103,
+          "control_means": [
+            -0.001171571832624552,
+            0.0005086370995107471
+          ],
+          "control_coefficients": [
+            0.2957831398571292,
+            0.7561841845123858
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        }
+      ],
+      "seat_balanced_win_percent": 47.142639708632146,
+      "seat_balanced_ci95": [
+        46.5936516462987,
+        47.69162777096559
+      ],
+      "seconds": 1743.550583387987
+    },
+    {
+      "round": 23,
+      "opponent": "J",
+      "training_hours": 5.559143339443035,
+      "seats": [
+        {
+          "games": 1280,
+          "trajectories": 1280,
+          "win_percent": 53.366087692014034,
+          "ci95": [
+            52.48484190930275,
+            54.24733347472531
+          ],
+          "variance": 0.025875689447610862,
+          "standard_error": 0.004496151952608584,
+          "raw_win_percent": 53.10960300781099,
+          "raw_variance": 0.03755073449643644,
+          "control_means": [
+            0.0034925029155905944,
+            0.002043633758161539
+          ],
+          "control_coefficients": [
+            0.04741647351014689,
+            1.1740091200135163
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        },
+        {
+          "games": 1280,
+          "trajectories": 1280,
+          "win_percent": 48.14899534787524,
+          "ci95": [
+            47.39385285331764,
+            48.90413784243284
+          ],
+          "variance": 0.019000089532250745,
+          "standard_error": 0.003852767829375512,
+          "raw_win_percent": 47.893355578684584,
+          "raw_variance": 0.04399569185998569,
+          "control_means": [
+            0.0048410369320666825,
+            0.001487072344286969
+          ],
+          "control_coefficients": [
+            0.2957831398571292,
+            0.7561841845123858
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        }
+      ],
+      "seat_balanced_win_percent": 50.75754151994464,
+      "seat_balanced_ci95": [
+        50.17727556440505,
+        51.337807475484226
+      ],
+      "seconds": 2246.9367319590237
+    }
+  ],
+  "B_changes": [
+    {
+      "seat": 1,
+      "change_pp": 2.029844794568696,
+      "ci95": [
+        0.6386283208997756,
+        3.421061268237616
+      ]
+    },
+    {
+      "seat": 2,
+      "change_pp": 6.168028778757076,
+      "ci95": [
+        4.997091169133837,
+        7.338966388380316
+      ]
+    }
+  ],
+  "collection_seconds": 26928.370836734044,
+  "fitting_seconds": 324.326765200909,
+  "collection_fraction": 0.988099278466368,
+  "selected_steps": {
+    "0": 4,
+    "500": 17,
+    "1000": 5,
+    "1500": 2,
+    "2000": 3
+  },
+  "completed_evaluation_fraction": 0.127722932405285,
+  "current_replay_rows": 1871,
+  "training": [
+    {
+      "round": 1,
+      "training_hours": 0.1224365686891623,
+      "targets": 133,
+      "new_targets": 133,
+      "episodes": 128,
+      "fit": {
+        "seconds": 11.987099302990828,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.38651034745700463,
+          "early": 0.0,
+          "middle": 0.47601948219655277,
+          "late": 0.36448107991722073
+        },
+        "optimizer_step": 500.0,
+        "rows": 116
+      }
+    },
+    {
+      "round": 2,
+      "training_hours": 0.2675350364463844,
+      "targets": 323,
+      "new_targets": 190,
+      "episodes": 256,
+      "fit": {
+        "seconds": 10.91027971098083,
+        "selected_step": 2000,
+        "rmse": {
+          "all": 0.30370883134661064,
+          "early": 0.1528542862775247,
+          "middle": 0.3252398371644422,
+          "late": 0.3489298573801269
+        },
+        "optimizer_step": 2500.0,
+        "rows": 282
+      }
+    },
+    {
+      "round": 3,
+      "training_hours": 0.44023243755638153,
+      "targets": 625,
+      "new_targets": 302,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.691239429987036,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.3623223815966075,
+          "early": 0.19430795132578926,
+          "middle": 0.4355913148113117,
+          "late": 0.420147969304766
+        },
+        "optimizer_step": 3000.0,
+        "rows": 553
+      }
+    },
+    {
+      "round": 4,
+      "training_hours": 0.6743077166347131,
+      "targets": 1091,
+      "new_targets": 466,
+      "episodes": 512,
+      "fit": {
+        "seconds": 11.957190772984177,
+        "selected_step": 1000,
+        "rmse": {
+          "all": 0.35168824070953747,
+          "early": 0.16546768134288523,
+          "middle": 0.3148764330222051,
+          "late": 0.46561316916777573
+        },
+        "optimizer_step": 4000.0,
+        "rows": 972
+      }
+    },
+    {
+      "round": 5,
+      "training_hours": 0.9033345285630477,
+      "targets": 1585,
+      "new_targets": 494,
+      "episodes": 512,
+      "fit": {
+        "seconds": 11.91580944697489,
+        "selected_step": 2000,
+        "rmse": {
+          "all": 0.30817002646247527,
+          "early": 0.12997349742470188,
+          "middle": 0.2588906456829466,
+          "late": 0.4528601523298569
+        },
+        "optimizer_step": 6000.0,
+        "rows": 1296
+      }
+    },
+    {
+      "round": 6,
+      "training_hours": 1.124496448229434,
+      "targets": 2055,
+      "new_targets": 470,
+      "episodes": 512,
+      "fit": {
+        "seconds": 11.958807183982572,
+        "selected_step": 1500,
+        "rmse": {
+          "all": 0.308150498867263,
+          "early": 0.12714801012818,
+          "middle": 0.21939260387933457,
+          "late": 0.46450314202407145
+        },
+        "optimizer_step": 7500.0,
+        "rows": 1551
+      }
+    },
+    {
+      "round": 7,
+      "training_hours": 1.3826088758705413,
+      "targets": 2611,
+      "new_targets": 556,
+      "episodes": 640,
+      "fit": {
+        "seconds": 11.593070198985515,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.27941288366719097,
+          "early": 0.10762438059744205,
+          "middle": 0.13683799105259728,
+          "late": 0.4488145168237894
+        },
+        "optimizer_step": 8000.0,
+        "rows": 1766
+      }
+    },
+    {
+      "round": 8,
+      "training_hours": 1.626403975811651,
+      "targets": 3201,
+      "new_targets": 590,
+      "episodes": 640,
+      "fit": {
+        "seconds": 11.751592839020304,
+        "selected_step": 1000,
+        "rmse": {
+          "all": 0.23456465615645256,
+          "early": 0.08982924157631607,
+          "middle": 0.14291547235373558,
+          "late": 0.3639641984744949
+        },
+        "optimizer_step": 9000.0,
+        "rows": 1877
+      }
+    },
+    {
+      "round": 9,
+      "training_hours": 1.84466307078721,
+      "targets": 3769,
+      "new_targets": 568,
+      "episodes": 640,
+      "fit": {
+        "seconds": 9.465805399988312,
+        "selected_step": 1500,
+        "rmse": {
+          "all": 0.2319349035669721,
+          "early": 0.09554663874326763,
+          "middle": 0.12942177079143702,
+          "late": 0.3398039977972532
+        },
+        "optimizer_step": 10500.0,
+        "rows": 1936
+      }
+    },
+    {
+      "round": 10,
+      "training_hours": 2.1361443026735976,
+      "targets": 4511,
+      "new_targets": 742,
+      "episodes": 768,
+      "fit": {
+        "seconds": 11.570875064004213,
+        "selected_step": 1000,
+        "rmse": {
+          "all": 0.2388658244467895,
+          "early": 0.07458878477692811,
+          "middle": 0.11584808816115606,
+          "late": 0.3577244450955914
+        },
+        "optimizer_step": 11500.0,
+        "rows": 2171
+      }
+    },
+    {
+      "round": 11,
+      "training_hours": 2.403584158483039,
+      "targets": 5164,
+      "new_targets": 653,
+      "episodes": 640,
+      "fit": {
+        "seconds": 11.797270285984268,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.2598887738375854,
+          "early": 0.08908797284639478,
+          "middle": 0.11954057245738763,
+          "late": 0.3739895444010288
+        },
+        "optimizer_step": 12000.0,
+        "rows": 2263
+      }
+    },
+    {
+      "round": 12,
+      "training_hours": 2.6547048803566495,
+      "targets": 5791,
+      "new_targets": 627,
+      "episodes": 640,
+      "fit": {
+        "seconds": 11.722641338012181,
+        "selected_step": 1000,
+        "rmse": {
+          "all": 0.2601892089930805,
+          "early": 0.09277057385148041,
+          "middle": 0.10361784505839747,
+          "late": 0.3746044886069633
+        },
+        "optimizer_step": 13000.0,
+        "rows": 2291
+      }
+    },
+    {
+      "round": 13,
+      "training_hours": 2.9248975724224793,
+      "targets": 6485,
+      "new_targets": 694,
+      "episodes": 640,
+      "fit": {
+        "seconds": 7.582231145002879,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.2869793566002278,
+          "early": 0.09520363766187695,
+          "middle": 0.10627143393672674,
+          "late": 0.42986384364600283
+        },
+        "optimizer_step": 13500.0,
+        "rows": 2395
+      }
+    },
+    {
+      "round": 14,
+      "training_hours": 3.1808842865763696,
+      "targets": 7160,
+      "new_targets": 675,
+      "episodes": 640,
+      "fit": {
+        "seconds": 7.508171173016308,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.26355751100539865,
+          "early": 0.0964674591185687,
+          "middle": 0.11053126942682645,
+          "late": 0.39556017870439647
+        },
+        "optimizer_step": 14000.0,
+        "rows": 2329
+      }
+    },
+    {
+      "round": 15,
+      "training_hours": 3.474053948755819,
+      "targets": 7843,
+      "new_targets": 683,
+      "episodes": 640,
+      "fit": {
+        "seconds": 11.23127304398804,
+        "selected_step": 2000,
+        "rmse": {
+          "all": 0.27178568488301075,
+          "early": 0.14307881818069934,
+          "middle": 0.09026318466805439,
+          "late": 0.41852474407864165
+        },
+        "optimizer_step": 16000.0,
+        "rows": 2353
+      }
+    },
+    {
+      "round": 16,
+      "training_hours": 3.7217263259524853,
+      "targets": 8399,
+      "new_targets": 556,
+      "episodes": 512,
+      "fit": {
+        "seconds": 11.441128356993431,
+        "selected_step": 0,
+        "rmse": {
+          "all": 0.26970227556942183,
+          "early": 0.14132942837927953,
+          "middle": 0.09414502032911587,
+          "late": 0.4252104858051616
+        },
+        "optimizer_step": 16000.0,
+        "rows": 2292
+      }
+    },
+    {
+      "round": 17,
+      "training_hours": 4.014158640507764,
+      "targets": 9002,
+      "new_targets": 603,
+      "episodes": 512,
+      "fit": {
+        "seconds": 11.633303523994982,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.2443460804604692,
+          "early": 0.10224049725013128,
+          "middle": 0.09582269219482514,
+          "late": 0.39005686688862534
+        },
+        "optimizer_step": 16500.0,
+        "rows": 2218
+      }
+    },
+    {
+      "round": 18,
+      "training_hours": 4.226574855226653,
+      "targets": 9442,
+      "new_targets": 440,
+      "episodes": 384,
+      "fit": {
+        "seconds": 10.872909716010327,
+        "selected_step": 0,
+        "rmse": {
+          "all": 0.23194410604441562,
+          "early": 0.11538557058330226,
+          "middle": 0.08279737080995773,
+          "late": 0.35928747077015194
+        },
+        "optimizer_step": 16500.0,
+        "rows": 2015
+      }
+    },
+    {
+      "round": 19,
+      "training_hours": 4.477895143050539,
+      "targets": 10031,
+      "new_targets": 589,
+      "episodes": 512,
+      "fit": {
+        "seconds": 7.538102773018181,
+        "selected_step": 1000,
+        "rmse": {
+          "all": 0.25079320410981587,
+          "early": 0.06435545285477423,
+          "middle": 0.09074157990973297,
+          "late": 0.3959152928883781
+        },
+        "optimizer_step": 17500.0,
+        "rows": 1930
+      }
+    },
+    {
+      "round": 20,
+      "training_hours": 4.740624370859983,
+      "targets": 10600,
+      "new_targets": 569,
+      "episodes": 512,
+      "fit": {
+        "seconds": 7.619385122001404,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.26061405820058114,
+          "early": 0.06190937915946152,
+          "middle": 0.14183496088459407,
+          "late": 0.3932519975373507
+        },
+        "optimizer_step": 18000.0,
+        "rows": 1918
+      }
+    },
+    {
+      "round": 21,
+      "training_hours": 5.00755727504304,
+      "targets": 11183,
+      "new_targets": 583,
+      "episodes": 512,
+      "fit": {
+        "seconds": 6.149655903020175,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.23837387642527313,
+          "early": 0.05133121911328661,
+          "middle": 0.1560883912429893,
+          "late": 0.34967962148336545
+        },
+        "optimizer_step": 18500.0,
+        "rows": 1890
+      }
+    },
+    {
+      "round": 22,
+      "training_hours": 5.303935750895261,
+      "targets": 11797,
+      "new_targets": 614,
+      "episodes": 512,
+      "fit": {
+        "seconds": 9.469020724005532,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.24781504283528225,
+          "early": 0.05977720512959915,
+          "middle": 0.1887718163895318,
+          "late": 0.3520142558538698
+        },
+        "optimizer_step": 19000.0,
+        "rows": 2037
+      }
+    },
+    {
+      "round": 23,
+      "training_hours": 5.559143339443035,
+      "targets": 12283,
+      "new_targets": 486,
+      "episodes": 384,
+      "fit": {
+        "seconds": 6.732448236987693,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.24816716038552544,
+          "early": 0.0872435355358778,
+          "middle": 0.17923408317287054,
+          "late": 0.3503624237840007
+        },
+        "optimizer_step": 19500.0,
+        "rows": 1952
+      }
+    },
+    {
+      "round": 24,
+      "training_hours": 5.807383286691087,
+      "targets": 12751,
+      "new_targets": 468,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.399627470993437,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.23848502497259344,
+          "early": 0.09245561584301737,
+          "middle": 0.14663485109711952,
+          "late": 0.3470294230626438
+        },
+        "optimizer_step": 20000.0,
+        "rows": 1869
+      }
+    },
+    {
+      "round": 25,
+      "training_hours": 6.066523106426361,
+      "targets": 13254,
+      "new_targets": 503,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.52242065599421,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.26772802087637143,
+          "early": 0.08183567061382362,
+          "middle": 0.1655421106293579,
+          "late": 0.4001358064431193
+        },
+        "optimizer_step": 20500.0,
+        "rows": 1810
+      }
+    },
+    {
+      "round": 26,
+      "training_hours": 6.319198047323031,
+      "targets": 13723,
+      "new_targets": 469,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.518412414996419,
+        "selected_step": 0,
+        "rmse": {
+          "all": 0.2767329036050864,
+          "early": 0.08566049062194288,
+          "middle": 0.14002681124990662,
+          "late": 0.41889211795640485
+        },
+        "optimizer_step": 20500.0,
+        "rows": 1694
+      }
+    },
+    {
+      "round": 27,
+      "training_hours": 6.583765180519137,
+      "targets": 14188,
+      "new_targets": 465,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.551620902988361,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.2557210643936718,
+          "early": 0.06746418318469594,
+          "middle": 0.1279423784556744,
+          "late": 0.3834135424094734
+        },
+        "optimizer_step": 21000.0,
+        "rows": 1668
+      }
+    },
+    {
+      "round": 28,
+      "training_hours": 6.8232207146224715,
+      "targets": 14651,
+      "new_targets": 463,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.625948546017753,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.2446319109435328,
+          "early": 0.06855733429298316,
+          "middle": 0.13259630335298533,
+          "late": 0.3678823666348891
+        },
+        "optimizer_step": 21500.0,
+        "rows": 1665
+      }
+    },
+    {
+      "round": 29,
+      "training_hours": 7.080117789946364,
+      "targets": 15123,
+      "new_targets": 472,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.470878463005647,
+        "selected_step": 0,
+        "rmse": {
+          "all": 0.2297721812710622,
+          "early": 0.08111735874015767,
+          "middle": 0.12396555433424762,
+          "late": 0.3368649253832448
+        },
+        "optimizer_step": 21500.0,
+        "rows": 1635
+      }
+    },
+    {
+      "round": 30,
+      "training_hours": 7.331885556293581,
+      "targets": 15612,
+      "new_targets": 489,
+      "episodes": 384,
+      "fit": {
+        "seconds": 7.7578065039997455,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.22219783896732498,
+          "early": 0.0763095770816491,
+          "middle": 0.13954035170751772,
+          "late": 0.33345924152502515
+        },
+        "optimizer_step": 22000.0,
+        "rows": 1651
+      }
+    },
+    {
+      "round": 31,
+      "training_hours": 7.5702295623521865,
+      "targets": 16059,
+      "new_targets": 447,
+      "episodes": 384,
+      "fit": {
+        "seconds": 11.380739550979342,
+        "selected_step": 500,
+        "rmse": {
+          "all": 0.20798320867808606,
+          "early": 0.07030431113110898,
+          "middle": 0.1392862442390973,
+          "late": 0.3125537213903285
+        },
+        "optimizer_step": 22500.0,
+        "rows": 1647
+      }
+    }
+  ],
+  "caveats": [
+    "Fixed-opponent performance, not exploitability.",
+    "Round3 and15 B use independent evaluation streams; difference CIs cover sampling only.",
+    "Validation replay and bootstrapped targets change between rounds; RMSE is not a fixed oracle benchmark.",
+    "Current best-opponent evaluation is unfinished and excluded."
+  ]
+}

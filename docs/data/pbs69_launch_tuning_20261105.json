@@ -1,0 +1,380 @@
+{
+  "selected": {
+    "batch": 16,
+    "inference_chunk": 65536,
+    "seconds": [
+      1.2311543409887236,
+      0.37837649299763143,
+      0.09003734300495125
+    ],
+    "seconds_per_root_update": 0.003319469095686145
+  },
+  "results": [
+    {
+      "batch": 8,
+      "inference_chunk": 16384,
+      "seconds": [
+        0.7178078679717146,
+        0.22220016698702239,
+        0.07674478198168799
+      ],
+      "seconds_per_root_update": 0.003971690691173535
+    },
+    {
+      "batch": 16,
+      "inference_chunk": 16384,
+      "seconds": [
+        1.327330863015959,
+        0.37622100400039926,
+        0.0893896079796832
+      ],
+      "seconds_per_root_update": 0.0035018388183516436
+    },
+    {
+      "batch": 32,
+      "inference_chunk": 16384,
+      "seconds": [
+        2.6035560150048696,
+        0.737758991017472,
+        0.11771634698379785
+      ],
+      "seconds_per_root_update": 0.003377960305670058
+    },
+    {
+      "batch": 64,
+      "inference_chunk": 16384,
+      "seconds": [
+        5.25590921798721,
+        1.4102693290042225,
+        0.17793181398883462
+      ],
+      "seconds_per_root_update": 0.003341850762197396
+    },
+    {
+      "batch": 128,
+      "inference_chunk": 16384,
+      "seconds": [
+        10.599182414007373,
+        2.7916255190211814,
+        0.2964666289917659
+      ],
+      "seconds_per_root_update": 0.0033416197661182423
+    },
+    {
+      "batch": 256,
+      "inference_chunk": 16384,
+      "seconds": [
+        21.188914148980984,
+        5.7573483500164,
+        0.5383465070044622
+      ],
+      "seconds_per_root_update": 0.00335505481030296
+    },
+    {
+      "batch": 8,
+      "inference_chunk": 65536,
+      "seconds": [
+        0.645278384006815,
+        0.223035767005058,
+        0.0774927000165917
+      ],
+      "seconds_per_root_update": 0.0036945580118299404
+    },
+    {
+      "batch": 16,
+      "inference_chunk": 65536,
+      "seconds": [
+        1.2311543409887236,
+        0.37837649299763143,
+        0.09003734300495125
+      ],
+      "seconds_per_root_update": 0.003319469095686145
+    },
+    {
+      "batch": 32,
+      "inference_chunk": 65536,
+      "seconds": [
+        2.4789588339917827,
+        0.6938411360024475,
+        0.11811983399093151
+      ],
+      "seconds_per_root_update": 0.0032137888710792595
+    }
+  ],
+  "checks": {
+    "B": {
+      "max_probability_error": 3.5762786865234375e-07,
+      "smoke": {
+        "seats": [
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 44.82885624892761,
+            "ci95": [
+              34.888585465350374,
+              54.76912703250484
+            ],
+            "variance": 0.02057663124757166,
+            "standard_error": 0.05071566726314914,
+            "integrated_terminal_variance": 0.22932137488894927,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 19.271002683944292,
+            "ci95": [
+              0,
+              38.79622118033686
+            ],
+            "variance": 0.07939070331775722,
+            "standard_error": 0.09961846171628858,
+            "integrated_terminal_variance": 0.08610600699194654,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          }
+        ],
+        "gap_percent": 35.900141067128104,
+        "gap_ci95": [
+          13.990254244446678,
+          57.81002788980953
+        ],
+        "updates": 32,
+        "particles": 1,
+        "batch": 8,
+        "opponent": "B",
+        "seed": 90031,
+        "seconds": 8.2178851540084,
+        "seat_seconds": [
+          5.232474625023315,
+          2.660232994996477
+        ],
+        "counters": [
+          {
+            "defender": 0,
+            "queried_histories": 0,
+            "requested_particles": 0,
+            "skipped_particles": 0
+          },
+          {
+            "defender": 1,
+            "queried_histories": 0,
+            "requested_particles": 0,
+            "skipped_particles": 0
+          }
+        ],
+        "complete": true,
+        "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability"
+      }
+    },
+    "J": {
+      "max_probability_error": 3.5762786865234375e-07,
+      "smoke": {
+        "seats": [
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 53.611432427636664,
+            "ci95": [
+              39.78824507932859,
+              67.43461977594474
+            ],
+            "variance": 0.03979185932245406,
+            "standard_error": 0.07052646606279629,
+            "integrated_terminal_variance": 0.21387787867491415,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 18.885433418248386,
+            "ci95": [
+              0,
+              41.92525238704867
+            ],
+            "variance": 0.11054420202313398,
+            "standard_error": 0.11755009677959329,
+            "integrated_terminal_variance": 0.05646219787273235,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          }
+        ],
+        "gap_percent": 27.503134154114946,
+        "gap_ci95": [
+          0.6346811547047722,
+          54.37158715352512
+        ],
+        "updates": 32,
+        "particles": 1,
+        "batch": 8,
+        "opponent": "J",
+        "seed": 90031,
+        "seconds": 7.86167464000755,
+        "seat_seconds": [
+          4.770493078016443,
+          2.922467582015088
+        ],
+        "counters": [
+          {
+            "defender": 0,
+            "queried_histories": 0,
+            "requested_particles": 0,
+            "skipped_particles": 0
+          },
+          {
+            "defender": 1,
+            "queried_histories": 0,
+            "requested_particles": 0,
+            "skipped_particles": 0
+          }
+        ],
+        "complete": true,
+        "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability"
+      }
+    },
+    "best": {
+      "max_probability_error": 2.384185791015625e-07,
+      "smoke": {
+        "seats": [
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 46.11041110022979,
+            "ci95": [
+              41.53851515539376,
+              50.68230704506582
+            ],
+            "variance": 0.0043528181029588,
+            "standard_error": 0.023325999718551187,
+            "integrated_terminal_variance": 0.2446783939789895,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 14.055156531848104,
+            "ci95": [
+              0,
+              38.00730584110757
+            ],
+            "variance": 0.11947219003187402,
+            "standard_error": 0.12220484341458915,
+            "integrated_terminal_variance": 0.01625865652711605,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          }
+        ],
+        "gap_percent": 39.834432367922105,
+        "gap_ci95": [
+          15.44985344878825,
+          64.21901128705596
+        ],
+        "updates": 32,
+        "particles": 1,
+        "batch": 8,
+        "opponent": "best",
+        "seed": 90031,
+        "seconds": 6.006092483992688,
+        "seat_seconds": [
+          4.036690790991997,
+          1.8005717240157537
+        ],
+        "counters": [
+          {
+            "defender": 0,
+            "queried_histories": 0,
+            "requested_particles": 0,
+            "skipped_particles": 0
+          },
+          {
+            "defender": 1,
+            "queried_histories": 0,
+            "requested_particles": 0,
+            "skipped_particles": 0
+          }
+        ],
+        "complete": true,
+        "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability"
+      }
+    }
+  },
+  "collection": {
+    "seconds": 98.2173356039857,
+    "targets": 134,
+    "episodes": 128,
+    "fallbacks": 20,
+    "impossible_joint": 0,
+    "duplicate_belief_rows_reused": 0,
+    "by_last": {
+      "-1": 1,
+      "3": 1,
+      "4": 1,
+      "5": 3,
+      "6": 1,
+      "8": 1,
+      "9": 3,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 4,
+      "16": 1,
+      "18": 1,
+      "19": 1,
+      "20": 2,
+      "21": 1,
+      "22": 1,
+      "23": 4,
+      "24": 2,
+      "26": 2,
+      "27": 1,
+      "28": 3,
+      "29": 1,
+      "30": 5,
+      "31": 1,
+      "32": 3,
+      "33": 3,
+      "34": 1,
+      "35": 2,
+      "36": 4,
+      "37": 2,
+      "38": 2,
+      "39": 1,
+      "40": 6,
+      "41": 1,
+      "42": 3,
+      "44": 5,
+      "45": 2,
+      "46": 1,
+      "47": 3,
+      "49": 5,
+      "50": 2,
+      "52": 1,
+      "53": 1,
+      "54": 7,
+      "55": 4,
+      "56": 1,
+      "57": 2,
+      "58": 4,
+      "59": 6,
+      "60": 2,
+      "62": 4,
+      "63": 1,
+      "64": 5,
+      "65": 3,
+      "66": 1,
+      "67": 2
+    }
+  },
+  "fit": {
+    "seconds": 0.3929860279895365,
+    "selected_step": 8,
+    "rmse": {
+      "all": 0.8891720152307802,
+      "early": 0.6816272898246769,
+      "middle": 0.793194818452271,
+      "late": 0.9207587743904251
+    },
+    "optimizer_step": 8.0,
+    "rows": 112
+  },
+  "smoke_seconds": 98.61232941100025,
+  "episodes": 128,
+  "passed": true
+}

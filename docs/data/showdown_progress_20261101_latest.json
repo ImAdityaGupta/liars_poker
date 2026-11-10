@@ -1,0 +1,405 @@
+{
+  "retrieved_utc": "2026-11-01T17:23:37.856872+00:00",
+  "caches": {
+    "18805": {
+      "last_success": 1793553802.2269595,
+      "error": null
+    },
+    "18806": {
+      "last_success": 1793553802.8668244,
+      "error": null
+    },
+    "18807": {
+      "last_success": 1793553803.1147714,
+      "error": null
+    }
+  },
+  "latest": {
+    "5v3-hybrid": {
+      "iteration": 31000,
+      "cumulative_sampled_claim_edges": 222430830529,
+      "games_per_seat": 1048576,
+      "exploitability_estimate": 0.01405914373814987,
+      "low": 0.013203377603810913,
+      "high": 0.014914909872488828,
+      "target_p1_win": 0.5876502972151042,
+      "target_p2_win": 0.39829055904674593,
+      "target_p1_ci95": [
+        0.5870981699250615,
+        0.5882024245051469
+      ],
+      "target_p2_ci95": [
+        0.3976367309865714,
+        0.3989443871069205
+      ],
+      "training_min": 895.7154304778513
+    },
+    "3v5-hybrid": {
+      "iteration": 30500,
+      "cumulative_sampled_claim_edges": 216349971979,
+      "games_per_seat": 1048576,
+      "exploitability_estimate": 0.016701648901731758,
+      "low": 0.015878209454293243,
+      "high": 0.017525088349170274,
+      "target_p1_win": 0.3924338983783012,
+      "target_p2_win": 0.5908644527199669,
+      "target_p1_ci95": [
+        0.3917790096589113,
+        0.39308878709769113
+      ],
+      "target_p2_ci95": [
+        0.5903652801157371,
+        0.5913636253241968
+      ],
+      "training_min": 919.254312290391
+    },
+    "4v3-hybrid": {
+      "iteration": 34000,
+      "cumulative_sampled_claim_edges": 196424402132,
+      "games_per_seat": 1048576,
+      "exploitability_estimate": 0.004875952681335782,
+      "low": 0.003945562123572693,
+      "high": 0.005806343239098871,
+      "target_p1_win": 0.5577367508028599,
+      "target_p2_win": 0.4373872965158042,
+      "target_p1_ci95": [
+        0.5571433871947821,
+        0.5583301144109378
+      ],
+      "target_p2_ci95": [
+        0.43667067512442415,
+        0.4381039179071843
+      ],
+      "training_min": 749.1532721758665
+    },
+    "3v4-hybrid": {
+      "iteration": 22500,
+      "cumulative_sampled_claim_edges": 103483353078,
+      "games_per_seat": 1048576,
+      "exploitability_estimate": 0.00499223747356492,
+      "low": 0.004138325514020973,
+      "high": 0.005846149433108867,
+      "target_p1_win": 0.4404678865608662,
+      "target_p2_win": 0.5545398759655689,
+      "target_p1_ci95": [
+        0.4398040772620637,
+        0.4411316958596687
+      ],
+      "target_p2_ci95": [
+        0.5540027327356241,
+        0.5550770191955136
+      ],
+      "training_min": 429.47712135358404
+    },
+    "5v4-hybrid": {
+      "iteration": 22000,
+      "cumulative_sampled_claim_edges": 156437007668,
+      "games_per_seat": 1048576,
+      "exploitability_estimate": 0.04887269592690613,
+      "low": 0.04809587695450114,
+      "high": 0.04964951489931112,
+      "target_p1_win": 0.509268940435611,
+      "target_p2_win": 0.4418583636374829,
+      "target_p1_ci95": [
+        0.5087610036686392,
+        0.5097768772025828
+      ],
+      "target_p2_ci95": [
+        0.441270615428939,
+        0.4424461118460268
+      ],
+      "training_min": 679.7555969441465
+    },
+    "4v5-hybrid": {
+      "iteration": 21000,
+      "cumulative_sampled_claim_edges": 148436723375,
+      "games_per_seat": 1048576,
+      "exploitability_estimate": 0.05139347484358048,
+      "low": 0.050633033053548486,
+      "high": 0.05215391663361247,
+      "target_p1_win": 0.42162939262679255,
+      "target_p2_win": 0.5269771325296269,
+      "target_p1_ci95": [
+        0.4210404837239672,
+        0.4222183015296179
+      ],
+      "target_p2_ci95": [
+        0.5264960316875988,
+        0.5274582333716549
+      ],
+      "training_min": 703.2217179338137
+    }
+  },
+  "meta_comparisons": [
+    {
+      "target": 0,
+      "iteration": 0,
+      "label": "Frozen baseline",
+      "direct": {
+        "name": "p1_00",
+        "target": 0,
+        "iteration": 0,
+        "strong": false,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.33546190436159284,
+        "low": 0.33479217202555633,
+        "high": 0.33613163669762935
+      },
+      "strong": {
+        "name": "attack_p1_00",
+        "target": 0,
+        "iteration": 0,
+        "strong": true,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.33379482881556277,
+        "low": 0.33307224359270077,
+        "high": 0.3345174140384248
+      }
+    },
+    {
+      "target": 0,
+      "iteration": 1,
+      "label": "Candidate 1",
+      "direct": {
+        "name": "p1_01",
+        "target": 0,
+        "iteration": 1,
+        "strong": false,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.33579459671295214,
+        "low": 0.3351521239362871,
+        "high": 0.33643706948961716
+      },
+      "strong": {
+        "name": "attack_p1_01",
+        "target": 0,
+        "iteration": 1,
+        "strong": true,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.33814309467957526,
+        "low": 0.3374626898507242,
+        "high": 0.33882349950842633
+      }
+    },
+    {
+      "target": 0,
+      "iteration": 2,
+      "label": "Candidate 2",
+      "direct": {
+        "name": "p1_02",
+        "target": 0,
+        "iteration": 2,
+        "strong": false,
+        "label": "Candidate 2",
+        "games": 1048576,
+        "win_rate": 0.33580527991367604,
+        "low": 0.3351678533651008,
+        "high": 0.3364427064622513
+      },
+      "strong": {
+        "name": "attack_p1_02",
+        "target": 0,
+        "iteration": 2,
+        "strong": true,
+        "label": "Candidate 2",
+        "games": 1048576,
+        "win_rate": 0.33829396433444386,
+        "low": 0.33761529312817873,
+        "high": 0.338972635540709
+      }
+    },
+    {
+      "target": 0,
+      "iteration": 3,
+      "label": "Candidate 3",
+      "direct": {
+        "name": "p1_03",
+        "target": 0,
+        "iteration": 3,
+        "strong": false,
+        "label": "Candidate 3",
+        "games": 1048576,
+        "win_rate": 0.3360029147329212,
+        "low": 0.33536848810661907,
+        "high": 0.33663734135922335
+      },
+      "strong": {
+        "name": "attack_p1_03",
+        "target": 0,
+        "iteration": 3,
+        "strong": true,
+        "label": "Candidate 3",
+        "games": 1048576,
+        "win_rate": 0.33827128094765613,
+        "low": 0.3375937049606084,
+        "high": 0.33894885693470383
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 0,
+      "label": "Frozen baseline",
+      "direct": {
+        "name": "p2_00",
+        "target": 1,
+        "iteration": 0,
+        "strong": false,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.654239375962191,
+        "low": 0.65370582577851,
+        "high": 0.654772926145872
+      },
+      "strong": {
+        "name": "attack_p2_00",
+        "target": 1,
+        "iteration": 0,
+        "strong": true,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.6304167195082052,
+        "low": 0.6297662615497125,
+        "high": 0.6310671774666979
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 1,
+      "label": "Candidate 1",
+      "direct": {
+        "name": "p2_01",
+        "target": 1,
+        "iteration": 1,
+        "strong": false,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.6543878767980298,
+        "low": 0.6539314236483998,
+        "high": 0.6548443299476597
+      },
+      "strong": {
+        "name": "attack_p2_01",
+        "target": 1,
+        "iteration": 1,
+        "strong": true,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.6212064384086973,
+        "low": 0.6206060277945498,
+        "high": 0.6218068490228448
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 2,
+      "label": "Candidate 2",
+      "direct": {
+        "name": "p2_02",
+        "target": 1,
+        "iteration": 2,
+        "strong": false,
+        "label": "Candidate 2",
+        "games": 1048576,
+        "win_rate": 0.6530721274895792,
+        "low": 0.6525862495058977,
+        "high": 0.6535580054732607
+      },
+      "strong": {
+        "name": "attack_p2_02",
+        "target": 1,
+        "iteration": 2,
+        "strong": true,
+        "label": "Candidate 2",
+        "games": 1048576,
+        "win_rate": 0.6468713871366616,
+        "low": 0.6463337716365268,
+        "high": 0.6474090026367963
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 3,
+      "label": "Candidate 3",
+      "direct": {
+        "name": "p2_03",
+        "target": 1,
+        "iteration": 3,
+        "strong": false,
+        "label": "Candidate 3",
+        "games": 1048576,
+        "win_rate": 0.6529793274318798,
+        "low": 0.65248881912445,
+        "high": 0.6534698357393096
+      },
+      "strong": {
+        "name": "attack_p2_03",
+        "target": 1,
+        "iteration": 3,
+        "strong": true,
+        "label": "Candidate 3",
+        "games": 1048576,
+        "win_rate": 0.6521192167839011,
+        "low": 0.6515950174323857,
+        "high": 0.6526434161354164
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 4,
+      "label": "Candidate 4",
+      "direct": {
+        "name": "p2_04",
+        "target": 1,
+        "iteration": 4,
+        "strong": false,
+        "label": "Candidate 4",
+        "games": 1048576,
+        "win_rate": 0.6527362138782682,
+        "low": 0.6522951644700888,
+        "high": 0.6531772632864475
+      },
+      "strong": null
+    }
+  ],
+  "meta_status": {
+    "stage": "disk_space_required",
+    "updated_unix": 1793553444.2951899,
+    "meta_started": true,
+    "solve": "p1_04",
+    "target": 0,
+    "cfr_iteration": 2000,
+    "cfr_updates": 2000,
+    "save_budget": {
+      "ok": false,
+      "required_bytes": 16690001487,
+      "free_bytes": 16563208192,
+      "checkpoint_bytes": 6922423896
+    }
+  },
+  "meta_followup": {
+    "queue": {
+      "stage": "waiting_for_meta_completion",
+      "updated_unix": 1793553781.4228647,
+      "meta_stage": "disk_space_required",
+      "updates": 8000,
+      "eval_games": 1048576
+    },
+    "more_meta": {
+      "stage": "waiting_for_long_solve",
+      "first_round": 5,
+      "last_round": 8,
+      "seats": [
+        0,
+        1
+      ],
+      "updated_unix": 1793553791.8098114,
+      "preceding_stage": "waiting_for_meta_completion"
+    },
+    "status": {},
+    "scores": []
+  }
+}

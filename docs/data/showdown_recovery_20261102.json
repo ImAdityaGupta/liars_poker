@@ -1,0 +1,1671 @@
+{
+  "55": {
+    "time": 1793637845.9530957,
+    "role": "55",
+    "free_gib": 13.730300903320312,
+    "rotation": {
+      "stage": "running",
+      "allocation": "5v5-hybrid",
+      "next_index": 0,
+      "visit": 90,
+      "updated_unix": 1793637805.274443,
+      "error": null,
+      "visit_started_unix": 1793637805.27431,
+      "visit_deadline_unix": 1793641405.27431,
+      "traversal_batch": 8192,
+      "traversal_inference_rows": 65536,
+      "evaluation_settings": {
+        "trajectory_batch": 8192,
+        "inference_rows": 65536,
+        "seconds": 12.293768255971372,
+        "games_both_seats_per_s": 10661.661849395547
+      },
+      "intended_edges_per_update": 8000000,
+      "publication_interval": 500
+    },
+    "sessions": "showdown_hybrid34: 1 windows (created Mon Nov  2 16:43:22 2026)\nshowdown_hybrid34_monitor: 1 windows (created Mon Nov  2 16:43:22 2026)\n",
+    "gpu": "0 %, 13540 MiB\n",
+    "games": {
+      "5v5-hybrid": {
+        "summary": {
+          "iteration": 13000,
+          "status": "running",
+          "measured_training_s": 24092.396172717214
+        },
+        "publication": {
+          "stage": "training_and_o4",
+          "boundary": 13500,
+          "updated_unix": 1793637807.3354278,
+          "continuous": true
+        },
+        "latest": [
+          {
+            "snapshot": "00011000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid34_20261029/5v5-hybrid/snapshots/00011000i/average_policy",
+            "iteration": 11000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true
+            },
+            "training_min": 328.3565935511763,
+            "cumulative_sampled_claim_edges": 68440755134,
+            "policy_sha256": "5f9f58e886d7b145429b4bb45caf182cd11d18e2cceca19110299396d58b9fb1",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.5274276717248477,
+            "p_second": 0.5687818422043163,
+            "seat_ci95": [
+              [
+                0.5269184570460945,
+                0.5279368864036009
+              ],
+              [
+                0.5683081648212146,
+                0.5692555195874179
+              ]
+            ],
+            "exploitability_estimate": 0.0962095139291641,
+            "low": 0.09551405016136617,
+            "high": 0.09690497769696203,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 40.45042472425848,
+            "updated_unix": 1793593914.0382113
+          },
+          {
+            "snapshot": "00011500i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid34_20261029/5v5-hybrid/snapshots/00011500i/average_policy",
+            "iteration": 11500,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true
+            },
+            "training_min": 346.6572675445272,
+            "cumulative_sampled_claim_edges": 72441748190,
+            "policy_sha256": "f10f459748e948bfc3c17ba63036fd2a30be240bece3421a393715e5a8d64944",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.526583647532332,
+            "p_second": 0.5678491454489536,
+            "seat_ci95": [
+              [
+                0.5260743696565545,
+                0.5270929254081095
+              ],
+              [
+                0.5673744389905775,
+                0.5683238519073297
+              ]
+            ],
+            "exploitability_estimate": 0.0944327929812856,
+            "low": 0.09373658167975389,
+            "high": 0.0951290042828173,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 40.877001161687076,
+            "updated_unix": 1793595967.420746
+          },
+          {
+            "snapshot": "00012000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid34_20261029/5v5-hybrid/snapshots/00012000i/average_policy",
+            "iteration": 12000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true
+            },
+            "training_min": 364.9479152970947,
+            "cumulative_sampled_claim_edges": 76441999528,
+            "policy_sha256": "4f641259108cb6e236e851eab6828dea6d9e2d2daf75778853df3bc67e06f877",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.5258209998815471,
+            "p_second": 0.566256055978988,
+            "seat_ci95": [
+              [
+                0.5253088567125991,
+                0.5263331430504951
+              ],
+              [
+                0.5657811982591892,
+                0.5667309136987868
+              ]
+            ],
+            "exploitability_estimate": 0.09207705586053505,
+            "low": 0.09137864303164896,
+            "high": 0.09277546868942114,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 41.22387850470841,
+            "updated_unix": 1793598024.0775108
+          },
+          {
+            "snapshot": "00012500i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid34_20261029/5v5-hybrid/snapshots/00012500i/average_policy",
+            "iteration": 12500,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true
+            },
+            "training_min": 383.27187434383666,
+            "cumulative_sampled_claim_edges": 80442184849,
+            "policy_sha256": "893f1e333f8927e2fcb1c1c808530624e64f984ce58786d0f8d18de4c908e5ab",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.5252384923298115,
+            "p_second": 0.5651611027064046,
+            "seat_ci95": [
+              [
+                0.5247253133541304,
+                0.5257516713054925
+              ],
+              [
+                0.5646844838332634,
+                0.5656377215795458
+              ]
+            ],
+            "exploitability_estimate": 0.09039959503621597,
+            "low": 0.08969922498309013,
+            "high": 0.09109996508934182,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 40.598691472783685,
+            "updated_unix": 1793600077.767995
+          },
+          {
+            "snapshot": "00013000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid34_20261029/5v5-hybrid/snapshots/00013000i/average_policy",
+            "iteration": 13000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true
+            },
+            "training_min": 401.53993621195355,
+            "cumulative_sampled_claim_edges": 84442410667,
+            "policy_sha256": "2bfe1bd6663b3b239236fa40b56bd417d977410c1f5a8d1731262f3ba9d34fe7",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.5247036824251842,
+            "p_second": 0.5640573412824618,
+            "seat_ci95": [
+              [
+                0.5241912925292491,
+                0.5252160723211192
+              ],
+              [
+                0.5635814318570077,
+                0.5645332507079158
+              ]
+            ],
+            "exploitability_estimate": 0.08876102370764594,
+            "low": 0.0880617146295607,
+            "high": 0.08946033278573118,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 40.25818897224963,
+            "updated_unix": 1793602113.0764885
+          }
+        ],
+        "best": {
+          "snapshot": "00013000i",
+          "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid34_20261029/5v5-hybrid/snapshots/00013000i/average_policy",
+          "iteration": 13000,
+          "spec": {
+            "ranks": 6,
+            "suits": 4,
+            "hand_size": 5,
+            "claim_kinds": [
+              "RankHigh",
+              "Pair",
+              "TwoPair",
+              "Trips",
+              "FullHouse",
+              "Quads"
+            ],
+            "suit_symmetry": true
+          },
+          "training_min": 401.53993621195355,
+          "cumulative_sampled_claim_edges": 84442410667,
+          "policy_sha256": "2bfe1bd6663b3b239236fa40b56bd417d977410c1f5a8d1731262f3ba9d34fe7",
+          "seed": 20261028,
+          "depth": 1,
+          "method": "tensor_d1_call_splitmix64_v1",
+          "device": "cuda",
+          "games_per_seat": 1048576,
+          "p_first": 0.5247036824251842,
+          "p_second": 0.5640573412824618,
+          "seat_ci95": [
+            [
+              0.5241912925292491,
+              0.5252160723211192
+            ],
+            [
+              0.5635814318570077,
+              0.5645332507079158
+            ]
+          ],
+          "exploitability_estimate": 0.08876102370764594,
+          "low": 0.0880617146295607,
+          "high": 0.08946033278573118,
+          "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+          "last_block_s": 40.25818897224963,
+          "updated_unix": 1793602113.0764885
+        }
+      }
+    }
+  },
+  "45": {
+    "time": 1793638522.9741912,
+    "role": "45",
+    "free_gib": 84.4519271850586,
+    "rotation": {
+      "stage": "running",
+      "next_index": 1,
+      "visit": 59,
+      "updated_unix": 1793638384.2739289,
+      "allocation": "4v5-hybrid",
+      "error": null,
+      "visit_started_unix": 1793638384.2737892,
+      "visit_deadline_unix": 1793641984.2737892,
+      "traversal_batch": 2048,
+      "traversal_inference_rows": 65536,
+      "evaluation_settings": {
+        "trajectory_batch": 8192,
+        "inference_rows": 65536,
+        "seconds": 7.430096708238125,
+        "games_both_seats_per_s": 17640.685598973945
+      },
+      "intended_edges_per_update": 8000000,
+      "publication_interval": 500
+    },
+    "sessions": "showdown_hybrid45: 1 windows (created Mon Nov  2 16:53:01 2026)\nshowdown_hybrid45_monitor: 1 windows (created Mon Nov  2 16:53:01 2026)\n",
+    "gpu": "98 %, 27128 MiB\n",
+    "games": {
+      "5v4-hybrid": {
+        "summary": {
+          "iteration": 37000,
+          "status": "block_complete",
+          "measured_training_s": 71599.20435921196
+        },
+        "publication": {
+          "stage": "paused",
+          "boundary": 37000,
+          "updated_unix": 1793634980.62974,
+          "continuous": true
+        },
+        "latest": [
+          {
+            "snapshot": "00033000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/5v4-hybrid/snapshots/00033000i/average_policy",
+            "iteration": 33000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 4
+            },
+            "training_min": 1054.8691077406052,
+            "cumulative_sampled_claim_edges": 244437779599,
+            "policy_sha256": "000286e1658a1c190ba76de706d07062fb1d81602eeca7057086d8fbf8d3b921",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.5558191946909055,
+            "p_second": 0.4860383594623544,
+            "seat_ci95": [
+              [
+                0.5552270338130193,
+                0.5564113555687916
+              ],
+              [
+                0.48551982177364317,
+                0.48655689715106565
+              ]
+            ],
+            "exploitability_estimate": 0.04185755415325998,
+            "low": 0.041070448162993746,
+            "high": 0.04264466014352621,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 23.672794946469367,
+            "updated_unix": 1793612545.8227713
+          },
+          {
+            "snapshot": "00034000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/5v4-hybrid/snapshots/00034000i/average_policy",
+            "iteration": 34000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 4
+            },
+            "training_min": 1090.4758628540828,
+            "cumulative_sampled_claim_edges": 252437995724,
+            "policy_sha256": "1de260965047f643fde4d9f5c23d6c8c8745e64ee99f026b5a85e2c863b966e2",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.5562425561297238,
+            "p_second": 0.48579223443084757,
+            "seat_ci95": [
+              [
+                0.5556477689188621,
+                0.5568373433405855
+              ],
+              [
+                0.4852725968034464,
+                0.4863118720582487
+              ]
+            ],
+            "exploitability_estimate": 0.042034790560571356,
+            "low": 0.04124498356515046,
+            "high": 0.04282459755599225,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 23.86444722302258,
+            "updated_unix": 1793619288.9209175
+          },
+          {
+            "snapshot": "00035000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/5v4-hybrid/snapshots/00035000i/average_policy",
+            "iteration": 35000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 4
+            },
+            "training_min": 1126.259095284141,
+            "cumulative_sampled_claim_edges": 260438225396,
+            "policy_sha256": "7375db5cd7023ff73d67752311818bbde8f8bd702d11a642bd803c84cc3312d9",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.55585062309437,
+            "p_second": 0.485197060216651,
+            "seat_ci95": [
+              [
+                0.5552558511218881,
+                0.556445395066852
+              ],
+              [
+                0.48467833939890126,
+                0.4857157810344007
+              ]
+            ],
+            "exploitability_estimate": 0.04104768331102093,
+            "low": 0.04025849069447098,
+            "high": 0.041836875927570884,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 23.217676972039044,
+            "updated_unix": 1793625991.9313223
+          },
+          {
+            "snapshot": "00036000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/5v4-hybrid/snapshots/00036000i/average_policy",
+            "iteration": 36000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 4
+            },
+            "training_min": 1159.7492915897476,
+            "cumulative_sampled_claim_edges": 268438528546,
+            "policy_sha256": "607ac212196ada47106a80755aa2e5c933fe5456c07fd0dc81a90fc1310bf093",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.5556303889764769,
+            "p_second": 0.484795198500534,
+            "seat_ci95": [
+              [
+                0.5550366805842577,
+                0.556224097368696
+              ],
+              [
+                0.48427668529968104,
+                0.48531371170138693
+              ]
+            ],
+            "exploitability_estimate": 0.04042558747701097,
+            "low": 0.03963733269938494,
+            "high": 0.041213842254637,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 23.55507347919047,
+            "updated_unix": 1793632458.2022648
+          },
+          {
+            "snapshot": "00037000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/5v4-hybrid/snapshots/00037000i/average_policy",
+            "iteration": 37000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 5,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 4
+            },
+            "training_min": 1193.3200726535326,
+            "cumulative_sampled_claim_edges": 276438441264,
+            "policy_sha256": "1bdaf81c2e1beec95597763c077db3afc0c3227de638f8af6643a5f1af8f5fbc",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 262144,
+            "p_first": 0.5544708886232192,
+            "p_second": 0.4838194970898132,
+            "seat_ci95": [
+              [
+                0.5532825835279319,
+                0.5556591937185066
+              ],
+              [
+                0.4827775524087674,
+                0.484861441770859
+              ]
+            ],
+            "exploitability_estimate": 0.03829038571303256,
+            "low": 0.036709968768727806,
+            "high": 0.03987080265733731,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 23.330483617261052,
+            "updated_unix": 1793634979.5937502
+          }
+        ],
+        "best": {
+          "snapshot": "00036000i",
+          "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/5v4-hybrid/snapshots/00036000i/average_policy",
+          "iteration": 36000,
+          "spec": {
+            "ranks": 6,
+            "suits": 4,
+            "hand_size": 5,
+            "claim_kinds": [
+              "RankHigh",
+              "Pair",
+              "TwoPair",
+              "Trips",
+              "FullHouse",
+              "Quads"
+            ],
+            "suit_symmetry": true,
+            "hand_size_p2": 4
+          },
+          "training_min": 1159.7492915897476,
+          "cumulative_sampled_claim_edges": 268438528546,
+          "policy_sha256": "607ac212196ada47106a80755aa2e5c933fe5456c07fd0dc81a90fc1310bf093",
+          "seed": 20261028,
+          "depth": 1,
+          "method": "tensor_d1_call_splitmix64_v1",
+          "device": "cuda",
+          "games_per_seat": 1048576,
+          "p_first": 0.5556303889764769,
+          "p_second": 0.484795198500534,
+          "seat_ci95": [
+            [
+              0.5550366805842577,
+              0.556224097368696
+            ],
+            [
+              0.48427668529968104,
+              0.48531371170138693
+            ]
+          ],
+          "exploitability_estimate": 0.04042558747701097,
+          "low": 0.03963733269938494,
+          "high": 0.041213842254637,
+          "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+          "last_block_s": 23.55507347919047,
+          "updated_unix": 1793632458.2022648
+        }
+      },
+      "4v5-hybrid": {
+        "summary": {
+          "iteration": 36145,
+          "status": "running",
+          "measured_training_s": 75085.4962241659
+        },
+        "publication": {
+          "stage": "training_and_o4",
+          "boundary": 37000,
+          "updated_unix": 1793638386.7232747,
+          "continuous": true
+        },
+        "latest": [
+          {
+            "snapshot": "00032000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/4v5-hybrid/snapshots/00032000i/average_policy",
+            "iteration": 32000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 4,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 5
+            },
+            "training_min": 1096.6947480406147,
+            "cumulative_sampled_claim_edges": 236437343226,
+            "policy_sha256": "f0acb6ad9a034f3d3142ab8f93ac7a5e53b71a0b3adc5a4b3ef7df07841e908e",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.4705556425148514,
+            "p_second": 0.5743660035582776,
+            "seat_ci95": [
+              [
+                0.47005590599922376,
+                0.471055379030479
+              ],
+              [
+                0.5737748455086352,
+                0.57495716160792
+              ]
+            ],
+            "exploitability_estimate": 0.044921646073128985,
+            "low": 0.04414756311587657,
+            "high": 0.045695729030381396,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 17.768020935356617,
+            "updated_unix": 1793614664.2814467
+          },
+          {
+            "snapshot": "00033000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/4v5-hybrid/snapshots/00033000i/average_policy",
+            "iteration": 33000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 4,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 5
+            },
+            "training_min": 1132.3897314090902,
+            "cumulative_sampled_claim_edges": 244437466498,
+            "policy_sha256": "06798489b94b8ab9a92a93d4d36c32a353bb67414892d321a76ea1e5363a6f15",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.47110973391179833,
+            "p_second": 0.5741628362886964,
+            "seat_ci95": [
+              [
+                0.4706200086812469,
+                0.47159945914234974
+              ],
+              [
+                0.5735741745050622,
+                0.5747514980723305
+              ]
+            ],
+            "exploitability_estimate": 0.04527257020049458,
+            "low": 0.04450683297601739,
+            "high": 0.04603830742497177,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 17.264988637529314,
+            "updated_unix": 1793621236.6487916
+          },
+          {
+            "snapshot": "00034000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/4v5-hybrid/snapshots/00034000i/average_policy",
+            "iteration": 34000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 4,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 5
+            },
+            "training_min": 1174.866378593631,
+            "cumulative_sampled_claim_edges": 252437695773,
+            "policy_sha256": "50404911db62af4a51cc48c14b707802e9e311341d6b1efbc4d2a413978e28e3",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.4712276328048951,
+            "p_second": 0.5737352412303427,
+            "seat_ci95": [
+              [
+                0.4707367890352124,
+                0.4717184765745778
+              ],
+              [
+                0.5731455094019727,
+                0.5743249730587127
+              ]
+            ],
+            "exploitability_estimate": 0.04496287403523791,
+            "low": 0.04419559883322174,
+            "high": 0.04573014923725408,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 17.28404909092933,
+            "updated_unix": 1793628330.8429284
+          },
+          {
+            "snapshot": "00035000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/4v5-hybrid/snapshots/00035000i/average_policy",
+            "iteration": 35000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 4,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 5
+            },
+            "training_min": 1210.494025480654,
+            "cumulative_sampled_claim_edges": 260437508910,
+            "policy_sha256": "fdcfa5cde04135e6d199d5ef1fead305da16c9ed56793429ce3bdecfd6c5aed6",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.47120318255130317,
+            "p_second": 0.5740417970256144,
+            "seat_ci95": [
+              [
+                0.47070992007616963,
+                0.4716964450264367
+              ],
+              [
+                0.5734474974584902,
+                0.5746360965927386
+              ]
+            ],
+            "exploitability_estimate": 0.04524497957691764,
+            "low": 0.044472645552768184,
+            "high": 0.0460173136010671,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 17.60349803417921,
+            "updated_unix": 1793631166.7268753
+          },
+          {
+            "snapshot": "00036000i",
+            "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/4v5-hybrid/snapshots/00036000i/average_policy",
+            "iteration": 36000,
+            "spec": {
+              "ranks": 6,
+              "suits": 4,
+              "hand_size": 4,
+              "claim_kinds": [
+                "RankHigh",
+                "Pair",
+                "TwoPair",
+                "Trips",
+                "FullHouse",
+                "Quads"
+              ],
+              "suit_symmetry": true,
+              "hand_size_p2": 5
+            },
+            "training_min": 1246.1423404955926,
+            "cumulative_sampled_claim_edges": 268437569087,
+            "policy_sha256": "6ba8f53472bc1c59466a9ee847619d13e1f1e14746c06d91ce3c933299b403a2",
+            "seed": 20261028,
+            "depth": 1,
+            "method": "tensor_d1_call_splitmix64_v1",
+            "device": "cuda",
+            "games_per_seat": 1048576,
+            "p_first": 0.4714021259163529,
+            "p_second": 0.5737948844895497,
+            "seat_ci95": [
+              [
+                0.47091160295271195,
+                0.4718926488799938
+              ],
+              [
+                0.5732040571507485,
+                0.574385711828351
+              ]
+            ],
+            "exploitability_estimate": 0.04519701040590274,
+            "low": 0.044429097831364464,
+            "high": 0.04596492298044101,
+            "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+            "last_block_s": 17.30911378748715,
+            "updated_unix": 1793637662.1648002
+          }
+        ],
+        "best": {
+          "snapshot": "00032000i",
+          "policy": "/root/liars_poker/artifacts/showdown_rank6_hybrid45_20261031/4v5-hybrid/snapshots/00032000i/average_policy",
+          "iteration": 32000,
+          "spec": {
+            "ranks": 6,
+            "suits": 4,
+            "hand_size": 4,
+            "claim_kinds": [
+              "RankHigh",
+              "Pair",
+              "TwoPair",
+              "Trips",
+              "FullHouse",
+              "Quads"
+            ],
+            "suit_symmetry": true,
+            "hand_size_p2": 5
+          },
+          "training_min": 1096.6947480406147,
+          "cumulative_sampled_claim_edges": 236437343226,
+          "policy_sha256": "f0acb6ad9a034f3d3142ab8f93ac7a5e53b71a0b3adc5a4b3ef7df07841e908e",
+          "seed": 20261028,
+          "depth": 1,
+          "method": "tensor_d1_call_splitmix64_v1",
+          "device": "cuda",
+          "games_per_seat": 1048576,
+          "p_first": 0.4705556425148514,
+          "p_second": 0.5743660035582776,
+          "seat_ci95": [
+            [
+              0.47005590599922376,
+              0.471055379030479
+            ],
+            [
+              0.5737748455086352,
+              0.57495716160792
+            ]
+          ],
+          "exploitability_estimate": 0.044921646073128985,
+          "low": 0.04414756311587657,
+          "high": 0.045695729030381396,
+          "uncertainty": "Monte Carlo only; does not bound best-response approximation error",
+          "last_block_s": 17.768020935356617,
+          "updated_unix": 1793614664.2814467
+        }
+      }
+    }
+  },
+  "meta": {
+    "time": 1793638516.81466,
+    "role": "meta",
+    "free_gib": 114.18636322021484,
+    "rotation": {
+      "stage": "running",
+      "allocation": "meta",
+      "next": "meta",
+      "started_unix": 1793638456.7246845,
+      "minutes": 1440.0,
+      "meta_only": true
+    },
+    "sessions": "showdown_meta_monitor: 1 windows (created Mon Nov  2 16:54:15 2026)\nshowdown_more_meta: 1 windows (created Mon Nov  2 16:54:15 2026)\n",
+    "gpu": "0 %, 1496 MiB\n",
+    "status": {
+      "stage": "loading_columns",
+      "updated_unix": 1793638458.365854,
+      "meta_started": true,
+      "solve": "p2_06",
+      "target": 1
+    },
+    "long_queue": {
+      "stage": "complete",
+      "updated_unix": 1793611191.8851094,
+      "output": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve"
+    },
+    "more_queue": {
+      "stage": "running",
+      "first_round": 5,
+      "last_round": 8,
+      "seats": [
+        0,
+        1
+      ],
+      "updated_unix": 1793638455.1214285,
+      "updates": 2000,
+      "deals": 32768
+    },
+    "scores": [
+      {
+        "games": 1048576,
+        "win_rate": 0.33379482881556277,
+        "low": 0.33307224359270077,
+        "high": 0.3345174140384248,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_00/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793509730.3876839,
+        "name": "attack_p1_00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33814309467957526,
+        "low": 0.3374626898507242,
+        "high": 0.33882349950842633,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_01/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_01/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793509746.9109998,
+        "name": "attack_p1_01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33829396433444386,
+        "low": 0.33761529312817873,
+        "high": 0.338972635540709,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_02/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_02/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793521944.205218,
+        "name": "attack_p1_02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33827128094765613,
+        "low": 0.3375937049606084,
+        "high": 0.33894885693470383,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_03/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_03/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793550220.7692862,
+        "name": "attack_p1_03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3380344547319829,
+        "low": 0.3373584611365301,
+        "high": 0.3387104483274357,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793592453.5534024,
+        "name": "attack_p1_04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6304167195082052,
+        "low": 0.6297662615497125,
+        "high": 0.6310671774666979,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_00/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793509787.154161,
+        "name": "attack_p2_00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6212064384086973,
+        "low": 0.6206060277945498,
+        "high": 0.6218068490228448,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_01/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_01/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793509825.0910807,
+        "name": "attack_p2_01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6468713871366616,
+        "low": 0.6463337716365268,
+        "high": 0.6474090026367963,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_02/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_02/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793514663.6322672,
+        "name": "attack_p2_02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6521192167839011,
+        "low": 0.6515950174323857,
+        "high": 0.6526434161354164,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_03/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_03/policy_01000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793542545.44061,
+        "name": "attack_p2_03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6532330343088142,
+        "low": 0.6527121970822566,
+        "high": 0.6537538715353718,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793585904.3096483,
+        "name": "attack_p2_04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6536346664694307,
+        "low": 0.6531098819509703,
+        "high": 0.6541594509878911,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_05/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_05/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_05/policy_02000",
+        "metric": "target win rate vs optimized early + own frozen D1",
+        "updated_unix": 1793622557.495465,
+        "name": "attack_p2_05"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33579459671295214,
+        "low": 0.3351521239362871,
+        "high": 0.33643706948961716,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_01/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793509843.784825,
+        "name": "p1_01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33580527991367604,
+        "low": 0.3351678533651008,
+        "high": 0.3364427064622513,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_02/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793511369.0542212,
+        "name": "p1_02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3360029147329212,
+        "low": 0.33536848810661907,
+        "high": 0.33663734135922335,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_03/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793539354.4857976,
+        "name": "p1_03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3359623324031855,
+        "low": 0.3353285339788464,
+        "high": 0.33659613082752465,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793580019.4854493,
+        "name": "p1_04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3358506656836955,
+        "low": 0.3352146956497097,
+        "high": 0.3364866357176813,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_05/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793619393.122803,
+        "name": "p1_05"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6543878767980298,
+        "low": 0.6539314236483998,
+        "high": 0.6548443299476597,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_01/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793509868.149826,
+        "name": "p2_01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6530721274895792,
+        "low": 0.6525862495058977,
+        "high": 0.6535580054732607,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_02/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793509895.8748775,
+        "name": "p2_02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6529793274318798,
+        "low": 0.65248881912445,
+        "high": 0.6534698357393096,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_03/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793517585.6931505,
+        "name": "p2_03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6527362138782682,
+        "low": 0.6522951644700888,
+        "high": 0.6531772632864475,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793545876.6063666,
+        "name": "p2_04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6529472979943842,
+        "low": 0.6524743778703658,
+        "high": 0.6534202181184027,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_05/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793615569.6852624,
+        "name": "p2_05"
+      }
+    ],
+    "long_scores": [
+      {
+        "games": 1048576,
+        "win_rate": 0.3359623324031855,
+        "low": 0.3353285339788464,
+        "high": 0.33659613082752465,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793601004.4440737,
+        "name": "p1_u2000_own_d1"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.34471175968259504,
+        "low": 0.3439782930882915,
+        "high": 0.3454452262768986,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_00/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601025.425305,
+        "name": "p1_u2000_saved00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3381725261015844,
+        "low": 0.3374925057722019,
+        "high": 0.33885254643096685,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_01/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_01/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601045.8637488,
+        "name": "p1_u2000_saved01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3385169880730359,
+        "low": 0.3378384158391663,
+        "high": 0.33919556030690545,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_02/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_02/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601066.2853153,
+        "name": "p1_u2000_saved02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33838542156301077,
+        "low": 0.3377077578855763,
+        "high": 0.33906308524044526,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_03/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_03/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601086.704974,
+        "name": "p1_u2000_saved03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3380344547319829,
+        "low": 0.3373584611365301,
+        "high": 0.3387104483274357,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601107.0928721,
+        "name": "p1_u2000_saved04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33662797939668665,
+        "low": 0.3359887279208304,
+        "high": 0.3372672308725429,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_04000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793601125.6766064,
+        "name": "p1_u4000_own_d1"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3442240469831117,
+        "low": 0.34349074882853553,
+        "high": 0.3449573451376879,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_00/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601146.0518336,
+        "name": "p1_u4000_saved00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33698361745083266,
+        "low": 0.3363066388042022,
+        "high": 0.33766059609746313,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_01/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_01/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601166.137824,
+        "name": "p1_u4000_saved01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33708631137032974,
+        "low": 0.33641122147351776,
+        "high": 0.3377614012671417,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_02/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_02/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601186.1505785,
+        "name": "p1_u4000_saved02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3371772522361579,
+        "low": 0.3365030529952964,
+        "high": 0.3378514514770194,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_03/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_03/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601206.195675,
+        "name": "p1_u4000_saved03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33700587231595885,
+        "low": 0.3363331685076064,
+        "high": 0.3376785761243113,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601226.2737176,
+        "name": "p1_u4000_saved04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3363336510516992,
+        "low": 0.3356799838250284,
+        "high": 0.33698731827837003,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_08000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793601243.6470692,
+        "name": "p1_u8000_own_d1"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3438158746436556,
+        "low": 0.343082832732833,
+        "high": 0.34454891655447817,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_00/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601263.6430418,
+        "name": "p1_u8000_saved00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33673774499797005,
+        "low": 0.3360624041126011,
+        "high": 0.337413085883339,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_01/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_01/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601283.4001207,
+        "name": "p1_u8000_saved01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.33666497301831594,
+        "low": 0.3359921385879434,
+        "high": 0.33733780744868846,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_02/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_02/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601303.247338,
+        "name": "p1_u8000_saved02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3366688723816176,
+        "low": 0.33599669316738984,
+        "high": 0.3373410515958453,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_03/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_03/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601322.8898132,
+        "name": "p1_u8000_saved03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.3365889601022324,
+        "low": 0.3359183473188123,
+        "high": 0.33725957288565245,
+        "target": 0,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p1_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p1_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_04/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793601342.4714592,
+        "name": "p1_u8000_saved04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6527362138782682,
+        "low": 0.6522951644700888,
+        "high": 0.6531772632864475,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793610594.1269937,
+        "name": "p2_u2000_own_d1"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6625381100844883,
+        "low": 0.6619061322110135,
+        "high": 0.6631700879579631,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_00/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610632.7590704,
+        "name": "p2_u2000_saved00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6619219490296703,
+        "low": 0.6613498057294,
+        "high": 0.6624940923299405,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_01/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_01/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610669.34747,
+        "name": "p2_u2000_saved01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6559333030363328,
+        "low": 0.6554026411201426,
+        "high": 0.656463964952523,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_02/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_02/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610705.6502025,
+        "name": "p2_u2000_saved02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6549117738329249,
+        "low": 0.6543890427879041,
+        "high": 0.6554345048779456,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_03/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_03/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610741.5765522,
+        "name": "p2_u2000_saved03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6532330343088142,
+        "low": 0.6527121970822566,
+        "high": 0.6537538715353718,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610777.0500815,
+        "name": "p2_u2000_saved04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6550860868790863,
+        "low": 0.6545869240579661,
+        "high": 0.6555852497002065,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_04000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793610806.9396975,
+        "name": "p2_u4000_own_d1"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.663946928217256,
+        "low": 0.6633114871196525,
+        "high": 0.6645823693148595,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_00/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610844.4960716,
+        "name": "p2_u4000_saved00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6633969653413062,
+        "low": 0.6628219668745617,
+        "high": 0.6639719638080507,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_01/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_01/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610880.1760247,
+        "name": "p2_u4000_saved01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6577214262272244,
+        "low": 0.6571901062904419,
+        "high": 0.6582527461640069,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_02/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_02/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610915.5760512,
+        "name": "p2_u4000_saved02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6569056830549451,
+        "low": 0.6563820786316997,
+        "high": 0.6574292874781905,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_03/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_03/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610950.548137,
+        "name": "p2_u4000_saved03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6555660826445131,
+        "low": 0.6550450588260548,
+        "high": 0.6560871064629714,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_04000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793610985.0614407,
+        "name": "p2_u4000_saved04"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.656698536033103,
+        "low": 0.6562353865805955,
+        "high": 0.6571616854856105,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_08000",
+        "metric": "target win rate vs own full receding D1",
+        "updated_unix": 1793611018.0803087,
+        "name": "p2_u8000_own_d1"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6647853421064327,
+        "low": 0.6641459886760391,
+        "high": 0.6654246955368263,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_00/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793611054.7958205,
+        "name": "p2_u8000_saved00"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6646250399554525,
+        "low": 0.664047267846099,
+        "high": 0.665202812064806,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_01/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_01/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793611089.791494,
+        "name": "p2_u8000_saved01"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6591612929674664,
+        "low": 0.6586286603741469,
+        "high": 0.6596939255607859,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_02/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_02/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793611124.232655,
+        "name": "p2_u8000_saved02"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6583943936432233,
+        "low": 0.6578697138056195,
+        "high": 0.658919073480827,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_03/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_03/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793611158.3418272,
+        "name": "p2_u8000_saved03"
+      },
+      {
+        "games": 1048576,
+        "win_rate": 0.6573580346315433,
+        "low": 0.6568365207980316,
+        "high": 0.657879548465055,
+        "target": 1,
+        "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/long_solve/solves/p2_04/policy_08000",
+        "attacker": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/attack_p2_04/policy_01000",
+        "oracle_policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+        "metric": "target win rate vs saved optimized early + frozen historical D1",
+        "updated_unix": 1793611191.8812282,
+        "name": "p2_u8000_saved04"
+      }
+    ]
+  }
+}

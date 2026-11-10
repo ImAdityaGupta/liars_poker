@@ -1,0 +1,7 @@
+{
+  "max_range_difference": 2.9802322387695312e-08,
+  "changed_state_rows": 361,
+  "mean_policy_difference_on_16_largest": 0.10265272855758667,
+  "repaired_range_error": 0.0,
+  "gpu_belief_batch_error": 0.0
+}

@@ -81,7 +81,7 @@ def exact_eval_tabular(spec: GameSpec, p1: TabularPolicy, p2: TabularPolicy) -> 
     p1.bind_rules(rules)
     p2.bind_rules(rules)
 
-    hands = tuple(possible_starting_hands(spec))
+    hands_by_player = [possible_starting_hands(spec, pid) for pid in (0, 1)]
 
     policy_cache: Dict[Tuple[int, Tuple[int, ...], Tuple[int, ...]], Dict[int, float]] = {}
 
@@ -113,11 +113,11 @@ def exact_eval_tabular(spec: GameSpec, p1: TabularPolicy, p2: TabularPolicy) -> 
 
     numerator = 0.0
     denominator = 0.0
-    for p1_hand in hands:
+    for p1_hand in hands_by_player[0]:
         weight_p1 = adjustment_factor(spec, (), p1_hand)
         if weight_p1 <= 0:
             continue
-        for p2_hand in hands:
+        for p2_hand in hands_by_player[1]:
             weight_pair = adjustment_factor(spec, p1_hand, p2_hand)
             if weight_pair <= 0:
                 continue

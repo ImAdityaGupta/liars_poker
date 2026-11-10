@@ -452,15 +452,15 @@ class NeuralBRTrainer:
         self,
         n: int,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        draw_count = 2 * self.spec.hand_size
+        draw_count = self.spec.total_cards
         order = torch.rand(
             (n, int(self.deck_ranks.numel())),
             device=self.device,
             generator=self.generator,
         ).topk(draw_count, dim=1).indices
         ranks = self.deck_ranks[order]
-        p1_ranks = ranks[:, : self.spec.hand_size]
-        p2_ranks = ranks[:, self.spec.hand_size :]
+        p1_ranks = ranks[:, : self.spec.hand_size_for(0)]
+        p2_ranks = ranks[:, self.spec.hand_size_for(0) :]
         p1 = torch.zeros((n, self.ranks), dtype=torch.float32, device=self.device)
         p2 = torch.zeros_like(p1)
         p1.scatter_add_(1, p1_ranks, torch.ones_like(p1_ranks, dtype=torch.float32))

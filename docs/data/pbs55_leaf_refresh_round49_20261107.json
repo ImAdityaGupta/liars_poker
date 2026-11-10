@@ -1,0 +1,493 @@
+{
+    "config":  {
+                   "checkpoint":  "artifacts/pbs55_weighted_overnight_20261107/round0049.pt",
+                   "sha256":  "e6aae3816cda4a021e48e729055b3b49792f5a94847de743151a5512c4e32200",
+                   "round":  49,
+                   "baseline":  "artifacts/pbs55_search_budget_round49_precision_20261107",
+                   "pool_seeds":  [
+                                      2026110749,
+                                      2036110768,
+                                      2046110787,
+                                      2056110806
+                                  ],
+                   "games_per_pool":  128,
+                   "games_per_seat":  512,
+                   "batches":  [
+                                   8,
+                                   8,
+                                   8
+                               ],
+                   "coefficients":  [
+                                        [
+                                            0.11508707630875038,
+                                            1.1687138200267433
+                                        ],
+                                        [
+                                            0.43626886708882084,
+                                            0.5186583061835794
+                                        ]
+                                    ],
+                   "opponent":  "showdown_5v5_74000",
+                   "variants":  [
+                                    "4096 / refresh4",
+                                    "4096 / refresh8"
+                                ],
+                   "method":  "alternating CFR+; cache raw conditional neural heads per half-step; fresh masses and zero-sum correction",
+                   "sampling":  "unchanged linear private draw over all updates; common streams across arms",
+                   "followup":  "8192 updates if solve benchmark predicts \u003e=1.7x early/middle speed and fixed-budget balanced loss is \u003c=1pp; choose qualifying refresh with smallest loss",
+                   "stopping":  "four complete paired pools per arm; training remains paused"
+               },
+    "evaluations":  [
+                        {
+                            "updates":  4096,
+                            "seats":  [
+                                          {
+                                              "games":  512,
+                                              "trajectories":  512,
+                                              "win_percent":  49.74190557122829,
+                                              "ci95":  [
+                                                           48.906140068732284,
+                                                           50.5776710737243
+                                                       ],
+                                              "variance":  0.009309507374092835,
+                                              "standard_error":  0.00426410970661228,
+                                              "raw_win_percent":  49.44785314273228,
+                                              "raw_variance":  0.023024681978322605,
+                                              "control_means":  [
+                                                                    0.005741253909497738,
+                                                                    0.0019506744244007384
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  512,
+                                              "trajectories":  512,
+                                              "win_percent":  46.19820058635922,
+                                              "ci95":  [
+                                                           45.38591593454554,
+                                                           47.010485238172905
+                                                       ],
+                                              "variance":  0.008793754010123516,
+                                              "standard_error":  0.004144309448029007,
+                                              "raw_win_percent":  46.48165090841111,
+                                              "raw_variance":  0.028719034633206252,
+                                              "control_means":  [
+                                                                    -0.0035898181206866636,
+                                                                    -0.002445497008011151
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "games_per_seat":  512,
+                            "balanced_win_percent":  47.970053078793754,
+                            "balanced_ci95":  [
+                                                  47.3873202217455,
+                                                  48.55278593584201
+                                              ],
+                            "seconds":  1897.1246213149861,
+                            "solve_seconds":  1892.1317477606935,
+                            "opening_seconds":  12.721278935030568,
+                            "search_queries":  1772,
+                            "label":  "4096 / refresh1"
+                        },
+                        {
+                            "updates":  4096,
+                            "seats":  [
+                                          {
+                                              "games":  512,
+                                              "trajectories":  512,
+                                              "win_percent":  50.74429047552537,
+                                              "ci95":  [
+                                                           49.87118273602433,
+                                                           51.6173982150264
+                                                       ],
+                                              "variance":  0.010159994999105144,
+                                              "standard_error":  0.004454631323984874,
+                                              "raw_win_percent":  50.92824427260416,
+                                              "raw_variance":  0.02243178066821965,
+                                              "control_means":  [
+                                                                    -0.0039133965433138015,
+                                                                    -0.001188619985814407
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  512,
+                                              "trajectories":  512,
+                                              "win_percent":  46.64460692803172,
+                                              "ci95":  [
+                                                           45.93302540145357,
+                                                           47.356188454609864
+                                                       ],
+                                              "variance":  0.006748498378572714,
+                                              "standard_error":  0.0036305179927456402,
+                                              "raw_win_percent":  46.07732558403113,
+                                              "raw_variance":  0.029720458528063248,
+                                              "control_means":  [
+                                                                    0.008770807588624033,
+                                                                    0.0035599220678619505
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "games_per_seat":  512,
+                            "balanced_win_percent":  48.69444870177854,
+                            "balanced_ci95":  [
+                                                  48.131273464009716,
+                                                  49.257623939547365
+                                              ],
+                            "seconds":  1336.5465848070453,
+                            "solve_seconds":  1331.7058326024562,
+                            "opening_seconds":  10.561234920984134,
+                            "search_queries":  1689,
+                            "label":  "4096 / refresh4"
+                        },
+                        {
+                            "updates":  4096,
+                            "seats":  [
+                                          {
+                                              "games":  512,
+                                              "trajectories":  512,
+                                              "win_percent":  50.01820778832773,
+                                              "ci95":  [
+                                                           49.12196195913038,
+                                                           50.914453617525076
+                                                       ],
+                                              "variance":  0.010705627140073474,
+                                              "standard_error":  0.004572682802027274,
+                                              "raw_win_percent":  50.84021616974287,
+                                              "raw_variance":  0.027226119613528697,
+                                              "control_means":  [
+                                                                    -0.008759356606890572,
+                                                                    -0.006170881997231495
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  512,
+                                              "trajectories":  512,
+                                              "win_percent":  44.605476361407256,
+                                              "ci95":  [
+                                                           43.83549142091099,
+                                                           45.37546130190353
+                                                       ],
+                                              "variance":  0.00790173172632793,
+                                              "standard_error":  0.0039284945943687186,
+                                              "raw_win_percent":  43.71328640091009,
+                                              "raw_variance":  0.038748173870635096,
+                                              "control_means":  [
+                                                                    0.014485221379272974,
+                                                                    0.00501765507903458
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ],
+                            "games_per_seat":  512,
+                            "balanced_win_percent":  47.31184207486749,
+                            "balanced_ci95":  [
+                                                  46.72105163085526,
+                                                  47.90263251887973
+                                              ],
+                            "seconds":  1221.159375121002,
+                            "solve_seconds":  1215.9600381026394,
+                            "opening_seconds":  10.022455473023001,
+                            "search_queries":  1686,
+                            "label":  "4096 / refresh8"
+                        }
+                    ],
+    "paired":  [
+                   {
+                       "candidate_updates":  4096,
+                       "baseline_updates":  4096,
+                       "seats":  [
+                                     {
+                                         "games":  512,
+                                         "delta_pp":  1.0023849042970705,
+                                         "standard_error_pp":  0.5396622090093164,
+                                         "ci95":  [
+                                                      -0.05535302536118958,
+                                                      2.0601228339553304
+                                                  ]
+                                     },
+                                     {
+                                         "games":  512,
+                                         "delta_pp":  0.44640634167249643,
+                                         "standard_error_pp":  0.5061419721339542,
+                                         "ci95":  [
+                                                      -0.5456319237100538,
+                                                      1.4384446070550465
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  0.7243956229847834,
+                       "balanced_standard_error_pp":  0.36993749329733516,
+                       "balanced_ci95":  [
+                                             -0.000681863877993516,
+                                             1.4494731098475604
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients",
+                       "candidate_label":  "4096 / refresh4",
+                       "baseline_label":  "4096 / refresh1",
+                       "games_per_seat":  512
+                   },
+                   {
+                       "candidate_updates":  4096,
+                       "baseline_updates":  4096,
+                       "seats":  [
+                                     {
+                                         "games":  512,
+                                         "delta_pp":  0.2763022170994267,
+                                         "standard_error_pp":  0.60307705561965,
+                                         "ci95":  [
+                                                      -0.9057288119150873,
+                                                      1.4583332461139407
+                                                  ]
+                                     },
+                                     {
+                                         "games":  512,
+                                         "delta_pp":  -1.5927242249519649,
+                                         "standard_error_pp":  0.5415686889793606,
+                                         "ci95":  [
+                                                      -2.6541988553515115,
+                                                      -0.531249594552418
+                                                  ]
+                                     }
+                                 ],
+                       "balanced_delta_pp":  -0.6582110039262691,
+                       "balanced_standard_error_pp":  0.4052772445800806,
+                       "balanced_ci95":  [
+                                             -1.452554403303227,
+                                             0.13613239545068878
+                                         ],
+                       "method":  "paired common uniforms; independent seats; fixed pilot control coefficients",
+                       "candidate_label":  "4096 / refresh8",
+                       "baseline_label":  "4096 / refresh1",
+                       "games_per_seat":  512
+                   }
+               ],
+    "status":  {
+                   "kind":  "leaf_refresh_complete_training_paused",
+                   "utc":  "2026-11-07T19:34:30Z"
+               },
+    "benchmark":  {
+                      "checks":  [
+                                     {
+                                         "actor":  0,
+                                         "refresh":  4,
+                                         "bitwise_graph_eager_and_reset":  true
+                                     },
+                                     {
+                                         "actor":  0,
+                                         "refresh":  8,
+                                         "bitwise_graph_eager_and_reset":  true
+                                     },
+                                     {
+                                         "actor":  1,
+                                         "refresh":  4,
+                                         "bitwise_graph_eager_and_reset":  true
+                                     },
+                                     {
+                                         "actor":  1,
+                                         "refresh":  8,
+                                         "bitwise_graph_eager_and_reset":  true
+                                     }
+                                 ],
+                      "timings":  [
+                                      {
+                                          "last":  -1,
+                                          "batch":  1,
+                                          "refresh":  1,
+                                          "updates":  256,
+                                          "seconds":  0.18969741597538814,
+                                          "repeats":  [
+                                                          0.18985978100681677,
+                                                          0.18969741597538814,
+                                                          0.18967268499545753
+                                                      ],
+                                          "setup_seconds":  0.04624396201688796,
+                                          "peak_gib":  0.4662184715270996
+                                      },
+                                      {
+                                          "last":  -1,
+                                          "batch":  1,
+                                          "refresh":  4,
+                                          "updates":  256,
+                                          "seconds":  0.1544021579902619,
+                                          "repeats":  [
+                                                          0.15447762998519465,
+                                                          0.1544021579902619,
+                                                          0.15438475698465481
+                                                      ],
+                                          "setup_seconds":  0.04794795496854931,
+                                          "peak_gib":  0.5016417503356934
+                                      },
+                                      {
+                                          "last":  -1,
+                                          "batch":  1,
+                                          "refresh":  8,
+                                          "updates":  256,
+                                          "seconds":  0.14714540698332712,
+                                          "repeats":  [
+                                                          0.1471499259932898,
+                                                          0.14710651396308094,
+                                                          0.14714540698332712
+                                                      ],
+                                          "setup_seconds":  0.04683679103618488,
+                                          "peak_gib":  0.5328917503356934
+                                      },
+                                      {
+                                          "last":  8,
+                                          "batch":  8,
+                                          "refresh":  1,
+                                          "updates":  256,
+                                          "seconds":  0.6274972560349852,
+                                          "repeats":  [
+                                                          0.6276843710220419,
+                                                          0.6274972560349852,
+                                                          0.6274817649973556
+                                                      ],
+                                          "setup_seconds":  0.0671606719843112,
+                                          "peak_gib":  0.806464672088623
+                                      },
+                                      {
+                                          "last":  8,
+                                          "batch":  8,
+                                          "refresh":  4,
+                                          "updates":  256,
+                                          "seconds":  0.4259207280119881,
+                                          "repeats":  [
+                                                          0.42599205899750814,
+                                                          0.4259207280119881,
+                                                          0.4258553350227885
+                                                      ],
+                                          "setup_seconds":  0.07594675099244341,
+                                          "peak_gib":  0.8635520935058594
+                                      },
+                                      {
+                                          "last":  8,
+                                          "batch":  8,
+                                          "refresh":  8,
+                                          "updates":  256,
+                                          "seconds":  0.3914987649768591,
+                                          "repeats":  [
+                                                          0.39165074098855257,
+                                                          0.3914987649768591,
+                                                          0.39141986396862194
+                                                      ],
+                                          "setup_seconds":  0.07062477798899636,
+                                          "peak_gib":  0.8948020935058594
+                                      },
+                                      {
+                                          "last":  35,
+                                          "batch":  8,
+                                          "refresh":  1,
+                                          "updates":  256,
+                                          "seconds":  0.2542530319769867,
+                                          "repeats":  [
+                                                          0.2542102290317416,
+                                                          0.2542530319769867,
+                                                          0.25425942294532433
+                                                      ],
+                                          "setup_seconds":  0.0383686629938893,
+                                          "peak_gib":  0.6648392677307129
+                                      },
+                                      {
+                                          "last":  35,
+                                          "batch":  8,
+                                          "refresh":  4,
+                                          "updates":  256,
+                                          "seconds":  0.19460348901338875,
+                                          "repeats":  [
+                                                          0.19449772499501705,
+                                                          0.19460348901338875,
+                                                          0.19461110897827893
+                                                      ],
+                                          "setup_seconds":  0.05102819995954633,
+                                          "peak_gib":  0.7033610343933105
+                                      },
+                                      {
+                                          "last":  35,
+                                          "batch":  8,
+                                          "refresh":  8,
+                                          "updates":  256,
+                                          "seconds":  0.18457669200142846,
+                                          "repeats":  [
+                                                          0.18457669200142846,
+                                                          0.18457292299717665,
+                                                          0.18460408400278538
+                                                      ],
+                                          "setup_seconds":  0.053851936012506485,
+                                          "peak_gib":  0.7346110343933105
+                                      },
+                                      {
+                                          "last":  55,
+                                          "batch":  8,
+                                          "refresh":  1,
+                                          "updates":  256,
+                                          "seconds":  0.14298111997777596,
+                                          "repeats":  [
+                                                          0.14298111997777596,
+                                                          0.1429903429816477,
+                                                          0.14297830098075792
+                                                      ],
+                                          "setup_seconds":  0.031245855032466352,
+                                          "peak_gib":  0.6673531532287598
+                                      },
+                                      {
+                                          "last":  55,
+                                          "batch":  8,
+                                          "refresh":  4,
+                                          "updates":  256,
+                                          "seconds":  0.12264680996304378,
+                                          "repeats":  [
+                                                          0.12264717899961397,
+                                                          0.12264680996304378,
+                                                          0.12263158900896087
+                                                      ],
+                                          "setup_seconds":  0.04708087904145941,
+                                          "peak_gib":  0.6995701789855957
+                                      },
+                                      {
+                                          "last":  55,
+                                          "batch":  8,
+                                          "refresh":  8,
+                                          "updates":  256,
+                                          "seconds":  0.11911338102072477,
+                                          "repeats":  [
+                                                          0.11912709299940616,
+                                                          0.11910849099513143,
+                                                          0.11911338102072477
+                                                      ],
+                                          "setup_seconds":  0.046777150011621416,
+                                          "peak_gib":  0.7308201789855957
+                                      }
+                                  ]
+                  },
+    "followup":  {
+                     "note":  "No arm met both speed and fixed-budget strength gates; no longer search launched"
+                 }
+}

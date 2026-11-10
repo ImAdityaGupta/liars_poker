@@ -61,7 +61,8 @@ def settings(args):
 
 def make_trainer(config):
     trainer = DeepCFRPlusTrainer(
-        SPEC, device="cuda", seed=config["seed"],
+        GameSpec.from_dict(config["spec"]) if "spec" in config else SPEC,
+        device=config.get("device", "cuda"), seed=config["seed"],
         regret_hidden_sizes=(2048, 2048), strategy_hidden_sizes=(1024, 1024),
         learning_rate=1e-3, batch_size=1024, regret_batch_size=config["regret_batch_size"],
         regret_train_steps=config["regret_train_steps"],

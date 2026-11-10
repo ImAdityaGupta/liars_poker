@@ -1,0 +1,140 @@
+{
+  "started": 1793311180.0119271,
+  "rotation_before": {
+    "stage": "paused",
+    "next_index": 1,
+    "visit": 17,
+    "updated_unix": 1793311139.1654513,
+    "allocation": "4v3-hybrid",
+    "error": null,
+    "visit_started_unix": 1793309359.0033567,
+    "visit_deadline_unix": 1793312959.0033567,
+    "traversal_batch": 4096,
+    "traversal_inference_rows": 65536,
+    "evaluation_settings": {
+      "trajectory_batch": 65536,
+      "inference_rows": 65536,
+      "seconds": 2.694654870778322,
+      "games_both_seats_per_s": 48641.47962746014
+    },
+    "intended_edges_per_update": 8000000,
+    "publication_interval": 500
+  },
+  "arms": [
+    {
+      "game": "3v4-hybrid",
+      "target": 12000000,
+      "batch": 4096,
+      "actual_max_batch": 4096,
+      "source_iteration": 19500,
+      "roots_per_seat": [
+        16980,
+        16980
+      ],
+      "inference_rows": 65536,
+      "measured_updates": 6,
+      "median_s": 2.775935218669474,
+      "edges_per_s": 4317074.241535025,
+      "mean_edges": 11985763.833333334,
+      "median_traversal_s": 2.0821857410483062,
+      "peak_GiB": 15.56746768951416
+    },
+    {
+      "game": "3v4-hybrid",
+      "target": 12000000,
+      "batch": 8192,
+      "actual_max_batch": 8192,
+      "source_iteration": 19500,
+      "roots_per_seat": [
+        16980,
+        16980
+      ],
+      "inference_rows": 65536,
+      "measured_updates": 6,
+      "median_s": 2.792662932071835,
+      "edges_per_s": 4290058.68049245,
+      "mean_edges": 11954498.666666666,
+      "median_traversal_s": 2.0187060269527137,
+      "peak_GiB": 19.75447416305542
+    },
+    {
+      "game": "3v4-hybrid",
+      "target": 16000000,
+      "batch": 8192,
+      "actual_max_batch": 8192,
+      "source_iteration": 19500,
+      "roots_per_seat": [
+        22640,
+        22640
+      ],
+      "inference_rows": 65536,
+      "measured_updates": 6,
+      "median_s": 3.492848113644868,
+      "edges_per_s": 4565584.372039981,
+      "mean_edges": 15983083.5,
+      "median_traversal_s": 2.6017225333489478,
+      "peak_GiB": 19.82017469406128
+    },
+    {
+      "game": "3v4-hybrid",
+      "target": 8000000,
+      "batch": 16384,
+      "actual_max_batch": 11320,
+      "source_iteration": 19500,
+      "roots_per_seat": [
+        11320,
+        11320
+      ],
+      "inference_rows": 65536,
+      "measured_updates": 6,
+      "median_s": 1.805012219119817,
+      "edges_per_s": 4369493.387548598,
+      "mean_edges": 7996311.333333333,
+      "median_traversal_s": 1.2808562912978232,
+      "peak_GiB": 22.91677951812744
+    },
+    {
+      "game": "3v4-hybrid",
+      "target": 8000000,
+      "batch": 4096,
+      "actual_max_batch": 4096,
+      "source_iteration": 19500,
+      "roots_per_seat": [
+        11320,
+        11320
+      ],
+      "inference_rows": 65536,
+      "measured_updates": 6,
+      "median_s": 1.8667146735824645,
+      "edges_per_s": 4276108.987256228,
+      "mean_edges": 7989503.333333333,
+      "median_traversal_s": 1.3548345183953643,
+      "peak_GiB": 15.571953296661377
+    },
+    {
+      "game": "3v4-hybrid",
+      "target": 8000000,
+      "batch": 8192,
+      "actual_max_batch": 8192,
+      "source_iteration": 19500,
+      "roots_per_seat": [
+        11320,
+        11320
+      ],
+      "inference_rows": 65536,
+      "measured_updates": 6,
+      "median_s": 1.8464656341820955,
+      "edges_per_s": 4310152.475337851,
+      "mean_edges": 8002467.333333333,
+      "median_traversal_s": 1.306313630193472,
+      "peak_GiB": 19.771748065948486
+    }
+  ],
+  "stage": "complete",
+  "current": {
+    "target": 16000000,
+    "batch": 16384
+  },
+  "scope": "Representative 3v4 only; bounded high-throughput batches",
+  "finished": 1793311669.591065
+}

@@ -1,0 +1,195 @@
+{
+  "time": 1793307094.985028,
+  "rotation_before": {
+    "stage": "paused",
+    "next_index": 0,
+    "visit": 40,
+    "updated_unix": 1793307083.2403796,
+    "allocation": "2v4-hybrid",
+    "error": null,
+    "visit_started_unix": 1793306963.2276201,
+    "visit_deadline_unix": 1793310563.2276201,
+    "traversal_batch": 8192,
+    "evaluation_settings": {
+      "trajectory_batch": 65536,
+      "inference_rows": 65536,
+      "seconds": 1.558026985032484,
+      "games_both_seats_per_s": 84126.91260111083
+    },
+    "traversal_inference_rows": 131072,
+    "intended_edges_per_update": 4000000,
+    "publication_interval": 500
+  },
+  "summaries": {
+    "2v4-hybrid": {
+      "checkpoint_id": "4b0d136a40de4409bf1cd6957a326a9a",
+      "cumulative_full_claim_edges": 102704224192,
+      "cumulative_intended_edges": 34992000000,
+      "cumulative_roots": [
+        48079014,
+        48079076
+      ],
+      "cumulative_sampled_claim_edges": 34946622506,
+      "edge_controller": {
+        "block_edges": 11943846,
+        "block_iterations": 3,
+        "last_iteration_edges": 3983990,
+        "last_mean_edges": 4010152.8,
+        "last_roots": [
+          5778,
+          5777
+        ],
+        "limits": [],
+        "nominal_k": 11555,
+        "observations": 9623,
+        "target_edges": 4000000,
+        "updates": 1924
+      },
+      "iteration": 9623,
+      "measured_training_s": 9322.799907437526,
+      "next_checkpoint_s": 9600,
+      "next_q_fit_iteration": 9625,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 2427.5873247821582,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        66.1822429906542,
+        2.247879522243379
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 2,
+        "hand_size_p2": 4,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "paused",
+      "traversal_batch_size": 8192,
+      "updated_utc": "2026-10-29T20:51:18.596154+00:00"
+    },
+    "4v2-hybrid": {
+      "checkpoint_id": "d261152d64904d4983872b7e0c651b5e",
+      "cumulative_full_claim_edges": 120861841798,
+      "cumulative_intended_edges": 37296000000,
+      "cumulative_roots": [
+        54591461,
+        54591395
+      ],
+      "cumulative_sampled_claim_edges": 37250866471,
+      "edge_controller": {
+        "block_edges": 16041350,
+        "block_iterations": 4,
+        "last_iteration_edges": 4014979,
+        "last_mean_edges": 3989332.6,
+        "last_roots": [
+          5944,
+          5945
+        ],
+        "limits": [],
+        "nominal_k": 11889,
+        "observations": 10199,
+        "target_edges": 4000000,
+        "updates": 2039
+      },
+      "iteration": 10199,
+      "measured_training_s": 8845.71432204824,
+      "next_checkpoint_s": 9000,
+      "next_q_fit_iteration": 10200,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 2561.1330972603755,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        46.754878869448184,
+        2.3747687132043733
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 4,
+        "hand_size_p2": 2,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "paused",
+      "traversal_batch_size": 8192,
+      "updated_utc": "2026-10-29T19:47:50.530959+00:00"
+    },
+    "3v3-hybrid": {
+      "checkpoint_id": "f546a2fc27b049c381bbcbae57d8dd25",
+      "cumulative_full_claim_edges": 103377628306,
+      "cumulative_intended_edges": 36500000000,
+      "cumulative_roots": [
+        53177110,
+        53177235
+      ],
+      "cumulative_sampled_claim_edges": 36454637415,
+      "edge_controller": {
+        "block_edges": 0,
+        "block_iterations": 0,
+        "last_iteration_edges": 4043204,
+        "last_mean_edges": 4018842.0,
+        "last_roots": [
+          6007,
+          6007
+        ],
+        "limits": [],
+        "nominal_k": 11958,
+        "observations": 10000,
+        "target_edges": 4000000,
+        "updates": 2000
+      },
+      "iteration": 10000,
+      "measured_training_s": 9475.056986968615,
+      "next_checkpoint_s": 9600,
+      "next_q_fit_iteration": 10025,
+      "next_q_fit_s": 30.0,
+      "next_snapshot_s": 1800,
+      "o4_wall_s": 2556.992173866136,
+      "pending_snapshot": null,
+      "q_record_limit_per_layer": 512,
+      "q_record_reference_batch": 512,
+      "regret_records_per_root": [
+        64.87930747461296,
+        1.273680705843183
+      ],
+      "spec": {
+        "claim_kinds": [
+          "RankHigh",
+          "Pair",
+          "TwoPair",
+          "Trips",
+          "FullHouse",
+          "Quads"
+        ],
+        "hand_size": 3,
+        "ranks": 6,
+        "suit_symmetry": true,
+        "suits": 4
+      },
+      "status": "paused",
+      "traversal_batch_size": 8192,
+      "updated_utc": "2026-10-29T20:49:19.485017+00:00"
+    }
+  }
+}

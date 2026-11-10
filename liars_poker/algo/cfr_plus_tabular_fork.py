@@ -19,6 +19,7 @@ from liars_poker.algo.regret_readers import TableRegretReader
 class TabularRegretFork(DeepCFRPlusTrainer):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+        self.spec.require_symmetric_hands("TabularRegretFork")
         if (self.spec.ranks, self.spec.hand_size, self.encoder.k) != (4, 2, 18):
             raise ValueError("The compact regret table is specific to the 18-claim game")
         if self.device.type != "cpu" or self.traversal_backend != "gpu_native":

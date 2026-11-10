@@ -4,7 +4,7 @@ import random
 from functools import lru_cache
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from .core import GameSpec, generate_deck, card_rank
+from .core import GameSpec, generate_deck, card_rank, validate_deal
 from .infoset import CALL, EXACT, NO_CLAIM, InfoSet, is_terminal_action
 
 
@@ -234,15 +234,15 @@ class Rules:
         if kind == "RankHigh":
             return S >= 1
         if kind == "Pair":
-            return S >= 2 and (self.spec.hand_size * 2) >= 2
+            return S >= 2 and self.spec.total_cards >= 2
         if kind == "TwoPair":
-            return self.spec.ranks >= 2 and S >= 2 and (self.spec.hand_size * 2) >= 4
+            return self.spec.ranks >= 2 and S >= 2 and self.spec.total_cards >= 4
         if kind == "Trips":
-            return S >= 3 and (self.spec.hand_size * 2) >= 3
+            return S >= 3 and self.spec.total_cards >= 3
         if kind == "FullHouse":
-            return self.spec.ranks >= 2 and S >= 3 and (self.spec.hand_size * 2) >= 5
+            return self.spec.ranks >= 2 and S >= 3 and self.spec.total_cards >= 5
         if kind == "Quads":
-            return S >= 4 and (self.spec.hand_size * 2) >= 4
+            return S >= 4 and self.spec.total_cards >= 4
         return False
 
 
@@ -289,12 +289,11 @@ class Env:
         if hands is None:
             deck = list(generate_deck(self.spec))
             self._rng.shuffle(deck)
-            k = self.spec.hand_size
+            k = self.spec.hand_size_for(0)
             self._p1_hand = tuple(sorted(deck[:k]))
-            self._p2_hand = tuple(sorted(deck[k : 2 * k]))
+            self._p2_hand = tuple(sorted(deck[k : self.spec.total_cards]))
         else:
-            if len(hands) != 2:
-                raise ValueError("hands must be a tuple of (p1_hand, p2_hand)")
+            validate_deal(self.spec, hands)
             self._p1_hand = tuple(sorted(hands[0]))
             self._p2_hand = tuple(sorted(hands[1]))
 
@@ -320,12 +319,11 @@ class Env:
         if hands is None:
             deck = list(generate_deck(self.spec))
             self._rng.shuffle(deck)
-            k = self.spec.hand_size
+            k = self.spec.hand_size_for(0)
             self._p1_hand = tuple(sorted(deck[:k]))
-            self._p2_hand = tuple(sorted(deck[k : 2 * k]))
+            self._p2_hand = tuple(sorted(deck[k : self.spec.total_cards]))
         else:
-            if len(hands) != 2:
-                raise ValueError("hands must be a tuple of (p1_hand, p2_hand)")
+            validate_deal(self.spec, hands)
             self._p1_hand = tuple(sorted(hands[0]))
             self._p2_hand = tuple(sorted(hands[1]))
 

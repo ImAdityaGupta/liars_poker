@@ -1,0 +1,379 @@
+{
+  "kind": "complete",
+  "results": [
+    {
+      "seats": [
+        {
+          "games": 1024,
+          "win_percent": 50.48828125,
+          "ci95": [
+            47.429829962844444,
+            53.54308259488819
+          ]
+        },
+        {
+          "games": 1024,
+          "win_percent": 46.97265625,
+          "ci95": [
+            43.93278664905185,
+            50.03515549300583
+          ]
+        }
+      ],
+      "gap_percent": null,
+      "gap_ci95": null,
+      "particles": 1,
+      "updates": 512,
+      "seconds": 93.28586580199772,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 810421,
+      "batch": 1024,
+      "metric": "fresh-randomness fixed-opponent wins",
+      "label": "binary_1024",
+      "method": "binary",
+      "complete": true,
+      "trajectories_per_second": 21.954022534849454
+    },
+    {
+      "seats": [
+        {
+          "games": 1024,
+          "trajectories": 1024,
+          "win_percent": 50.34419410595525,
+          "ci95": [
+            49.11563940782911,
+            51.5727488040814
+          ],
+          "variance": 0.040232480367522194,
+          "standard_error": 0.0062681362149293145,
+          "integrated_terminal_variance": 0.20979496220582927,
+          "ci_method": "independent-trajectory normal interval; fractional scores",
+          "paired_binary_diagnostic": {
+            "games": 1024,
+            "trajectories": 1024,
+            "win_percent": 50.390625,
+            "ci95": [
+              47.326722049722555,
+              53.454527950277445
+            ],
+            "variance": 0.2502291055718475,
+            "standard_error": 0.01563215790957881,
+            "integrated_terminal_variance": 0.0,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          "variance_reduction_factor": 6.213590381654579
+        },
+        {
+          "games": 1024,
+          "trajectories": 1024,
+          "win_percent": 48.63888553068095,
+          "ci95": [
+            47.38738326079122,
+            49.89038780057069
+          ],
+          "variance": 0.041749482556645734,
+          "standard_error": 0.006385215662702737,
+          "integrated_terminal_variance": 0.2081060251625545,
+          "ci_method": "independent-trajectory normal interval; fractional scores",
+          "paired_binary_diagnostic": {
+            "games": 1024,
+            "trajectories": 1024,
+            "win_percent": 47.36328125,
+            "ci95": [
+              44.30354811438317,
+              50.42301438561684
+            ],
+            "variance": 0.24954847110215053,
+            "standard_error": 0.01561088334498384,
+            "integrated_terminal_variance": 0.0,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          "variance_reduction_factor": 5.983660669355415
+        }
+      ],
+      "gap_percent": 1.0169203633637949,
+      "gap_ci95": [
+        -0.7368198049128478,
+        2.770660531640438
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 1024,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 810421,
+      "seconds": 90.16196946600394,
+      "seat_seconds": [
+        46.86995764700987,
+        42.76396167099301
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability",
+      "label": "range_1024",
+      "method": "range",
+      "trajectories_per_second": 22.714676843568835
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 50.13589327558442,
+          "ci95": [
+            49.27515952676116,
+            50.99662702440768
+          ],
+          "variance": 0.03949621451666338,
+          "standard_error": 0.004391498718486041,
+          "integrated_terminal_variance": 0.2105212240460962,
+          "ci_method": "independent-trajectory normal interval; fractional scores",
+          "paired_binary_diagnostic": {
+            "games": 2048,
+            "trajectories": 2048,
+            "win_percent": 50.732421875,
+            "ci95": [
+              48.566610877570845,
+              52.89823287242916
+            ],
+            "variance": 0.25006845955972157,
+            "standard_error": 0.011050056109332445,
+            "integrated_terminal_variance": 0.0,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          "variance_reduction_factor": 6.329673776617031
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.15432432407333,
+          "ci95": [
+            47.271888222972265,
+            49.03676042517439
+          ],
+          "variance": 0.041513021442476254,
+          "standard_error": 0.0045022250056176785,
+          "integrated_terminal_variance": 0.2081665967174542,
+          "ci_method": "independent-trajectory normal interval; fractional scores",
+          "paired_binary_diagnostic": {
+            "games": 2048,
+            "trajectories": 2048,
+            "win_percent": 48.53515625,
+            "ci95": [
+              46.37004261338818,
+              50.700269886611814
+            ],
+            "variance": 0.2499074484000977,
+            "standard_error": 0.01104649814597867,
+            "integrated_terminal_variance": 0.0,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          "variance_reduction_factor": 6.01400089549919
+        }
+      ],
+      "gap_percent": 1.7097824003422488,
+      "gap_ci95": [
+        0.4770796547909142,
+        2.9424851458935835
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 810421,
+      "seconds": 154.977040622005,
+      "seat_seconds": [
+        85.80826207700011,
+        68.64096746500582
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability",
+      "label": "range_2048",
+      "method": "range",
+      "trajectories_per_second": 26.42972135459924
+    },
+    {
+      "seats": [
+        {
+          "games": 4096,
+          "trajectories": 4096,
+          "win_percent": 49.80808244822594,
+          "ci95": [
+            49.23240213938851,
+            50.383762757063366
+          ],
+          "variance": 0.03533544414980754,
+          "standard_error": 0.0029371444328440176,
+          "integrated_terminal_variance": 0.21466949943294394,
+          "ci_method": "independent-trajectory normal interval; fractional scores",
+          "paired_binary_diagnostic": {
+            "games": 4096,
+            "trajectories": 4096,
+            "win_percent": 49.31640625,
+            "ci95": [
+              47.78511243051481,
+              50.84770006948519
+            ],
+            "variance": 0.2500143086080586,
+            "standard_error": 0.007812723568802003,
+            "integrated_terminal_variance": 0.0,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          "variance_reduction_factor": 7.074944797791475
+        },
+        {
+          "games": 4096,
+          "trajectories": 4096,
+          "win_percent": 48.798035464673184,
+          "ci95": [
+            48.18216491880002,
+            49.41390601054635
+          ],
+          "variance": 0.04044144585346609,
+          "standard_error": 0.0031421966626181863,
+          "integrated_terminal_variance": 0.20942395567198213,
+          "ci_method": "independent-trajectory normal interval; fractional scores",
+          "paired_binary_diagnostic": {
+            "games": 4096,
+            "trajectories": 4096,
+            "win_percent": 49.3408203125,
+            "ci95": [
+              47.80951645122606,
+              50.87212417377395
+            ],
+            "variance": 0.25001758766407206,
+            "standard_error": 0.007812774802418078,
+            "integrated_terminal_variance": 0.0,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          "variance_reduction_factor": 6.178204632715114
+        }
+      ],
+      "gap_percent": 1.3938820871008772,
+      "gap_ci95": [
+        0.5508492601853026,
+        2.236914914016452
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 4096,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 810421,
+      "seconds": 269.15786942400155,
+      "seat_seconds": [
+        158.76025491699693,
+        109.86948419299733
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability",
+      "label": "range_4096",
+      "method": "range",
+      "trajectories_per_second": 30.435669659337467
+    },
+    {
+      "seats": [
+        null,
+        {
+          "games": 512,
+          "trajectories": 512,
+          "win_percent": 48.47369248380455,
+          "ci95": [
+            46.20968784768632,
+            50.73769711992278
+          ],
+          "variance": 0.06831442888616177,
+          "standard_error": 0.011551044061827689,
+          "integrated_terminal_variance": 0.18158603626935702,
+          "ci_method": "independent-trajectory normal interval; fractional scores",
+          "paired_binary_diagnostic": {
+            "games": 512,
+            "trajectories": 512,
+            "win_percent": 48.828125,
+            "ci95": [
+              44.494051118596886,
+              53.162198881403114
+            ],
+            "variance": 0.2503516389432485,
+            "standard_error": 0.022112621843893416,
+            "integrated_terminal_variance": 0.0,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          "variance_reduction_factor": 3.6561388656678795
+        }
+      ],
+      "gap_percent": null,
+      "gap_ci95": null,
+      "updates": 512,
+      "particles": 128,
+      "batch": 256,
+      "opponent": "d1",
+      "seed": 810421,
+      "seconds": 1015.2864903339942,
+      "seat_seconds": [
+        902.7614260789996,
+        112.15721188700991
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 255,
+          "requested_particles": 109312,
+          "skipped_particles": 1283
+        },
+        {
+          "defender": 1,
+          "queried_histories": 846,
+          "requested_particles": 9344,
+          "skipped_particles": 295
+        }
+      ],
+      "complete": false,
+      "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability",
+      "label": "range_d1_512",
+      "method": "range",
+      "trajectories_per_second": 0.5042911580863936
+    }
+  ],
+  "current": null,
+  "selected_batch": 4096
+}

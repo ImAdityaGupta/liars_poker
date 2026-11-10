@@ -1,0 +1,930 @@
+﻿{
+    "benchmarks":  [
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  8,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  0.6460700720199384,
+                           "repeats":  [
+                                           0.6460700720199384,
+                                           0.6473743650130928
+                                       ],
+                           "capture_seconds":  0.0969038040493615,
+                           "milliseconds_per_root_update":  1.2618556094139421,
+                           "peak_gib":  4.435832500457764,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  8,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  0.2954973849700764,
+                           "repeats":  [
+                                           0.2954973849700764,
+                                           0.29555974603863433
+                                       ],
+                           "capture_seconds":  0.06639793596696109,
+                           "milliseconds_per_root_update":  0.5771433300196804,
+                           "peak_gib":  1.9459943771362305,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  8,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  0.12703934899764135,
+                           "repeats":  [
+                                           0.1270861109951511,
+                                           0.12703934899764135
+                                       ],
+                           "capture_seconds":  0.05862682801671326,
+                           "milliseconds_per_root_update":  0.24812372851101827,
+                           "peak_gib":  0.7465147972106934,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  1.1782899620011449,
+                           "repeats":  [
+                                           1.1782899620011449,
+                                           1.1798758130171336
+                                       ],
+                           "capture_seconds":  0.12911138497292995,
+                           "milliseconds_per_root_update":  1.150673791016743,
+                           "peak_gib":  8.384919166564941,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  0.47043631999986246,
+                           "repeats":  [
+                                           0.47043631999986246,
+                                           0.4706959879840724
+                                       ],
+                           "capture_seconds":  0.07633568497840315,
+                           "milliseconds_per_root_update":  0.4594104687498657,
+                           "peak_gib":  3.386298656463623,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  0.1402687430381775,
+                           "repeats":  [
+                                           0.1402687430381775,
+                                           0.14029071398545057
+                                       ],
+                           "capture_seconds":  0.057799231028184295,
+                           "milliseconds_per_root_update":  0.1369811943732202,
+                           "peak_gib":  0.9688425064086914,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  2.341256773972418,
+                           "repeats":  [
+                                           2.341256773972418,
+                                           2.341930171009153
+                                       ],
+                           "capture_seconds":  0.20934701699297875,
+                           "milliseconds_per_root_update":  1.1431917841662198,
+                           "peak_gib":  10.368326187133789,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  0.8356808160315268,
+                           "repeats":  [
+                                           0.8356808160315268,
+                                           0.8358387910411693
+                                       ],
+                           "capture_seconds":  0.09269552899058908,
+                           "milliseconds_per_root_update":  0.40804727345289393,
+                           "peak_gib":  6.168123722076416,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  true,
+                           "updates":  64,
+                           "seconds":  0.17492464499082416,
+                           "repeats":  [
+                                           0.17495233699446544,
+                                           0.17492464499082416
+                                       ],
+                           "capture_seconds":  0.05986672802828252,
+                           "milliseconds_per_root_update":  0.08541242431192586,
+                           "peak_gib":  1.318070411682129,
+                           "model":  "wide_cached"
+                       },
+                       {
+                           "model":  "wide_cached",
+                           "batch":  64,
+                           "last":  8,
+                           "oom":  true
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  8,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.3684476860216819,
+                           "repeats":  [
+                                           0.36847757699433714,
+                                           0.3684476860216819
+                                       ],
+                           "capture_seconds":  0.12503681698581204,
+                           "milliseconds_per_root_update":  0.7196243867610974,
+                           "peak_gib":  1.2012815475463867,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  8,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.20393200498074293,
+                           "repeats":  [
+                                           0.20393200498074293,
+                                           0.20404607796808705
+                                       ],
+                           "capture_seconds":  0.05784930399386212,
+                           "milliseconds_per_root_update":  0.39830469722801354,
+                           "peak_gib":  0.9795513153076172,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  8,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.1287444549961947,
+                           "repeats":  [
+                                           0.128759176004678,
+                                           0.1287444549961947
+                                       ],
+                           "capture_seconds":  0.05815394298406318,
+                           "milliseconds_per_root_update":  0.25145401366444275,
+                           "peak_gib":  0.8776378631591797,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.6036637849756517,
+                           "repeats":  [
+                                           0.6036637849756517,
+                                           0.6039352840161882
+                                       ],
+                           "capture_seconds":  0.06519885902525857,
+                           "milliseconds_per_root_update":  0.5895154150152848,
+                           "peak_gib":  1.6796588897705078,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.27679520001402125,
+                           "repeats":  [
+                                           0.2768462120438926,
+                                           0.27679520001402125
+                                       ],
+                           "capture_seconds":  0.06193064496619627,
+                           "milliseconds_per_root_update":  0.2703078125136926,
+                           "peak_gib":  1.2115612030029297,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.13215923501411453,
+                           "repeats":  [
+                                           0.13216738600749522,
+                                           0.13215923501411453
+                                       ],
+                           "capture_seconds":  0.05660547298612073,
+                           "milliseconds_per_root_update":  0.12906175294347122,
+                           "peak_gib":  0.9868159294128418,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  1.3120711200172082,
+                           "repeats":  [
+                                           1.3120711200172082,
+                                           1.3122880089795217
+                                       ],
+                           "capture_seconds":  0.0733142290264368,
+                           "milliseconds_per_root_update":  0.6406597265709024,
+                           "peak_gib":  2.520738124847412,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.43184086098335683,
+                           "repeats":  [
+                                           0.43184086098335683,
+                                           0.4319087329786271
+                                       ],
+                           "capture_seconds":  0.06377537501975894,
+                           "milliseconds_per_root_update":  0.2108597954020297,
+                           "peak_gib":  1.5743703842163086,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.14370003598742187,
+                           "repeats":  [
+                                           0.14371847599977627,
+                                           0.14370003598742187
+                                       ],
+                           "capture_seconds":  0.05644468899117783,
+                           "milliseconds_per_root_update":  0.07016603319698334,
+                           "peak_gib":  1.1115741729736328,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  64,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  3.141992521996144,
+                           "repeats":  [
+                                           3.141992521996144,
+                                           3.1423478219658136
+                                       ],
+                           "capture_seconds":  0.13324159098556265,
+                           "milliseconds_per_root_update":  0.7670880180654649,
+                           "peak_gib":  4.125742435455322,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  64,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.8714365269988775,
+                           "repeats":  [
+                                           0.8714365269988775,
+                                           0.8715231709647924
+                                       ],
+                           "capture_seconds":  0.06901794305304065,
+                           "milliseconds_per_root_update":  0.21275305834933533,
+                           "peak_gib":  2.2129626274108887,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  64,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.17835306702181697,
+                           "repeats":  [
+                                           0.17835306702181697,
+                                           0.1784072599839419
+                                       ],
+                           "capture_seconds":  0.05779391195392236,
+                           "milliseconds_per_root_update":  0.04354322925337328,
+                           "peak_gib":  1.2675533294677734,
+                           "model":  "compact616"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.4836569499457255,
+                           "repeats":  [
+                                           0.4836839910130948,
+                                           0.4836569499457255
+                                       ],
+                           "capture_seconds":  0.05692958500003442,
+                           "milliseconds_per_root_update":  0.47232124018137256,
+                           "peak_gib":  1.1042938232421875,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.23002885497407988,
+                           "repeats":  [
+                                           0.23005620599724352,
+                                           0.23002885497407988
+                                       ],
+                           "capture_seconds":  0.05379931500647217,
+                           "milliseconds_per_root_update":  0.22463755368562488,
+                           "peak_gib":  0.6711645126342773,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  16,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.11336916399886832,
+                           "repeats":  [
+                                           0.11338045500451699,
+                                           0.11336916399886832
+                                       ],
+                           "capture_seconds":  0.048970727948471904,
+                           "milliseconds_per_root_update":  0.11071207421764484,
+                           "peak_gib":  0.46082210540771484,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  1.031746231019497,
+                           "repeats":  [
+                                           1.0318002720014192,
+                                           1.031746231019497
+                                       ],
+                           "capture_seconds":  0.06238289101747796,
+                           "milliseconds_per_root_update":  0.5037823393649887,
+                           "peak_gib":  1.894996166229248,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.348745133029297,
+                           "repeats":  [
+                                           0.3487697829841636,
+                                           0.348745133029297
+                                       ],
+                           "capture_seconds":  0.055724326986819506,
+                           "milliseconds_per_root_update":  0.17028570948696142,
+                           "peak_gib":  1.014585018157959,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  32,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.12334738700883463,
+                           "repeats":  [
+                                           0.12342643894953653,
+                                           0.12334738700883463
+                                       ],
+                           "capture_seconds":  0.04873294202843681,
+                           "milliseconds_per_root_update":  0.060228216312907534,
+                           "peak_gib":  0.5839710235595703,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  8,
+                           "actor":  0,
+                           "batch":  64,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  2.3867740069981664,
+                           "repeats":  [
+                                           2.3867740069981664,
+                                           2.386974597000517
+                                       ],
+                           "capture_seconds":  0.10648332204436883,
+                           "milliseconds_per_root_update":  0.5827084978022867,
+                           "peak_gib":  3.4010634422302246,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  32,
+                           "actor":  0,
+                           "batch":  64,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.6962940500234254,
+                           "repeats":  [
+                                           0.6962940500234254,
+                                           0.6968390980036929
+                                       ],
+                           "capture_seconds":  0.05830415996024385,
+                           "milliseconds_per_root_update":  0.16999366455650033,
+                           "peak_gib":  1.6184086799621582,
+                           "model":  "compact_boundary"
+                       },
+                       {
+                           "last":  56,
+                           "actor":  0,
+                           "batch":  64,
+                           "cached":  false,
+                           "updates":  64,
+                           "seconds":  0.1510485410108231,
+                           "repeats":  [
+                                           0.1510604599607177,
+                                           0.1510485410108231
+                                       ],
+                           "capture_seconds":  0.04974088299786672,
+                           "milliseconds_per_root_update":  0.036877085207720484,
+                           "peak_gib":  0.735771656036377,
+                           "model":  "compact_boundary"
+                       }
+                   ],
+    "fits":  [
+                 {
+                     "model":  "compact616",
+                     "fit":  {
+                                 "seconds":  46.03430201194715,
+                                 "selected_step":  8000,
+                                 "rmse":  {
+                                              "all":  0.23674925537562827,
+                                              "early":  0.0664543190096186,
+                                              "middle":  0.12934093982711203,
+                                              "late":  0.27667572560127573
+                                          },
+                                 "optimizer_step":  8000.0,
+                                 "rows":  12294
+                             },
+                     "heldout":  {
+                                     "rows":  1830,
+                                     "all":  0.2367493063211441,
+                                     "reachable":  0.2223982959985733,
+                                     "early":  0.06645431369543076,
+                                     "middle":  0.1293409913778305,
+                                     "late":  0.2766757905483246
+                                 },
+                     "parameters":  1093612
+                 },
+                 {
+                     "model":  "wide_fresh",
+                     "fit":  {
+                                 "seconds":  44.68157510005403,
+                                 "selected_step":  7000,
+                                 "rmse":  {
+                                              "all":  0.2516237071095678,
+                                              "early":  0.06099739550795438,
+                                              "middle":  0.12465592604653578,
+                                              "late":  0.2959321228934186
+                                          },
+                                 "optimizer_step":  7000.0,
+                                 "rows":  12294
+                             },
+                     "heldout":  {
+                                     "rows":  1830,
+                                     "all":  0.25162407755851746,
+                                     "reachable":  0.23212236166000366,
+                                     "early":  0.06099754944443703,
+                                     "middle":  0.12465623766183853,
+                                     "late":  0.2959325313568115
+                                 },
+                     "parameters":  18951148
+                 }
+             ],
+    "source_round":  59,
+    "dataset":  {
+                    "rounds":  [
+                                   44,
+                                   45,
+                                   46,
+                                   47,
+                                   48,
+                                   49,
+                                   50,
+                                   51,
+                                   52,
+                                   53,
+                                   54,
+                                   55,
+                                   56,
+                                   57,
+                                   58,
+                                   59
+                               ],
+                    "rows":  14124,
+                    "split":  "canonical PBS hash; identical split for both fresh fits",
+                    "caveat":  "Bootstrap search labels, not oracle values; original network has seen some of these rows."
+                },
+    "original_audit":  {
+                           "rows":  1830,
+                           "all":  0.25194665789604187,
+                           "reachable":  0.22806347906589508,
+                           "early":  0.06203652545809746,
+                           "middle":  0.1205751970410347,
+                           "late":  0.2967124283313751
+                       },
+    "components":  {
+                       "rows":  13688,
+                       "features_seconds":  0.00806048194936011,
+                       "network_and_centering_seconds":  0.0053214763494906945,
+                       "full_forward_seconds":  0.013723001600010321,
+                       "reach_seconds":  0.0008284673502203077,
+                       "backup_without_network_seconds":  0.003936372700263746
+                   },
+    "cache_parity":  [
+                         {
+                             "last":  8,
+                             "actor":  0,
+                             "baseline":  {
+                                              "last":  8,
+                                              "actor":  0,
+                                              "batch":  8,
+                                              "cached":  false,
+                                              "updates":  512,
+                                              "seconds":  15.4924342649756,
+                                              "repeats":  [
+                                                              15.4924342649756,
+                                                              15.501565589976963
+                                                          ],
+                                              "capture_seconds":  0.11846915900241584,
+                                              "milliseconds_per_root_update":  3.7823325842225586,
+                                              "peak_gib":  4.065878868103027
+                                          },
+                             "cached":  {
+                                            "last":  8,
+                                            "actor":  0,
+                                            "batch":  8,
+                                            "cached":  true,
+                                            "updates":  512,
+                                            "seconds":  5.030290373018943,
+                                            "repeats":  [
+                                                            5.030290373018943,
+                                                            5.033105644979514
+                                                        ],
+                                            "capture_seconds":  0.09645104297669604,
+                                            "milliseconds_per_root_update":  1.2280982356003278,
+                                            "peak_gib":  4.181879043579102
+                                        },
+                             "speedup":  3.079829019030918,
+                             "target_rmse":  0.00960545428097248,
+                             "target_max_error":  0.18169152736663818,
+                             "sampled_root_policy_mean_tv":  0.05300195887684822
+                         },
+                         {
+                             "last":  32,
+                             "actor":  0,
+                             "baseline":  {
+                                              "last":  32,
+                                              "actor":  0,
+                                              "batch":  8,
+                                              "cached":  false,
+                                              "updates":  512,
+                                              "seconds":  6.134169854049105,
+                                              "repeats":  [
+                                                              6.134169854049105,
+                                                              6.135398192971479
+                                                          ],
+                                              "capture_seconds":  0.06411212298553437,
+                                              "milliseconds_per_root_update":  1.4976000620237073,
+                                              "peak_gib":  1.618577003479004
+                                          },
+                             "cached":  {
+                                            "last":  32,
+                                            "actor":  0,
+                                            "batch":  8,
+                                            "cached":  true,
+                                            "updates":  512,
+                                            "seconds":  2.302045731979888,
+                                            "repeats":  [
+                                                            2.302495190000627,
+                                                            2.302045731979888
+                                                        ],
+                                            "capture_seconds":  0.06584269902668893,
+                                            "milliseconds_per_root_update":  0.5620228837841523,
+                                            "peak_gib":  1.7231836318969727
+                                        },
+                             "speedup":  2.6646602927272762,
+                             "target_rmse":  0.00929328240454197,
+                             "target_max_error":  0.09909439086914062,
+                             "sampled_root_policy_mean_tv":  0.028753044083714485
+                         },
+                         {
+                             "last":  56,
+                             "actor":  0,
+                             "baseline":  {
+                                              "last":  56,
+                                              "actor":  0,
+                                              "batch":  8,
+                                              "cached":  false,
+                                              "updates":  512,
+                                              "seconds":  1.4859042660100386,
+                                              "repeats":  [
+                                                              1.4859042660100386,
+                                                              1.4859654920292087
+                                                          ],
+                                              "capture_seconds":  0.05901925201760605,
+                                              "milliseconds_per_root_update":  0.36276959619385707,
+                                              "peak_gib":  0.45401954650878906
+                                          },
+                             "cached":  {
+                                            "last":  56,
+                                            "actor":  0,
+                                            "batch":  8,
+                                            "cached":  true,
+                                            "updates":  512,
+                                            "seconds":  0.9932483449811116,
+                                            "repeats":  [
+                                                            0.9932483449811116,
+                                                            0.9934577129897662
+                                                        ],
+                                            "capture_seconds":  0.0570644999970682,
+                                            "milliseconds_per_root_update":  0.2424922717239042,
+                                            "peak_gib":  0.5549159049987793
+                                        },
+                             "speedup":  1.496004774151721,
+                             "target_rmse":  0.001692935242317617,
+                             "target_max_error":  0.08657284080982208,
+                             "sampled_root_policy_mean_tv":  0.0012885821051895618
+                         },
+                         {
+                             "last":  32,
+                             "actor":  1,
+                             "baseline":  {
+                                              "last":  32,
+                                              "actor":  1,
+                                              "batch":  8,
+                                              "cached":  false,
+                                              "updates":  512,
+                                              "seconds":  6.133824201009702,
+                                              "repeats":  [
+                                                              6.133824201009702,
+                                                              6.134999796049669
+                                                          ],
+                                              "capture_seconds":  0.06326217803871259,
+                                              "milliseconds_per_root_update":  1.4975156740746343,
+                                              "peak_gib":  1.743577003479004
+                                          },
+                             "cached":  {
+                                            "last":  32,
+                                            "actor":  1,
+                                            "batch":  8,
+                                            "cached":  true,
+                                            "updates":  512,
+                                            "seconds":  2.306359315989539,
+                                            "repeats":  [
+                                                            2.306637588015292,
+                                                            2.306359315989539
+                                                        ],
+                                            "capture_seconds":  0.06582768098451197,
+                                            "milliseconds_per_root_update":  0.5630760048802586,
+                                            "peak_gib":  1.8482136726379395
+                                        },
+                             "speedup":  2.6595267088198686,
+                             "target_rmse":  0.01859874837100506,
+                             "target_max_error":  0.18804404139518738,
+                             "sampled_root_policy_mean_tv":  0.006796468514949083
+                         }
+                     ],
+    "cache_numerics":  [
+                           {
+                               "precision":  "high",
+                               "one_forward":  {
+                                                   "rmse":  0.00016241318371612579,
+                                                   "max_error":  0.002299010753631592
+                                               },
+                               "baseline_seconds":  15.501471254043281,
+                               "cached_seconds":  5.03742055001203,
+                               "speedup":  3.0772636709885703,
+                               "mean_policy_tv":  0.06733988225460052,
+                               "reachable_policy_tv":  0.08182664960622787,
+                               "reachable_target_rmse":  0.005826708860695362
+                           },
+                           {
+                               "precision":  "highest",
+                               "one_forward":  {
+                                                   "rmse":  2.0468278307816945E-06,
+                                                   "max_error":  3.0279159545898438E-05
+                                               },
+                               "baseline_seconds":  25.896591430995613,
+                               "cached_seconds":  6.017988700012211,
+                               "speedup":  4.303197084923584,
+                               "mean_policy_tv":  0.05229252576828003,
+                               "reachable_policy_tv":  0.055047303438186646,
+                               "reachable_target_rmse":  0.00410589249804616
+                           }
+                       ],
+    "compact_boundary":  [
+                             {
+                                 "last":  8,
+                                 "actor":  0,
+                                 "batch":  8,
+                                 "baseline":  {
+                                                  "last":  8,
+                                                  "actor":  0,
+                                                  "batch":  8,
+                                                  "cached":  false,
+                                                  "updates":  512,
+                                                  "seconds":  2.922230724012479,
+                                                  "repeats":  [
+                                                                  2.922350712993648,
+                                                                  2.922230724012479
+                                                              ],
+                                                  "capture_seconds":  0.08026478497777134,
+                                                  "milliseconds_per_root_update":  0.7134352353546092,
+                                                  "peak_gib":  0.5210185050964355
+                                              },
+                                 "optimized":  {
+                                                   "last":  8,
+                                                   "actor":  0,
+                                                   "batch":  8,
+                                                   "cached":  false,
+                                                   "updates":  512,
+                                                   "seconds":  2.425280361028854,
+                                                   "repeats":  [
+                                                                   2.425458562967833,
+                                                                   2.425280361028854
+                                                               ],
+                                                   "capture_seconds":  0.054677221982274204,
+                                                   "milliseconds_per_root_update":  0.59210946314181,
+                                                   "peak_gib":  0.5270857810974121
+                                               },
+                                 "bitwise":  true,
+                                 "speedup":  1.20490429517716
+                             },
+                             {
+                                 "last":  32,
+                                 "actor":  0,
+                                 "batch":  8,
+                                 "baseline":  {
+                                                  "last":  32,
+                                                  "actor":  0,
+                                                  "batch":  8,
+                                                  "cached":  false,
+                                                  "updates":  512,
+                                                  "seconds":  1.6168213139753789,
+                                                  "repeats":  [
+                                                                  1.617039588978514,
+                                                                  1.6168213139753789
+                                                              ],
+                                                  "capture_seconds":  0.0580612409976311,
+                                                  "milliseconds_per_root_update":  0.39473176610727023,
+                                                  "peak_gib":  0.33098697662353516
+                                              },
+                                 "optimized":  {
+                                                   "last":  32,
+                                                   "actor":  0,
+                                                   "batch":  8,
+                                                   "cached":  false,
+                                                   "updates":  512,
+                                                   "seconds":  1.3790678829536773,
+                                                   "repeats":  [
+                                                                   1.3790678829536773,
+                                                                   1.379158197029028
+                                                               ],
+                                                   "capture_seconds":  0.0518740420229733,
+                                                   "milliseconds_per_root_update":  0.33668649486173763,
+                                                   "peak_gib":  0.3545551300048828
+                                               },
+                                 "bitwise":  true,
+                                 "speedup":  1.1724015430716022
+                             },
+                             {
+                                 "last":  56,
+                                 "actor":  0,
+                                 "batch":  8,
+                                 "baseline":  {
+                                                  "last":  56,
+                                                  "actor":  0,
+                                                  "batch":  8,
+                                                  "cached":  false,
+                                                  "updates":  512,
+                                                  "seconds":  1.0241042859852314,
+                                                  "repeats":  [
+                                                                  1.0241700879996642,
+                                                                  1.0241042859852314
+                                                              ],
+                                                  "capture_seconds":  0.058985129988286644,
+                                                  "milliseconds_per_root_update":  0.25002546044561313,
+                                                  "peak_gib":  0.2595043182373047
+                                              },
+                                 "optimized":  {
+                                                   "last":  56,
+                                                   "actor":  0,
+                                                   "batch":  8,
+                                                   "cached":  false,
+                                                   "updates":  512,
+                                                   "seconds":  0.8773082859697752,
+                                                   "repeats":  [
+                                                                   0.8773197560221888,
+                                                                   0.8773082859697752
+                                                               ],
+                                                   "capture_seconds":  0.049452244013082236,
+                                                   "milliseconds_per_root_update":  0.21418659325433964,
+                                                   "peak_gib":  0.2899494171142578
+                                               },
+                                 "bitwise":  true,
+                                 "speedup":  1.1673254457561497
+                             },
+                             {
+                                 "last":  32,
+                                 "actor":  1,
+                                 "batch":  8,
+                                 "baseline":  {
+                                                  "last":  32,
+                                                  "actor":  1,
+                                                  "batch":  8,
+                                                  "cached":  false,
+                                                  "updates":  512,
+                                                  "seconds":  1.618148056033533,
+                                                  "repeats":  [
+                                                                  1.6182662789942697,
+                                                                  1.618148056033533
+                                                              ],
+                                                  "capture_seconds":  0.05772548099048436,
+                                                  "milliseconds_per_root_update":  0.3950556777425618,
+                                                  "peak_gib":  0.45598697662353516
+                                              },
+                                 "optimized":  {
+                                                   "last":  32,
+                                                   "actor":  1,
+                                                   "batch":  8,
+                                                   "cached":  false,
+                                                   "updates":  512,
+                                                   "seconds":  1.3805724310223013,
+                                                   "repeats":  [
+                                                                   1.3806480529601686,
+                                                                   1.3805724310223013
+                                                               ],
+                                                   "capture_seconds":  0.04959717899328098,
+                                                   "milliseconds_per_root_update":  0.33705381616755403,
+                                                   "peak_gib":  0.4795551300048828
+                                               },
+                                 "bitwise":  true,
+                                 "speedup":  1.1720848683290808
+                             }
+                         ],
+    "compact_components":  {
+                               "rows":  13688,
+                               "features_seconds":  0.0011911119014257564,
+                               "network_and_centering_seconds":  0.0007706577976932749,
+                               "full_forward_seconds":  0.0028333093010587617,
+                               "reach_seconds":  0.0008207709499401972,
+                               "backup_without_network_seconds":  0.0039007072016829627
+                           },
+    "compact_collection":  {
+                               "seconds":  70.57881144597195,
+                               "targets":  145,
+                               "episodes":  128,
+                               "fallbacks":  33,
+                               "impossible_joint":  0,
+                               "groups":  43,
+                               "scheduler":  "ascending latest claim",
+                               "duplicate_belief_rows_reused":  0
+                           }
+}

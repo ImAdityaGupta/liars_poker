@@ -840,8 +840,8 @@ class DeepCFRTrainer:
     def _deal(self) -> Tuple[Tuple[int, ...], Tuple[int, ...]]:
         deck = list(generate_deck(self.spec))
         self.rng.shuffle(deck)
-        n = self.spec.hand_size
-        return tuple(sorted(deck[:n])), tuple(sorted(deck[n : 2 * n]))
+        n = self.spec.hand_size_for(0)
+        return tuple(sorted(deck[:n])), tuple(sorted(deck[n : self.spec.total_cards]))
 
     def _traverse(
         self,

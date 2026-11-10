@@ -88,7 +88,7 @@ class GPUDeepCFRTraverser:
         batch_size: int,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         deck_size = int(self.deck_ranks.numel())
-        draw_count = 2 * self.spec.hand_size
+        draw_count = self.spec.total_cards
         order = torch.rand(
             (batch_size, deck_size),
             device=self.device,
@@ -97,8 +97,8 @@ class GPUDeepCFRTraverser:
             batch_size,
             draw_count,
         )
-        p1_ranks = ranks[:, : self.spec.hand_size]
-        p2_ranks = ranks[:, self.spec.hand_size :]
+        p1_ranks = ranks[:, : self.spec.hand_size_for(0)]
+        p2_ranks = ranks[:, self.spec.hand_size_for(0) :]
 
         p1_counts = torch.zeros(
             (batch_size, self.ranks),
@@ -108,7 +108,7 @@ class GPUDeepCFRTraverser:
         p2_counts = torch.zeros_like(p1_counts)
         ones = torch.ones_like(p1_ranks, dtype=torch.float32)
         p1_counts.scatter_add_(1, p1_ranks, ones)
-        p2_counts.scatter_add_(1, p2_ranks, ones)
+        p2_counts.scatter_add_(1, p2_ranks, torch.ones_like(p2_ranks, dtype=torch.float32))
         return p1_counts, p2_counts, p1_counts + p2_counts
 
     def _features(

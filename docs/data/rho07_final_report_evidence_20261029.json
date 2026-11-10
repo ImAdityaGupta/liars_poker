@@ -1,0 +1,175 @@
+{
+  "status": {
+    "status": "complete",
+    "pid": 1246414,
+    "started": 1793224294.1825006,
+    "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000",
+    "games": 4194304,
+    "stage": "complete",
+    "stage_started": 1793232750.5465143,
+    "progress": "artifacts/cfr69_rho07_5k_diagnostic_20261028/replay/active.json",
+    "updated": 1793232785.81473,
+    "error": null
+  },
+  "config": {
+    "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000",
+    "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+    "column_reps": 16,
+    "workers": 8,
+    "root_batch": 32,
+    "histories": 864501,
+    "games": 4194304,
+    "scope": "Evaluation only; no menu expansion or new defender solve"
+  },
+  "metrics": {
+    "p2_win": 0.48771073557224065,
+    "p2_win_ci95": [
+      0.48743569632891964,
+      0.48798577481556166
+    ],
+    "games": 4194304,
+    "target_games": 4194304,
+    "status": "complete",
+    "seconds_this_session": 29.97742937412113,
+    "games_this_session": 4194304,
+    "job": {
+      "tag": "rho07_ext_05000",
+      "mode": "optimized",
+      "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+      "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000",
+      "early": "artifacts/cfr69_rho07_5k_diagnostic_20261028/optimized_early/early_policy.npz",
+      "games": 4194304
+    },
+    "tuning": {
+      "batch": 65536,
+      "inference_rows": 65536,
+      "parent_chunk": 128
+    },
+    "method": "rho_tensor_d1_call_v1",
+    "seed": 202610289,
+    "hashes": {
+      "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+      "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000/p2_first.npy": "ca3dfb285883f8b905ee801e325bd30a077f4df744d1b816d9aafbc1efa69d4a",
+      "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000/p2_second_packed.npy": "41f7e4bb0edd21425c38c1a881dd9cf004d6df4f4e68a0bd66b38d3757788d18",
+      "artifacts/cfr69_rho07_5k_diagnostic_20261028/optimized_early/early_policy.npz": "85c33cc60bc7b27a195b149a7af48967b6affcc478003b29d618e0725ace659f"
+    }
+  },
+  "optimization": {
+    "method": "exact backward induction over fixed sampled column",
+    "estimated_table_p2_win": 0.48762497277872263,
+    "seconds": 691.5686254501343,
+    "roots": 864501,
+    "warning": "Not the independent whole-game score; continuation Monte Carlo noise remains"
+  },
+  "parity": {
+    "trajectories": 128,
+    "max_score_error": 2.987442602186974e-07,
+    "max_policy_probability_error": 0.0
+  },
+  "column_timing": {
+    "wall_seconds": 7744.410995927639,
+    "roots_per_second": 111.62901871486335,
+    "reused_roots": 0,
+    "full_column_hours": 2.1512252766465663,
+    "phase_worker_seconds": {
+      "first_choice": 2367.0560634071007,
+      "draw": 239.8922428432852,
+      "rollout": 58085.278829545714,
+      "reduce_write": 72.85615335963666,
+      "clear": 336.3579203002155,
+      "store_write": 348.73662995081395
+    },
+    "active_pair_fraction": 0.05749416532552201,
+    "responder_network_seconds": 28875.889698470943,
+    "responder_score_seconds": 10698.784146165475,
+    "responder_network_rows": 85176286776,
+    "direct_network_rows": 0,
+    "direct_policy_seconds": 2389.207533364184,
+    "group_seconds": 356.457176014781,
+    "peak_worker_rss_gb": 3.17579264,
+    "verification_max_error": 0.0
+  },
+  "events": [
+    {
+      "stage": "continuation_column",
+      "command": [
+        "scripts/benchmark_cfr69_p2_four_claim.py",
+        "--output",
+        "artifacts/cfr69_rho07_5k_diagnostic_20261028/column_d1_5k",
+        "--blueprint",
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "--snapshot",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000",
+        "--opponent",
+        "d1",
+        "--count",
+        "864501",
+        "--workers",
+        "8",
+        "--root-batch",
+        "32",
+        "--fetch-batch",
+        "512",
+        "--reps",
+        "16",
+        "--mode",
+        "cached",
+        "--draw",
+        "gpu",
+        "--compact-output",
+        "--seed",
+        "20268007"
+      ],
+      "started": 1793224294.1832805
+    },
+    {
+      "stage": "optimized_early",
+      "command": [
+        "scripts/optimize_cfr69_r_early.py",
+        "--blueprint",
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "--snapshot",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000",
+        "--column",
+        "artifacts/cfr69_rho07_5k_diagnostic_20261028/column_d1_5k/column",
+        "--output",
+        "artifacts/cfr69_rho07_5k_diagnostic_20261028/optimized_early"
+      ],
+      "started": 1793232056.7944238
+    },
+    {
+      "stage": "precision_replay",
+      "command": [
+        "/root/liars_poker/scripts/run_cfr69_rho07_5k_diagnostic.py",
+        "--replay"
+      ],
+      "started": 1793232750.5472813
+    }
+  ],
+  "paired_differences": {
+    "R06": {
+      "mean": 0.007736263709955013,
+      "ci95": [
+        0.0074809217740591126,
+        0.007991605645850913
+      ],
+      "games": 4194304
+    },
+    "rho06": {
+      "mean": 0.0034575896103071816,
+      "ci95": [
+        0.003201147122732024,
+        0.0037140320978823393
+      ],
+      "games": 4194304
+    },
+    "rho07": {
+      "mean": 0.003476585860053657,
+      "ci95": [
+        0.003231001579495647,
+        0.003722170140611667
+      ],
+      "games": 4194304
+    }
+  }
+}

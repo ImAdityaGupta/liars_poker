@@ -1,0 +1,398 @@
+{
+  "summary": {
+    "baseline": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+    "seat": 0,
+    "depth": 4,
+    "menu": [
+      "hybrid",
+      "full_frozen_D1",
+      "always_call"
+    ],
+    "reps": 2,
+    "updates": 100,
+    "reach_selfplay": 0.278564453125,
+    "benchmark": [],
+    "scores": {
+      "0.25": {
+        "win": {
+          "mean": 0.3840845305385493,
+          "low": 0.2900241597117804,
+          "high": 0.4781449013653182,
+          "n": 64
+        },
+        "baseline": {
+          "mean": 0.38177118406190114,
+          "low": 0.29101180812738203,
+          "high": 0.47253055999642024,
+          "n": 64
+        },
+        "paired_gain": {
+          "mean": 0.002313346476648206,
+          "low": -0.034824421224226014,
+          "high": 0.03945111417752243,
+          "n": 64
+        },
+        "roots": {
+          "roots": 1213,
+          "value_seconds": 192.72789447417017,
+          "solve_seconds": 52.121816336060874
+        },
+        "eligible_queries": 1222,
+        "actual_intervention_fraction": 0.140625
+      },
+      "1.0": {
+        "win": {
+          "mean": 0.22427569056334143,
+          "low": 0.1320541038644233,
+          "high": 0.31649727726225957,
+          "n": 64
+        },
+        "baseline": {
+          "mean": 0.38177118406190114,
+          "low": 0.29101180812738203,
+          "high": 0.47253055999642024,
+          "n": 64
+        },
+        "paired_gain": {
+          "mean": -0.15749549349855968,
+          "low": -0.2276670648130913,
+          "high": -0.08732392218402808,
+          "n": 64
+        },
+        "roots": {
+          "roots": 0,
+          "value_seconds": 0.0,
+          "solve_seconds": 0.0
+        },
+        "eligible_queries": 1235,
+        "actual_intervention_fraction": 0.34375
+      }
+    },
+    "seconds": 263.5747441969579,
+    "safety": "unsafe posterior-root menu game; mixtures are not a guarantee"
+  },
+  "benchmark": [
+    {
+      "history": [
+        9,
+        10,
+        21,
+        51
+      ],
+      "value_seconds": 0.30005212198011577,
+      "solve_seconds": 0.04817557707428932,
+      "heldout_seconds": 0.12384853709954768,
+      "scores": [
+        {
+          "updates": 20,
+          "mix": 0.25,
+          "train_gain": 0.0024046599864959717,
+          "heldout_gain": 0.0024046674370765686
+        },
+        {
+          "updates": 20,
+          "mix": 1.0,
+          "train_gain": 0.009601958096027374,
+          "heldout_gain": 0.009601965546607971
+        },
+        {
+          "updates": 100,
+          "mix": 0.25,
+          "train_gain": 0.0024188756942749023,
+          "heldout_gain": 0.0024188831448554993
+        },
+        {
+          "updates": 100,
+          "mix": 1.0,
+          "train_gain": 0.009674973785877228,
+          "heldout_gain": 0.009675003588199615
+        }
+      ]
+    },
+    {
+      "history": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "value_seconds": 1.4158671409823,
+      "solve_seconds": 0.04771058401092887,
+      "heldout_seconds": 1.2152761759934947,
+      "scores": [
+        {
+          "updates": 20,
+          "mix": 0.25,
+          "train_gain": 0.002430275082588196,
+          "heldout_gain": 0.0021465420722961426
+        },
+        {
+          "updates": 20,
+          "mix": 1.0,
+          "train_gain": 0.005505502223968506,
+          "heldout_gain": 0.005642145872116089
+        },
+        {
+          "updates": 100,
+          "mix": 0.25,
+          "train_gain": 0.005747899413108826,
+          "heldout_gain": 0.005190938711166382
+        },
+        {
+          "updates": 100,
+          "mix": 1.0,
+          "train_gain": 0.01878972351551056,
+          "heldout_gain": 0.01748552918434143
+        }
+      ]
+    }
+  ],
+  "budget_audit": [
+    {
+      "history": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reps": 2,
+      "updates": 20,
+      "value_seconds": 8.600763976573944e-07,
+      "solve_500_seconds": 0.4335591089911759,
+      "lower": -0.4035660922527313,
+      "upper": -0.35196447372436523,
+      "gap_win_rate": 0.025800809264183044,
+      "heldout_gain": {
+        "0.25": 0.0021465420722961426,
+        "1.0": 0.005642145872116089
+      }
+    },
+    {
+      "history": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reps": 2,
+      "updates": 100,
+      "value_seconds": 8.600763976573944e-07,
+      "solve_500_seconds": 0.4335591089911759,
+      "lower": -0.3769976496696472,
+      "upper": -0.369616836309433,
+      "gap_win_rate": 0.0036904066801071167,
+      "heldout_gain": {
+        "0.25": 0.005190938711166382,
+        "1.0": 0.01748552918434143
+      }
+    },
+    {
+      "history": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reps": 2,
+      "updates": 500,
+      "value_seconds": 8.600763976573944e-07,
+      "solve_500_seconds": 0.4335591089911759,
+      "lower": -0.373213529586792,
+      "upper": -0.3727427124977112,
+      "gap_win_rate": 0.00023540854454040527,
+      "heldout_gain": {
+        "0.25": 0.005741238594055176,
+        "1.0": 0.01933145523071289
+      }
+    },
+    {
+      "history": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reps": 8,
+      "updates": 20,
+      "value_seconds": 3.640315655968152,
+      "solve_500_seconds": 0.25038066203705966,
+      "lower": -0.4030715227127075,
+      "upper": -0.3559003174304962,
+      "gap_win_rate": 0.023585602641105652,
+      "heldout_gain": {
+        "0.25": 0.0022870153188705444,
+        "1.0": 0.005389675498008728
+      }
+    },
+    {
+      "history": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reps": 8,
+      "updates": 100,
+      "value_seconds": 3.640315655968152,
+      "solve_500_seconds": 0.25038066203705966,
+      "lower": -0.37621885538101196,
+      "upper": -0.3686758577823639,
+      "gap_win_rate": 0.0037714987993240356,
+      "heldout_gain": {
+        "0.25": 0.005626872181892395,
+        "1.0": 0.019020050764083862
+      }
+    },
+    {
+      "history": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reps": 8,
+      "updates": 500,
+      "value_seconds": 3.640315655968152,
+      "solve_500_seconds": 0.25038066203705966,
+      "lower": -0.3723070025444031,
+      "upper": -0.3718242049217224,
+      "gap_win_rate": 0.00024139881134033203,
+      "heldout_gain": {
+        "0.25": 0.00610080361366272,
+        "1.0": 0.021410375833511353
+      }
+    },
+    {
+      "history": [
+        9,
+        10,
+        21,
+        51
+      ],
+      "reps": 2,
+      "updates": 20,
+      "value_seconds": 1.8799910321831703e-06,
+      "solve_500_seconds": 0.249630103004165,
+      "lower": 0.1754239946603775,
+      "upper": 0.17563144862651825,
+      "gap_win_rate": 0.00010372698307037354,
+      "heldout_gain": {
+        "0.25": 0.0024046674370765686,
+        "1.0": 0.009601965546607971
+      }
+    },
+    {
+      "history": [
+        9,
+        10,
+        21,
+        51
+      ],
+      "reps": 2,
+      "updates": 100,
+      "value_seconds": 1.8799910321831703e-06,
+      "solve_500_seconds": 0.249630103004165,
+      "lower": 0.1755700260400772,
+      "upper": 0.1756100207567215,
+      "gap_win_rate": 1.9997358322143555e-05,
+      "heldout_gain": {
+        "0.25": 0.0024188831448554993,
+        "1.0": 0.009675003588199615
+      }
+    },
+    {
+      "history": [
+        9,
+        10,
+        21,
+        51
+      ],
+      "reps": 2,
+      "updates": 500,
+      "value_seconds": 1.8799910321831703e-06,
+      "solve_500_seconds": 0.249630103004165,
+      "lower": 0.17558173835277557,
+      "upper": 0.17558841407299042,
+      "gap_win_rate": 3.337860107421875e-06,
+      "heldout_gain": {
+        "0.25": 0.002420194447040558,
+        "1.0": 0.00968082994222641
+      }
+    },
+    {
+      "history": [
+        9,
+        10,
+        21,
+        51
+      ],
+      "reps": 8,
+      "updates": 20,
+      "value_seconds": 0.2850247499300167,
+      "solve_500_seconds": 0.24970599601510912,
+      "lower": 0.17542418837547302,
+      "upper": 0.17563144862651825,
+      "gap_win_rate": 0.00010363012552261353,
+      "heldout_gain": {
+        "0.25": 0.0024046823382377625,
+        "1.0": 0.009602069854736328
+      }
+    },
+    {
+      "history": [
+        9,
+        10,
+        21,
+        51
+      ],
+      "reps": 8,
+      "updates": 100,
+      "value_seconds": 0.2850247499300167,
+      "solve_500_seconds": 0.24970599601510912,
+      "lower": 0.17557014524936676,
+      "upper": 0.17561005055904388,
+      "gap_win_rate": 1.9952654838562012e-05,
+      "heldout_gain": {
+        "0.25": 0.0024188756942749023,
+        "1.0": 0.009674973785877228
+      }
+    },
+    {
+      "history": [
+        9,
+        10,
+        21,
+        51
+      ],
+      "reps": 8,
+      "updates": 500,
+      "value_seconds": 0.2850247499300167,
+      "solve_500_seconds": 0.24970599601510912,
+      "lower": 0.17558160424232483,
+      "upper": 0.1755884736776352,
+      "gap_win_rate": 3.4347176551818848e-06,
+      "heldout_gain": {
+        "0.25": 0.002420186996459961,
+        "1.0": 0.009680770337581635
+      }
+    }
+  ],
+  "policy_config": {
+    "baseline": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/baseline",
+    "seat": 0,
+    "reps": 2,
+    "updates": 100,
+    "first_only": false,
+    "trajectory_batch": 131072,
+    "seed": 20261102
+  },
+  "resume_output": "Previous meta queue resumed; diagnostic did not alter production policy or menu.\n",
+  "production_rotation": {
+    "stage": "running",
+    "allocation": "meta",
+    "next": "meta",
+    "started_unix": 1793590447.7868564,
+    "minutes": 180.0,
+    "meta_only": true
+  }
+}

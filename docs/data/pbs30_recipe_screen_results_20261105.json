@@ -1,0 +1,2070 @@
+{
+  "training": [
+    {
+      "round": 0,
+      "training_seconds": 0.0,
+      "cumulative_targets": 0.0,
+      "fit": {
+        "rmse": {
+          "all": 0.051271497906891846,
+          "early": 0.03803265035118242,
+          "middle": 0.08379887608476828,
+          "late": 0.06812692795117366
+        }
+      }
+    },
+    {
+      "round": 1,
+      "training_seconds": 0.0,
+      "cumulative_targets": 0.0,
+      "fit": {
+        "rmse": {
+          "all": 0.05119164977742422,
+          "early": 0.037472024850660486,
+          "middle": 0.08393044596483225,
+          "late": 0.06882194449767573
+        }
+      }
+    },
+    {
+      "round": 2,
+      "training_seconds": 0.0,
+      "cumulative_targets": 0.0,
+      "fit": {
+        "rmse": {
+          "all": 0.05132366459065728,
+          "early": 0.03759461471182016,
+          "middle": 0.08452981685543402,
+          "late": 0.06873118232015764
+        }
+      }
+    },
+    {
+      "round": 3,
+      "training_seconds": 0.0,
+      "cumulative_targets": 0.0,
+      "fit": {
+        "rmse": {
+          "all": 0.05141617386413261,
+          "early": 0.03639677188844699,
+          "middle": 0.08678288765585332,
+          "late": 0.06996431420248174
+        }
+      }
+    },
+    {
+      "round": 4,
+      "training_seconds": 102.59613957599504,
+      "cumulative_targets": 0.0,
+      "fit": {
+        "rmse": {
+          "all": 0.054361368905741135,
+          "early": 0.0381565585599538,
+          "middle": 0.09149414516283474,
+          "late": 0.07469854634790409
+        }
+      }
+    },
+    {
+      "round": 5,
+      "training_seconds": 102.59613957599504,
+      "cumulative_targets": 0.0,
+      "fit": {
+        "rmse": {
+          "all": 0.051271497906891846,
+          "early": 0.03803265035118242,
+          "middle": 0.08379887608476828,
+          "late": 0.06812692795117366
+        }
+      }
+    },
+    {
+      "round": 6,
+      "training_seconds": 102.59613957599504,
+      "cumulative_targets": 0.0,
+      "fit": {
+        "rmse": {
+          "all": 0.051271497906891846,
+          "early": 0.03803265035118242,
+          "middle": 0.08379887608476828,
+          "late": 0.06812692795117366
+        }
+      }
+    },
+    {
+      "round": 7,
+      "training_seconds": 779.602070915993,
+      "cumulative_targets": 19449.0,
+      "fit": {
+        "rmse": {
+          "all": 0.059417692304829905,
+          "early": 0.04827515158318041,
+          "middle": 0.09321117087322814,
+          "late": 0.07242990971106078
+        }
+      }
+    },
+    {
+      "round": 8,
+      "training_seconds": 2628.2257812489697,
+      "cumulative_targets": 73845.0,
+      "fit": {
+        "rmse": {
+          "all": 0.062441763735310414,
+          "early": 0.05215637299572578,
+          "middle": 0.0926362130461117,
+          "late": 0.07591994893057953
+        }
+      }
+    },
+    {
+      "round": 9,
+      "training_seconds": 3261.5794750399655,
+      "cumulative_targets": 92065.0,
+      "fit": {
+        "rmse": {
+          "all": 0.05525557628554224,
+          "early": 0.04251258175277837,
+          "middle": 0.08899866518193683,
+          "late": 0.07115187013759697
+        }
+      }
+    },
+    {
+      "round": 10,
+      "training_seconds": 4823.449096940982,
+      "cumulative_targets": 138210.0,
+      "fit": {
+        "rmse": {
+          "all": 0.06496507072996748,
+          "early": 0.051480572954286166,
+          "middle": 0.09658507132953768,
+          "late": 0.08504998178311526
+        }
+      }
+    },
+    {
+      "round": 11,
+      "training_seconds": 5381.31720978496,
+      "cumulative_targets": 157925.0,
+      "fit": {
+        "rmse": {
+          "all": 0.05216316419807798,
+          "early": 0.03834740866742737,
+          "middle": 0.08657718810906093,
+          "late": 0.06920833661486303
+        }
+      }
+    },
+    {
+      "round": 12,
+      "training_seconds": 7056.414924652956,
+      "cumulative_targets": 216584.0,
+      "fit": {
+        "rmse": {
+          "all": 0.052461437863335826,
+          "early": 0.04081315316094627,
+          "middle": 0.08587679811569163,
+          "late": 0.06578595904568137
+        }
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.81572830481136,
+          "ci95": [
+            48.98549538278742,
+            50.645961226835304
+          ],
+          "variance": 0.03674664648729215,
+          "standard_error": 0.0042358822552241845,
+          "integrated_terminal_variance": 0.2132679006054232,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.73952555587002,
+          "ci95": [
+            47.862537594300605,
+            49.61651351743942
+          ],
+          "variance": 0.04100200301808475,
+          "standard_error": 0.00447442837535413,
+          "integrated_terminal_variance": 0.20885913790877092,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.4447461393186245,
+      "gap_ci95": [
+        0.23710604825254955,
+        2.6523862303846997
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 610011,
+      "seconds": 263.7485420949961,
+      "seat_seconds": [
+        143.0711660609959,
+        119.43430081299448
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 0,
+      "label": "screen_baseline_r61",
+      "training_seconds": 102.59613957599504,
+      "candidate": "baseline_r61",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.94804491061713,
+          "ci95": [
+            49.09678849457378,
+            50.799301326660476
+          ],
+          "variance": 0.038631236230502165,
+          "standard_error": 0.004343144979813003,
+          "integrated_terminal_variance": 0.21138735674468223,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.50369719917402,
+          "ci95": [
+            47.610820112299216,
+            49.39657428604882
+          ],
+          "variance": 0.04250119742192926,
+          "standard_error": 0.004555495341197969,
+          "integrated_terminal_variance": 0.20729566290869844,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.5482578902088449,
+      "gap_ci95": [
+        0.3146181623624209,
+        2.781897618055269
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 611020,
+      "seconds": 259.99619898399396,
+      "seat_seconds": [
+        142.4900991780014,
+        116.2672087050014
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 1,
+      "label": "screen_fit_4k",
+      "training_seconds": 102.59613957599504,
+      "candidate": "fit_4k",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.52951689883396,
+          "ci95": [
+            48.69853738812153,
+            50.360496409546386
+          ],
+          "variance": 0.03681276519977259,
+          "standard_error": 0.004239691381185836,
+          "integrated_terminal_variance": 0.21318307434838685,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.672233461016305,
+          "ci95": [
+            47.76195042055297,
+            49.58251650147963
+          ],
+          "variance": 0.044174405398026,
+          "standard_error": 0.004644301226853711,
+          "integrated_terminal_variance": 0.20567086773765528,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.7982496401497343,
+      "gap_ci95": [
+        0.5657147883183473,
+        3.0307844919811213
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 612029,
+      "seconds": 258.33402427299006,
+      "seat_seconds": [
+        139.9734898040042,
+        117.12121690600179
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 2,
+      "label": "screen_fit_8k",
+      "training_seconds": 102.59613957599504,
+      "candidate": "fit_8k",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 50.46886606336975,
+          "ci95": [
+            49.65209712298822,
+            51.28563500375128
+          ],
+          "variance": 0.03556446157951337,
+          "standard_error": 0.004167188471334331,
+          "integrated_terminal_variance": 0.21443092034170425,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.314226983981335,
+          "ci95": [
+            48.422344471249815,
+            50.206109496712855
+          ],
+          "variance": 0.042406566144975184,
+          "standard_error": 0.004550420983324088,
+          "integrated_terminal_variance": 0.20756711172320036,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 0.21690695264891247,
+      "gap_ci95": [
+        -0.9924589632294283,
+        1.4262728685272532
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 613038,
+      "seconds": 264.9790511960018,
+      "seat_seconds": [
+        142.21526602499944,
+        121.5246200929978
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 3,
+      "label": "screen_fit_16k",
+      "training_seconds": 102.59613957599504,
+      "candidate": "fit_16k",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 50.15973489608019,
+          "ci95": [
+            49.364655407736144,
+            50.95481438442423
+          ],
+          "variance": 0.03370069899064342,
+          "standard_error": 0.004056528001755332,
+          "integrated_terminal_variance": 0.21631320490508305,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.61203115672116,
+          "ci95": [
+            47.617074918902745,
+            49.60698739453957
+          ],
+          "variance": 0.05277469935120477,
+          "standard_error": 0.005076307335808231,
+          "integrated_terminal_variance": 0.19705842379397154,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.228233947198646,
+      "gap_ci95": [
+        -0.04537875215669551,
+        2.5018466465539877
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 614047,
+      "seconds": 268.4565297819936,
+      "seat_seconds": [
+        147.09750015000463,
+        120.09217770199757
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 4,
+      "label": "screen_bounded_frozen",
+      "training_seconds": 102.59613957599504,
+      "candidate": "bounded_frozen",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.47548058434544,
+          "ci95": [
+            48.60012617056337,
+            50.3508349981275
+          ],
+          "variance": 0.04084939806961763,
+          "standard_error": 0.004466093947867698,
+          "integrated_terminal_variance": 0.20914303586379368,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.826907229111676,
+          "ci95": [
+            48.938188114061816,
+            50.71562634416155
+          ],
+          "variance": 0.042106277875152705,
+          "standard_error": 0.0045342811992339985,
+          "integrated_terminal_variance": 0.20791128572010764,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 0.6976121865428837,
+      "gap_ci95": [
+        -0.5498119655332103,
+        1.9450363386189777
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 615056,
+      "seconds": 286.70595874800347,
+      "seat_seconds": [
+        160.50099530200532,
+        124.93881666800007
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 5,
+      "label": "screen_support_1e4_frozen",
+      "training_seconds": 102.59613957599504,
+      "candidate": "support_1e4_frozen",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.2348817819036,
+          "ci95": [
+            48.31946187400561,
+            50.1503016898016
+          ],
+          "variance": 0.0446743780905139,
+          "standard_error": 0.0046705097341734276,
+          "integrated_terminal_variance": 0.2052888949818968,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.9984823453682,
+          "ci95": [
+            48.15901378212249,
+            49.83795090861391
+          ],
+          "variance": 0.0375687446858646,
+          "standard_error": 0.004283002873702611,
+          "integrated_terminal_variance": 0.21234929566649763,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.7666358727281875,
+      "gap_ci95": [
+        0.5245806901965144,
+        3.0086910552598605
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 616065,
+      "seconds": 265.70764016499743,
+      "seat_seconds": [
+        147.512410987998,
+        116.93008594200364
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 6,
+      "label": "screen_support_1e3_frozen",
+      "training_seconds": 102.59613957599504,
+      "candidate": "support_1e3_frozen",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.96232757617939,
+          "ci95": [
+            49.14473163620955,
+            50.779923516149225
+          ],
+          "variance": 0.035636517907147613,
+          "standard_error": 0.0041714078569889835,
+          "integrated_terminal_variance": 0.21438074081521008,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.21275456523122,
+          "ci95": [
+            48.246875900033984,
+            50.178633230428446
+          ],
+          "variance": 0.049735095490649014,
+          "standard_error": 0.004927952373455274,
+          "integrated_terminal_variance": 0.2002272136864896,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 0.8249178585893873,
+      "gap_ci95": [
+        -0.4405404445318011,
+        2.0903761617105756
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 617074,
+      "seconds": 258.69623975799186,
+      "seat_seconds": [
+        139.87997679799446,
+        117.54893278599775
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 7,
+      "label": "screen_bounded_r1",
+      "training_seconds": 779.602070915993,
+      "candidate": "bounded_r1",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 50.355498837738565,
+          "ci95": [
+            49.500649119926905,
+            51.21034855555023
+          ],
+          "variance": 0.038958062942716816,
+          "standard_error": 0.004361478152100323,
+          "integrated_terminal_variance": 0.2110483216065911,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.23577554203722,
+          "ci95": [
+            47.30057620530361,
+            49.17097487877083
+          ],
+          "variance": 0.04662578855754052,
+          "standard_error": 0.004771425187416395,
+          "integrated_terminal_variance": 0.20308572914697118,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.4087256202242173,
+      "gap_ci95": [
+        0.14169529719730933,
+        2.6757559432511253
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 618083,
+      "seconds": 256.4451514169923,
+      "seat_seconds": [
+        142.83488824800588,
+        112.34293491198332
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 8,
+      "label": "screen_bounded_r4",
+      "training_seconds": 2628.2257812489697,
+      "candidate": "bounded_r4",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 50.1879724053226,
+          "ci95": [
+            49.313496751650156,
+            51.062448058995045
+          ],
+          "variance": 0.04076742258010367,
+          "standard_error": 0.00446161047792064,
+          "integrated_terminal_variance": 0.20924895002543675,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 48.85316769013828,
+          "ci95": [
+            48.034007134403495,
+            49.67232824587306
+          ],
+          "variance": 0.03577304208962078,
+          "standard_error": 0.004179390590483575,
+          "integrated_terminal_variance": 0.21411290278139275,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 0.9588599045391248,
+      "gap_ci95": [
+        -0.23936031100456456,
+        2.1570801200828145
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 619092,
+      "seconds": 263.43294955202146,
+      "seat_seconds": [
+        142.7072128970176,
+        119.45935586700216
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 9,
+      "label": "screen_support_r1",
+      "training_seconds": 3261.5794750399655,
+      "candidate": "support_r1",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.91605251553622,
+          "ci95": [
+            49.04753906019808,
+            50.784565970874354
+          ],
+          "variance": 0.04021341092429524,
+          "standard_error": 0.00443119109866394,
+          "integrated_terminal_variance": 0.20980551981224285,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.26936743833067,
+          "ci95": [
+            48.41321370628373,
+            50.12552117037761
+          ],
+          "variance": 0.039077009267360414,
+          "standard_error": 0.004368131285953792,
+          "integrated_terminal_variance": 0.21088868890955376,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 0.8145800461331021,
+      "gap_ci95": [
+        -0.40497513302087573,
+        2.0341352252870797
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 620101,
+      "seconds": 238.3097940729931,
+      "seat_seconds": [
+        119.55165337098879,
+        117.49094769099611
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 10,
+      "label": "screen_support_r4",
+      "training_seconds": 4823.449096940982,
+      "candidate": "support_r4",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 50.13423871176336,
+          "ci95": [
+            49.29730547237609,
+            50.97117195115063
+          ],
+          "variance": 0.03734216061661069,
+          "standard_error": 0.00427006754789423,
+          "integrated_terminal_variance": 0.2126742708570793,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 47.88266573917323,
+          "ci95": [
+            46.98233980598204,
+            48.78299167236442
+          ],
+          "variance": 0.043213289714703375,
+          "standard_error": 0.004593499659138717,
+          "integrated_terminal_variance": 0.20635950008720805,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.983095549063421,
+      "gap_ci95": [
+        0.7538502386522516,
+        3.2123408594745904
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 621110,
+      "seconds": 269.44185840099817,
+      "seat_seconds": [
+        153.0373935610114,
+        115.16223261499545
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 11,
+      "label": "screen_query_r1",
+      "training_seconds": 5381.31720978496,
+      "candidate": "query_r1",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 49.99143117624336,
+          "ci95": [
+            49.172042272501336,
+            50.81082007998538
+          ],
+          "variance": 0.03579298895196634,
+          "standard_error": 0.004180555631336858,
+          "integrated_terminal_variance": 0.2142244807509463,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 2048,
+          "trajectories": 2048,
+          "win_percent": 47.95148105703847,
+          "ci95": [
+            47.045493581604816,
+            48.857468532472126
+          ],
+          "variance": 0.04375847693555139,
+          "standard_error": 0.004622385078743138,
+          "integrated_terminal_variance": 0.20584324652229757,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 2.057087766718169,
+      "gap_ci95": [
+        0.8355266830149415,
+        3.278648850421397
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 622119,
+      "seconds": 267.66887239701464,
+      "seat_seconds": [
+        149.42734165201546,
+        117.00154371501412
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 12,
+      "label": "screen_query_r4",
+      "training_seconds": 7056.414924652956,
+      "candidate": "query_r4",
+      "requested_games_per_seat": 2048
+    },
+    {
+      "seats": [
+        {
+          "games": 8192,
+          "trajectories": 8192,
+          "win_percent": 49.82174843855837,
+          "ci95": [
+            49.40956976787022,
+            50.23392710924652
+          ],
+          "variance": 0.03622837291294058,
+          "standard_error": 0.0021029524014701787,
+          "integrated_terminal_variance": 0.21377287213394663,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 8192,
+          "trajectories": 8192,
+          "win_percent": 48.96281466675448,
+          "ci95": [
+            48.51137657862088,
+            49.41425275488808
+          ],
+          "variance": 0.04345844642976724,
+          "standard_error": 0.0023032555517020245,
+          "integrated_terminal_variance": 0.20643928321481925,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.2154368946871443,
+      "gap_ci95": [
+        0.604136965038881,
+        1.8267368243354076
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 4610011,
+      "seconds": 1037.6431487839727,
+      "seat_seconds": [
+        570.612277045002,
+        465.7898103609914
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 0,
+      "label": "confirm_baseline_r61",
+      "training_seconds": 7056.414924652956,
+      "candidate": "baseline_r61",
+      "requested_games_per_seat": 8192
+    },
+    {
+      "seats": [
+        {
+          "games": 8192,
+          "trajectories": 8192,
+          "win_percent": 49.72555032452264,
+          "ci95": [
+            49.316764146671574,
+            50.1343365023737
+          ],
+          "variance": 0.03563446200394284,
+          "standard_error": 0.002085643764546256,
+          "integrated_terminal_variance": 0.2143623556435328,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 8192,
+          "trajectories": 8192,
+          "win_percent": 48.55152980695943,
+          "ci95": [
+            48.10614012147765,
+            48.996919492441215
+          ],
+          "variance": 0.04230172829237197,
+          "standard_error": 0.0022723963544989106,
+          "integrated_terminal_variance": 0.20749362890280726,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.722919868517934,
+      "gap_ci95": [
+        1.118372011739293,
+        2.327467725296575
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 4613038,
+      "seconds": 1058.430988196982,
+      "seat_seconds": [
+        596.702620511991,
+        460.48876483298955
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 3,
+      "label": "confirm_fit_16k",
+      "training_seconds": 7056.414924652956,
+      "candidate": "fit_16k",
+      "requested_games_per_seat": 8192
+    },
+    {
+      "seats": [
+        {
+          "games": 8192,
+          "trajectories": 8192,
+          "win_percent": 49.696401018048306,
+          "ci95": [
+            49.25881447682622,
+            50.1339875592704
+          ],
+          "variance": 0.040832475760958505,
+          "standard_error": 0.0022325843939902655,
+          "integrated_terminal_variance": 0.20916329143793355,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        },
+        {
+          "games": 8192,
+          "trajectories": 8192,
+          "win_percent": 49.1570649247286,
+          "ci95": [
+            48.718901272041634,
+            49.59522857741557
+          ],
+          "variance": 0.040940250689889324,
+          "standard_error": 0.0022355288402396267,
+          "integrated_terminal_variance": 0.20899369294519393,
+          "ci_method": "independent-trajectory normal interval; fractional scores"
+        }
+      ],
+      "gap_percent": 1.1465340572230929,
+      "gap_ci95": [
+        0.5272850220242493,
+        1.7657830924219364
+      ],
+      "updates": 512,
+      "particles": 1,
+      "batch": 2048,
+      "opponent": "path:artifacts/cfr_plus_30_5090/cfr30_5090_lr1e4_fork_0210_20261006/1110m/average_policy",
+      "seed": 4615056,
+      "seconds": 1137.2357918049966,
+      "seat_seconds": [
+        652.7605459460174,
+        483.2118659839907
+      ],
+      "counters": [
+        {
+          "defender": 0,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        },
+        {
+          "defender": 1,
+          "queried_histories": 0,
+          "requested_particles": 0,
+          "skipped_particles": 0
+        }
+      ],
+      "complete": true,
+      "metric": "historical head-to-head; combined deficit is not exact exploitability",
+      "round": 5,
+      "label": "confirm_support_1e4_frozen",
+      "training_seconds": 7056.414924652956,
+      "candidate": "support_1e4_frozen",
+      "requested_games_per_seat": 8192
+    }
+  ],
+  "candidates": [
+    {
+      "id": 0,
+      "name": "baseline_r61",
+      "family": "baseline",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_00.pt",
+      "bounded": false,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.051271497906891846,
+          "positive_own": 0.036610584955756434,
+          "zero_own": 0.08123305758294887,
+          "early": 0.03803265035118242,
+          "middle": 0.08379887608476828,
+          "late": 0.06812692795117366
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.06251266417725125,
+        "max_abs": 1.7240999937057495
+      },
+      "info": {},
+      "opening_tv": 0.0
+    },
+    {
+      "id": 1,
+      "name": "fit_4k",
+      "family": "fit",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_01.pt",
+      "bounded": false,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.05119164977742422,
+          "positive_own": 0.03629076144020622,
+          "zero_own": 0.08146938432237066,
+          "early": 0.037472024850660486,
+          "middle": 0.08393044596483225,
+          "late": 0.06882194449767573
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.06518490079664341,
+        "max_abs": 1.7024046182632446
+      },
+      "info": {
+        "additional_updates": 4000,
+        "fit_rmse": {
+          "all": 0.051415943079961515,
+          "early": 0.03747353887541976,
+          "middle": 0.08400908992769861,
+          "late": 0.06951448925703406
+        },
+        "optimizer_step": 120500.0
+      },
+      "opening_tv": 0.16644853655380865
+    },
+    {
+      "id": 2,
+      "name": "fit_8k",
+      "family": "fit",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_02.pt",
+      "bounded": false,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.05132366459065728,
+          "positive_own": 0.03626893318034719,
+          "zero_own": 0.081837493625364,
+          "early": 0.03759461471182016,
+          "middle": 0.08452981685543402,
+          "late": 0.06873118232015764
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.05777911846661761,
+        "max_abs": 1.7458187341690063
+      },
+      "info": {
+        "additional_updates": 8000,
+        "fit_rmse": {
+          "all": 0.051540032086286915,
+          "early": 0.03759661912728921,
+          "middle": 0.08460252639423346,
+          "late": 0.06940038668440003
+        },
+        "optimizer_step": 124500.0
+      },
+      "opening_tv": 0.16142721322079287
+    },
+    {
+      "id": 3,
+      "name": "fit_16k",
+      "family": "fit",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_03.pt",
+      "bounded": false,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.05141617386413261,
+          "positive_own": 0.03564753306770072,
+          "zero_own": 0.08290877895256626,
+          "early": 0.03639677188844699,
+          "middle": 0.08678288765585332,
+          "late": 0.06996431420248174
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.05197302168411847,
+        "max_abs": 1.8902478218078613
+      },
+      "info": {
+        "additional_updates": 16000,
+        "fit_rmse": {
+          "all": 0.05163162885723537,
+          "early": 0.03639631253895955,
+          "middle": 0.08688126605476676,
+          "late": 0.07060286767157486
+        },
+        "optimizer_step": 132500.0
+      },
+      "opening_tv": 0.07372517074964603
+    },
+    {
+      "id": 4,
+      "name": "bounded_frozen",
+      "family": "bounded",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_04.pt",
+      "bounded": true,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.054361368905741135,
+          "positive_own": 0.039460258414532226,
+          "zero_own": 0.08522298852504917,
+          "early": 0.0381565585599538,
+          "middle": 0.09149414516283474,
+          "late": 0.07469854634790409
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.0,
+        "max_abs": 1.0
+      },
+      "info": {},
+      "opening_tv": 0.07934267384690241
+    },
+    {
+      "id": 5,
+      "name": "support_1e4_frozen",
+      "family": "support",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_05.pt",
+      "bounded": false,
+      "epsilon": 0.0001,
+      "audit": {
+        "rmse": {
+          "all": 0.051271497906891846,
+          "positive_own": 0.036610584955756434,
+          "zero_own": 0.08123305758294887,
+          "early": 0.03803265035118242,
+          "middle": 0.08379887608476828,
+          "late": 0.06812692795117366
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.06251266417725125,
+        "max_abs": 1.7240999937057495
+      },
+      "info": {},
+      "opening_tv": 0.5108888873368567
+    },
+    {
+      "id": 6,
+      "name": "support_1e3_frozen",
+      "family": "support",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_06.pt",
+      "bounded": false,
+      "epsilon": 0.001,
+      "audit": {
+        "rmse": {
+          "all": 0.051271497906891846,
+          "positive_own": 0.036610584955756434,
+          "zero_own": 0.08123305758294887,
+          "early": 0.03803265035118242,
+          "middle": 0.08379887608476828,
+          "late": 0.06812692795117366
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.06251266417725125,
+        "max_abs": 1.7240999937057495
+      },
+      "info": {},
+      "opening_tv": 0.4175390672885083
+    },
+    {
+      "id": 7,
+      "name": "bounded_r1",
+      "family": "bounded",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_07.pt",
+      "bounded": true,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.059417692304829905,
+          "positive_own": 0.04368378901648046,
+          "zero_own": 0.0923521018032399,
+          "early": 0.04827515158318041,
+          "middle": 0.09321117087322814,
+          "late": 0.07242990971106078
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.0,
+        "max_abs": 1.0
+      },
+      "info": {
+        "collection": {
+          "seconds": 659.9100677579991,
+          "targets": 19449,
+          "episodes": 16384,
+          "fallbacks": 4419,
+          "impossible_joint": 15,
+          "duplicate_belief_rows_reused": 0,
+          "by_last": {
+            "-1": 1,
+            "1": 507,
+            "2": 499,
+            "3": 581,
+            "4": 1001,
+            "5": 1346,
+            "6": 1811,
+            "7": 2350,
+            "8": 2564,
+            "9": 2934,
+            "10": 195,
+            "11": 189,
+            "12": 175,
+            "13": 207,
+            "14": 195,
+            "15": 238,
+            "16": 205,
+            "17": 201,
+            "18": 236,
+            "19": 226,
+            "20": 386,
+            "21": 508,
+            "22": 541,
+            "23": 645,
+            "24": 716,
+            "25": 262,
+            "26": 231,
+            "27": 245,
+            "28": 254
+          }
+        },
+        "fit": {
+          "seconds": 17.07324340600462,
+          "selected_step": 2000,
+          "rmse": {
+            "all": 0.05814646481935917,
+            "early": 0.043594214813539645,
+            "middle": 0.09154826009310349,
+            "late": 0.07821889962283045
+          },
+          "optimizer_step": 118500.0,
+          "rows": 66474
+        }
+      },
+      "opening_tv": 0.4571540384708097
+    },
+    {
+      "id": 8,
+      "name": "bounded_r4",
+      "family": "bounded",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_08.pt",
+      "bounded": true,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.062441763735310414,
+          "positive_own": 0.045651455589875364,
+          "zero_own": 0.097423202510705,
+          "early": 0.05215637299572578,
+          "middle": 0.0926362130461117,
+          "late": 0.07591994893057953
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.0,
+        "max_abs": 1.0
+      },
+      "info": {
+        "collection": {
+          "seconds": 590.2239609709941,
+          "targets": 17938,
+          "episodes": 16384,
+          "fallbacks": 4252,
+          "impossible_joint": 35,
+          "duplicate_belief_rows_reused": 0,
+          "by_last": {
+            "-1": 1,
+            "1": 21,
+            "2": 67,
+            "3": 112,
+            "4": 282,
+            "5": 1430,
+            "6": 2059,
+            "7": 2274,
+            "8": 2621,
+            "9": 3325,
+            "10": 172,
+            "11": 190,
+            "12": 171,
+            "13": 176,
+            "14": 190,
+            "15": 207,
+            "16": 180,
+            "17": 179,
+            "18": 181,
+            "19": 235,
+            "20": 376,
+            "21": 496,
+            "22": 555,
+            "23": 597,
+            "24": 708,
+            "25": 337,
+            "26": 265,
+            "27": 230,
+            "28": 301
+          }
+        },
+        "fit": {
+          "seconds": 16.853748290013755,
+          "selected_step": 2000,
+          "rmse": {
+            "all": 0.05536235548106559,
+            "early": 0.03711641412783395,
+            "middle": 0.08134390276850534,
+            "late": 0.08307556917081732
+          },
+          "optimizer_step": 124000.0,
+          "rows": 64593
+        }
+      },
+      "opening_tv": 0.4578666651312947
+    },
+    {
+      "id": 9,
+      "name": "support_r1",
+      "family": "support",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_09.pt",
+      "bounded": false,
+      "epsilon": 0.0001,
+      "audit": {
+        "rmse": {
+          "all": 0.05525557628554224,
+          "positive_own": 0.039976910178978795,
+          "zero_own": 0.08681328741089715,
+          "early": 0.04251258175277837,
+          "middle": 0.08899866518193683,
+          "late": 0.07115187013759697
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.06195048897054903,
+        "max_abs": 1.8307204246520996
+      },
+      "info": {
+        "collection": {
+          "seconds": 623.9093228009879,
+          "targets": 18220,
+          "episodes": 16384,
+          "fallbacks": 0,
+          "impossible_joint": 0,
+          "duplicate_belief_rows_reused": 0,
+          "by_last": {
+            "-1": 1,
+            "1": 195,
+            "2": 448,
+            "3": 549,
+            "4": 1688,
+            "5": 992,
+            "6": 1581,
+            "7": 1927,
+            "8": 2235,
+            "9": 2781,
+            "10": 196,
+            "11": 203,
+            "12": 210,
+            "13": 183,
+            "14": 204,
+            "15": 230,
+            "16": 214,
+            "17": 189,
+            "18": 207,
+            "19": 247,
+            "20": 377,
+            "21": 471,
+            "22": 513,
+            "23": 607,
+            "24": 782,
+            "25": 258,
+            "26": 209,
+            "27": 237,
+            "28": 286
+          }
+        },
+        "fit": {
+          "seconds": 9.437195239996072,
+          "selected_step": 2000,
+          "rmse": {
+            "all": 0.05969353992260399,
+            "early": 0.04429395415388424,
+            "middle": 0.09399042740405954,
+            "late": 0.08121419880770896
+          },
+          "optimizer_step": 118500.0,
+          "rows": 65279
+        }
+      },
+      "opening_tv": 0.4694848878732201
+    },
+    {
+      "id": 10,
+      "name": "support_r4",
+      "family": "support",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_10.pt",
+      "bounded": false,
+      "epsilon": 0.0001,
+      "audit": {
+        "rmse": {
+          "all": 0.06496507072996748,
+          "positive_own": 0.047900960110255804,
+          "zero_own": 0.10077159406789717,
+          "early": 0.051480572954286166,
+          "middle": 0.09658507132953768,
+          "late": 0.08504998178311526
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.06413520237545686,
+        "max_abs": 1.9225889444351196
+      },
+      "info": {
+        "collection": {
+          "seconds": 516.108887586015,
+          "targets": 15627,
+          "episodes": 16384,
+          "fallbacks": 0,
+          "impossible_joint": 0,
+          "duplicate_belief_rows_reused": 0,
+          "by_last": {
+            "-1": 1,
+            "1": 177,
+            "2": 255,
+            "3": 333,
+            "4": 1016,
+            "5": 773,
+            "6": 1126,
+            "7": 1495,
+            "8": 2048,
+            "9": 2456,
+            "10": 247,
+            "11": 248,
+            "12": 241,
+            "13": 214,
+            "14": 199,
+            "15": 222,
+            "16": 218,
+            "17": 190,
+            "18": 226,
+            "19": 232,
+            "20": 386,
+            "21": 448,
+            "22": 542,
+            "23": 657,
+            "24": 752,
+            "25": 201,
+            "26": 243,
+            "27": 246,
+            "28": 235
+          }
+        },
+        "fit": {
+          "seconds": 9.010905184986768,
+          "selected_step": 2000,
+          "rmse": {
+            "all": 0.07509711815831757,
+            "early": 0.05941213229198558,
+            "middle": 0.10221027640597971,
+            "late": 0.09474777261465038
+          },
+          "optimizer_step": 124000.0,
+          "rows": 56149
+        }
+      },
+      "opening_tv": 0.6986355055347757
+    },
+    {
+      "id": 11,
+      "name": "query_r1",
+      "family": "query",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_11.pt",
+      "bounded": false,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.05216316419807798,
+          "positive_own": 0.037342371031616806,
+          "zero_own": 0.08251346327373921,
+          "early": 0.03834740866742737,
+          "middle": 0.08657718810906093,
+          "late": 0.06920833661486303
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.05008539273803702,
+        "max_abs": 1.8744151592254639
+      },
+      "info": {
+        "collection": {
+          "seconds": 361.1064156049979,
+          "targets": 9858,
+          "episodes": 8192,
+          "fallbacks": 2253,
+          "impossible_joint": 14,
+          "duplicate_belief_rows_reused": 0,
+          "by_last": {
+            "-1": 1,
+            "1": 280,
+            "2": 287,
+            "3": 320,
+            "4": 623,
+            "5": 668,
+            "6": 932,
+            "7": 1125,
+            "8": 1235,
+            "9": 1447,
+            "10": 89,
+            "11": 101,
+            "12": 106,
+            "13": 99,
+            "14": 94,
+            "15": 86,
+            "16": 103,
+            "17": 100,
+            "18": 125,
+            "19": 129,
+            "20": 190,
+            "21": 249,
+            "22": 252,
+            "23": 327,
+            "24": 365,
+            "25": 132,
+            "26": 119,
+            "27": 137,
+            "28": 137
+          },
+          "query_rows": 9857,
+          "query_candidates": 17772,
+          "query_impossible": 3,
+          "query_holdout": {
+            "rmse": {
+              "all": 0.11114805277866555,
+              "positive_own": 0.08785343147091725,
+              "zero_own": 0.1475839468748725,
+              "early": 0.08171312400819858,
+              "middle": 0.12221953419589619,
+              "late": 0.10822311813363572
+            },
+            "counts": {
+              "all": 79790,
+              "positive_own": 53488,
+              "zero_own": 26302,
+              "early": 4970,
+              "middle": 23632,
+              "late": 51188
+            },
+            "rows": 1143,
+            "out_of_bounds": 0.2208046121067803,
+            "max_abs": 1.6519114971160889
+          },
+          "query_holdout_after": {
+            "rmse": {
+              "all": 0.08949008641186447,
+              "positive_own": 0.07140800289194348,
+              "zero_own": 0.1180042523630714,
+              "early": 0.07409054364805341,
+              "middle": 0.1018943247302875,
+              "late": 0.08459942921030966
+            },
+            "counts": {
+              "all": 79790,
+              "positive_own": 53488,
+              "zero_own": 26302,
+              "early": 4970,
+              "middle": 23632,
+              "late": 51188
+            },
+            "rows": 1143,
+            "out_of_bounds": 0.1612106780298283,
+            "max_abs": 1.503269910812378
+          }
+        },
+        "fit": {
+          "seconds": 9.606117129995255,
+          "selected_step": 2000,
+          "rmse": {
+            "all": 0.057881446564690534,
+            "early": 0.03788320717008162,
+            "middle": 0.09004332328728262,
+            "late": 0.07533362143416777
+          },
+          "optimizer_step": 118500.0,
+          "rows": 66917
+        }
+      },
+      "opening_tv": 0.09029892941489741
+    },
+    {
+      "id": 12,
+      "name": "query_r4",
+      "family": "query",
+      "path": "artifacts/pbs30_20261104/recipe_screen/candidate_12.pt",
+      "bounded": false,
+      "epsilon": 0.0,
+      "audit": {
+        "rmse": {
+          "all": 0.052461437863335826,
+          "positive_own": 0.03862095253379888,
+          "zero_own": 0.0814651056745571,
+          "early": 0.04081315316094627,
+          "middle": 0.08587679811569163,
+          "late": 0.06578595904568137
+        },
+        "counts": {
+          "all": 656379,
+          "positive_own": 495553,
+          "zero_own": 160826,
+          "early": 460110,
+          "middle": 62574,
+          "late": 133695
+        },
+        "rows": 9385,
+        "out_of_bounds": 0.05531712623347182,
+        "max_abs": 1.9338172674179077
+      },
+      "info": {
+        "collection": {
+          "seconds": 368.03592747900984,
+          "targets": 9874,
+          "episodes": 8192,
+          "fallbacks": 2219,
+          "impossible_joint": 12,
+          "duplicate_belief_rows_reused": 0,
+          "by_last": {
+            "-1": 1,
+            "1": 284,
+            "2": 289,
+            "3": 341,
+            "4": 618,
+            "5": 710,
+            "6": 928,
+            "7": 1073,
+            "8": 1256,
+            "9": 1447,
+            "10": 112,
+            "11": 84,
+            "12": 95,
+            "13": 84,
+            "14": 87,
+            "15": 114,
+            "16": 95,
+            "17": 94,
+            "18": 111,
+            "19": 110,
+            "20": 205,
+            "21": 257,
+            "22": 289,
+            "23": 286,
+            "24": 373,
+            "25": 134,
+            "26": 153,
+            "27": 119,
+            "28": 125
+          },
+          "query_rows": 9873,
+          "query_candidates": 17815,
+          "query_impossible": 6,
+          "query_holdout": {
+            "rmse": {
+              "all": 0.08823132285291754,
+              "positive_own": 0.071429367759275,
+              "zero_own": 0.11356624990214396,
+              "early": 0.07000593642241643,
+              "middle": 0.09484498850863228,
+              "late": 0.08655678535102648
+            },
+            "counts": {
+              "all": 83937,
+              "positive_own": 55051,
+              "zero_own": 28886,
+              "early": 4760,
+              "middle": 24544,
+              "late": 54633
+            },
+            "rows": 1202,
+            "out_of_bounds": 0.22466850137603203,
+            "max_abs": 1.5517088174819946
+          },
+          "query_holdout_after": {
+            "rmse": {
+              "all": 0.07797021131979157,
+              "positive_own": 0.06277338329453326,
+              "zero_own": 0.10077495359003807,
+              "early": 0.0636068286505422,
+              "middle": 0.0914553510043489,
+              "late": 0.07231949743047061
+            },
+            "counts": {
+              "all": 83937,
+              "positive_own": 55051,
+              "zero_own": 28886,
+              "early": 4760,
+              "middle": 24544,
+              "late": 54633
+            },
+            "rows": 1202,
+            "out_of_bounds": 0.17430930340612602,
+            "max_abs": 1.647390604019165
+          }
+        },
+        "fit": {
+          "seconds": 11.882208613998955,
+          "selected_step": 2000,
+          "rmse": {
+            "all": 0.06923621031243242,
+            "early": 0.040620810607938984,
+            "middle": 0.09070282850630818,
+            "late": 0.07803035720253226
+          },
+          "optimizer_step": 124000.0,
+          "rows": 68748
+        }
+      },
+      "opening_tv": 0.467914246008096
+    }
+  ],
+  "active": {
+    "round": 5,
+    "training_seconds": 7056.414924652956,
+    "targets": 216584.0
+  }
+}

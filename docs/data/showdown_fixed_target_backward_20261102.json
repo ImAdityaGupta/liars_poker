@@ -1,0 +1,58 @@
+{
+  "games": 1048576,
+  "seed": 2026110203,
+  "target": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_03/policy_02000",
+  "scores": {
+    "backward": {
+      "mean": 0.32701101975216196,
+      "low": 0.32638457862250864,
+      "high": 0.3276374608818153,
+      "games": 1048576
+    },
+    "direct_d1": {
+      "mean": 0.33561337875413144,
+      "low": 0.33497962418695754,
+      "high": 0.33624713332130535,
+      "games": 1048576
+    },
+    "cfr": {
+      "mean": 0.33784780167941997,
+      "low": 0.3371708210874954,
+      "high": 0.3385247822713445,
+      "games": 1048576
+    }
+  },
+  "paired_differences": {
+    "backward_minus_direct_d1": {
+      "mean": -0.00860235900196948,
+      "low": -0.00902897310941506,
+      "high": -0.008175744894523902,
+      "games": 1048576
+    },
+    "backward_minus_cfr": {
+      "mean": -0.010836781927258003,
+      "low": -0.011406181615066428,
+      "high": -0.010267382239449578,
+      "games": 1048576
+    },
+    "cfr_minus_direct_d1": {
+      "mean": 0.002234422925288524,
+      "low": 0.001616554696645515,
+      "high": 0.002852291153931533,
+      "games": 1048576
+    }
+  },
+  "table": {
+    "target": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p1_03/policy_02000",
+    "column": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/columns/d1_p1_03",
+    "p1_win_rates": {
+      "backward": 0.3268449387661928,
+      "direct_d1": 0.3361937750775419,
+      "cfr": 0.33784337971144857
+    },
+    "solve_seconds": 11.46179182396736,
+    "definition": "Exact expectation on saved estimated leaves; not fresh game performance"
+  },
+  "seconds": 24.415165424346924,
+  "interpretation": "All rates are P1 target wins. Lower is a stronger P2 attacker. CIs cover fresh-game sampling only."
+}

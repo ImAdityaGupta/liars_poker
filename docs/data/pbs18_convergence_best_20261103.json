@@ -1,0 +1,11 @@
+{
+  "policy": "artifacts/pbs18_20261103/verified_rich_depth6_long/block_average_1024.pt",
+  "gap_percent": 0.016143138560696657,
+  "p1_win": 53.7261307953103,
+  "p2_win": 46.25772606612901,
+  "seconds": 15.283025382002961,
+  "method": "independent CPU NumPy FP64 full BR",
+  "gap_percent_difference": 1.4556974611834583e-06,
+  "p1_win_difference": -6.438986872581154e-07,
+  "p2_win_difference": 1.3041661190982268e-06
+}

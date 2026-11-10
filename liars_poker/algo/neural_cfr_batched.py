@@ -122,11 +122,11 @@ class BatchedDeepCFRTraverser:
 
     def _sample_deals(self, batch_size: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         deck_size = int(self.deck_ranks.numel())
-        draw_count = 2 * self.spec.hand_size
+        draw_count = self.spec.total_cards
         order = torch.rand(batch_size, deck_size, device=self.device).argsort(dim=1)[:, :draw_count]
         ranks = self.deck_ranks[order]
-        p1_ranks = ranks[:, : self.spec.hand_size]
-        p2_ranks = ranks[:, self.spec.hand_size :]
+        p1_ranks = ranks[:, : self.spec.hand_size_for(0)]
+        p2_ranks = ranks[:, self.spec.hand_size_for(0) :]
 
         p1_counts = torch.zeros(batch_size, self.ranks, dtype=torch.float32, device=self.device)
         p2_counts = torch.zeros_like(p1_counts)

@@ -1,0 +1,759 @@
+{
+  "now": 1793510788.2923641,
+  "status": {
+    "stage": "paused",
+    "updated_unix": 1793509895.877067,
+    "meta_started": true,
+    "reason": "Million-game rescoring complete; CFR optimization underway"
+  },
+  "rotation": {
+    "stage": "paused",
+    "next": "meta",
+    "meta_only": true,
+    "updated_unix": 1793509460.0475962
+  },
+  "tasks": [
+    {
+      "kind": "column",
+      "name": "selfplay",
+      "label": "Shared frozen self-play values",
+      "target": null,
+      "iteration": 0,
+      "done": 864501,
+      "total": 864501,
+      "complete": true,
+      "seconds": 2297.5270685160067,
+      "unit": "histories",
+      "state": "Complete"
+    },
+    {
+      "kind": "column",
+      "name": "call_p1",
+      "label": "Exact CALL menu values for P1",
+      "target": null,
+      "iteration": 0,
+      "done": 864501,
+      "total": 864501,
+      "complete": true,
+      "seconds": 42.11901164101437,
+      "unit": "histories",
+      "state": "Complete"
+    },
+    {
+      "kind": "column",
+      "name": "call_p2",
+      "label": "Exact CALL menu values for P2",
+      "target": null,
+      "iteration": 0,
+      "done": 864501,
+      "total": 864501,
+      "complete": true,
+      "seconds": 25.830033831996843,
+      "unit": "histories",
+      "state": "Complete"
+    },
+    {
+      "kind": "column",
+      "name": "d1_p2_00",
+      "label": "P2: D1 continuation values for baseline",
+      "target": 1,
+      "iteration": 1,
+      "done": 864501,
+      "total": 864501,
+      "complete": true,
+      "seconds": 2300.34025183809,
+      "unit": "histories",
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "attack_p2_00",
+      "label": "P2: optimize early attacker against baseline",
+      "target": 1,
+      "iteration": 1,
+      "done": 1000,
+      "total": 1000,
+      "complete": true,
+      "seconds": 1792.450803533662,
+      "unit": "updates",
+      "state": "Complete"
+    },
+    {
+      "kind": "score",
+      "name": "attack_p2_00",
+      "label": "P2: evaluate baseline against stronger attacker",
+      "target": 1,
+      "iteration": 1,
+      "done": 1048576,
+      "total": 1048576,
+      "complete": true,
+      "seconds": 0,
+      "unit": "games",
+      "score": {
+        "name": "attack_p2_00",
+        "target": 1,
+        "iteration": 0,
+        "strong": true,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.6304167195082052,
+        "low": 0.6297662615497125,
+        "high": 0.6310671774666979
+      },
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "p2_01",
+      "label": "P2: train candidate 1",
+      "target": 1,
+      "iteration": 1,
+      "done": 2000,
+      "total": 2000,
+      "complete": true,
+      "seconds": 5327.006700740312,
+      "unit": "updates",
+      "state": "Complete"
+    },
+    {
+      "kind": "score",
+      "name": "p2_01",
+      "label": "P2: evaluate candidate 1 against own D1",
+      "target": 1,
+      "iteration": 1,
+      "done": 1048576,
+      "total": 1048576,
+      "complete": true,
+      "seconds": 0,
+      "unit": "games",
+      "score": {
+        "name": "p2_01",
+        "target": 1,
+        "iteration": 1,
+        "strong": false,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.6543878767980298,
+        "low": 0.6539314236483998,
+        "high": 0.6548443299476597
+      },
+      "state": "Complete"
+    },
+    {
+      "kind": "column",
+      "name": "d1_p1_00",
+      "label": "P1: D1 continuation values for baseline",
+      "target": 0,
+      "iteration": 1,
+      "done": 864501,
+      "total": 864501,
+      "complete": true,
+      "seconds": 3278.5088245199295,
+      "unit": "histories",
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "attack_p1_00",
+      "label": "P1: optimize early attacker against baseline",
+      "target": 0,
+      "iteration": 1,
+      "done": 1000,
+      "total": 1000,
+      "complete": true,
+      "seconds": 2104.979301757994,
+      "unit": "updates",
+      "state": "Complete"
+    },
+    {
+      "kind": "score",
+      "name": "attack_p1_00",
+      "label": "P1: evaluate baseline against stronger attacker",
+      "target": 0,
+      "iteration": 1,
+      "done": 1048576,
+      "total": 1048576,
+      "complete": true,
+      "seconds": 0,
+      "unit": "games",
+      "score": {
+        "name": "attack_p1_00",
+        "target": 0,
+        "iteration": 0,
+        "strong": true,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.33379482881556277,
+        "low": 0.33307224359270077,
+        "high": 0.3345174140384248
+      },
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "p1_01",
+      "label": "P1: train candidate 1",
+      "target": 0,
+      "iteration": 1,
+      "done": 2000,
+      "total": 2000,
+      "complete": true,
+      "seconds": 4560.731857153354,
+      "unit": "updates",
+      "state": "Complete"
+    },
+    {
+      "kind": "score",
+      "name": "p1_01",
+      "label": "P1: evaluate candidate 1 against own D1",
+      "target": 0,
+      "iteration": 1,
+      "done": 1048576,
+      "total": 1048576,
+      "complete": true,
+      "seconds": 0,
+      "unit": "games",
+      "score": {
+        "name": "p1_01",
+        "target": 0,
+        "iteration": 1,
+        "strong": false,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.33579459671295214,
+        "low": 0.3351521239362871,
+        "high": 0.33643706948961716
+      },
+      "state": "Complete"
+    },
+    {
+      "kind": "column",
+      "name": "d1_p2_01",
+      "label": "P2: D1 continuation values for candidate 1",
+      "target": 1,
+      "iteration": 2,
+      "done": 864501,
+      "total": 864501,
+      "complete": true,
+      "seconds": 2788.307891243021,
+      "unit": "histories",
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "attack_p2_01",
+      "label": "P2: optimize early attacker against candidate 1",
+      "target": 1,
+      "iteration": 2,
+      "done": 1000,
+      "total": 1000,
+      "complete": true,
+      "seconds": 1581.7846962513868,
+      "unit": "updates",
+      "state": "Complete"
+    },
+    {
+      "kind": "score",
+      "name": "attack_p2_01",
+      "label": "P2: evaluate candidate 1 against stronger attacker",
+      "target": 1,
+      "iteration": 2,
+      "done": 1048576,
+      "total": 1048576,
+      "complete": true,
+      "seconds": 0,
+      "unit": "games",
+      "score": {
+        "name": "attack_p2_01",
+        "target": 1,
+        "iteration": 1,
+        "strong": true,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.6212064384086973,
+        "low": 0.6206060277945498,
+        "high": 0.6218068490228448
+      },
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "p2_02",
+      "label": "P2: train candidate 2",
+      "target": 1,
+      "iteration": 2,
+      "done": 2000,
+      "total": 2000,
+      "complete": true,
+      "seconds": 7162.7737112008035,
+      "unit": "updates",
+      "state": "Complete"
+    },
+    {
+      "kind": "score",
+      "name": "p2_02",
+      "label": "P2: evaluate candidate 2 against own D1",
+      "target": 1,
+      "iteration": 2,
+      "done": 1048576,
+      "total": 1048576,
+      "complete": true,
+      "seconds": 0,
+      "unit": "games",
+      "score": {
+        "name": "p2_02",
+        "target": 1,
+        "iteration": 2,
+        "strong": false,
+        "label": "Candidate 2",
+        "games": 1048576,
+        "win_rate": 0.6530721274895792,
+        "low": 0.6525862495058977,
+        "high": 0.6535580054732607
+      },
+      "state": "Complete"
+    },
+    {
+      "kind": "column",
+      "name": "d1_p1_01",
+      "label": "P1: D1 continuation values for candidate 1",
+      "target": 0,
+      "iteration": 2,
+      "done": 864501,
+      "total": 864501,
+      "complete": true,
+      "seconds": 3190.6418869880727,
+      "unit": "histories",
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "attack_p1_01",
+      "label": "P1: optimize early attacker against candidate 1",
+      "target": 0,
+      "iteration": 2,
+      "done": 1000,
+      "total": 1000,
+      "complete": true,
+      "seconds": 2047.8327259389916,
+      "unit": "updates",
+      "state": "Complete"
+    },
+    {
+      "kind": "score",
+      "name": "attack_p1_01",
+      "label": "P1: evaluate candidate 1 against stronger attacker",
+      "target": 0,
+      "iteration": 2,
+      "done": 1048576,
+      "total": 1048576,
+      "complete": true,
+      "seconds": 0,
+      "unit": "games",
+      "score": {
+        "name": "attack_p1_01",
+        "target": 0,
+        "iteration": 1,
+        "strong": true,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.33814309467957526,
+        "low": 0.3374626898507242,
+        "high": 0.33882349950842633
+      },
+      "state": "Complete"
+    },
+    {
+      "kind": "solve",
+      "name": "p1_02",
+      "label": "P1: train candidate 2",
+      "target": 0,
+      "iteration": 2,
+      "done": 1659,
+      "total": 2000,
+      "complete": false,
+      "seconds": 4894.522576362127,
+      "unit": "updates",
+      "state": "Checkpointed"
+    },
+    {
+      "kind": "score",
+      "name": "p1_02",
+      "label": "P1: evaluate candidate 2 against own D1",
+      "target": 0,
+      "iteration": 2,
+      "done": 0,
+      "total": 1048576,
+      "complete": false,
+      "seconds": 0,
+      "unit": "games",
+      "state": "Queued"
+    }
+  ],
+  "current": {
+    "kind": "solve",
+    "name": "p1_02",
+    "label": "P1: train candidate 2",
+    "target": 0,
+    "iteration": 2,
+    "done": 1659,
+    "total": 2000,
+    "complete": false,
+    "seconds": 4894.522576362127,
+    "unit": "updates",
+    "state": "Checkpointed"
+  },
+  "current_round": 2,
+  "comparisons": [
+    {
+      "target": 0,
+      "iteration": 0,
+      "label": "Frozen baseline",
+      "direct": {
+        "name": "p1_00",
+        "target": 0,
+        "iteration": 0,
+        "strong": false,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.33546190436159284,
+        "low": 0.33479217202555633,
+        "high": 0.33613163669762935
+      },
+      "strong": {
+        "name": "attack_p1_00",
+        "target": 0,
+        "iteration": 0,
+        "strong": true,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.33379482881556277,
+        "low": 0.33307224359270077,
+        "high": 0.3345174140384248
+      }
+    },
+    {
+      "target": 0,
+      "iteration": 1,
+      "label": "Candidate 1",
+      "direct": {
+        "name": "p1_01",
+        "target": 0,
+        "iteration": 1,
+        "strong": false,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.33579459671295214,
+        "low": 0.3351521239362871,
+        "high": 0.33643706948961716
+      },
+      "strong": {
+        "name": "attack_p1_01",
+        "target": 0,
+        "iteration": 1,
+        "strong": true,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.33814309467957526,
+        "low": 0.3374626898507242,
+        "high": 0.33882349950842633
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 0,
+      "label": "Frozen baseline",
+      "direct": {
+        "name": "p2_00",
+        "target": 1,
+        "iteration": 0,
+        "strong": false,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.654239375962191,
+        "low": 0.65370582577851,
+        "high": 0.654772926145872
+      },
+      "strong": {
+        "name": "attack_p2_00",
+        "target": 1,
+        "iteration": 0,
+        "strong": true,
+        "label": "Frozen baseline",
+        "games": 1048576,
+        "win_rate": 0.6304167195082052,
+        "low": 0.6297662615497125,
+        "high": 0.6310671774666979
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 1,
+      "label": "Candidate 1",
+      "direct": {
+        "name": "p2_01",
+        "target": 1,
+        "iteration": 1,
+        "strong": false,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.6543878767980298,
+        "low": 0.6539314236483998,
+        "high": 0.6548443299476597
+      },
+      "strong": {
+        "name": "attack_p2_01",
+        "target": 1,
+        "iteration": 1,
+        "strong": true,
+        "label": "Candidate 1",
+        "games": 1048576,
+        "win_rate": 0.6212064384086973,
+        "low": 0.6206060277945498,
+        "high": 0.6218068490228448
+      }
+    },
+    {
+      "target": 1,
+      "iteration": 2,
+      "label": "Candidate 2",
+      "direct": {
+        "name": "p2_02",
+        "target": 1,
+        "iteration": 2,
+        "strong": false,
+        "label": "Candidate 2",
+        "games": 1048576,
+        "win_rate": 0.6530721274895792,
+        "low": 0.6525862495058977,
+        "high": 0.6535580054732607
+      },
+      "strong": null
+    }
+  ],
+  "scores": [
+    {
+      "name": "attack_p1_00",
+      "target": 0,
+      "iteration": 0,
+      "strong": true,
+      "label": "Frozen baseline",
+      "games": 1048576,
+      "win_rate": 0.33379482881556277,
+      "low": 0.33307224359270077,
+      "high": 0.3345174140384248
+    },
+    {
+      "name": "attack_p1_01",
+      "target": 0,
+      "iteration": 1,
+      "strong": true,
+      "label": "Candidate 1",
+      "games": 1048576,
+      "win_rate": 0.33814309467957526,
+      "low": 0.3374626898507242,
+      "high": 0.33882349950842633
+    },
+    {
+      "name": "attack_p2_00",
+      "target": 1,
+      "iteration": 0,
+      "strong": true,
+      "label": "Frozen baseline",
+      "games": 1048576,
+      "win_rate": 0.6304167195082052,
+      "low": 0.6297662615497125,
+      "high": 0.6310671774666979
+    },
+    {
+      "name": "attack_p2_01",
+      "target": 1,
+      "iteration": 1,
+      "strong": true,
+      "label": "Candidate 1",
+      "games": 1048576,
+      "win_rate": 0.6212064384086973,
+      "low": 0.6206060277945498,
+      "high": 0.6218068490228448
+    },
+    {
+      "name": "p1_01",
+      "target": 0,
+      "iteration": 1,
+      "strong": false,
+      "label": "Candidate 1",
+      "games": 1048576,
+      "win_rate": 0.33579459671295214,
+      "low": 0.3351521239362871,
+      "high": 0.33643706948961716
+    },
+    {
+      "name": "p2_01",
+      "target": 1,
+      "iteration": 1,
+      "strong": false,
+      "label": "Candidate 1",
+      "games": 1048576,
+      "win_rate": 0.6543878767980298,
+      "low": 0.6539314236483998,
+      "high": 0.6548443299476597
+    },
+    {
+      "name": "p2_02",
+      "target": 1,
+      "iteration": 2,
+      "strong": false,
+      "label": "Candidate 2",
+      "games": 1048576,
+      "win_rate": 0.6530721274895792,
+      "low": 0.6525862495058977,
+      "high": 0.6535580054732607
+    },
+    {
+      "name": "p1_00",
+      "target": 0,
+      "iteration": 0,
+      "strong": false,
+      "label": "Frozen baseline",
+      "games": 1048576,
+      "win_rate": 0.33546190436159284,
+      "low": 0.33479217202555633,
+      "high": 0.33613163669762935
+    },
+    {
+      "name": "p2_00",
+      "target": 1,
+      "iteration": 0,
+      "strong": false,
+      "label": "Frozen baseline",
+      "games": 1048576,
+      "win_rate": 0.654239375962191,
+      "low": 0.65370582577851,
+      "high": 0.654772926145872
+    }
+  ],
+  "columns": [
+    {
+      "name": "call_p1",
+      "complete": true,
+      "done": 864501,
+      "total": 864501,
+      "seconds": 42.11901164101437,
+      "rate": 20525.19672988176
+    },
+    {
+      "name": "call_p2",
+      "complete": true,
+      "done": 864501,
+      "total": 864501,
+      "seconds": 25.830033831996843,
+      "rate": 33468.829565724496
+    },
+    {
+      "name": "d1_p1_00",
+      "complete": true,
+      "done": 864501,
+      "total": 864501,
+      "seconds": 3278.5088245199295,
+      "rate": 725.6170792093162
+    },
+    {
+      "name": "d1_p1_01",
+      "complete": true,
+      "done": 864501,
+      "total": 864501,
+      "seconds": 3190.6418869880727,
+      "rate": 270.9489283412118
+    },
+    {
+      "name": "d1_p2_00",
+      "complete": true,
+      "done": 864501,
+      "total": 864501,
+      "seconds": 2300.34025183809,
+      "rate": 375.81440367755135
+    },
+    {
+      "name": "d1_p2_01",
+      "complete": true,
+      "done": 864501,
+      "total": 864501,
+      "seconds": 2788.307891243021,
+      "rate": 310.04502864086777
+    },
+    {
+      "name": "selfplay",
+      "complete": true,
+      "done": 864501,
+      "total": 864501,
+      "seconds": 2297.5270685160067,
+      "rate": 376.27456574794087
+    }
+  ],
+  "solves": [
+    {
+      "name": "attack_p1_00",
+      "done": 1000,
+      "total": 1000,
+      "seconds": 2104.979301757994,
+      "update_seconds": 1.9246168660465628,
+      "complete": true
+    },
+    {
+      "name": "attack_p1_01",
+      "done": 1000,
+      "total": 1000,
+      "seconds": 2047.8327259389916,
+      "update_seconds": 1.9694984840461984,
+      "complete": true
+    },
+    {
+      "name": "attack_p2_00",
+      "done": 1000,
+      "total": 1000,
+      "seconds": 1792.450803533662,
+      "update_seconds": 1.6950430729193613,
+      "complete": true
+    },
+    {
+      "name": "attack_p2_01",
+      "done": 1000,
+      "total": 1000,
+      "seconds": 1581.7846962513868,
+      "update_seconds": 1.4623875370016322,
+      "complete": true
+    },
+    {
+      "name": "p1_01",
+      "done": 2000,
+      "total": 2000,
+      "seconds": 4560.731857153354,
+      "update_seconds": 2.1188289169222116,
+      "complete": true
+    },
+    {
+      "name": "p1_02",
+      "done": 1659,
+      "total": 2000,
+      "seconds": 4894.522576362127,
+      "update_seconds": 2.656770373112522,
+      "complete": false
+    },
+    {
+      "name": "p2_01",
+      "done": 2000,
+      "total": 2000,
+      "seconds": 5327.006700740312,
+      "update_seconds": 2.579386736964807,
+      "complete": true
+    },
+    {
+      "name": "p2_02",
+      "done": 2000,
+      "total": 2000,
+      "seconds": 7162.7737112008035,
+      "update_seconds": 3.4839244339382276,
+      "complete": true
+    }
+  ]
+}

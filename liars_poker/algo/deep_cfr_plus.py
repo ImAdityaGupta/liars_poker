@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from dataclasses import replace
-
 from contextlib import nullcontext
 import math
 import random
@@ -24,26 +22,8 @@ from liars_poker.core import GameSpec, generate_deck
 from liars_poker.env import resolve_terminal_winner, rules_for_spec
 from liars_poker.infoset import CALL, InfoSet, is_terminal_action
 from liars_poker.policies.neural import InfosetEncoder, NeuralMLP, NeuralPolicy
+from liars_poker.policies.neural_regret import NeuralRegretMatchingPolicy
 from liars_poker.policies.tabular_dense import DenseTabularPolicy
-
-
-_CUDA_AGGREGATE_SPEC = GameSpec(
-    ranks=4,
-    suits=4,
-    hand_size=2,
-    claim_kinds=("RankHigh", "Pair", "TwoPair", "Trips"),
-    suit_symmetry=True,
-)
-_CUDA_AGGREGATE_30_SPEC = GameSpec(
-    ranks=5, suits=4, hand_size=3,
-    claim_kinds=("RankHigh", "Pair", "TwoPair", "Trips", "Quads"),
-    suit_symmetry=True,
-)
-_CUDA_AGGREGATE_69_SPEC = GameSpec(
-    ranks=6, suits=4, hand_size=4,
-    claim_kinds=("RankHigh", "Pair", "TwoPair", "Trips", "FullHouse", "Quads"),
-    suit_symmetry=True,
-)
 
 
 class RecentBuffer:
@@ -828,19 +808,12 @@ class DeepCFRPlusTrainer:
             raise ValueError("Unknown regret_target_mode.")
         if mode in {"clip_on_read", "aggregate_then_clip_on_read"} and positive_weight != 0.0:
             raise ValueError(f"{mode} requires regret_positive_weight=0 (plain MSE).")
-        cuda_aggregate_supported = (
-            self.device.type == "cuda"
-            and replace(self.spec, allow_exact=False) in {
-                _CUDA_AGGREGATE_SPEC, _CUDA_AGGREGATE_30_SPEC, _CUDA_AGGREGATE_69_SPEC,
-            }
-        )
         if mode in {"aggregate_then_clip", "aggregate_then_clip_on_read"} and (
             self.traversal_backend != "gpu_native"
-            or (self.device.type != "cpu" and not cuda_aggregate_supported)
+            or self.device.type not in {"cpu", "cuda"}
         ):
             raise ValueError(
-                "aggregate_then_clip requires gpu_native traversal on CPU "
-                "or CUDA with a validated 18-, 30-, or 69-claim spec."
+                "aggregate_then_clip requires gpu_native traversal on CPU or CUDA."
             )
         if self.regret_increment_reach_mode in {"visit_fraction", "visit_count"} and (
             mode != "aggregate_then_clip" or self.validation_fraction != 0.0
@@ -1266,8 +1239,8 @@ class DeepCFRPlusTrainer:
     def _deal(self) -> Tuple[Tuple[int, ...], Tuple[int, ...]]:
         deck = list(generate_deck(self.spec))
         self.rng.shuffle(deck)
-        n = self.spec.hand_size
-        return tuple(sorted(deck[:n])), tuple(sorted(deck[n : 2 * n]))
+        n = self.spec.hand_size_for(0)
+        return tuple(sorted(deck[:n])), tuple(sorted(deck[n : self.spec.total_cards]))
 
     def _traverse(
         self,
@@ -1657,6 +1630,8 @@ class DeepCFRPlusTrainer:
         sampled_claim_edges_by_player = [0, 0]
         traversal_batch_metrics = [[], []]
         traversal_s_by_player = [0.0, 0.0]
+        regret_training_s_by_player = [0.0, 0.0]
+        strategy_training_s_by_player = [0.0, 0.0]
         base_q_limit = self.action_value_record_limit_per_layer if q_record_baseline else None
         for traverser in (0, 1):
             roots = roots_by_player[traverser]
@@ -1731,13 +1706,18 @@ class DeepCFRPlusTrainer:
                 hybrid.finish_player(traverser)
             regret_losses[traverser] = self._train_regret(traverser, roots)
             self._synchronize()
-            regret_training_s += time.perf_counter() - start
+            elapsed = time.perf_counter() - start
+            regret_training_s += elapsed
+            regret_training_s_by_player[traverser] = elapsed
 
         start = time.perf_counter()
-        strategy_losses = (
-            [self._train_strategy(pid) for pid in (0, 1)]
-            if self.use_strategy_network else []
-        )
+        strategy_losses = []
+        if self.use_strategy_network:
+            for pid in (0, 1):
+                player_start = time.perf_counter()
+                strategy_losses.append(self._train_strategy(pid))
+                self._synchronize()
+                strategy_training_s_by_player[pid] = time.perf_counter() - player_start
         self._synchronize()
         strategy_training_s = time.perf_counter() - start
 
@@ -1790,12 +1770,26 @@ class DeepCFRPlusTrainer:
             "sampled_claim_edges_by_player": sampled_claim_edges_by_player,
             "traversal_batch_metrics": traversal_batch_metrics,
             "traversal_s_by_player": traversal_s_by_player,
+            "regret_training_s_by_player": regret_training_s_by_player,
+            "strategy_training_s_by_player": strategy_training_s_by_player,
             "timing": {
                 "traversal_s": traversal_s,
                 "regret_training_s": regret_training_s,
                 "strategy_training_s": strategy_training_s,
             },
         }
+
+    def current_policy(self) -> NeuralRegretMatchingPolicy:
+        """Copy the current regret networks into a playable fixed-spec policy."""
+        if not self.use_regret_network or not isinstance(self.regret_reader, NetworkRegretReader):
+            raise RuntimeError("Current neural policy export requires network-backed regrets")
+        policy = NeuralRegretMatchingPolicy(
+            self.spec, hidden_sizes=self.regret_hidden_sizes, device=self.device,
+            claim_probability_features=self.encoder.claim_probability_features,
+        )
+        for model, trained in zip((policy.model_p1, policy.model_p2), self.regret_nets):
+            model.load_state_dict(trained.state_dict())
+        return policy.eval()
 
     def average_policy(self) -> NeuralPolicy:
         if not self.use_strategy_network:

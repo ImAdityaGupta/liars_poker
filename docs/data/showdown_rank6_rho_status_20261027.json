@@ -1,0 +1,80 @@
+﻿{
+    "captured":  "2026-10-27T22:07:08.9761000+00:00",
+    "source":  "http://localhost:18801/api/state",
+    "dashboard_timestamp":  1793138346.2847893,
+    "rounds":  [
+                   {
+                       "tag":  "RHO01",
+                       "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000",
+                       "own_d1":  {
+                                      "p2_win":  0.4920934441422453,
+                                      "p2_win_ci95":  [
+                                                          0.488839493276796,
+                                                          0.49534739500769465
+                                                      ],
+                                      "games":  65536,
+                                      "seconds":  10.32226037979126,
+                                      "seed":  20269001,
+                                      "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000",
+                                      "early_policy":  null
+                                  },
+                       "optimized_early_own_d1":  {
+                                                      "p2_win":  0.46387979192352935,
+                                                      "p2_win_ci95":  [
+                                                                          0.4607378234691509,
+                                                                          0.4670217603779078
+                                                                      ],
+                                                      "games":  65536,
+                                                      "seconds":  71.73493528366089,
+                                                      "seed":  20269001,
+                                                      "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000",
+                                                      "early_policy":  "artifacts/cfr69_rho_meta_20261026/evaluation_rho01/optimized_early_d1/early_policy.npz"
+                                                  }
+                   },
+                   {
+                       "tag":  "RHO02",
+                       "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000",
+                       "own_d1":  {
+                                      "p2_win":  0.4929900822788511,
+                                      "p2_win_ci95":  [
+                                                          0.4897860257766582,
+                                                          0.496194138781044
+                                                      ],
+                                      "games":  65536,
+                                      "seconds":  10.341114044189453,
+                                      "seed":  20269002,
+                                      "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000",
+                                      "early_policy":  null
+                                  },
+                       "optimized_early_own_d1":  {
+                                                      "p2_win":  0.4789868476874237,
+                                                      "p2_win_ci95":  [
+                                                                          0.47573608748986385,
+                                                                          0.4822376078849836
+                                                                      ],
+                                                      "games":  65536,
+                                                      "seconds":  62.49067306518555,
+                                                      "seed":  20269002,
+                                                      "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000",
+                                                      "early_policy":  "artifacts/cfr69_rho_meta_20261026/evaluation_rho02/optimized_early_d1/early_policy.npz"
+                                                  }
+                   },
+                   {
+                       "tag":  "RHO03",
+                       "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000",
+                       "own_d1":  {
+                                      "p2_win":  0.4889853297035889,
+                                      "p2_win_ci95":  [
+                                                          0.4857913604727774,
+                                                          0.4921792989344004
+                                                      ],
+                                      "games":  65536,
+                                      "seconds":  10.455314874649048,
+                                      "seed":  20269003,
+                                      "snapshot":  "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000",
+                                      "early_policy":  null
+                                  },
+                       "optimized_early_own_d1":  null
+                   }
+               ]
+}

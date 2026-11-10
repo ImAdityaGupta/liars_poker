@@ -23,6 +23,7 @@ import torch
 
 from liars_poker.algo.br_limited_batched import BatchedLimitedBestResponse
 from liars_poker.serialization import load_policy
+from liars_poker.eval.sampled_best_response import score_trajectory
 from scripts.evaluate_cfr_plus_69_match_queue import candidates
 from scripts.run_cfr_plus_69_depth1_value_pilot import estimate, move, score_game
 from scripts.run_cfr_plus_18_neural_o4_cpu import append_jsonl, atomic_json, utc
@@ -47,13 +48,13 @@ def score_games_worker(policy_path: str, device: str, seed: int, games: list[int
             gc.collect()
     else:
         WORKER_SOLVERS.move_to_end(policy_path)
-    probabilities = solver.hand_weights / solver.hand_weights.sum()
+    probabilities = (tuple(weights / weights.sum() for weights in solver.hand_weights_by_player)
+                     if solver.spec.asymmetric_hands else solver.hand_weights / solver.hand_weights.sum())
     started = time.perf_counter()
     result = []
     for game in games:
         hands, uniforms = game_inputs(seed, game, probabilities, solver.k)
-        scores = [score_game(solver, None, "call", int(hands[seat]), seat,
-                             uniforms[seat], prefetch_before_choice=False)
+        scores = [score_trajectory(solver, int(hands[seat]), seat, uniforms[seat], prefetch=False)
                   for seat in (0, 1)]
         if not np.isfinite(scores).all():
             raise FloatingPointError("Non-finite CALL-leaf score")
@@ -176,7 +177,8 @@ def choose_continuation_job(items, initial, final, continuous, block_games,
 
 def game_inputs(seed: int, game: int, probabilities, claim_count: int):
     random = np.random.default_rng(np.random.SeedSequence([seed, game]))
-    hands = random.choice(len(probabilities), size=2, p=probabilities)
+    hands = ([random.choice(len(weights), p=weights) for weights in probabilities]
+             if isinstance(probabilities, tuple) else random.choice(len(probabilities), size=2, p=probabilities))
     return hands, random.random((2, claim_count + 1))
 
 

@@ -1,0 +1,18 @@
+{
+  "training_fit_percent": 2.8446517936293607,
+  "head_to_head_gap_percent": 2.2705078125,
+  "head_to_head_gap_normal_ci95": [
+    0.7396547955037032,
+    3.801360829496297
+  ],
+  "boundary_rows_30": {
+    "2": 406,
+    "3": 3654,
+    "4": 23751
+  },
+  "boundary_rows_69": {
+    "2": 2278,
+    "4": 814385
+  },
+  "mean_fallback_events_per_start": 0.2584508676997951
+}

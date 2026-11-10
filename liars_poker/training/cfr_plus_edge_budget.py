@@ -15,6 +15,27 @@ def initial_state(nominal_k: int) -> dict:
 def allocated_roots(config: dict, progress: dict) -> tuple[int, int]:
     state = progress.setdefault("edge_controller", initial_state(config["k_start"]))
     nominal = min(state["nominal_k"], config["edge_max_k"])
+    if "root_weights" in config:
+        weights = config["root_weights"]
+        if len(weights) != 2 or any(not math.isfinite(value) or value <= 0 for value in weights):
+            raise ValueError("Need two positive finite root weights")
+        if nominal < 2:
+            raise ValueError("Total root budget must fit both players")
+        first = max(1, min(nominal - 1, round(nominal * weights[0] / sum(weights))))
+        counts = [first, nominal - first]
+        capacity = config["regret_buffer_capacity"] * config["edge_record_fraction"]
+        limits = []
+        for seat, rate in enumerate(progress["regret_records_per_root"]):
+            if rate > 0:
+                maximum = math.floor(capacity / rate)
+                if maximum < 1:
+                    raise RuntimeError("Regret safety bound cannot fit one root")
+                if counts[seat] > maximum:
+                    counts[seat] = maximum
+                    limits.append(f"regret_rows_p{seat + 1}")
+        state["limits"] = limits
+        state["last_roots"] = counts
+        return tuple(counts)
     if config.get("edge_total_roots"):
         first = max(1, round(nominal / 5))
         capacity = config["regret_buffer_capacity"] * config["edge_record_fraction"]
@@ -73,8 +94,9 @@ def observe(config: dict, progress: dict, edges: int, target=None) -> None:
     state["last_mean_edges"] = mean
     bound = 1.5 if config.get("edge_total_roots") else 1.2
     factor = min(bound, max(1 / bound if config.get("edge_total_roots") else 0.8, target / max(1, mean)))
-    quantum = 5 if config.get("edge_total_roots") else 64
-    state["nominal_k"] = min(config["edge_max_k"], max(quantum, round(state["nominal_k"] * factor / quantum) * quantum))
+    quantum = 1 if "root_weights" in config else 5 if config.get("edge_total_roots") else 64
+    minimum = 2 if "root_weights" in config else quantum
+    state["nominal_k"] = min(config["edge_max_k"], max(minimum, round(state["nominal_k"] * factor / quantum) * quantum))
     state["updates"] += 1
     state["block_edges"] = 0
     state["block_iterations"] = 0

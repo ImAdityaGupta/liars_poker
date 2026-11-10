@@ -1,0 +1,85 @@
+{
+  "phase": "kernels",
+  "results": [
+    {
+      "kind": "kernel",
+      "method": "integrated",
+      "batch": 16,
+      "seconds": 1.1442928280011984,
+      "rows_per_second": 13.98243492266583,
+      "capture_seconds": 0.05969869600085076,
+      "peak_gib": 0.1623692512512207
+    },
+    {
+      "kind": "kernel",
+      "method": "integrated",
+      "batch": 32,
+      "seconds": 1.4249202529899776,
+      "rows_per_second": 22.457397130016844,
+      "capture_seconds": 0.06086161799612455,
+      "peak_gib": 0.2530536651611328
+    },
+    {
+      "kind": "kernel",
+      "method": "legacy",
+      "batch": 32,
+      "seconds": 1.4829574960022,
+      "rows_per_second": 21.578501127824993,
+      "supported_mean_max_error": 7.152557373046875e-07
+    },
+    {
+      "kind": "kernel",
+      "method": "integrated",
+      "batch": 64,
+      "seconds": 1.9741975549986819,
+      "rows_per_second": 32.41823486102065,
+      "capture_seconds": 0.056225946013000794,
+      "peak_gib": 0.43892431259155273
+    },
+    {
+      "kind": "kernel",
+      "method": "integrated",
+      "batch": 128,
+      "seconds": 2.971910558990203,
+      "rows_per_second": 43.069936816500935,
+      "capture_seconds": 0.06101204300648533,
+      "peak_gib": 0.7140331268310547
+    },
+    {
+      "kind": "kernel",
+      "method": "legacy",
+      "batch": 128,
+      "seconds": 3.0557178559975,
+      "rows_per_second": 41.88868411027301,
+      "supported_mean_max_error": 8.344650268554688e-07
+    },
+    {
+      "kind": "kernel",
+      "method": "integrated",
+      "batch": 256,
+      "seconds": 5.158718182996381,
+      "rows_per_second": 49.62473058594284,
+      "capture_seconds": 0.062279767997097224,
+      "peak_gib": 1.262927532196045
+    },
+    {
+      "kind": "kernel",
+      "method": "integrated",
+      "batch": 512,
+      "seconds": 9.76558023400139,
+      "rows_per_second": 52.429040336726715,
+      "capture_seconds": 0.08404281199909747,
+      "peak_gib": 1.7059555053710938
+    },
+    {
+      "kind": "kernel",
+      "method": "integrated",
+      "batch": 1024,
+      "seconds": 19.262844689001213,
+      "rows_per_second": 53.159334279670965,
+      "capture_seconds": 0.12153265599044971,
+      "peak_gib": 1.9889259338378906
+    }
+  ],
+  "complete": true
+}

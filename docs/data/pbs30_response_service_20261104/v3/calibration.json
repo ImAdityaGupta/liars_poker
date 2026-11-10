@@ -1,0 +1,232 @@
+[
+  {
+    "method": "unbiased",
+    "particles": 16,
+    "seed": 91103,
+    "seconds": 25.46230215500691,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.04592580367168284,
+        "max_error": 0.19792133970188924,
+        "action_agreement": 0.7104649581943316,
+        "objective_loss": 0.0017129174274676275
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00046319693846352925,
+        "max_error": 0.004577771208751968,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 25.250823486328127
+  },
+  {
+    "method": "calibrated",
+    "particles": 16,
+    "seed": 91103,
+    "seconds": 25.46230215500691,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.04591687173273408,
+        "max_error": 0.19761340679196143,
+        "action_agreement": 0.48503631835691424,
+        "objective_loss": 0.0033814430329808243
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00046319693846352914,
+        "max_error": 0.004577771208751968,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 25.250823486328127
+  },
+  {
+    "method": "unbiased",
+    "particles": 32,
+    "seed": 91103,
+    "seconds": 29.157443299001898,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.0409598132693677,
+        "max_error": 0.10328882051306265,
+        "action_agreement": 0.5159139524231016,
+        "objective_loss": 0.03703918951351266
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00019338500249490778,
+        "max_error": 0.0016857504603619566,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 29.087591033935546
+  },
+  {
+    "method": "calibrated",
+    "particles": 32,
+    "seed": 91103,
+    "seconds": 29.157443299001898,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.041017830266882875,
+        "max_error": 0.10396140185979286,
+        "action_agreement": 0.5373679439138663,
+        "objective_loss": 0.0355308479391229
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00019338500249490513,
+        "max_error": 0.0016857504603620121,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 29.087591033935546
+  },
+  {
+    "method": "unbiased",
+    "particles": 64,
+    "seed": 91103,
+    "seconds": 36.89423903499846,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.025312447777413823,
+        "max_error": 0.0799081669768531,
+        "action_agreement": 0.9785460085092352,
+        "objective_loss": 8.713222753992765e-06
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.0004549046601518061,
+        "max_error": 0.0046707299050348094,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 36.82275729370117
+  },
+  {
+    "method": "calibrated",
+    "particles": 64,
+    "seed": 91103,
+    "seconds": 36.89423903499846,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.025301976630540592,
+        "max_error": 0.07986439564698586,
+        "action_agreement": 0.9785460085092352,
+        "objective_loss": 8.713222753992765e-06
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.0004549046601518088,
+        "max_error": 0.0046707299050348094,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 36.82275729370117
+  },
+  {
+    "method": "unbiased",
+    "particles": 32,
+    "seed": 311,
+    "seconds": 29.137747095999657,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.02876486215462563,
+        "max_error": 0.08926641523970502,
+        "action_agreement": 0.7878912110726815,
+        "objective_loss": 0.00501600245899974
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00019338500249490778,
+        "max_error": 0.0016857504603619566,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 29.069198150634765
+  },
+  {
+    "method": "calibrated",
+    "particles": 32,
+    "seed": 311,
+    "seconds": 29.137747095999657,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.028724640166501798,
+        "max_error": 0.08939103112825225,
+        "action_agreement": 0.8439272108830209,
+        "objective_loss": 0.0047812980791181025
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00019338500249490513,
+        "max_error": 0.0016857504603620121,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 29.069198150634765
+  },
+  {
+    "method": "unbiased",
+    "particles": 32,
+    "seed": 715,
+    "seconds": 29.136806048001745,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.03197505438941894,
+        "max_error": 0.12938549497251994,
+        "action_agreement": 0.8801871944629038,
+        "objective_loss": 0.000903875612951837
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00019338500249490778,
+        "max_error": 0.0016857504603619566,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 29.068190734863283
+  },
+  {
+    "method": "calibrated",
+    "particles": 32,
+    "seed": 715,
+    "seconds": 29.136806048001745,
+    "stats": [
+      {
+        "claim": 4,
+        "weighted_rmse": 0.031974332158641594,
+        "max_error": 0.1291986133472648,
+        "action_agreement": 0.9015518340182787,
+        "objective_loss": 0.0007016090496436199
+      },
+      {
+        "claim": 10,
+        "weighted_rmse": 0.00019338500249490513,
+        "max_error": 0.0016857504603620121,
+        "action_agreement": 0.9999999999999999,
+        "objective_loss": 0.0
+      }
+    ],
+    "gpu_seconds": 29.068190734863283
+  }
+]

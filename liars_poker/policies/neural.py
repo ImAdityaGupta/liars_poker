@@ -34,6 +34,7 @@ class InfosetEncoder:
         self.input_dim = self.base_input_dim + (self.k + 1 if claim_probability_features else 0)
         self.action_dim = self.rules.action_count
         if self.claim_probability_features:
+            spec.require_symmetric_hands("Claim-probability input features")
             from liars_poker.algo.br_exact_dense_to_dense import adjustment_factor
             from liars_poker.core import possible_starting_hands
             hands = possible_starting_hands(spec)

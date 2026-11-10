@@ -1,0 +1,118 @@
+{
+  "started": 1793579501.2323668,
+  "before_free_gib": 15.350238800048828,
+  "neural": {
+    "/root/liars_poker/artifacts/showdown_rank6_2v2_1m_20261028": [
+      "00002500i",
+      "00003000i",
+      "00003500i",
+      "00004000i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_2v2_20261027": [
+      "00000250i",
+      "00000500i",
+      "00001500i",
+      "00002000i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_2v2_2m_20261028": [
+      "00004250i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v3": [
+      "00000500i",
+      "00004500i",
+      "00008500i",
+      "00011000i",
+      "00012000i",
+      "00012500i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v3-hybrid": [
+      "00000500i",
+      "00005500i",
+      "00010500i",
+      "00014000i",
+      "00014500i",
+      "00015000i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v4": [
+      "00000500i",
+      "00003500i",
+      "00007000i",
+      "00009500i",
+      "00010000i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v4-hybrid": [
+      "00000500i",
+      "00005000i",
+      "00010000i",
+      "00014000i",
+      "00014500i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/2v5-hybrid": [
+      "00000500i",
+      "00009000i",
+      "00017500i",
+      "00022500i",
+      "00023500i",
+      "00024000i",
+      "00025000i",
+      "00025500i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/3v2": [
+      "00000500i",
+      "00004000i",
+      "00008000i",
+      "00008500i",
+      "00011000i",
+      "00011500i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/3v3": [
+      "00000500i",
+      "00004000i",
+      "00010000i",
+      "00011500i",
+      "00012500i",
+      "00013000i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/3v3-hybrid": [
+      "00000500i",
+      "00005000i",
+      "00009500i",
+      "00013000i",
+      "00013500i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/4v2": [
+      "00000500i",
+      "00004000i",
+      "00007500i",
+      "00010000i",
+      "00010500i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/4v2-hybrid": [
+      "00000500i",
+      "00004500i",
+      "00009000i",
+      "00012500i",
+      "00013000i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/4v4-hybrid": [
+      "00000500i",
+      "00007000i",
+      "00014000i",
+      "00020000i",
+      "00020500i"
+    ],
+    "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/5v2-hybrid": [
+      "00000500i",
+      "00006000i",
+      "00011500i",
+      "00016500i",
+      "00017000i"
+    ]
+  },
+  "stage": "complete",
+  "free_gib": 119.2669448852539,
+  "run": "/root/liars_poker/artifacts/showdown_rank6_rotation_20261028/5v2-hybrid",
+  "policy": "/root/liars_poker/artifacts/showdown_2v5_meta_20261031/solves/p2_04/policy_02000",
+  "verification": "Both seats, 32 paired D1 games each, baseline and final P2 candidate: exact match; every converted table bitwise verified.",
+  "finished": 1793579757.4139073
+}

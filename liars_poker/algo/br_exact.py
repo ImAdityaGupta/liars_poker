@@ -43,13 +43,17 @@ class BestResponseComputer:
     def __init__(self, spec):
         self.spec = spec
         self.rules = Rules(spec)
-        self.hands = tuple(possible_starting_hands(self.spec))
+        first_hands = tuple(possible_starting_hands(self.spec, 0))
+        second_hands = tuple(possible_starting_hands(self.spec, 1)) if self.spec.asymmetric_hands else first_hands
+        self.hands_by_player = (first_hands, second_hands)
+        self.hands = self.hands_by_player[0]
         self._adjustment_lookup: Dict[Tuple[int, ...], Dict[Tuple[int, ...], float]] = {
             my_hand: {
                 opp_hand: adjustment_factor(self.spec, my_hand, opp_hand)
-                for opp_hand in self.hands
+                for opp_hand in self.hands_by_player[1 - pid]
             }
-            for my_hand in self.hands
+            for pid in ((0, 1) if self.spec.asymmetric_hands else (0,))
+            for my_hand in self.hands_by_player[pid]
         }
 
         # These two are for calculating value of each infoset (from our PoV)
@@ -97,7 +101,7 @@ class BestResponseComputer:
         num_second = 0.0
         den_second = 0.0
 
-        for hand in self.hands:
+        for hand in self.hands_by_player[1]:
             hand_weight_value = hand_weight(hand)
             if hand_weight_value <= 0:
                 continue
@@ -159,7 +163,7 @@ class BestResponseComputer:
         return self.prob_vectors
 
     def _percolate_opponent_openings(self, opp_policy: Policy, init_prob: float = 1.0) -> None:
-        for opp_hand in self.hands:
+        for opp_hand in self.hands_by_player[0]:
             opp_root = InfoSet(0, opp_hand, ())
             response_vector = opp_policy.prob_dist_at_infoset(opp_root)
             for opp_action, prob in response_vector.items():
@@ -171,9 +175,9 @@ class BestResponseComputer:
 
     def percolate_all_hands(self, opp_policy: Policy, init_prob=1):
         root_infostate = InfoSet(0, (), ())
-        self.prob_vectors[()] = {hand: 1.0 for hand in self.hands}
+        self.prob_vectors[()] = {hand: 1.0 for hand in self.hands_by_player[1]}
 
-        for opp_hand in self.hands:
+        for opp_hand in self.hands_by_player[1]:
             self._percolate_from_my_turn(root_infostate, opp_hand, opp_policy, init_prob)
 
         self._percolate_opponent_openings(opp_policy, init_prob)
@@ -343,18 +347,19 @@ class BestResponseComputer:
 
 def best_response_exact(spec: GameSpec, policy: Policy, debug=False) -> Tuple[TabularPolicy, Dict]:
     br = BestResponseComputer(spec)
+    policy.bind_rules(br.rules)
     if debug:
         print('Percolating started.')
     br.percolate_all_hands(policy)
     if debug:
         print('Percolating done.')
-    for hand in br.hands:
+    for hand in br.hands_by_player[0]:
         if debug:
             print(hand)
         br.value_with_best_action(InfoSet(0, hand, ()), hand)
 
     opening_actions = br.rules.legal_actions_from_last(None)
-    for hand in br.hands:
+    for hand in br.hands_by_player[1]:
         for opp_action in opening_actions:
             history = (opp_action,)
             br.value_with_best_action(InfoSet(1, hand, history), hand)
@@ -362,6 +367,7 @@ def best_response_exact(spec: GameSpec, policy: Policy, debug=False) -> Tuple[Ta
         print('best response calculated.')
 
     to_return = TabularPolicy()
+    to_return.bind_rules(br.rules)
     to_return.probs = br.probs
 
     dict_log = {"computes_exploitability": True, "computer": br}

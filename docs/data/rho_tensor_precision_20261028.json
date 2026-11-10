@@ -1,0 +1,913 @@
+{
+  "status": {
+    "status": "complete",
+    "jobs": 27,
+    "updated": 1793223373.2893515
+  },
+  "active": {
+    "p2_win": 0.4934975938055702,
+    "p2_win_ci95": [
+      0.49321521602885765,
+      0.4937799715822827
+    ],
+    "games": 4194304,
+    "target_games": 4194304,
+    "status": "complete",
+    "seconds_this_session": 42.196128900162876,
+    "games_this_session": 4194304,
+    "job": {
+      "tag": "rho07_ext_05000",
+      "mode": "direct",
+      "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+      "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000",
+      "early": null,
+      "games": 4194304
+    },
+    "tuning": {
+      "batch": 65536,
+      "inference_rows": 65536,
+      "parent_chunk": 128
+    },
+    "method": "rho_tensor_d1_call_v1",
+    "seed": 202610289,
+    "hashes": {
+      "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+      "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000/p2_first.npy": "ca3dfb285883f8b905ee801e325bd30a077f4df744d1b816d9aafbc1efa69d4a",
+      "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000/p2_second_packed.npy": "41f7e4bb0edd21425c38c1a881dd9cf004d6df4f4e68a0bd66b38d3757788d18"
+    }
+  },
+  "metrics": [
+    {
+      "p2_win": 0.4865619769642511,
+      "p2_win_ci95": [
+        0.4860245694572111,
+        0.48709938447129103
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 21.294833692722023,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "R06",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "snapshot": "artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_opening_rollout_bench_20261020/base_policy/blobs.npz": "a8afe783c13eaa293ab8ad9cb4df89d989a342fb01ecb7626534039686c84618",
+        "artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000/p2_first.npy": "0333ef67c4c101d63518d812e976afe40db9535bfb267e7b89f7179f51b7b5e2",
+        "artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000/p2_second_packed.npy": "83fa5295b5c19752b69ce9d8d115a46a158588b77e0945b46c43b78d97d1498e"
+      }
+    },
+    {
+      "p2_win": 0.47997447186228565,
+      "p2_win_ci95": [
+        0.47970463121217416,
+        0.48024431251239713
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 134.66577328089625,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "R06",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_opening_rollout_bench_20261020/base_policy",
+        "snapshot": "artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000",
+        "early": "artifacts/cfr69_r_meta_20261024/evaluation_r06/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_opening_rollout_bench_20261020/base_policy/blobs.npz": "a8afe783c13eaa293ab8ad9cb4df89d989a342fb01ecb7626534039686c84618",
+        "artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000/p2_first.npy": "0333ef67c4c101d63518d812e976afe40db9535bfb267e7b89f7179f51b7b5e2",
+        "artifacts/cfr69_r_meta_20261024/solve_r06/snapshot_02000/p2_second_packed.npy": "83fa5295b5c19752b69ce9d8d115a46a158588b77e0945b46c43b78d97d1498e",
+        "artifacts/cfr69_r_meta_20261024/evaluation_r06/optimized_early_d1/early_policy.npz": "08daaec63fda51a76d0579827cee52c00bd1ed47d24c27cc1f551ab266e5615c"
+      }
+    },
+    {
+      "p2_win": 0.4929417976604208,
+      "p2_win_ci95": [
+        0.4923946105507428,
+        0.4934889847700988
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 96.77523662056774,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho01",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000/p2_first.npy": "c2ce077a7534b44c8f74b262a67d8e34eadde4fcea04c448e21c2879fcc79556",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000/p2_second_packed.npy": "8af3b2929eb4a8698701dd62cd93cfdb245f38c2485b60cad9c69da65f63b891"
+      }
+    },
+    {
+      "p2_win": 0.46335511776190963,
+      "p2_win_ci95": [
+        0.463058299083098,
+        0.4636519364407213
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 56.94339830055833,
+      "games_this_session": 3932160,
+      "job": {
+        "tag": "rho01",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000",
+        "early": "artifacts/cfr69_rho_meta_20261026/evaluation_rho01/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000/p2_first.npy": "c2ce077a7534b44c8f74b262a67d8e34eadde4fcea04c448e21c2879fcc79556",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho01/snapshot_02000/p2_second_packed.npy": "8af3b2929eb4a8698701dd62cd93cfdb245f38c2485b60cad9c69da65f63b891",
+        "artifacts/cfr69_rho_meta_20261026/evaluation_rho01/optimized_early_d1/early_policy.npz": "fc6b52d261216369b4c9b8012e0e0130984c3c35b1f3434ee41a339616528b07"
+      }
+    },
+    {
+      "p2_win": 0.4911462561402744,
+      "p2_win_ci95": [
+        0.49059307773984584,
+        0.491699434540703
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 143.33439288660884,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho02",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000/p2_first.npy": "506c193d47b1efec869579a9f42e3bceb2f092d129af9286a5947e203953f96b",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000/p2_second_packed.npy": "0698982552a817ad0f5f525142fa40f2958fb1399a9434825c42e5d5b131576f"
+      }
+    },
+    {
+      "p2_win": 0.47992355797307734,
+      "p2_win_ci95": [
+        0.47964050178325884,
+        0.48020661416289584
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 84.17278419621289,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "rho02",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000",
+        "early": "artifacts/cfr69_rho_meta_20261026/evaluation_rho02/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000/p2_first.npy": "506c193d47b1efec869579a9f42e3bceb2f092d129af9286a5947e203953f96b",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho02/snapshot_02000/p2_second_packed.npy": "0698982552a817ad0f5f525142fa40f2958fb1399a9434825c42e5d5b131576f",
+        "artifacts/cfr69_rho_meta_20261026/evaluation_rho02/optimized_early_d1/early_policy.npz": "dfdf3dec23b0b48a5e5162923738482fb20dd77cfdc40fcfb617c8b7b041e576"
+      }
+    },
+    {
+      "p2_win": 0.4900332017668884,
+      "p2_win_ci95": [
+        0.48946685788355704,
+        0.4905995456502198
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 39.41596531122923,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho03",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000/p2_first.npy": "66ca6b1b9ddfec1718bde6f028a9387a2dc228089c2555dfdbffc39e101b6d65",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000/p2_second_packed.npy": "2ace5b8532666a9cdcbe75ef2bbaf21d52bb4a50dce30c5874a38b1273b368f5"
+      }
+    },
+    {
+      "p2_win": 0.48317642308483544,
+      "p2_win_ci95": [
+        0.4829075423730362,
+        0.4834453037966347
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 478.2618655599654,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "rho03",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000",
+        "early": "artifacts/cfr69_rho_meta_20261026/evaluation_rho03/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000/p2_first.npy": "66ca6b1b9ddfec1718bde6f028a9387a2dc228089c2555dfdbffc39e101b6d65",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho03/snapshot_02000/p2_second_packed.npy": "2ace5b8532666a9cdcbe75ef2bbaf21d52bb4a50dce30c5874a38b1273b368f5",
+        "artifacts/cfr69_rho_meta_20261026/evaluation_rho03/optimized_early_d1/early_policy.npz": "479a3257e1796c962059e078637ce09e3fb97328a94c9e946e12caaf039a3b1c"
+      }
+    },
+    {
+      "p2_win": 0.4897937936049251,
+      "p2_win_ci95": [
+        0.48925036352410156,
+        0.4903372236857486
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 13.65187844261527,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho04",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho04/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho04/snapshot_02000/p2_first.npy": "89b7bd2bc6893974ec9b547cf33e5e4babf06101576816be9e943b4a09c9e852",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho04/snapshot_02000/p2_second_packed.npy": "0577ef9c52e0523c1b1b7ebc8c4bcd06ab32f7783ae3f9f51b5bdf86627df852"
+      }
+    },
+    {
+      "p2_win": 0.483989035643914,
+      "p2_win_ci95": [
+        0.4837212676741798,
+        0.4842568036136482
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 117.59809705708176,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "rho04",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho04/snapshot_02000",
+        "early": "artifacts/cfr69_rho_meta_20261026/evaluation_rho04/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho04/snapshot_02000/p2_first.npy": "89b7bd2bc6893974ec9b547cf33e5e4babf06101576816be9e943b4a09c9e852",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho04/snapshot_02000/p2_second_packed.npy": "0577ef9c52e0523c1b1b7ebc8c4bcd06ab32f7783ae3f9f51b5bdf86627df852",
+        "artifacts/cfr69_rho_meta_20261026/evaluation_rho04/optimized_early_d1/early_policy.npz": "1f4e9fc412873d264e618f7803aa92be3ada0c36a570fbf131a52c861119b684"
+      }
+    },
+    {
+      "p2_win": 0.4896955612790214,
+      "p2_win_ci95": [
+        0.4891528139019133,
+        0.49023830865612955
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 5.529117750003934,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho05",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho05/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho05/snapshot_02000/p2_first.npy": "93b162e9879bde8b0a39d0d6057442cc56d6a9cf571f0820775b691a073a1632",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho05/snapshot_02000/p2_second_packed.npy": "844531b8ee49f4562e3c3629c84c68f10e7599cbcf5543c9467b4c8908f6ee36"
+      }
+    },
+    {
+      "p2_win": 0.4841790729226668,
+      "p2_win_ci95": [
+        0.48391001670423744,
+        0.4844481291410962
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 64.37011985201389,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "rho05",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho05/snapshot_02000",
+        "early": "artifacts/cfr69_rho_meta_20261026/evaluation_rho05/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho05/snapshot_02000/p2_first.npy": "93b162e9879bde8b0a39d0d6057442cc56d6a9cf571f0820775b691a073a1632",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho05/snapshot_02000/p2_second_packed.npy": "844531b8ee49f4562e3c3629c84c68f10e7599cbcf5543c9467b4c8908f6ee36",
+        "artifacts/cfr69_rho_meta_20261026/evaluation_rho05/optimized_early_d1/early_policy.npz": "2d0df4eef69c71fd800e68706581d4321c07b3e3925ec3622d73c2763c72adb7"
+      }
+    },
+    {
+      "p2_win": 0.4900198329784121,
+      "p2_win_ci95": [
+        0.48947173705382524,
+        0.490567928902999
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.310441801324487,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho06",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho06/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho06/snapshot_02000/p2_first.npy": "8e504cba9bf59f5a6fc70c7aaec536a848667a3c7b84f836dcd275aa7d6f884b",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho06/snapshot_02000/p2_second_packed.npy": "04705cfd8a27aaa864381b5f80e925abe7733ac9a07d3196a73e2e865454a233"
+      }
+    },
+    {
+      "p2_win": 0.4842531459619335,
+      "p2_win_ci95": [
+        0.48397769540628294,
+        0.484528596517584
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 32.663448232226074,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "rho06",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho06/snapshot_02000",
+        "early": "artifacts/cfr69_rho_meta_20261026/evaluation_rho06/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho06/snapshot_02000/p2_first.npy": "8e504cba9bf59f5a6fc70c7aaec536a848667a3c7b84f836dcd275aa7d6f884b",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho06/snapshot_02000/p2_second_packed.npy": "04705cfd8a27aaa864381b5f80e925abe7733ac9a07d3196a73e2e865454a233",
+        "artifacts/cfr69_rho_meta_20261026/evaluation_rho06/optimized_early_d1/early_policy.npz": "c64540a5ed3ad1334ccc86d82837b91dbda464558caaab1b261385667b763ae2"
+      }
+    },
+    {
+      "p2_win": 0.49029331232379075,
+      "p2_win_ci95": [
+        0.4897619003976268,
+        0.4908247242499547
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.355873372405767,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho07/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho07/snapshot_02000/p2_first.npy": "a3f629075a7fd14d9c61a8105104010059556d3d1f28c2cae18722d6fa4d1a2d",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho07/snapshot_02000/p2_second_packed.npy": "a614bfc78bf82d7e5e3c956a2430a3957f7fdf246f914585c1d99b211fa0b264"
+      }
+    },
+    {
+      "p2_win": 0.48423414971218703,
+      "p2_win_ci95": [
+        0.483969576036235,
+        0.48449872338813904
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 57.99558781739324,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "rho07",
+        "mode": "optimized",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho07/snapshot_02000",
+        "early": "artifacts/cfr69_rho_meta_20261026/evaluation_rho07/optimized_early_d1/early_policy.npz",
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho07/snapshot_02000/p2_first.npy": "a3f629075a7fd14d9c61a8105104010059556d3d1f28c2cae18722d6fa4d1a2d",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho07/snapshot_02000/p2_second_packed.npy": "a614bfc78bf82d7e5e3c956a2430a3957f7fdf246f914585c1d99b211fa0b264",
+        "artifacts/cfr69_rho_meta_20261026/evaluation_rho07/optimized_early_d1/early_policy.npz": "98d9b36f71d9e959f59942089991c6406380f5f828b25449f819319c56470b40"
+      }
+    },
+    {
+      "p2_win": 0.48463257390899905,
+      "p2_win_ci95": [
+        0.4841050507978114,
+        0.4851600970201867
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 5.845828603953123,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_00500",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_00500",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_00500/p2_first.npy": "35bd89afc0e2924eff3db4d03da61fba379c717adc68a2ab907bab8c6db30e4f",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_00500/p2_second_packed.npy": "611115295ff1f86dfc2a77c479b107435ed29b0d2a2ca7fdf2650825194cdfd9"
+      }
+    },
+    {
+      "p2_win": 0.4870334958327872,
+      "p2_win_ci95": [
+        0.4864970852130007,
+        0.4875699064525737
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.781811899505556,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_01000",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_01000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_01000/p2_first.npy": "971483d36e8636b5f1fa62b4b323e0f03a6a157052d4bc6900346c463186a389",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_01000/p2_second_packed.npy": "4010a48e6cdc20c5bd5f25399d806a68d6c7fd97dfef0890edb5b043eb122c7f"
+      }
+    },
+    {
+      "p2_win": 0.4888992617074319,
+      "p2_win_ci95": [
+        0.4883618012004888,
+        0.48943672221437506
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.588175348937511,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_01500",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_01500",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_01500/p2_first.npy": "9f9691420e3191dccc4775027e394982daf14b19dc233b18e1b90016cb4cf56b",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_01500/p2_second_packed.npy": "cf1eaa4e623592e53af40478b1aa18493ed9152a8b24b95dfdfb246756caaac7"
+      }
+    },
+    {
+      "p2_win": 0.4898484681796671,
+      "p2_win_ci95": [
+        0.4893122415878596,
+        0.4903846947714746
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.287977200001478,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_02000",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_02000/p2_first.npy": "b38ed8e7b25b4d401318661d353911b2bd46a4ff7e1841d6d4b8678e6a769522",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_02000/p2_second_packed.npy": "c958b6868d602aaae8ad6f6d637039e50cae677276d16870cbf7337f870c6e9d"
+      }
+    },
+    {
+      "p2_win": 0.49223444530399113,
+      "p2_win_ci95": [
+        0.49167680995044716,
+        0.4927920806575351
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.843002163805068,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_02500",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_02500",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_02500/p2_first.npy": "0e28aa3cc6c95ae1fe8c2de456612081767e278224aea1bd845b779d5f7afb3e",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_02500/p2_second_packed.npy": "d1c98deb6d8dc2c10126414579f85d9a57f53e2a0c6c1616257aead2b5d3fc9f"
+      }
+    },
+    {
+      "p2_win": 0.4925792466313289,
+      "p2_win_ci95": [
+        0.4920281971038822,
+        0.4931302961587756
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 11.493068142794073,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_03000",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_03000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_03000/p2_first.npy": "1d0d9e6d980effde7f8bee272accd8bc6b22065171ba1ebc87a1d68c12911698",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_03000/p2_second_packed.npy": "81d6b402f350c5c2d549d3087fa28d7685e434eb773e75dc7050cb93b22d6a23"
+      }
+    },
+    {
+      "p2_win": 0.492844439370026,
+      "p2_win_ci95": [
+        0.49228458294235006,
+        0.4934042957977019
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 11.870989179238677,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_03500",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_03500",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_03500/p2_first.npy": "60e4df2ec5209bbc8cf6c85ef2b58a46250270042b2cd66d45187fc4d3f8c6a7",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_03500/p2_second_packed.npy": "482f2b30ce28f27d1ec5e0118c5b234ca1dc4762665ae6f58975a729a0ee840b"
+      }
+    },
+    {
+      "p2_win": 0.4929766190859732,
+      "p2_win_ci95": [
+        0.4924169892523032,
+        0.49353624891964315
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.650419196113944,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_04000",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_04000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_04000/p2_first.npy": "f89884d1491624b3391208ebc1decfce3f05f93efb1fab93d9a6acb96e4272bb",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_04000/p2_second_packed.npy": "9c37a2a507d06d6e221d3230225785a7adc9cb6333a6ffa9bb7403ce15e5a99b"
+      }
+    },
+    {
+      "p2_win": 0.49319332677470545,
+      "p2_win_ci95": [
+        0.492632297364923,
+        0.49375435618448793
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 12.085587383247912,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho07_ext_04500",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_04500",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_04500/p2_first.npy": "513b27df2728adc87f6f83ce632eb742fce1594fd0128f5df82679d3efa24742",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_04500/p2_second_packed.npy": "bc1f38ddc4fec81f26e532bf7b5f89c6a1294da5652a590fab78f156286be804"
+      }
+    },
+    {
+      "p2_win": 0.4934975938055702,
+      "p2_win_ci95": [
+        0.49321521602885765,
+        0.4937799715822827
+      ],
+      "games": 4194304,
+      "target_games": 4194304,
+      "status": "complete",
+      "seconds_this_session": 42.196128900162876,
+      "games_this_session": 4194304,
+      "job": {
+        "tag": "rho07_ext_05000",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000",
+        "early": null,
+        "games": 4194304
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000/p2_first.npy": "ca3dfb285883f8b905ee801e325bd30a077f4df744d1b816d9aafbc1efa69d4a",
+        "artifacts/cfr69_rho07_extended_20261028/solve_rho07/snapshot_05000/p2_second_packed.npy": "41f7e4bb0edd21425c38c1a881dd9cf004d6df4f4e68a0bd66b38d3757788d18"
+      }
+    },
+    {
+      "p2_win": 0.4901489921654113,
+      "p2_win_ci95": [
+        0.4896034672696226,
+        0.4906945170612
+      ],
+      "games": 1048576,
+      "target_games": 1048576,
+      "status": "complete",
+      "seconds_this_session": 11.697114081121981,
+      "games_this_session": 1048576,
+      "job": {
+        "tag": "rho08",
+        "mode": "direct",
+        "suffix": "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy",
+        "snapshot": "artifacts/cfr69_rho_meta_20261026/solve_rho08/snapshot_02000",
+        "early": null,
+        "games": 1048576
+      },
+      "tuning": {
+        "batch": 65536,
+        "inference_rows": 65536,
+        "parent_chunk": 128
+      },
+      "method": "rho_tensor_d1_call_v1",
+      "seed": 202610289,
+      "hashes": {
+        "artifacts/cfr69_hybrid_both_20261026/snapshots/00013500i/average_policy/blobs.npz": "acdea8e1324382e72be7837aed11ec0c5f675aecfe74df35b7f044ddf797cdba",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho08/snapshot_02000/p2_first.npy": "35f1ddd00d01ff9c75623e25e5439cfcff70622c7d9c1742f1159fbd7d8cf8bf",
+        "artifacts/cfr69_rho_meta_20261026/solve_rho08/snapshot_02000/p2_second_packed.npy": "2ce6503a98a38a0ea22164585b53cf7967424b261894639b5852a36dbb747b69"
+      }
+    }
+  ]
+}

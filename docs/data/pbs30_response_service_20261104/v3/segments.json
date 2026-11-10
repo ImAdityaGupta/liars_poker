@@ -1,0 +1,80 @@
+[
+  {
+    "backend": "Tree",
+    "batch": 32,
+    "seconds": 1.4237167670071358,
+    "rows_per_second": 22.476380654888793,
+    "mean_error": 0.0
+  },
+  {
+    "backend": "SegmentTree",
+    "batch": 32,
+    "seconds": 1.4425781559984898,
+    "rows_per_second": 22.182506969857027,
+    "mean_error": 0.0
+  },
+  {
+    "backend": "Tree",
+    "batch": 128,
+    "seconds": 2.976128365000477,
+    "rows_per_second": 43.00889756815966,
+    "mean_error": 0.0
+  },
+  {
+    "backend": "SegmentTree",
+    "batch": 128,
+    "seconds": 3.013571892006439,
+    "rows_per_second": 42.47451349659937,
+    "mean_error": 0.0
+  },
+  {
+    "backend": "Tree",
+    "batch": 512,
+    "seconds": 9.75139785000647,
+    "rows_per_second": 52.50529286933568,
+    "mean_error": 0.0
+  },
+  {
+    "backend": "SegmentTree",
+    "batch": 512,
+    "seconds": 9.856578199003707,
+    "rows_per_second": 51.94500461141296,
+    "mean_error": 0.0
+  },
+  {
+    "kind": "batch_invariance",
+    "precision": "high",
+    "batch": 4,
+    "max_error": 0.0
+  },
+  {
+    "kind": "batch_invariance",
+    "precision": "high",
+    "batch": 32,
+    "max_error": 0.03021925687789917
+  },
+  {
+    "kind": "batch_invariance",
+    "precision": "high",
+    "batch": 128,
+    "max_error": 0.022903501987457275
+  },
+  {
+    "kind": "batch_invariance",
+    "precision": "highest",
+    "batch": 4,
+    "max_error": 0.0
+  },
+  {
+    "kind": "batch_invariance",
+    "precision": "highest",
+    "batch": 32,
+    "max_error": 0.024072490632534027
+  },
+  {
+    "kind": "batch_invariance",
+    "precision": "highest",
+    "batch": 128,
+    "max_error": 0.030462175607681274
+  }
+]

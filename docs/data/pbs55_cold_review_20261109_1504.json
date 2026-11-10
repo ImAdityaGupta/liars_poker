@@ -1,0 +1,1311 @@
+{
+  "config": {
+    "out": "artifacts/pbs55_cold_features_20261109",
+    "initial_model": "artifacts/pbs55_pipeline_20261109/model_cold_all_residual.pt",
+    "replay_checkpoint": "artifacts/pbs55_fresh_data_20261108/checkpoint.pt",
+    "tuning": "artifacts/pbs55_pipeline_20261109/tuning/tuning.json",
+    "hours": 6.0,
+    "seed": 8110901,
+    "fresh_start": false,
+    "architecture": {
+      "variant": "all",
+      "head": "residual",
+      "width": 512
+    },
+    "training_refresh": 4,
+    "ordinary_updates": 1024,
+    "opening_updates": 2048,
+    "query_updates": 1024,
+    "evaluation_updates": 4096,
+    "evaluation_refresh": 4,
+    "evaluation_batches": [
+      8,
+      16,
+      64
+    ],
+    "replay_capacity": 200000,
+    "replay_recent_rows": 50000,
+    "sampling_shares": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "recent_weight_rows": 20000,
+    "query_budget_relative_to_collection": 0.35,
+    "refresh_budget_relative_to_collection": 0.1,
+    "fit_steps": 16000,
+    "fit_lr": 0.0001,
+    "fit_batch": 1024,
+    "hand_coverage_floor": 0.1,
+    "phase2": {
+      "from_round": 2,
+      "both_halfstep_queries": true,
+      "refresh_validation_labels": true
+    },
+    "evaluation": "128/seat after45 training minutes,256 after each2 training hours,final512 independent streams",
+    "recipe_text": "Audited CALL/range-feature model initialized from the named frozen-data fit, with existing200k replay and its Adam. New on-policy data: depth2/1024 updates,2048 opening,refresh4;2048-4096 trajectories/round. 35% extra search-query labels and10% old-label refresh relative to collection time. 16k maximum fit steps,LR1e-4,persistent Adam,hashed holdouts. Evaluation4096/refresh4 vs hybrid74k only."
+  },
+  "active": {
+    "round": 8,
+    "training_seconds": 10236.081864176085,
+    "evaluation_seconds": 1450.8511628891574,
+    "elapsed_seconds": 11750.484209755901,
+    "targets": 93481,
+    "accepted_rounds": 8,
+    "query_targets": 50904,
+    "replay_rows": 200000
+  },
+  "training": [
+    {
+      "round": 1,
+      "training_seconds": 661.7499852220062,
+      "cumulative_targets": 5837,
+      "collection": {
+        "seconds": 410.63282040698687,
+        "targets": 2668,
+        "episodes": 2048,
+        "groups": 67,
+        "fallbacks": 340,
+        "impossible_joint": 3,
+        "opening_retained_iterates": 1170,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 143.99259243998677,
+        "roots": 3169,
+        "uniform_queries": 1700,
+        "reached_queries": 1469,
+        "refreshed_rows": 0,
+        "captured": 10054,
+        "candidates": 10054,
+        "old_refresh": {
+          "seconds": 41.13799012097297,
+          "roots": 264,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 264
+        }
+      },
+      "fit": {
+        "seconds": 62.37283519998891,
+        "selected_step": 7000,
+        "initial_rmse": {
+          "all": 0.14254550635814667,
+          "uniform": 0.252272367477417,
+          "max_abs_value": 1.0,
+          "early": 0.09519857913255692,
+          "middle": 0.1554693728685379,
+          "late": 0.15663251280784607,
+          "fresh": 0.15662996470928192
+        },
+        "rmse": {
+          "all": 0.13659358024597168,
+          "uniform": 0.2495434731245041,
+          "max_abs_value": 1.0,
+          "early": 0.08663365989923477,
+          "middle": 0.1483626663684845,
+          "late": 0.1525503247976303,
+          "fresh": 0.1395450234413147
+        },
+        "rows": 175380,
+        "validation_rows": 24620,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.04175456851807535,
+        "accepted": true,
+        "attempted_steps": 7800,
+        "train_before": {
+          "seat_rmse": [
+            0.09875454008579254,
+            0.13773757219314575
+          ],
+          "uniform_seat_rmse": [
+            0.20047108829021454,
+            0.26988691091537476
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.09236299991607666,
+            0.1287526786327362
+          ],
+          "uniform_seat_rmse": [
+            0.19637537002563477,
+            0.26613736152648926
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.12127247452735901,
+            0.1735929399728775
+          ],
+          "uniform_seat_rmse": [
+            0.20175863802433014,
+            0.28954678773880005
+          ],
+          "rows": 24620
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.1704507250877029,
+        "seats": [
+          0.15506508946418762,
+          0.18455816805362701
+        ],
+        "uniform_seats": [
+          0.22476883232593536,
+          0.29151037335395813
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.16676867291775976,
+        "seats": [
+          0.14962820708751678,
+          0.18230463564395905
+        ],
+        "uniform_seats": [
+          0.2198689728975296,
+          0.2922235429286957
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 1
+    },
+    {
+      "round": 2,
+      "training_seconds": 1992.529044504976,
+      "cumulative_targets": 18862,
+      "collection": {
+        "seconds": 842.7375178870279,
+        "targets": 5580,
+        "episodes": 4096,
+        "groups": 67,
+        "fallbacks": 712,
+        "impossible_joint": 3,
+        "opening_retained_iterates": 1536,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 295.4122415119782,
+        "roots": 7445,
+        "uniform_queries": 3897,
+        "reached_queries": 3548,
+        "refreshed_rows": 0,
+        "phase0_queries": 3797,
+        "phase1_queries": 3648,
+        "captured": 41477,
+        "candidates": 16000,
+        "old_refresh": {
+          "seconds": 86.35255690594204,
+          "roots": 677,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 677
+        }
+      },
+      "fit": {
+        "seconds": 102.35465641692281,
+        "selected_step": 12000,
+        "initial_rmse": {
+          "all": 0.14739486575126648,
+          "uniform": 0.25197532773017883,
+          "max_abs_value": 1.0,
+          "early": 0.10048875212669373,
+          "middle": 0.16086766123771667,
+          "late": 0.15612579882144928,
+          "fresh": 0.17032702267169952
+        },
+        "rmse": {
+          "all": 0.14018981158733368,
+          "uniform": 0.24733299016952515,
+          "max_abs_value": 1.0,
+          "early": 0.09438959509134293,
+          "middle": 0.1540565937757492,
+          "late": 0.14797982573509216,
+          "fresh": 0.15217706561088562
+        },
+        "rows": 175373,
+        "validation_rows": 24627,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.04888266716217615,
+        "accepted": true,
+        "attempted_steps": 12800,
+        "train_before": {
+          "seat_rmse": [
+            0.09871582686901093,
+            0.13359695672988892
+          ],
+          "uniform_seat_rmse": [
+            0.19643396139144897,
+            0.2681865990161896
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.0907321348786354,
+            0.11821949481964111
+          ],
+          "uniform_seat_rmse": [
+            0.1924879252910614,
+            0.25804248452186584
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.11873234063386917,
+            0.1720312386751175
+          ],
+          "uniform_seat_rmse": [
+            0.19919873774051666,
+            0.28751882910728455
+          ],
+          "rows": 24627
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.16676867291775976,
+        "seats": [
+          0.14962820708751678,
+          0.18230463564395905
+        ],
+        "uniform_seats": [
+          0.2198689728975296,
+          0.2922235429286957
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.15700649011505569,
+        "seats": [
+          0.1314149796962738,
+          0.17897535860538483
+        ],
+        "uniform_seats": [
+          0.21695458889007568,
+          0.28681743144989014
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 2
+    },
+    {
+      "round": 3,
+      "training_seconds": 3418.892543304013,
+      "cumulative_targets": 32061,
+      "collection": {
+        "seconds": 921.8028511559824,
+        "targets": 5800,
+        "episodes": 4096,
+        "groups": 67,
+        "fallbacks": 730,
+        "impossible_joint": 6,
+        "opening_retained_iterates": 1527,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 322.771311411052,
+        "roots": 7399,
+        "uniform_queries": 3868,
+        "reached_queries": 3531,
+        "refreshed_rows": 0,
+        "phase0_queries": 3695,
+        "phase1_queries": 3704,
+        "captured": 43374,
+        "candidates": 16000,
+        "old_refresh": {
+          "seconds": 92.22458277596161,
+          "roots": 737,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 737
+        }
+      },
+      "fit": {
+        "seconds": 85.75575782207306,
+        "selected_step": 10200,
+        "initial_rmse": {
+          "all": 0.14869800209999084,
+          "uniform": 0.24826090037822723,
+          "max_abs_value": 1.0,
+          "early": 0.09834861010313034,
+          "middle": 0.16231173276901245,
+          "late": 0.15837113559246063,
+          "fresh": 0.15291105210781097
+        },
+        "rmse": {
+          "all": 0.14320091903209686,
+          "uniform": 0.24602775275707245,
+          "max_abs_value": 1.0,
+          "early": 0.09591840952634811,
+          "middle": 0.1565275937318802,
+          "late": 0.15197968482971191,
+          "fresh": 0.13942761719226837
+        },
+        "rows": 175371,
+        "validation_rows": 24629,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.03696810306972054,
+        "accepted": true,
+        "attempted_steps": 11000,
+        "train_before": {
+          "seat_rmse": [
+            0.09304817765951157,
+            0.12484274059534073
+          ],
+          "uniform_seat_rmse": [
+            0.19469280540943146,
+            0.26115086674690247
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.08803971856832504,
+            0.11260596662759781
+          ],
+          "uniform_seat_rmse": [
+            0.1921529769897461,
+            0.2555099129676819
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.11716508865356445,
+            0.17045485973358154
+          ],
+          "uniform_seat_rmse": [
+            0.19773441553115845,
+            0.2862873077392578
+          ],
+          "rows": 24629
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.15700649011505569,
+        "seats": [
+          0.1314149796962738,
+          0.17897535860538483
+        ],
+        "uniform_seats": [
+          0.21695458889007568,
+          0.28681743144989014
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.16060023636239135,
+        "seats": [
+          0.13282296061515808,
+          0.184236079454422
+        ],
+        "uniform_seats": [
+          0.21706900000572205,
+          0.2868305742740631
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 3
+    },
+    {
+      "round": 4,
+      "training_seconds": 4805.163757098955,
+      "cumulative_targets": 46075,
+      "collection": {
+        "seconds": 931.3335033189505,
+        "targets": 5822,
+        "episodes": 4096,
+        "groups": 67,
+        "fallbacks": 766,
+        "impossible_joint": 6,
+        "opening_retained_iterates": 1536,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 327.7324391079601,
+        "roots": 8192,
+        "uniform_queries": 4712,
+        "reached_queries": 3480,
+        "refreshed_rows": 0,
+        "phase0_queries": 4079,
+        "phase1_queries": 4113,
+        "captured": 43478,
+        "candidates": 16000,
+        "old_refresh": {
+          "seconds": 94.46752242301591,
+          "roots": 769,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 769
+        }
+      },
+      "fit": {
+        "seconds": 28.965107802068815,
+        "selected_step": 2700,
+        "initial_rmse": {
+          "all": 0.14921046793460846,
+          "uniform": 0.2474806010723114,
+          "max_abs_value": 1.0,
+          "early": 0.09512726217508316,
+          "middle": 0.16297349333763123,
+          "late": 0.15791161358356476,
+          "fresh": 0.15290339291095734
+        },
+        "rmse": {
+          "all": 0.14739499986171722,
+          "uniform": 0.24711067974567413,
+          "max_abs_value": 1.0,
+          "early": 0.09323330223560333,
+          "middle": 0.1604718267917633,
+          "late": 0.1565047949552536,
+          "fresh": 0.14801056683063507
+        },
+        "rows": 175490,
+        "validation_rows": 24510,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.012167162921081776,
+        "accepted": true,
+        "attempted_steps": 3500,
+        "train_before": {
+          "seat_rmse": [
+            0.09071484208106995,
+            0.12402798235416412
+          ],
+          "uniform_seat_rmse": [
+            0.19419409334659576,
+            0.26604339480400085
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.08983016014099121,
+            0.120179682970047
+          ],
+          "uniform_seat_rmse": [
+            0.1940797120332718,
+            0.2630508542060852
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.11806993186473846,
+            0.17128141224384308
+          ],
+          "uniform_seat_rmse": [
+            0.1984012871980667,
+            0.28768783807754517
+          ],
+          "rows": 24510
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.16060023636239135,
+        "seats": [
+          0.13282296061515808,
+          0.184236079454422
+        ],
+        "uniform_seats": [
+          0.21706900000572205,
+          0.2868305742740631
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.16119784889724864,
+        "seats": [
+          0.13280613720417023,
+          0.18528902530670166
+        ],
+        "uniform_seats": [
+          0.21688318252563477,
+          0.2856995165348053
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 4
+    },
+    {
+      "round": 5,
+      "training_seconds": 6242.928054388962,
+      "cumulative_targets": 58026,
+      "collection": {
+        "seconds": 955.5769247859716,
+        "targets": 5929,
+        "episodes": 4096,
+        "groups": 67,
+        "fallbacks": 755,
+        "impossible_joint": 4,
+        "opening_retained_iterates": 1541,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 335.7503078780137,
+        "roots": 6022,
+        "uniform_queries": 2956,
+        "reached_queries": 3066,
+        "refreshed_rows": 0,
+        "phase0_queries": 3045,
+        "phase1_queries": 2977,
+        "captured": 44496,
+        "candidates": 16000,
+        "old_refresh": {
+          "seconds": 96.20477124396712,
+          "roots": 720,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 720
+        }
+      },
+      "fit": {
+        "seconds": 46.495952259982005,
+        "selected_step": 4900,
+        "initial_rmse": {
+          "all": 0.14637932181358337,
+          "uniform": 0.24652037024497986,
+          "max_abs_value": 1.0,
+          "early": 0.09707290679216385,
+          "middle": 0.1622588038444519,
+          "late": 0.15403828024864197,
+          "fresh": 0.1309906393289566
+        },
+        "rmse": {
+          "all": 0.14423780143260956,
+          "uniform": 0.24497102200984955,
+          "max_abs_value": 1.0,
+          "early": 0.09522916376590729,
+          "middle": 0.15866632759571075,
+          "late": 0.15269756317138672,
+          "fresh": 0.12715275585651398
+        },
+        "rows": 175465,
+        "validation_rows": 24535,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.014629937852158381,
+        "accepted": true,
+        "attempted_steps": 5700,
+        "train_before": {
+          "seat_rmse": [
+            0.08768405765295029,
+            0.11987689137458801
+          ],
+          "uniform_seat_rmse": [
+            0.1924949735403061,
+            0.2621437609195709
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.08576635271310806,
+            0.11326606571674347
+          ],
+          "uniform_seat_rmse": [
+            0.19070906937122345,
+            0.25635871291160583
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.11605953425168991,
+            0.17019659280776978
+          ],
+          "uniform_seat_rmse": [
+            0.19622792303562164,
+            0.28551045060157776
+          ],
+          "rows": 24535
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.16119784889724864,
+        "seats": [
+          0.13280613720417023,
+          0.18528902530670166
+        ],
+        "uniform_seats": [
+          0.21688318252563477,
+          0.2856995165348053
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.16273644420213423,
+        "seats": [
+          0.1380855292081833,
+          0.1841159611940384
+        ],
+        "uniform_seats": [
+          0.21617098152637482,
+          0.28484418988227844
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 5
+    },
+    {
+      "round": 6,
+      "training_seconds": 7602.704532908974,
+      "cumulative_targets": 72086,
+      "collection": {
+        "seconds": 942.7613980449969,
+        "targets": 5868,
+        "episodes": 4096,
+        "groups": 67,
+        "fallbacks": 769,
+        "impossible_joint": 4,
+        "opening_retained_iterates": 1556,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 281.88981685694307,
+        "roots": 8192,
+        "uniform_queries": 4579,
+        "reached_queries": 3613,
+        "refreshed_rows": 0,
+        "phase0_queries": 4055,
+        "phase1_queries": 4137,
+        "captured": 44196,
+        "candidates": 16000,
+        "old_refresh": {
+          "seconds": 95.50200996093918,
+          "roots": 771,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 771
+        }
+      },
+      "fit": {
+        "seconds": 35.85587314108852,
+        "selected_step": 3600,
+        "initial_rmse": {
+          "all": 0.14537128806114197,
+          "uniform": 0.24604004621505737,
+          "max_abs_value": 1.0,
+          "early": 0.09125661849975586,
+          "middle": 0.16138944029808044,
+          "late": 0.15322208404541016,
+          "fresh": 0.14539089798927307
+        },
+        "rmse": {
+          "all": 0.14276710152626038,
+          "uniform": 0.24496367573738098,
+          "max_abs_value": 1.0,
+          "early": 0.08933526277542114,
+          "middle": 0.15880087018013,
+          "late": 0.15035554766654968,
+          "fresh": 0.14019463956356049
+        },
+        "rows": 175415,
+        "validation_rows": 24585,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.017914036324602756,
+        "accepted": true,
+        "attempted_steps": 4400,
+        "train_before": {
+          "seat_rmse": [
+            0.08809496462345123,
+            0.11711929738521576
+          ],
+          "uniform_seat_rmse": [
+            0.19183401763439178,
+            0.2617965042591095
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.08593427389860153,
+            0.11111438274383545
+          ],
+          "uniform_seat_rmse": [
+            0.19162927567958832,
+            0.2586456835269928
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.11512324213981628,
+            0.16964666545391083
+          ],
+          "uniform_seat_rmse": [
+            0.19560225307941437,
+            0.28592684864997864
+          ],
+          "rows": 24585
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.16273644420213423,
+        "seats": [
+          0.1380855292081833,
+          0.1841159611940384
+        ],
+        "uniform_seats": [
+          0.21617098152637482,
+          0.28484418988227844
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.16583212109413084,
+        "seats": [
+          0.1386292278766632,
+          0.18916268646717072
+        ],
+        "uniform_seats": [
+          0.21539098024368286,
+          0.28888851404190063
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 6
+    },
+    {
+      "round": 7,
+      "training_seconds": 9067.807061724016,
+      "cumulative_targets": 85545,
+      "collection": {
+        "seconds": 973.8056289430242,
+        "targets": 5920,
+        "episodes": 4096,
+        "groups": 67,
+        "fallbacks": 723,
+        "impossible_joint": 7,
+        "opening_retained_iterates": 1556,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 341.45494270604104,
+        "roots": 7539,
+        "uniform_queries": 4032,
+        "reached_queries": 3507,
+        "refreshed_rows": 0,
+        "phase0_queries": 3772,
+        "phase1_queries": 3767,
+        "captured": 44470,
+        "candidates": 16000,
+        "old_refresh": {
+          "seconds": 97.6045998800546,
+          "roots": 753,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 753
+        }
+      },
+      "fit": {
+        "seconds": 48.50053141301032,
+        "selected_step": 5200,
+        "initial_rmse": {
+          "all": 0.1400814801454544,
+          "uniform": 0.24344120919704437,
+          "max_abs_value": 1.0,
+          "early": 0.08364395797252655,
+          "middle": 0.15825553238391876,
+          "late": 0.1464904546737671,
+          "fresh": 0.13086773455142975
+        },
+        "rmse": {
+          "all": 0.13710898160934448,
+          "uniform": 0.2410266250371933,
+          "max_abs_value": 1.0,
+          "early": 0.081280417740345,
+          "middle": 0.15466292202472687,
+          "late": 0.14367613196372986,
+          "fresh": 0.12288164347410202
+        },
+        "rows": 175404,
+        "validation_rows": 24596,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.02121978246534384,
+        "accepted": true,
+        "attempted_steps": 6000,
+        "train_before": {
+          "seat_rmse": [
+            0.08911210298538208,
+            0.11587563157081604
+          ],
+          "uniform_seat_rmse": [
+            0.18978948891162872,
+            0.25770658254623413
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.08464998006820679,
+            0.10810206830501556
+          ],
+          "uniform_seat_rmse": [
+            0.18920710682868958,
+            0.251328706741333
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.11307942867279053,
+            0.16626694798469543
+          ],
+          "uniform_seat_rmse": [
+            0.1941232681274414,
+            0.2801853120326996
+          ],
+          "rows": 24596
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.16583212109413084,
+        "seats": [
+          0.1386292278766632,
+          0.18916268646717072
+        ],
+        "uniform_seats": [
+          0.21539098024368286,
+          0.28888851404190063
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.16425286694191463,
+        "seats": [
+          0.13644054532051086,
+          0.18799464404582977
+        ],
+        "uniform_seats": [
+          0.2151929885149002,
+          0.2836933135986328
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 7
+    },
+    {
+      "round": 8,
+      "training_seconds": 10236.081864176085,
+      "cumulative_targets": 93481,
+      "collection": {
+        "seconds": 789.7989125460153,
+        "targets": 4990,
+        "episodes": 3584,
+        "groups": 67,
+        "fallbacks": 641,
+        "impossible_joint": 6,
+        "opening_retained_iterates": 1479,
+        "updates": 1024,
+        "strong_updates": 1024,
+        "strong_phase": 0,
+        "batches": [
+          8,
+          16,
+          128
+        ],
+        "terminal_rows_omitted": 0
+      },
+      "teacher": {
+        "seconds": 277.0675858199829,
+        "roots": 2946,
+        "uniform_queries": 1170,
+        "reached_queries": 1776,
+        "refreshed_rows": 0,
+        "phase0_queries": 1497,
+        "phase1_queries": 1449,
+        "captured": 37123,
+        "candidates": 16000,
+        "old_refresh": {
+          "seconds": 79.26807776594069,
+          "roots": 614,
+          "uniform_queries": 0,
+          "reached_queries": 0,
+          "refreshed_rows": 614
+        }
+      },
+      "fit": {
+        "seconds": 18.470972779905424,
+        "selected_step": 1400,
+        "initial_rmse": {
+          "all": 0.13994325697422028,
+          "uniform": 0.23952773213386536,
+          "max_abs_value": 1.0,
+          "early": 0.08731308579444885,
+          "middle": 0.15994320809841156,
+          "late": 0.1461809277534485,
+          "fresh": 0.15122893452644348
+        },
+        "rmse": {
+          "all": 0.13869120180606842,
+          "uniform": 0.2392125427722931,
+          "max_abs_value": 1.0,
+          "early": 0.084416463971138,
+          "middle": 0.1568957418203354,
+          "late": 0.14683035016059875,
+          "fresh": 0.14655935764312744
+        },
+        "rows": 175360,
+        "validation_rows": 24640,
+        "loss_kind": "huber",
+        "lr": 0.0001,
+        "floor": 0.1,
+        "relative_improvement": 0.00894687743606326,
+        "accepted": true,
+        "attempted_steps": 2200,
+        "train_before": {
+          "seat_rmse": [
+            0.0863211378455162,
+            0.11514440178871155
+          ],
+          "uniform_seat_rmse": [
+            0.19329290091991425,
+            0.2511134743690491
+          ],
+          "rows": 4096
+        },
+        "train_after": {
+          "seat_rmse": [
+            0.08563239872455597,
+            0.1128629595041275
+          ],
+          "uniform_seat_rmse": [
+            0.1933128982782364,
+            0.2502378225326538
+          ],
+          "rows": 4096
+        },
+        "validation_by_seat": {
+          "seat_rmse": [
+            0.11215849220752716,
+            0.16606846451759338
+          ],
+          "uniform_seat_rmse": [
+            0.19381825625896454,
+            0.27727198600769043
+          ],
+          "rows": 24640
+        }
+      },
+      "replay_rows": 200000,
+      "fixed_before": {
+        "all": 0.16425286694191463,
+        "seats": [
+          0.13644054532051086,
+          0.18799464404582977
+        ],
+        "uniform_seats": [
+          0.2151929885149002,
+          0.2836933135986328
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "fixed_after": {
+        "all": 0.1636631100853785,
+        "seats": [
+          0.13890236616134644,
+          0.185141459107399
+        ],
+        "uniform_seats": [
+          0.21615664660930634,
+          0.2854715883731842
+        ],
+        "rows": 256,
+        "note": "Fixed early bootstrap labels; stability diagnostic, not equilibrium ground truth."
+      },
+      "accepted_rounds": 8
+    }
+  ],
+  "evaluations": [
+    {
+      "updates": 4096,
+      "seats": [
+        {
+          "games": 128,
+          "trajectories": 128,
+          "win_percent": 47.98689646141576,
+          "ci95": [
+            45.97138623241983,
+            50.002406690411696
+          ],
+          "variance": 0.013535298569553466,
+          "standard_error": 0.010283215454060878,
+          "raw_win_percent": 47.924995175266275,
+          "raw_variance": 0.023444934960083687,
+          "control_means": [
+            -0.009782653295639283,
+            0.0014929829680565196
+          ],
+          "control_coefficients": [
+            0.11508707630875038,
+            1.1687138200267433
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        },
+        {
+          "games": 128,
+          "trajectories": 128,
+          "win_percent": 45.46002686473236,
+          "ci95": [
+            43.974697248999924,
+            46.9453564804648
+          ],
+          "variance": 0.0073509506617971615,
+          "standard_error": 0.007578212325165502,
+          "raw_win_percent": 44.378071216186925,
+          "raw_variance": 0.029937737550824912,
+          "control_means": [
+            0.018486042256078736,
+            0.005311149441929042
+          ],
+          "control_coefficients": [
+            0.43626886708882084,
+            0.5186583061835794
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        }
+      ],
+      "games_per_seat": 128,
+      "balanced_win_percent": 46.72346166307406,
+      "balanced_ci95": [
+        45.471614472862825,
+        47.9753088532853
+      ],
+      "seconds": 333.3503166550072,
+      "solve_seconds": 332.27697927789995,
+      "opening_seconds": 3.0273766409954987,
+      "search_queries": 397,
+      "round": 1,
+      "label": "pilot1",
+      "training_seconds": 661.7499852220062,
+      "cumulative_targets": 5837,
+      "refresh": 4,
+      "metric": "fixed-opponent head-to-head; not exploitability"
+    },
+    {
+      "updates": 4096,
+      "seats": [
+        {
+          "games": 128,
+          "trajectories": 128,
+          "win_percent": 49.60540746439398,
+          "ci95": [
+            47.47681000859826,
+            51.73400492018969
+          ],
+          "variance": 0.015096800096026658,
+          "standard_error": 0.010860191100998558,
+          "raw_win_percent": 50.37481471614576,
+          "raw_variance": 0.026486212107401434,
+          "control_means": [
+            -0.027622309791314022,
+            -0.003863308164386734
+          ],
+          "control_coefficients": [
+            0.11508707630875038,
+            1.1687138200267433
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        },
+        {
+          "games": 128,
+          "trajectories": 128,
+          "win_percent": 46.20259818170018,
+          "ci95": [
+            44.749397018370516,
+            47.655799345029855
+          ],
+          "variance": 0.007036380245240168,
+          "standard_error": 0.0074142916496411715,
+          "raw_win_percent": 44.901353747237934,
+          "raw_variance": 0.029166976260717466,
+          "control_means": [
+            0.02306823901469354,
+            0.005684840691444191
+          ],
+          "control_coefficients": [
+            0.43626886708882084,
+            0.5186583061835794
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        }
+      ],
+      "games_per_seat": 128,
+      "balanced_win_percent": 47.90400282304708,
+      "balanced_ci95": [
+        46.61532901347358,
+        49.19267663262058
+      ],
+      "seconds": 354.0126431310782,
+      "solve_seconds": 352.843431174173,
+      "opening_seconds": 3.013992260908708,
+      "search_queries": 425,
+      "round": 3,
+      "label": "early",
+      "training_seconds": 3418.892543304013,
+      "cumulative_targets": 32061,
+      "refresh": 4,
+      "metric": "fixed-opponent head-to-head; not exploitability"
+    },
+    {
+      "updates": 4096,
+      "seats": [
+        {
+          "games": 256,
+          "trajectories": 256,
+          "win_percent": 50.583708559872676,
+          "ci95": [
+            49.177468334080594,
+            51.98994878566475
+          ],
+          "variance": 0.013177919684369948,
+          "standard_error": 0.007174695029551438,
+          "raw_win_percent": 50.67997782726582,
+          "raw_variance": 0.027063370213591162,
+          "control_means": [
+            -0.0013119482746486908,
+            -0.0006945279236239121
+          ],
+          "control_coefficients": [
+            0.11508707630875038,
+            1.1687138200267433
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        },
+        {
+          "games": 256,
+          "trajectories": 256,
+          "win_percent": 46.515977837067766,
+          "ci95": [
+            45.459735512205604,
+            47.57222016192992
+          ],
+          "variance": 0.007434554594453788,
+          "standard_error": 0.00538899145337837,
+          "raw_win_percent": 46.07198808946353,
+          "raw_variance": 0.03182307500143711,
+          "control_means": [
+            0.010812898285255635,
+            -0.0005349059400094528
+          ],
+          "control_coefficients": [
+            0.43626886708882084,
+            0.5186583061835794
+          ],
+          "ci_method": "independent trajectories; coefficients frozen using separate pilot"
+        }
+      ],
+      "games_per_seat": 256,
+      "balanced_win_percent": 48.54984319847022,
+      "balanced_ci95": [
+        47.67047418868736,
+        49.429212208253084
+      ],
+      "seconds": 763.488203103072,
+      "solve_seconds": 761.1867228678893,
+      "opening_seconds": 5.962186232907698,
+      "search_queries": 884,
+      "round": 6,
+      "label": "check1",
+      "training_seconds": 7602.704532908974,
+      "cumulative_targets": 72086,
+      "refresh": 4,
+      "metric": "fixed-opponent head-to-head; not exploitability"
+    }
+  ]
+}

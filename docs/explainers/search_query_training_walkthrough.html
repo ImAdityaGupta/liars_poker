@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does it mean to train on a search query?</title>
+<style>
+:root{--ink:#17253c;--muted:#53647b;--line:#dce3ee;--purple:#7651c9;--pale:#f2edff;--teal:#087f70;--orange:#b76813}
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:var(--ink);font:17px/1.55 'Segoe UI',system-ui,sans-serif}main{max-width:1360px;margin:auto;padding:30px 24px 60px}h1{font-size:clamp(29px,3.2vw,43px);line-height:1.14;letter-spacing:-1px;margin:10px 0 14px;max-width:1000px}h2{font-size:26px;line-height:1.25;margin:6px 0 14px}h3{font-size:20px;margin:0 0 10px}p{margin:9px 0}.eyebrow{font-weight:750;letter-spacing:1.5px;font-size:12px;color:var(--teal);text-transform:uppercase}.muted,small{color:var(--muted)}small{font-size:13px}.lead{font-size:20px;max-width:1040px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:24px}.overview{margin:26px 0;padding:27px;background:#eaf0f7;border-radius:20px}.overview .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.num{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:30px;height:30px;background:var(--ink);color:white;font-weight:700;font-size:16px;margin-right:8px}.mini{border:1px solid var(--line);padding:12px 15px;border-radius:10px;text-align:center;background:#f8fafc;font-size:15px}.mini strong{display:block}.mini.purple{border:2px solid var(--purple);background:var(--pale);color:#57339e}.mini.green{background:#eaf8f3;border:1px solid #8ecabc;color:#075e51}.down{text-align:center;font-size:24px;line-height:32px;color:#7d8ca4}.minibranch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini-note{font-size:14px;margin-top:14px;color:var(--muted)}.overview .card{padding:20px}.key{padding:13px 17px;background:#fff;border-left:4px solid var(--purple);margin-top:20px;border-radius:6px;font-size:17px}.pill{display:inline-block;border-radius:6px;padding:3px 9px;background:#e8eef6;font-size:13px;font-weight:650}.warning{color:#795023;background:#fff3df;padding:10px 14px;border-radius:9px;font-size:14px}
+.steps{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}button{font:inherit;cursor:pointer;border:1px solid #b8c6d8;border-radius:9px;background:white;color:var(--ink);padding:9px 14px}button:hover{background:#edf2f8}button:focus-visible{outline:3px solid #9b80df;outline-offset:2px}.steps button{font-size:14px;flex:1;min-width:130px}.steps button[aria-current="step"]{background:var(--ink);border-color:var(--ink);color:white}.nav{display:flex;align-items:center;gap:12px;margin-top:20px}.nav span{margin:auto;color:var(--muted);font-size:14px}button:disabled{opacity:.35;cursor:default}.walkgrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:20px}.scene{background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}.scene svg{display:block;width:100%;min-width:600px;height:auto}.copy{font-size:17px}.focus{font-weight:700;color:#6340a8}.save{padding:13px;border:1px solid #99cfbf;background:#eef9f5;border-radius:10px;margin:16px 0}.query{border:1px solid #bda6e9;background:var(--pale);border-radius:10px;padding:14px;margin:16px 0}.query h3{font-size:17px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 7px;text-align:left;border-bottom:1px solid #d7cdeb}th{font-size:13px;color:var(--muted)}.arrowchange{font-weight:800;font-size:24px;color:var(--teal)}.meter{height:12px;background:#e1e6f0;border-radius:10px;overflow:hidden;margin:6px 0 11px}.meter span{display:block;height:100%;background:var(--purple)}.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}.rangebutton{font-size:14px;margin:12px 0}.fine{font-size:14px;color:var(--muted)}a{color:#315ea8}footer{margin-top:25px;font-size:14px;color:var(--muted)}.switch{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.question{border-left:4px solid var(--teal);padding-left:14px;margin-top:19px}
+.walkgrid>div,.explain-grid>section{min-width:0}
+@media(max-width:900px){.overview .grid,.walkgrid,.explain-grid{grid-template-columns:minmax(0,1fr)}main{padding:20px 14px}.overview{padding:16px}.steps button{flex-basis:28%}.card{padding:18px}.lead{font-size:18px}}
+@media print{.steps,.nav,button{display:none}body{background:white}main{max-width:none}.card{break-inside:avoid}}
+</style></head><body><main>
+<header><div class="eyebrow">Bluff Poker · a visual explanation · 8 November 2026</div>
+<h1>A leaf in one search can be<br>the root of another.</h1>
+<p class="lead">We ask the network about a possible future. Then, for a few of those questions, we do extra search to make a better training answer.</p></header>
+
+<section class="overview" id="overview" aria-label="Three-panel summary">
+<div class="eyebrow">The whole idea</div><h2>Ask → investigate → teach</h2>
+<p class="muted">Example: the latest claim is a pair of 3s, and P1 is about to act. All numbers below are invented illustrations.</p>
+<div class="grid">
+<article class="card"><h3><span class="num">1</span>Inside our current search</h3>
+<div class="mini"><strong>H: latest claim = pair of 3s</strong>P1 acts, then P2 responds</div><div class="down">↓</div>
+<div class="mini purple"><strong>Q: pair of 4s → pair of 5s</strong>P1 to act again · two actions later</div><div class="down">↓</div>
+<div class="mini"><strong>Stop here. Ask the network.</strong>Example answer for one P1 hand: 70% win</div>
+<p class="mini-note">Q is a <b>leaf of this search</b>. The game itself has not ended. The prediction helps CFR decide what to do back at H.</p></article>
+<article class="card"><h3><span class="num">2</span>A proposed training job</h3>
+<div class="mini purple"><strong>Copy the exact Q query</strong>Position + both hand ranges</div><div class="down">↓</div>
+<div class="mini"><strong>Start another CFR solve at Q</strong>Look two more actions ahead</div><div class="down">↓</div>
+<div class="minibranch"><div class="mini green"><strong>CALL branches</strong>Exact evaluation</div><div class="mini"><strong>New frontier</strong>Network estimates</div></div>
+<p class="mini-note">The second solve produces a new value vector at Q. Example for that same hand: <b>55% win</b>. Still approximate.</p></article>
+<article class="card"><h3><span class="num">3</span>Teach that answer</h3>
+<div class="mini purple"><strong>Training input: the same Q</strong>Keep the saved ranges unchanged</div><div class="down">↓</div>
+<div class="mini green"><strong>Training target: the second solve</strong>55% for the example hand</div><div class="down">↓</div>
+<div class="mini"><strong>Fit the network</strong>Move its old 70% answer toward 55%</div>
+<p class="mini-note">Later searches may make better earlier decisions because they receive a better estimate at Q. One fit need not reach 55% exactly.</p></article>
+</div>
+<div class="key"><b>Today:</b> we mainly save targets for roots visited in self-play.<br><b>Proposal:</b> also solve and save targets for selected hypothetical leaves that the search queried.</div>
+</section>
+
+<section class="card" aria-label="Interactive six-step walkthrough">
+<div class="eyebrow">Walk through the same example</div>
+<nav class="steps" aria-label="Walkthrough steps">
+<button data-step="0">1 · Search at H</button><button data-step="1">2 · Ask about Q</button><button data-step="2">3 · What we save today</button><button data-step="3">4 · Copy the query</button><button data-step="4">5 · Solve from Q</button><button data-step="5">6 · Train on Q</button></nav>
+<h2 id="step-title"></h2><div class="walkgrid"><div><div class="scene" id="scene"></div><div class="legend"><span><i class="dot" style="background:#7651c9"></i>Selected query Q</span><span><i class="dot" style="background:#087f70"></i>Exact call / saved training target</span><span><i class="dot" style="background:#c77a24"></i>Example sampled play</span></div></div><div class="copy" id="explanation" aria-live="polite"></div></div>
+<div class="nav"><button id="prev">← Previous</button><span id="counter"></span><button id="next">Next →</button></div>
+</section>
+
+<div class="explain-grid">
+<section class="card"><div class="eyebrow">The easy-to-miss detail</div><h2>Same claims ≠ same query</h2>
+<p>Q includes the beliefs produced by the particular CFR iterate that asked the question. We save those beliefs with it.</p>
+<p class="pill">Same visible sequence: pair of 4s → pair of 5s</p>
+<button class="rangebutton" id="toggle-ranges">Show another hypothetical CFR iterate</button>
+<div id="ranges" aria-live="polite"></div>
+<p class="fine">These bars are illustrative summaries of full hand distributions. Our actual query preserves all range factors; card-removal compatibility remains in the fixed deal matrix. Two marginal summaries alone are insufficient.</p>
+<div class="question"><b>What gets copied?</b><br>Current claim, acting player and both full range factors. A cache keyed only by “pair of 5s” would mix different questions.</div></section>
+<section class="card"><div class="eyebrow">Why this can matter</div><h2>Search considers more than play visits</h2>
+<p>In step 3, the sampled game goes through the orange branch. The purple Q still influenced the decision because CFR evaluated it as an alternative.</p>
+<p>Even if another game visits the same claims, it may arrive with different hand ranges. That would be a different network input.</p>
+<p><b>The proposed extra job directly investigates a question our network was asked.</b> Its benefit would be better-targeted supervision.</p>
+<div class="warning">It costs another solve. It is not a free label, a terminal ground-truth answer, or a guarantee of improvement. A few branches are drawn for readability; our existing depth-two solver considers all legal actions.</div>
+<p class="fine">The current deeper teacher refines selected visited roots. This proposal would use some of that budget to refine sampled internal leaf queries instead. It has not been added to the running experiment.</p></section>
+</div>
+<footer>Diagram: our proposed adaptation for 5v5, six ranks. Example claims use rank numbers 1–6. Percentages display one coordinate of a full value vector as a win probability, not an aggregate policy score.<br>
+Source idea: <a href="https://arxiv.org/pdf/2112.03178#page=18">Student of Games, “Query Collection” and “Computing Training Targets”</a>. This visual illustrates query training, not a full implementation of Student of Games or its resolving gadget. <a href="../figures/search_query_training_walkthrough.png">Open the summary image</a>.</footer>
+</main>
+<script>
+const C={ink:'#17253c',muted:'#53647b',line:'#b8c6d8',purple:'#7651c9',teal:'#087f70',orange:'#c77a24'};
+function box(x,y,w,h,title,sub,kind='normal'){
+ const color=kind==='q'?C.purple:kind==='exact'||kind==='saved'?C.teal:kind==='play'?C.orange:C.line;
+ const fill=kind==='q'?'#f2edff':kind==='exact'||kind==='saved'?'#eaf8f3':kind==='play'?'#fff3df':'#fff';
+ return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="${fill}" stroke="${color}" stroke-width="${kind==='q'?3:1.6}"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" font-weight="700" font-size="17">${title}</text><text x="${x+w/2}" y="${y+47}" text-anchor="middle" font-size="13" fill="${C.muted}">${sub}</text></g>`;
+}
+function arrow(x1,y1,x2,y2,label='',color=C.line){return `<path d="M${x1},${y1} L${x2},${y2}" stroke="${color}" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>${label?`<text x="${(x1+x2)/2}" y="${(y1+y2)/2-7}" text-anchor="middle" font-size="14" fill="${C.muted}" paint-order="stroke" stroke="#fafbfe" stroke-width="5">${label}</text>`:''}`}
+function frame(content,label){return `<svg viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" style="font-family:Segoe UI,system-ui,sans-serif;fill:${C.ink}"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#8897aa"/></marker></defs>${content}</svg>`}
+function original(mode){
+ const played=mode===2;
+ let s=arrow(445,83,90,165,'P1 CALL')+arrow(445,83,360,165,'P1: pair of 4s')+arrow(445,83,715,165,'P1: pair of 6s',played?C.orange:C.line);
+ s+=arrow(360,225,227,311,'P2 CALL')+arrow(360,225,480,311,'P2: pair of 5s',C.purple)+arrow(715,225,754,311,'P2: trips of 1s',played?C.orange:C.line);
+ s+=box(310,20,270,63,'H · P1 to act','Latest claim: pair of 3s',mode===2?'saved':'normal');
+ s+=box(15,165,150,63,'Game ends','Exact call value','exact')+box(245,165,230,63,'P2 to act','Latest claim: pair of 4s')+box(600,165,230,63,'P2 to act','Latest claim: pair of 6s',played?'play':'normal');
+ s+=box(135,311,185,63,'Game ends','Exact call value','exact')+box(365,311,230,63,'Q · P1 to act','Latest claim: pair of 5s','q')+box(635,311,240,63,'Another leaf','Latest claim: trips of 1s',played?'play':'normal');
+ s+=`<text x="480" y="406" text-anchor="middle" font-size="15" fill="${C.purple}" font-weight="700">${mode===3?'Copy Q + its current ranges to a training queue':mode===1?'Network: example hand has 70% win chance':'Depth-two cutoff: the game continues from here'}</text>`;
+ if(played)s+=`<text x="450" y="439" text-anchor="middle" font-size="14" fill="${C.orange}">This sampled play takes the orange branch. Q was still evaluated.</text>`;
+ else s+=`<text x="450" y="439" text-anchor="middle" font-size="13" fill="${C.muted}">Selected branches shown; all legal actions remain in the actual solve.</text>`;
+ return frame(s,'Current two-action search. Q is a hypothetical nonterminal leaf.');
+}
+function deeper(){
+ let s=arrow(450,90,105,181,'P1 CALL')+arrow(450,90,450,181,'P1: pair of 6s')+arrow(450,90,765,181,'P1: trips of 2s');
+ s+=arrow(450,243,327,331,'P2 CALL')+arrow(450,243,530,331,'P2: trips of 1s')+arrow(765,243,772,331,'P2: trips of 3s');
+ s+=box(290,24,320,66,'Q · now the ROOT of a new solve','Same pair of 5s + same saved ranges','q');
+ s+=box(20,181,170,63,'Game ends','Exact call value','exact')+box(335,181,230,63,'P2 to act','Latest claim: pair of 6s')+box(650,181,230,63,'P2 to act','Latest claim: trips of 2s');
+ s+=box(240,331,175,63,'Game ends','Exact call value','exact')+box(430,331,200,63,'New leaf','Ask network here')+box(670,331,210,63,'New leaf','Ask network here');
+ s+=`<text x="450" y="432" text-anchor="middle" font-size="16" fill="${C.teal}" font-weight="700">Back up values through CFR → a new training target at Q</text>`;
+ return frame(s,'Extra depth-two solve starts at Q, with exact calls and later neural leaves.');
+}
+function learning(){
+ let s=box(50,45,280,76,'Input: exact saved Q','Claim + actor + full hand ranges','q');
+ s+=box(560,45,280,76,'Label: second solve at Q','Two hand-value vectors','saved');
+ s+=arrow(190,121,320,222,'same input')+arrow(700,121,580,222,'new target');
+ s+=box(265,222,370,80,'Fit the value network','Illustrated coordinate: 70% → toward 55%','saved');
+ s+=arrow(450,302,450,358);
+ s+=box(140,358,620,64,'Use the updated network in future searches','A better estimate at Q can change an earlier decision at H');
+ return frame(s,'Training pairs the saved query with values produced by the extra solve.');
+}
+const steps=[
+ {title:'1. We start a normal depth-two CFR solve at H.',scene:()=>original(0),copy:`<p>H is a real position reached during self-play: P1 must respond to a pair of 3s.</p><p>Our solver considers P1’s choices and P2’s replies. A CALL ends that branch and is evaluated exactly.</p><p>After two raises, play could continue, but this particular search stops expanding.</p><div class="query"><b>Purple Q:</b> P1 raised to a pair of 4s, then P2 raised to a pair of 5s. It is P1’s turn again.</div><p class="focus">Q is a leaf because of our search limit.</p>`},
+ {title:'2. At Q, search asks the value network a question.',scene:()=>original(1),copy:`<p>The question is: <b>“What are both players’ hand values from Q, given these ranges?”</b></p><p>The answer affects the values backed up to H, so it can influence P1’s earlier action.</p><div class="query"><h3>One illustrated coordinate</h3><p>P1 hand: <b>[1, 2, 4, 4, 6]</b></p><p>Network prediction at Q: <b>70% win chance</b>.</p><small>Invented example. The real output is a value for every hand in both seats.</small></div><p>As CFR changes its candidate strategies, the ranges at Q change. That produces different queries even though the visible claims are unchanged.</p>`},
+ {title:'3. Today, we save the solved ROOT value at H.',scene:()=>original(2),copy:`<div class="save"><b>Existing training row:</b><br>Input = H and its ranges.<br>Target = hand-value vectors backed up at H.</div><p>We sample play and solve again at later reached roots. In this example the sampled game takes the orange branch.</p><p>Q’s prediction helped evaluate an alternative. But this playthrough does not create a separately solved training label at that exact Q.</p><p>Other playthroughs can reach Q. The missing ingredient is <b>direct training coverage of sampled internal queries</b>, including their exact ranges.</p>`},
+ {title:'4. Proposed addition: copy one internal query.',scene:()=>original(3),copy:`<div class="query"><b>Job to save:</b><br>Q’s public state and acting player.<br>Both full range factors from this particular query.<br>Model/search provenance.</div><p>We take a small sample of internal queries, not every leaf from every CFR update.</p><p>This is a separate training job. We are not forcing the played game to take the purple branch.</p><p class="focus">The old 70% prediction is what we want to investigate. It is not the new label.</p>`},
+ {title:'5. Start a fresh local solve with Q as its root.',scene:deeper,copy:`<p>Keep the copied ranges at Q fixed as the starting state. Inside the new solve, descendant ranges change with the new candidate strategies.</p><p>CFR considers both players’ next decisions, evaluates CALLs exactly and uses the network at the new frontier.</p><div class="save"><b>Extra-solve result for the example hand:</b><br><span class="arrowchange">55% win chance</span><br><small>Illustrative result after backing up and averaging. Not an exact solution to the rest of the game.</small></div><p>We now have additional computation supporting a replacement target at Q.</p>`},
+ {title:'6. Save a NEW training row at Q and fit the network.',scene:learning,copy:`<div class="tablewrap"><table><thead><tr><th>Same query Q</th><th>Old network</th><th>New target</th></tr></thead><tbody><tr><td>P1: [1,2,4,4,6]</td><td>70%</td><td><b>55%</b></td></tr><tr><td>P1: [1,2,3,4,6]</td><td>40%</td><td><b>32%</b></td></tr><tr><td>Other P1/P2 hands</td><td colspan="2">Full vectors also retained</td></tr></tbody></table></div><p class="fine">All displayed values are invented illustrations.</p><p>A fitting update pushes predictions toward these targets; it need not match them exactly.</p><p><b>Later</b> searches using the updated network may evaluate the purple branch more accurately and choose better at H.</p><p>It can also fail: the extra solve still depends on approximate values farther down the tree. We must measure whether this use of compute helps.</p>`}
+];
+let current=0,alternate=false;
+function render(){const s=steps[current];document.getElementById('step-title').textContent=s.title;document.getElementById('scene').innerHTML=s.scene();document.getElementById('explanation').innerHTML=s.copy;document.getElementById('counter').textContent=`Step ${current+1} of ${steps.length}`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===steps.length-1;document.querySelectorAll('[data-step]').forEach(b=>{if(Number(b.dataset.step)===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{current=Number(b.dataset.step);render()}));
+document.getElementById('prev').onclick=()=>{current=Math.max(0,current-1);render()};document.getElementById('next').onclick=()=>{current=Math.min(steps.length-1,current+1);render()};
+function showRanges(){const p=alternate?[35,80]:[75,60];document.getElementById('ranges').innerHTML=`<p><b>Illustrative query ${alternate?'B':'A'}</b> · ${alternate?'another':'one'} candidate strategy during CFR</p><div>P1 probability of holding at least two 4s: <b>${p[0]}%</b></div><div class="meter"><span style="width:${p[0]}%"></span></div><div>P2 probability of holding at least two 5s: <b>${p[1]}%</b></div><div class="meter"><span style="width:${p[1]}%"></span></div><p class="focus">${alternate?'Different ranges → a different question and potentially a different value.':'Save the complete query if we want to train on this exact situation.'}</p>`;document.getElementById('toggle-ranges').textContent=alternate?'Return to the first query':'Show another hypothetical CFR iterate'}
+document.getElementById('toggle-ranges').onclick=()=>{alternate=!alternate;showRanges()};render();showRanges();
+</script></body></html>

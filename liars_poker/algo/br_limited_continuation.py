@@ -15,6 +15,9 @@ class ContinuationValueBatchedBestResponse(BatchedLimitedBestResponse):
 
     def __init__(self, opponent, continuation: ActionConditionedQPolicy,
                  depth: int = 2, epsilon: float = 1e-4, **kwargs):
+        opponent.spec.require_symmetric_hands("Continuation-value batched search")
+        if opponent.spec.allow_exact:
+            raise NotImplementedError("Exact is not yet supported by continuation-value search")
         if continuation.spec != opponent.spec:
             raise ValueError("Continuation and opponent game specs differ")
         super().__init__(opponent, depth=depth, epsilon=epsilon, **kwargs)

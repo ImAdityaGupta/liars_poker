@@ -1,0 +1,963 @@
+﻿{
+    "config":  {
+                   "source":  "artifacts/pbs55_20261105/main",
+                   "out":  "artifacts/pbs55_two_action_20261107",
+                   "seed":  570401,
+                   "games":  256,
+                   "benchmark_only":  false
+               },
+    "timings":  [
+                    {
+                        "last":  8,
+                        "actor":  0,
+                        "targets":  true,
+                        "generic":  {
+                                        "method":  "generic",
+                                        "last":  8,
+                                        "actor":  0,
+                                        "batch":  8,
+                                        "updates":  512,
+                                        "targets":  true,
+                                        "seconds":  2.079121617018245,
+                                        "repeats":  [
+                                                        2.0796190789551474,
+                                                        2.079121617018245
+                                                    ],
+                                        "setup_seconds":  0.4524819030193612,
+                                        "ms_root_update":  0.507598051029845,
+                                        "peak_gib":  0.5175862312316895
+                                    },
+                        "direct":  {
+                                       "method":  "direct",
+                                       "last":  8,
+                                       "actor":  0,
+                                       "batch":  8,
+                                       "updates":  512,
+                                       "targets":  true,
+                                       "seconds":  1.251325473014731,
+                                       "repeats":  [
+                                                       1.251325473014731,
+                                                       1.2513543310342357
+                                                   ],
+                                       "setup_seconds":  0.028285870037507266,
+                                       "ms_root_update":  0.30549938306023705,
+                                       "peak_gib":  0.5078639984130859
+                                   },
+                        "speedup":  1.661535437306461,
+                        "target_rmse":  0.013521526008844376,
+                        "sampled_root_tv":  0.17629605531692505
+                    },
+                    {
+                        "last":  32,
+                        "actor":  0,
+                        "targets":  true,
+                        "generic":  {
+                                        "method":  "generic",
+                                        "last":  32,
+                                        "actor":  0,
+                                        "batch":  8,
+                                        "updates":  512,
+                                        "targets":  true,
+                                        "seconds":  1.1641543669975363,
+                                        "repeats":  [
+                                                        1.1644984279992059,
+                                                        1.1641543669975363
+                                                    ],
+                                        "setup_seconds":  0.04412711795885116,
+                                        "ms_root_update":  0.2842173747552579,
+                                        "peak_gib":  0.32912635803222656
+                                    },
+                        "direct":  {
+                                       "method":  "direct",
+                                       "last":  32,
+                                       "actor":  0,
+                                       "batch":  8,
+                                       "updates":  512,
+                                       "targets":  true,
+                                       "seconds":  0.5548202359932475,
+                                       "repeats":  [
+                                                       0.5548202359932475,
+                                                       0.5551913079689257
+                                                   ],
+                                       "setup_seconds":  0.02337579696904868,
+                                       "ms_root_update":  0.13545415917803894,
+                                       "peak_gib":  0.34654808044433594
+                                   },
+                        "speedup":  2.0982550589804094,
+                        "target_rmse":  0.0041785831563174725,
+                        "sampled_root_tv":  0.010875741019845009
+                    },
+                    {
+                        "last":  56,
+                        "actor":  0,
+                        "targets":  true,
+                        "generic":  {
+                                        "method":  "generic",
+                                        "last":  56,
+                                        "actor":  0,
+                                        "batch":  8,
+                                        "updates":  512,
+                                        "targets":  true,
+                                        "seconds":  0.7240951050189324,
+                                        "repeats":  [
+                                                        0.7241075030178763,
+                                                        0.7240951050189324
+                                                    ],
+                                        "setup_seconds":  0.043004070001188666,
+                                        "ms_root_update":  0.1767810314987628,
+                                        "peak_gib":  0.25899410247802734
+                                    },
+                        "direct":  {
+                                       "method":  "direct",
+                                       "last":  56,
+                                       "actor":  0,
+                                       "batch":  8,
+                                       "updates":  512,
+                                       "targets":  true,
+                                       "seconds":  0.29654452396789566,
+                                       "repeats":  [
+                                                       0.29654452396789566,
+                                                       0.2969816229888238
+                                                   ],
+                                       "setup_seconds":  0.022045183985028416,
+                                       "ms_root_update":  0.07239856542184953,
+                                       "peak_gib":  0.28994274139404297
+                                   },
+                        "speedup":  2.4417753372418503,
+                        "target_rmse":  5.4256575822364539E-05,
+                        "sampled_root_tv":  0.00015398982213810086
+                    },
+                    {
+                        "last":  32,
+                        "actor":  1,
+                        "targets":  true,
+                        "generic":  {
+                                        "method":  "generic",
+                                        "last":  32,
+                                        "actor":  1,
+                                        "batch":  8,
+                                        "updates":  512,
+                                        "targets":  true,
+                                        "seconds":  1.1565429299953394,
+                                        "repeats":  [
+                                                        1.1566588960122317,
+                                                        1.1565429299953394
+                                                    ],
+                                        "setup_seconds":  0.04341108200605959,
+                                        "ms_root_update":  0.2823591137683934,
+                                        "peak_gib":  0.45412635803222656
+                                    },
+                        "direct":  {
+                                       "method":  "direct",
+                                       "last":  32,
+                                       "actor":  1,
+                                       "batch":  8,
+                                       "updates":  512,
+                                       "targets":  true,
+                                       "seconds":  0.5531650499906391,
+                                       "repeats":  [
+                                                       0.5531650499906391,
+                                                       0.5534156899666414
+                                                   ],
+                                       "setup_seconds":  0.023169513035099953,
+                                       "ms_root_update":  0.13505006103287087,
+                                       "peak_gib":  0.47154808044433594
+                                   },
+                        "speedup":  2.0907736850238656,
+                        "target_rmse":  0.0009156694868579507,
+                        "sampled_root_tv":  0.0067382995039224625
+                    },
+                    {
+                        "last":  8,
+                        "actor":  0,
+                        "targets":  false,
+                        "generic":  {
+                                        "method":  "generic",
+                                        "last":  8,
+                                        "actor":  0,
+                                        "batch":  8,
+                                        "updates":  512,
+                                        "targets":  false,
+                                        "seconds":  1.8395620560040697,
+                                        "repeats":  [
+                                                        1.8594254599884152,
+                                                        1.8395620560040697
+                                                    ],
+                                        "setup_seconds":  0.041711230005603284,
+                                        "ms_root_update":  0.4491118300791186,
+                                        "peak_gib":  0.7396178245544434
+                                    },
+                        "direct":  {
+                                       "method":  "direct",
+                                       "last":  8,
+                                       "actor":  0,
+                                       "batch":  8,
+                                       "updates":  512,
+                                       "targets":  false,
+                                       "seconds":  1.1927320740069263,
+                                       "repeats":  [
+                                                       1.193438865011558,
+                                                       1.1927320740069263
+                                                   ],
+                                       "setup_seconds":  0.02533827698789537,
+                                       "ms_root_update":  0.29119435400559723,
+                                       "peak_gib":  0.7314634323120117
+                                   },
+                        "speedup":  1.542309539663966,
+                        "target_rmse":  0.0,
+                        "sampled_root_tv":  0.17629605531692505
+                    }
+                ],
+    "sweep":  [
+                  {
+                      "method":  "direct",
+                      "last":  8,
+                      "actor":  0,
+                      "batch":  8,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.3139725579530932,
+                      "repeats":  [
+                                      0.3140468189958483,
+                                      0.3139725579530932
+                                  ],
+                      "setup_seconds":  0.027746827981900424,
+                      "ms_root_update":  0.3066138261260676,
+                      "peak_gib":  0.7891139984130859
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  32,
+                      "actor":  0,
+                      "batch":  8,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.13921383605338633,
+                      "repeats":  [
+                                      0.13932685903273523,
+                                      0.13921383605338633
+                                  ],
+                      "setup_seconds":  0.023321437009144574,
+                      "ms_root_update":  0.1359510117708851,
+                      "peak_gib":  0.5965480804443359
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  8,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.0747758739744313,
+                      "repeats":  [
+                                      0.07488468603696674,
+                                      0.0747758739744313
+                                  ],
+                      "setup_seconds":  0.022150568023789674,
+                      "ms_root_update":  0.07302331442815557,
+                      "peak_gib":  0.508692741394043
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  8,
+                      "actor":  0,
+                      "batch":  16,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.6129877109779045,
+                      "repeats":  [
+                                      0.6129877109779045,
+                                      0.6131658789818175
+                                  ],
+                      "setup_seconds":  0.03028627298772335,
+                      "ms_root_update":  0.29931040575092993,
+                      "peak_gib":  1.1981902122497559
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  32,
+                      "actor":  0,
+                      "batch":  16,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.2157262460095808,
+                      "repeats":  [
+                                      0.2157262460095808,
+                                      0.21592822205275297
+                                  ],
+                      "setup_seconds":  0.025487382023129612,
+                      "ms_root_update":  0.10533508105936562,
+                      "peak_gib":  0.8022284507751465
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  16,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.07824680197518319,
+                      "repeats":  [
+                                      0.07837238599313423,
+                                      0.07824680197518319
+                                  ],
+                      "setup_seconds":  0.02373102802084759,
+                      "ms_root_update":  0.038206446276944916,
+                      "peak_gib":  0.6139822006225586
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  8,
+                      "actor":  0,
+                      "batch":  32,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  1.447768569982145,
+                      "repeats":  [
+                                      1.447768569982145,
+                                      1.4479055140400305
+                                  ],
+                      "setup_seconds":  0.04138123302254826,
+                      "ms_root_update":  0.3534591235307971,
+                      "peak_gib":  1.9254918098449707
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  32,
+                      "actor":  0,
+                      "batch":  32,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.4002982549718581,
+                      "repeats":  [
+                                      0.40045945800375193,
+                                      0.4002982549718581
+                                  ],
+                      "setup_seconds":  0.02794633398298174,
+                      "ms_root_update":  0.0977290661552388,
+                      "peak_gib":  1.118119716644287
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  32,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.0935167979914695,
+                      "repeats":  [
+                                      0.09363251097965986,
+                                      0.0935167979914695
+                                  ],
+                      "setup_seconds":  0.021944132982753217,
+                      "ms_root_update":  0.02283124950963611,
+                      "peak_gib":  0.731724739074707
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  8,
+                      "actor":  0,
+                      "batch":  64,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  3.1648837990360335,
+                      "repeats":  [
+                                      3.1648837990360335,
+                                      3.165275116043631
+                                  ],
+                      "setup_seconds":  0.0715694259852171,
+                      "ms_root_update":  0.3863383543745158,
+                      "peak_gib":  3.274259090423584
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  32,
+                      "actor":  0,
+                      "batch":  64,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.9611270279856399,
+                      "repeats":  [
+                                      0.9611823449959047,
+                                      0.9611270279856399
+                                  ],
+                      "setup_seconds":  0.03411064198007807,
+                      "ms_root_update":  0.1173250766584033,
+                      "peak_gib":  1.660548210144043
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  64,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.12658478796947747,
+                      "repeats":  [
+                                      0.12658478796947747,
+                                      0.12659957900177687
+                                  ],
+                      "setup_seconds":  0.02325525798369199,
+                      "ms_root_update":  0.015452244625180356,
+                      "peak_gib":  0.8700661659240723
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  8,
+                      "actor":  0,
+                      "batch":  128,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  6.3733887859852985,
+                      "repeats":  [
+                                      6.3733887859852985,
+                                      6.373583487002179
+                                  ],
+                      "setup_seconds":  0.13034373300615698,
+                      "ms_root_update":  0.3890007803946105,
+                      "peak_gib":  5.893268585205078
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  32,
+                      "actor":  0,
+                      "batch":  128,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  2.1541630830033682,
+                      "repeats":  [
+                                      2.1541630830033682,
+                                      2.154672186996322
+                                  ],
+                      "setup_seconds":  0.05404881900176406,
+                      "ms_root_update":  0.1314796803590923,
+                      "peak_gib":  2.649333953857422
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  128,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.19908636499894783,
+                      "repeats":  [
+                                      0.1992352099623531,
+                                      0.19908636499894783
+                                  ],
+                      "setup_seconds":  0.024889280961360782,
+                      "ms_root_update":  0.012151267394955312,
+                      "peak_gib":  1.0590171813964844
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  256,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.3465882710297592,
+                      "repeats":  [
+                                      0.3468472180538811,
+                                      0.3465882710297592
+                                  ],
+                      "setup_seconds":  0.43301457300549373,
+                      "ms_root_update":  0.01057703463835935,
+                      "peak_gib":  0.4949650764465332
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  512,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  0.7146905340487137,
+                      "repeats":  [
+                                      0.7146905340487137,
+                                      0.7147468460025266
+                                  ],
+                      "setup_seconds":  0.032519185973796993,
+                      "ms_root_update":  0.010905312104014797,
+                      "peak_gib":  0.8890304565429688
+                  },
+                  {
+                      "method":  "direct",
+                      "last":  56,
+                      "actor":  0,
+                      "batch":  1024,
+                      "updates":  128,
+                      "targets":  true,
+                      "seconds":  1.6731138179893605,
+                      "repeats":  [
+                                      1.6731138179893605,
+                                      1.673277154972311
+                                  ],
+                      "setup_seconds":  0.04751559201395139,
+                      "ms_root_update":  0.012764845413126835,
+                      "peak_gib":  1.6489887237548828
+                  }
+              ],
+    "evaluations":  [
+                        {
+                            "variant":  "cold512",
+                            "updates":  512,
+                            "strength":  null,
+                            "seconds":  74.25412133295322,
+                            "search_queries":  709,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  49.39694872304563,
+                                              "ci95":  [
+                                                           48.304140268322286,
+                                                           50.489757177768965
+                                                       ],
+                                              "variance":  0.007958219533293242,
+                                              "standard_error":  0.005575553340425211,
+                                              "raw_win_percent":  48.305233780633806,
+                                              "raw_variance":  0.02093730372647521,
+                                              "control_means":  [
+                                                                    0.012121891081288657,
+                                                                    0.008147483376231264
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  43.99993052002644,
+                                              "ci95":  [
+                                                           42.58367418152403,
+                                                           45.41618685852885
+                                                       ],
+                                              "variance":  0.013366310812816267,
+                                              "standard_error":  0.0072257976454204375,
+                                              "raw_win_percent":  44.32423906736042,
+                                              "raw_variance":  0.03201367737043771,
+                                              "control_means":  [
+                                                                    -0.011133089551680811,
+                                                                    0.0031117498232046247
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ]
+                        },
+                        {
+                            "variant":  "hybrid15_128",
+                            "updates":  128,
+                            "strength":  15,
+                            "seconds":  23.623314081982244,
+                            "search_queries":  695,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  49.80083105697408,
+                                              "ci95":  [
+                                                           48.78356201977193,
+                                                           50.818100094176245
+                                                       ],
+                                              "variance":  0.006896035278968446,
+                                              "standard_error":  0.0051901481489905945,
+                                              "raw_win_percent":  49.7964378383747,
+                                              "raw_variance":  0.01963684601196346,
+                                              "control_means":  [
+                                                                    0.002184857270736032,
+                                                                    -0.000177559849033306
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  45.74240510597779,
+                                              "ci95":  [
+                                                           44.56536289309148,
+                                                           46.91944731886409
+                                                       ],
+                                              "variance":  0.009232342330137665,
+                                              "standard_error":  0.0060053174126852155,
+                                              "raw_win_percent":  44.9615097303133,
+                                              "raw_variance":  0.02827698108785175,
+                                              "control_means":  [
+                                                                    0.005802286401332158,
+                                                                    0.01017547926812294
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ]
+                        },
+                        {
+                            "variant":  "hybrid15_512",
+                            "updates":  512,
+                            "strength":  15,
+                            "seconds":  87.16510592203122,
+                            "search_queries":  763,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  49.69580771944177,
+                                              "ci95":  [
+                                                           48.347281396514965,
+                                                           51.044334042368575
+                                                       ],
+                                              "variance":  0.012118438941284358,
+                                              "standard_error":  0.00688023634146328,
+                                              "raw_win_percent":  50.90726743415299,
+                                              "raw_variance":  0.028387373476502303,
+                                              "control_means":  [
+                                                                    0.0005131455605385058,
+                                                                    -0.0104162827210487
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  46.12238920485834,
+                                              "ci95":  [
+                                                           44.91455648856827,
+                                                           47.3302219211484
+                                                       ],
+                                              "variance":  0.00972168176953357,
+                                              "standard_error":  0.006162411817806443,
+                                              "raw_win_percent":  47.49822364268581,
+                                              "raw_variance":  0.03268947410914119,
+                                              "control_means":  [
+                                                                    -0.022450603123603707,
+                                                                    -0.007642498232114196
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ]
+                        },
+                        {
+                            "variant":  "hybrid1_512",
+                            "updates":  512,
+                            "strength":  1,
+                            "seconds":  79.27090009400854,
+                            "search_queries":  725,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  49.40875319744536,
+                                              "ci95":  [
+                                                           48.07564900994621,
+                                                           50.7418573849445
+                                                       ],
+                                              "variance":  0.011842843979860022,
+                                              "standard_error":  0.006801551977036433,
+                                              "raw_win_percent":  49.38697214402268,
+                                              "raw_variance":  0.023085468536883567,
+                                              "control_means":  [
+                                                                    0.01693837186961831,
+                                                                    -0.0014816092117728742
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  45.44047412529174,
+                                              "ci95":  [
+                                                           44.07407076832607,
+                                                           46.80687748225741
+                                                       ],
+                                              "variance":  0.01244187011363305,
+                                              "standard_error":  0.006971445698804452,
+                                              "raw_win_percent":  45.520877633535086,
+                                              "raw_variance":  0.03268799009381551,
+                                              "control_means":  [
+                                                                    -0.007235769912877858,
+                                                                    0.004536138787181423
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ]
+                        },
+                        {
+                            "variant":  "cold128",
+                            "updates":  128,
+                            "seconds":  22.30650655401405,
+                            "search_queries":  703,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  48.254795064507164,
+                                              "ci95":  [
+                                                           47.04209819819134,
+                                                           49.467491930822995
+                                                       ],
+                                              "variance":  0.009800141204979428,
+                                              "standard_error":  0.006187228909774625,
+                                              "raw_win_percent":  48.146094253635106,
+                                              "raw_variance":  0.024221391899451442,
+                                              "control_means":  [
+                                                                    0.012614217756066875,
+                                                                    -0.00031207411643226283
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  44.922142208563685,
+                                              "ci95":  [
+                                                           43.7673737878942,
+                                                           46.07691062923317
+                                                       ],
+                                              "variance":  0.008886231439403527,
+                                              "standard_error":  0.005891675615660627,
+                                              "raw_win_percent":  45.2525066748078,
+                                              "raw_variance":  0.031243691235503888,
+                                              "control_means":  [
+                                                                    -0.009029503943485801,
+                                                                    0.0012255598450447054
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ]
+                        },
+                        {
+                            "variant":  "hybrid_only",
+                            "updates":  0,
+                            "seconds":  3.2099031310062855,
+                            "search_queries":  862,
+                            "seats":  [
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  49.50315844029725,
+                                              "ci95":  [
+                                                           48.22594180989424,
+                                                           50.78037507070026
+                                                       ],
+                                              "variance":  0.010870686020678151,
+                                              "standard_error":  0.006516411379607186,
+                                              "raw_win_percent":  49.47376575652315,
+                                              "raw_variance":  0.015482993745319919,
+                                              "control_means":  [
+                                                                    -0.003624433791563311,
+                                                                    0.0006084058508612332
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.11508707630875038,
+                                                                           1.1687138200267433
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          },
+                                          {
+                                              "games":  256,
+                                              "trajectories":  256,
+                                              "win_percent":  50.534273829883446,
+                                              "ci95":  [
+                                                           49.67763555904355,
+                                                           51.390912100723355
+                                                       ],
+                                              "variance":  0.004890156615194149,
+                                              "standard_error":  0.004370603422652546,
+                                              "raw_win_percent":  51.396941106324334,
+                                              "raw_variance":  0.013667448077080513,
+                                              "control_means":  [
+                                                                    -0.018286924888856023,
+                                                                    -0.0012506437337951497
+                                                                ],
+                                              "control_coefficients":  [
+                                                                           0.43626886708882084,
+                                                                           0.5186583061835794
+                                                                       ],
+                                              "ci_method":  "independent trajectories; coefficients frozen using separate pilot"
+                                          }
+                                      ]
+                        }
+                    ],
+    "paired":  [
+                   {
+                       "variant":  "hybrid15_128",
+                       "seats":  [
+                                     {
+                                         "seat":  0,
+                                         "delta_pp":  0.4038823339284485,
+                                         "ci95":  [
+                                                      -0.8810359771238823,
+                                                      1.6888006449807793
+                                                  ]
+                                     },
+                                     {
+                                         "seat":  1,
+                                         "delta_pp":  1.7424745859513382,
+                                         "ci95":  [
+                                                      0.1301363845041308,
+                                                      3.3548127873985454
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "variant":  "hybrid15_512",
+                       "seats":  [
+                                     {
+                                         "seat":  0,
+                                         "delta_pp":  0.29885899639614155,
+                                         "ci95":  [
+                                                      -1.343492109146534,
+                                                      1.9412101019388168
+                                                  ]
+                                     },
+                                     {
+                                         "seat":  1,
+                                         "delta_pp":  2.122458684831891,
+                                         "ci95":  [
+                                                      0.47022263201190473,
+                                                      3.7746947376518776
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "variant":  "hybrid1_512",
+                       "seats":  [
+                                     {
+                                         "seat":  0,
+                                         "delta_pp":  0.011804474399731524,
+                                         "ci95":  [
+                                                      -1.6260984384324995,
+                                                      1.6497073872319623
+                                                  ]
+                                     },
+                                     {
+                                         "seat":  1,
+                                         "delta_pp":  1.4405436052652922,
+                                         "ci95":  [
+                                                      -0.12035027793959396,
+                                                      3.001437488470178
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "variant":  "hybrid15_128",
+                       "reference":  "cold128",
+                       "seats":  [
+                                     {
+                                         "seat":  0,
+                                         "delta_pp":  1.5460359924669125,
+                                         "ci95":  [
+                                                      0.20574429532321714,
+                                                      2.886327689610608
+                                                  ]
+                                     },
+                                     {
+                                         "seat":  1,
+                                         "delta_pp":  0.8202628974140993,
+                                         "ci95":  [
+                                                      -0.6192996239063953,
+                                                      2.259825418734594
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "variant":  "hybrid_only",
+                       "reference":  "cold512",
+                       "seats":  [
+                                     {
+                                         "seat":  0,
+                                         "delta_pp":  0.10620971725161772,
+                                         "ci95":  [
+                                                      -1.429415099550083,
+                                                      1.6418345340533183
+                                                  ]
+                                     },
+                                     {
+                                         "seat":  1,
+                                         "delta_pp":  6.534343309857002,
+                                         "ci95":  [
+                                                      4.818450558203601,
+                                                      8.250236061510403
+                                                  ]
+                                     }
+                                 ]
+                   }
+               ],
+    "timing_complete":  true,
+    "full_size_backup_check":  [
+                                   {
+                                       "actor":  0,
+                                       "max_root_error":  4.0657581468206416E-20
+                                   },
+                                   {
+                                       "actor":  1,
+                                       "max_root_error":  4.0657581468206416E-20
+                                   }
+                               ],
+    "collections":  [
+                        {
+                            "method":  "compact_generic",
+                            "seconds":  61.69839997700183,
+                            "targets":  162,
+                            "episodes":  128,
+                            "fallbacks":  24,
+                            "impossible_joint":  0,
+                            "groups":  43,
+                            "scheduler":  "ascending latest claim",
+                            "duplicate_belief_rows_reused":  0
+                        },
+                        {
+                            "method":  "compact_direct",
+                            "seconds":  35.87895580998156,
+                            "targets":  170,
+                            "episodes":  128,
+                            "fallbacks":  32,
+                            "impossible_joint":  1,
+                            "groups":  49,
+                            "scheduler":  "ascending latest claim",
+                            "duplicate_belief_rows_reused":  0
+                        }
+                    ]
+}

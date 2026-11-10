@@ -1,0 +1,26 @@
+[
+  {
+    "streams": 1,
+    "seconds": 15.863533362993621,
+    "rows_per_second": 32.275281192674974,
+    "max_error": 0.0
+  },
+  {
+    "streams": 2,
+    "seconds": 12.190236230002483,
+    "rows_per_second": 42.00082675509363,
+    "max_error": 0.0
+  },
+  {
+    "streams": 4,
+    "seconds": 10.116938618011773,
+    "rows_per_second": 50.60819476441784,
+    "max_error": 0.0
+  },
+  {
+    "streams": 8,
+    "seconds": 9.231792107995716,
+    "rows_per_second": 55.460520992078386,
+    "max_error": 0.0
+  }
+]

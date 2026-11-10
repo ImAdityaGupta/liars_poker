@@ -1,0 +1,14 @@
+{
+  "archive": "/root/liars_poker/artifacts/cfr69_rho_archive_20261029/rho_policies_evidence.tar.zst",
+  "archive_bytes": 4165293812,
+  "archive_gib": 3.879232157021761,
+  "source_bytes": 5455902760,
+  "sha256": "ef38057e68b271da744c51306516375d7f2c39a45256f7be6db1f699158eb1a3",
+  "files_verified": 2500,
+  "seconds": 55.40222144126892,
+  "status": "downloaded_and_sha256_verified_on_laptop",
+  "local_archive": "artifacts/cfr69_rho_archive_20261029/rho_policies_evidence.tar.zst",
+  "local_verified_unix": 1793238020.774656,
+  "vm_artifacts_removed": true,
+  "cleanup_receipt": "artifacts/cfr69_rho_cleanup_20261029/cleanup_result.json"
+}

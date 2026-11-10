@@ -7,13 +7,15 @@ import numpy as np
 from liars_poker.infoset import NO_CLAIM
 
 
-def claim_truth_matrices(rules, hand_rank_counts):
+def claim_truth_matrices(rules, hand_rank_counts, opponent_hand_rank_counts=None):
+    if opponent_hand_rank_counts is None:
+        opponent_hand_rank_counts = hand_rank_counts
     matrices = []
     for claim_idx in range(len(rules.claims)):
-        truth = np.ones((len(hand_rank_counts), len(hand_rank_counts)), dtype=bool)
+        truth = np.ones((len(hand_rank_counts), len(opponent_hand_rank_counts)), dtype=bool)
         for rank, need in rules.claim_requirements(claim_idx):
             counts = hand_rank_counts[:, rank]
-            truth &= counts[:, None] + counts[None, :] >= need
+            truth &= counts[:, None] + opponent_hand_rank_counts[None, :, rank] >= need
         truth &= rules._claim_possible(claim_idx)
         matrices.append(truth)
     return matrices

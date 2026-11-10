@@ -6,8 +6,18 @@ Each entry gives the note's purpose and how current it is. Notes written before 
 
 ## Start here
 
+[Inside the value network: inputs, swapping and CALL baselines](value_network_inputs_and_call_baseline.html): interactive seat/role mapping, all 2,092 input features, blocker-corrected immediate CALL values, future calling-range selection, residual output heads, and proposed better baselines. Works offline; examples are illustrative (9 November).
+
+[Four-ply openings, beliefs and CFR-AVG](four_ply_beliefs_and_cfr_avg.html): interactive P2 belief updates, streamed iterates, average-belief search, and the distinction between deeper search and extra query training. Includes the proposed next 5v5 run; works offline (9 November).
+
+[Training on search queries: visual walkthrough](search_query_training_walkthrough.html): six steps showing how a hypothetical leaf becomes the root of an extra solve, with illustrative claims, hand ranges and training labels (8 November).
+
+[ReBeL and our Bluff Poker implementation](rebel_and_bluff_poker.md): interactive architecture map, oracle results, block handoffs and the remaining scaling work (4 November).
+
 | Note | What it covers | Currency |
 | --- | --- | --- |
+| [Showdown, six ranks](showdown_rank6_progress.md) | Simple coverage and seat-specific score tracker for all 16 ordered hand-size allocations. | 27 October; 4v4 trained, 15 allocations untrained. |
+| [Asymmetric hand sizes](asymmetric_hand_sizes.md) | Ordered allocations, compatibility, neural/O4 launcher, batched sampled evaluation, resume, monitoring and deferred paths. | 27 October; CPU-tested integration, CUDA hardware smoke still required. |
 | [Brown continuation adjustment for 69 claims](69_claim_brown_continuation_adjustment.md) | Two-hand worked example, reference ranges, payoff signs, root-gadget distinction, and a proposed V-series test. | 26 October; explanation and proposal, no V run launched. |
 | [69-claim neural CFR+ recipe and lessons](69_claim_neural_cfr_plus_recipe_and_lessons.md) | Tested large-run lineage, the best late reference recipe, negative results, and what remains uncertain. | Retrospective through 22 October; depth-one scores are not exact exploitability. |
 | [69-claim overnight plateau review](69_claim_overnight_plateau_review_20261018.md) | Paired results through about 82B edges, the higher-LR regression, wider-tree and fitting comparisons, and lessons from 18/30 claims for the next diagnostic. | 18 October; analysis only, running recipes unchanged. |

@@ -1,0 +1,119 @@
+{
+  "phase": "score",
+  "config": {
+    "phase": "score",
+    "out": "artifacts/pbs30_20261104/response_service_v7",
+    "checkpoint": "artifacts/pbs30_20261104/main/round0061.pt",
+    "updates": 512,
+    "leaf_budget": 262144,
+    "canonical_batch": 64,
+    "calibrate": false,
+    "claims": null,
+    "budgets": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "particles": 64,
+    "games": 8,
+    "blocks": 1
+  },
+  "results": [
+    {
+      "kind": "score_block",
+      "result": {
+        "seats": [
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 38.79266011132628,
+            "ci95": [
+              13.167815468943717,
+              64.41750475370884
+            ],
+            "variance": 0.13674149582387388,
+            "standard_error": 0.13073900327746205,
+            "integrated_terminal_variance": 0.11779074441608467,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          },
+          {
+            "games": 8,
+            "trajectories": 8,
+            "win_percent": 44.30603265388253,
+            "ci95": [
+              26.71858576708072,
+              61.89347954068434
+            ],
+            "variance": 0.06441447063641707,
+            "standard_error": 0.08973187187143782,
+            "integrated_terminal_variance": 0.19039521177926985,
+            "ci_method": "independent-trajectory normal interval; fractional scores"
+          }
+        ],
+        "gap_percent": 16.90130723479119,
+        "gap_ci95": [
+          -14.178444227251056,
+          47.981058696833436
+        ],
+        "updates": 512,
+        "particles": 64,
+        "batch": 8,
+        "opponent": "d1",
+        "seed": 917317,
+        "seconds": 243.71205883601215,
+        "seat_seconds": [
+          216.4769396740012,
+          26.054604832999757
+        ],
+        "counters": [
+          {
+            "defender": 0,
+            "queried_histories": 165,
+            "requested_particles": 11008,
+            "skipped_particles": 65
+          },
+          {
+            "defender": 1,
+            "queried_histories": 108,
+            "requested_particles": 640,
+            "skipped_particles": 0
+          }
+        ],
+        "complete": true,
+        "metric": "exact hand integration; fresh private defender draws; approximate attacker; NOT exact exploitability",
+        "scores": [
+          [
+            0.00035864605572654215,
+            0.0,
+            0.12046285722777551,
+            0.6696642240158514,
+            0.9999999999999999,
+            0.6672114700898566,
+            0.471988253277414,
+            0.17372735823947813
+          ],
+          [
+            0.5339970896401787,
+            0.9141658378159638,
+            0.4308671445668042,
+            0.3004150277574277,
+            0.0,
+            0.5030681931790164,
+            0.4309582678548367,
+            0.4310110514963747
+          ]
+        ],
+        "block": 0
+      }
+    },
+    {
+      "kind": "warm_replay",
+      "seconds": 18.821422188004362,
+      "score_max_error": 0.0,
+      "newly_solved_mean_rows": 0,
+      "note": "Identical games used for timing only; not additional statistical samples"
+    }
+  ],
+  "complete": true
+}

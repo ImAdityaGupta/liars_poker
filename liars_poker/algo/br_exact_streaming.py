@@ -45,6 +45,7 @@ class StreamingExactBestResponse:
             raise TypeError("Expected a neural or dense tabular policy")
         self.policy = policy
         self.spec = policy.spec
+        self.spec.require_symmetric_hands("Streaming exact BR; use best_response_exact for small asymmetric games")
         self.rules = rules_for_spec(self.spec)
         self.claim_count = len(self.rules.claims)
         self.hands = tuple(possible_starting_hands(self.spec))

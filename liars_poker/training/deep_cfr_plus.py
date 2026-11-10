@@ -19,6 +19,23 @@ def _exact_evaluation(
     trainer: DeepCFRPlusTrainer,
     exact_averager: ExactDenseStrategyAverager | None = None,
 ) -> Dict[str, float]:
+    if spec.asymmetric_hands:
+        from liars_poker.algo.br_exact import best_response_exact
+
+        if exact_averager is not None:
+            spec.require_symmetric_hands("Dense exact strategy averaging")
+        _, average_meta = best_response_exact(spec, trainer.average_policy())
+        _, current_meta = best_response_exact(spec, trainer.current_policy())
+        p_first, p_second = average_meta["computer"].exploitability()
+        current_first, current_second = current_meta["computer"].exploitability()
+        return {
+            "p_first": p_first, "p_second": p_second,
+            "predicted_avg": 0.5 * (p_first + p_second),
+            "exploitability": p_first + p_second - 1.0,
+            "current_p_first": current_first, "current_p_second": current_second,
+            "current_predicted_avg": 0.5 * (current_first + current_second),
+            "current_exploitability": current_first + current_second - 1.0,
+        }
     average_dense = compile_neural_to_dense(trainer.average_policy())
     _, average_meta = best_response_dense(
         spec,

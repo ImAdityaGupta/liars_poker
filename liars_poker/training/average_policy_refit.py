@@ -243,6 +243,7 @@ def fit_one(input_path: Path, steps: int, batch_size: int, threads: int,
     save_policy(policy.eval(), str(tmp))
     os.replace(tmp, final)
     atomic_json(ready_path, {
+        "spec": spec.to_dict(),
         "snapshot": directory.name, "policy_kind": "o4",
         "iteration": state["iteration"],
         "measured_training_min": state["measured_training_min"],
@@ -258,3 +259,18 @@ def fit_one(input_path: Path, steps: int, batch_size: int, threads: int,
         backing.unlink()
     print(f"[ready] {directory.parent.parent.name} {directory.name} "
           f"fit_s={time.perf_counter()-start:.1f}", flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("--steps", type=int, default=5000)
+    parser.add_argument("--batch-size", type=int, default=16384)
+    parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--device", default="cpu")
+    options = parser.parse_args()
+    if min(options.steps, options.batch_size, options.threads) < 1:
+        parser.error("Fit steps, batch size and threads must be positive")
+    fit_one(options.input, options.steps, options.batch_size, options.threads, options.device)
