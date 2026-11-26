@@ -1,0 +1,37 @@
+{
+  "scores": {
+    "learned_gsg_o4096_m2048_v2 / H152 / P1": {
+      "n": 16,
+      "win_percent": 49.74810285432898,
+      "ci95": [
+        48.00032747102717,
+        51.49587823763079
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / GSG_SHORT / P1": {
+      "n": 16,
+      "win_percent": 65.28571482788091,
+      "ci95": [
+        48.47630286077358,
+        82.09512679498823
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / GSG_SHORT / P2": {
+      "n": 16,
+      "win_percent": 49.35665401069143,
+      "ci95": [
+        47.937077141409205,
+        50.77623087997365
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / H152 / P2": {
+      "n": 16,
+      "win_percent": 48.736097324853816,
+      "ci95": [
+        46.885049835789275,
+        50.587144813918364
+      ]
+    }
+  },
+  "scope": "Complete rebuilt policy. Short-model attackers are legal restricted attacks, not full own-D1. H152 is a fixed-opponent match."
+}

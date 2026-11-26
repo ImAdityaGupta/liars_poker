@@ -5,8 +5,8 @@ from scripts.pbs18_value_v2 import valid_range
 
 
 @torch.no_grad()
-def advance_block(tree,policy,x,y,exploration=.25):
-    n=len(x);device=x.device;nodes=torch.zeros(n,device=device,dtype=torch.long)
+def advance_block(tree,policy,x,y,exploration=.25,root_nodes=None):
+    n=len(x);device=x.device;nodes=torch.zeros(n,device=device,dtype=torch.long) if root_nodes is None else root_nodes.clone()
     x=x.clone();y=y.clone();alive=torch.ones(n,device=device,dtype=torch.bool)
     boundary=torch.zeros(tree.n,device=device,dtype=torch.bool);boundary[tree.boundary]=True
     explorer=torch.randint(2,(n,),device=device)

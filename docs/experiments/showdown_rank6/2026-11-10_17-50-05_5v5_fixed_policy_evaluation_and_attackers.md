@@ -2,8 +2,8 @@
 
 ## Decision and scope
 
-Pause GPU B's modified CFR-AVG learner at its next saved round boundary. Freeze
-that round, including the deployment recipe, and evaluate it against hybrid74k.
+GPU B's modified CFR-AVG learner is paused at its saved round-30 boundary.
+That round, including its deployment recipe, is frozen for evaluation against hybrid74k.
 GPU A continues its representation-learning experiment. B stays paused after
 this evaluation; neither VM is stopped or deleted.
 
@@ -64,7 +64,7 @@ different early actions.
 ### Efficient implementation
 
 - CALL values are exact, including the actual CALL likelihood.
-- Nested 4/16/64 rollout estimates share samples; they are compared on the same
+- Nested 4/16/64/256/1024 rollout estimates share samples; they are compared on the same
   expensive research trajectories.
 - Sample the acting hand conditional on its candidate action, then the other
   hand conditional on that acting hand. This avoids materializing an
@@ -156,6 +156,9 @@ exploitability, and scoring CIs do not cover undiscovered weaknesses.
  4096 updates, refresh4, original B batches8/16/64; private current iterate
  and matching average-belief handoff. Hybrid74k opponent remains fixed.
 - Calibration:256 independent public trajectories per seat, two128 pools.
+- A prespecified extension after the initial pilot adds128 new calibration
+  trajectories per seat for the256/1024-rollout methods. Original methods retain
+  their original256-trajectory coefficients. See the extension rationale below.
 - Confirmation:512 per seat, four128 pools, independent seeds. Counts fixed
  before observing confirmation outcomes. All trajectories in each pool finish.
 - Compare raw scores, existing frozen coefficients, refitted existing controls,
@@ -220,3 +223,233 @@ estimate the same frozen policy pair; differences between their point estimates
 are sampling differences, not policy improvements. Intermediate confirmation
 pools are displayed for monitoring, while the prespecified512-per-seat endpoint
 is used for the final comparison.
+
+### Completed pilot: calibration only
+
+Using the **pre-existing frozen scorer**, the 256-per-seat pilot measured:
+
+| Research policy's seat | Win rate against hybrid74k | 95% CI |
+|---|---:|---:|
+| P1 | 52.194% | [51.244%, 53.145%] |
+| P2 | 49.693% | [48.265%, 51.121%] |
+| Balanced | 50.943% | [50.086%, 51.801%] |
+
+Those coefficients were fixed before this pilot. The new coefficients below
+were fitted on this pilot, so their apparent interval widths are calibration
+diagnostics, not independent validation.
+
+256 trajectories per seat completed. Balanced half-widths computed on the pilot
+were0.858pp with the pre-existing coefficients,0.805pp after refitting the same
+controls, and0.618pp with refitted neural/CALL controls plus64 hybrid rollouts.
+The corresponding apparent variance improvement versus the current estimator
+is1.92x. This is in-sample calibration evidence and may be optimistic. All
+coefficients were then frozen. Independent confirmation, rather than these
+pilot intervals, determines the final precision claim.
+
+### Higher-rollout extension before confirmation
+
+The pilot's rollout-control variance at4/16/64 samples suggests substantial
+Monte Carlo noise remains at64. A rough variance-versus-1/N fit estimated
+P1's noise component at64 as0.0130 against total variance0.0251; P2's as0.0127
+against0.0395. These are diagnostic estimates, not guaranteed asymptotic gains.
+Since the measured64-rollout overhead was only0.23%, we added256 and1024.
+
+This choice was made before any confirmation pool completed. The unfinished
+first confirmation pool was stopped and contributes no observations. Completed
+pilot data are retained. An additional128-per-seat calibration pool fits only
+the new methods; all coefficients are frozen before restarting the original
+512-per-seat confirmation endpoint with independent streams. Every confirmation
+match supplies all five rollout counts and the original controls.
+
+Larger counts cap each chunk at131072 sampled hand pairs:1024 rollouts use128
+candidate actions per chunk. This bounds memory for conditional-hand sampling
+and preserves the existing131072-row inference limit. The high-count timing
+probe and actual production overhead are recorded separately. GPU B remains
+paused after the evaluation; GPU A continues unchanged.
+
+Timing the extended baseline alone took approximately 0.079 seconds at 64
+rollouts, 0.205 seconds at 256 and 0.704 seconds at 1024 across the same 4,112
+candidate actions. The last setting therefore simulated 4,210,688 cheap
+continuations. These timings exclude the expensive searching agent's matches.
+The first four-rollout measurement after restarting includes initialization
+overhead and should not be used for standalone cost comparisons.
+
+## Follow-up: transfer the scorer to GPU A's policy
+
+On 10 November the user requested continued evaluation, including GPU A's
+policies. Freeze its latest available **representation round 9**, selected by
+recency, and evaluate it on GPU B after B30's confirmation finishes. GPU A's
+learner continues; B's learner remains paused.
+
+- Source: `artifacts/pbs55_representation_learning_20261110/round0009.pt`
+  on A55757575; compact snapshot 8,574,057 bytes (8.18 MiB).
+- SHA256: `cd73f0c5b660662bb62ee468706c986752ea4b3e87deaa00a906ae69bcbbc925`.
+- B output: `artifacts/pbs_fixed_eval_A9_20261110`.
+- Network: augmented-density representation, 2,664 inputs, exact CALL baseline.
+- Deployment: A's existing two-ply modified CFR-AVG, 4,096 updates, refresh 4,
+  batches 8/16/128, original private-iterate sampling and average-belief handoff.
+- Opponent: the same frozen hybrid74k in both seats.
+- Evaluation: four complete 128-per-seat pools, **512 trajectories per seat**.
+- **All coefficients transfer unchanged from B's calibration data.** There is
+  no A-specific fitting. This directly tests out-of-policy generalization of
+  the scoring controls and saves a separate calibration batch.
+- Retain every estimator; prespecify combined neural/CALL plus 1,024 rollouts
+  as the main displayed estimate. The B confirmation results do not select it.
+- Reuse B's confirmation random streams for paired A9-minus-B30 differences.
+  Both policies still receive their own correct search and belief updates.
+  Histories may diverge; common randomness provides coupling, not identical play.
+- Report per-seat and balanced wins, all estimator variances, and paired
+  difference CIs over trajectories. No private-hand-pair pseudoreplication.
+
+The runner waits for B's completed results and acquires the existing GPU lock.
+It verifies the policy and implementation hashes, validates the compact model
+on CPU, then requires a GPU check that adding controls leaves actual scores
+and the original controls unchanged. Completed pools are resumable. Neither
+training run is changed by the evaluator. Progress and results appear under
+**Additional frozen policies** on dashboard 18810; each completed pool also
+updates a machine-readable result and a compact `report.md` on B.
+
+Driver: `scripts/run_pbs_fixed_snapshot_eval.py`. The local compact policy and
+plan are in `artifacts/pbs_fixed_eval_A9_20261110`.
+
+Queued at 18:46 UTC under `pbs_fixed_A9_after_B`. Transfer hashes matched on
+A, laptop, and B; CPU compact-model validation passed at 2,664 inputs. Two
+statistical checks passed: paired controls cancel shared variation as expected,
+and the CI uses trajectory counts with independent seat streams. The GPU parity
+gate runs after B's existing job releases the GPU. Both evaluations subsequently
+completed; final results follow.
+
+## Final independent results
+
+Both targets completed **512 trajectories per seat**, with the specified fixed
+endpoint. A9 completed at 20:11:31 UTC on 10 November. The main estimator is
+neural/CALL plus 1,024 cheap hybrid rollouts. Its coefficients were fitted on
+128 separate B calibration trajectories per seat and then transferred unchanged
+to A. No confirmation outcomes were used to fit those coefficients.
+
+![Independent precision and policy comparison](../../figures/pbs55_fixed_eval_comparison_20261110.png)
+
+### Precision and cost
+
+| Estimator | B30 balanced CI half-width | A9 balanced CI half-width |
+|---|---:|---:|
+| Raw, with private hands already integrated | 0.805 pp | 0.843 pp |
+| Previous frozen neural/CALL coefficients | 0.556 pp | 0.601 pp |
+| Refitted neural/CALL coefficients | 0.508 pp | 0.535 pp |
+| Neural/CALL + 64 rollouts | 0.436 pp | 0.452 pp |
+| Neural/CALL + 256 rollouts | 0.328 pp | 0.316 pp |
+| Neural/CALL + 1,024 rollouts | **0.222 pp** | **0.223 pp** |
+
+At 1,024 rollouts, empirical variance is **6.26x lower on B30** and **7.25x lower
+on A9** than with the previous scorer. Relative to hand-integrated raw scores,
+the factors are 13.14x and 14.23x. CI widths shrink by approximately 2.5x and
+2.7x respectively; variance factors and interval-width factors are different.
+
+| Target | Complete confirmation time | Extra rollout-control time | Share of runtime |
+|---|---:|---:|---:|
+| B30 | 42.04 min | 43.43 s | 1.72% |
+| A9 | 46.87 min | 43.70 s | 1.55% |
+
+The original and extended B calibration together took 32.61 minutes, a one-time
+cost for these coefficients. Given the measured variances and control overhead,
+the implied evaluation-compute savings at equal precision are approximately
+**6.15x and 7.14x** once calibrated. These are projections from measured variance
+and timings, not separately measured shorter end-to-end evaluations.
+
+Most of the gain comes from the cheap rollout control itself: with exact CALL
+and 1,024 hybrid rollouts but without the other controls, balanced half-widths
+are 0.227 pp on B and 0.237 pp on A. This is evidence that a new learned
+full-information value network is unnecessary for this initial scoring gain.
+The additional neural/CALL controls help modestly. Larger rollout counts
+substantially outperform 4/16/64 here because baseline Monte Carlo noise matters.
+
+The transfer to A, without fitting on A matches, is the strongest validation
+that the pilot gain was useful beyond its calibration data. Adding controls
+preserved actual match scores in the parity gates. Their zero-mean correction
+changes the estimator, not either player's decisions or the expected match value.
+Generalization to very different opponents or trained exploiters remains untested.
+
+### What this says about A9
+
+All entries below are win percentages against the same hybrid74k opponent,
+with nominal 95% CIs and equal weighting across seats for the balanced result.
+
+| Target | P1 wins | P2 wins | Balanced wins |
+|---|---:|---:|---:|
+| B30 | 51.901% [51.586, 52.216] | 49.331% [49.018, 49.644] | **50.616% [50.394, 50.838]** |
+| A9 | 51.763% [51.424, 52.102] | 49.012% [48.721, 49.304] | **50.388% [50.164, 50.611]** |
+
+Paired differences, A9 minus B30:
+
+| Measure | Difference | 95% CI |
+|---|---:|---:|
+| P1 wins | -0.138 pp | [-0.533, +0.258] |
+| P2 wins | -0.318 pp | [-0.697, +0.061] |
+| Balanced wins | **-0.228 pp** | **[-0.502, +0.046]** |
+
+A9 has a small positive balanced head-to-head advantage over hybrid74k. It has
+**not demonstrated an improvement over B30**: the point estimate favours B30,
+and the paired interval includes zero. The result constrains any positive A9
+advantage against this opponent to be small at this precision. Neither the
+per-seat differences nor the balanced difference establishes a regression at
+the two-sided 95% level.
+
+This compares two frozen deployed policies with different training histories;
+it is not an isolated feature ablation and says nothing directly about newer
+A rounds. A9's earlier 256-per-seat result of 50.963% [50.089, 51.836] is
+compatible with the new estimate. A tighter, lower point estimate does not
+mean that the frozen policy changed. Individual seat win rates also contain
+the game's seat advantage; the balanced result is the clearer head-to-head
+comparison. None of these match scores establishes lower exploitability.
+
+### Practical conclusion
+
+Use the 1,024-rollout control with frozen coefficients for subsequent fixed
+hybrid74k matches, retain the original scores/controls for audit, and continue
+to report independent per-seat and balanced CIs. The scoring gain is established
+for these two targets; constructing strong attackers remains a separate task.
+No new experiments or training restarts were launched while analyzing these results.
+
+Full B estimator comparison:
+
+![B30 scores with all estimators](../../figures/pbs55_rollout_controls_20261110.png)
+
+Local evidence:
+`artifacts/pbs_rollout_control_eval_20261110/results.json` and
+`artifacts/pbs_fixed_eval_A9_20261110/results.json`.
+
+## A5 follow-up: smaller fixed evaluation budget
+
+On10November the user authorized rescoring representation round5 at exactly
+**128 trajectories per seat**. Its historical256-per-seat result was51.682%
+balanced [50.760,52.603], using the older scorer. This earlier apparent peak
+motivates an independent rescore; it does not establish superiority to A9.
+
+- Frozen source:`artifacts/pbs55_representation_learning_20261110/round0005.pt`.
+- SHA256:`543cc68a281e1ebfc5293291e79341e9ef3fd1d57a0e34206b4da26ec91ca0bf`.
+- Output on B:`artifacts/pbs_fixed_eval_A5_20261110`; compact model and plan
+  also saved locally. Original4096-update/refresh4 deployment retained.
+- Reuse the first independent B confirmation pool and its frozen coefficients;
+  no extra calibration. Primary estimator remains combined1024.
+- The paired comparison uses the matching128 B30 trajectories, not its full512.
+  The full B30 and A9 results remain their own more precise reference scores.
+- Finite endpoint chosen before scoring. Expected runtime12–15minutes and
+  balanced half-width around0.45pp are projections from A9, not A5 measurements.
+
+CPU snapshot/model validation and two paired-statistics tests passed. GPU
+parity check found exactly zero change to actual scores and existing controls.
+Scoring began22:16:44UTC under tmux`pbs_fixed_A5_128`, with advancing queries
+and100%GPU use. Dashboard18810 now uses each job's configured sample target.
+GPU A continues learning; B stays paused after evaluation. Results pending.
+
+### A5 completed
+
+The fixed128-per-seat endpoint finished22:28:34UTC,710seconds (11.83minutes).
+Primary estimator: P1 **51.871% [51.063,52.679]**, P2 **49.868%
+[49.260,50.477]**, balanced **50.870% [50.364,51.375]**.
+Paired A5 minus B30 on the matching128 trajectories per seat:
+**+0.047pp [-0.577,+0.671]**. No demonstrated improvement over B30.
+The difference from the full512-per-seat B30 point estimate is not the paired
+estimate: those averages use different sample counts. Local results,
+`confirmation_000.json`, and `report.md` are saved in
+`artifacts/pbs_fixed_eval_A5_20261110`.

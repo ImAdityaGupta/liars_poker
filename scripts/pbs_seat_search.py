@@ -7,6 +7,7 @@ from scripts.pbs55_mixed_collection import BatchedSearch
 from scripts.pbs18_value_v2 import valid_range
 from scripts.pbs18_core import normalize
 from scripts.pbs55_query_learning import frontier_queries
+from scripts.pbs_cfr_avg_numerics import linear_cfr_avg_difference, centered_advantages
 
 
 class SeatEngine(ResearchRefreshEngine):
@@ -79,7 +80,8 @@ class AvgEngine(SeatEngine):
     This is an explicit CFR-AVG bootstrap target, not the CFR-D mean gradient.
     Effective finite-difference leaves are NOT clipped to utility bounds.
     """
-    def __init__(self,tree,net,batch,values=True,graph=True,refresh=4,capture=None):
+    def __init__(self,tree,net,batch,values=True,graph=True,refresh=4,capture=None,stable_numerics=False):
+        self.stable_numerics=stable_numerics
         self.avg_ready=False;self.phase=0;self.correcting=False
         super().__init__(tree,net,batch,values,False,refresh=refresh,capture=capture)
         self.sums=[[torch.zeros_like(self.p0),torch.zeros_like(self.p1)] for _ in (0,1)]
@@ -121,7 +123,8 @@ class AvgEngine(SeatEngine):
         # Current refresh cache is indexed by alternating phase.
         value=super().leaf_values(raw,self.phase)
         t=self.counter+1
-        result=tuple(((t+1)/2)*v-((t-1)/2)*old for v,old in zip(value,self.previous[self.phase]))
+        result=tuple(linear_cfr_avg_difference(v,old,self.counter,roundoff_zero=True) if self.stable_numerics
+            else ((t+1)/2)*v-((t-1)/2)*old for v,old in zip(value,self.previous[self.phase]))
         for old,v in zip(self.previous[self.phase],value):old.copy_(v)
         return result
 
@@ -148,10 +151,12 @@ class AvgEngine(SeatEngine):
             q0,q1,v=self.backup(seat)
             self.correcting=False
             if seat==self.a:
-                self.reg0.add_(q0-v[seat][:,None]).clamp_min_(0)
+                advantage=(centered_advantages(q0,self.p0,1,self.legal0) if self.stable_numerics else q0-v[seat][:,None])
+                self.reg0.add_(advantage).clamp_min_(0)
                 self.p0.copy_(self.normalize(self.reg0,self.legal0,self.uniform0,1))
             else:
-                self.reg1.add_(q1-(q1*self.p1).sum(2,keepdim=True)).clamp_min_(0)
+                advantage=(centered_advantages(q1,self.p1,2,self.legal1) if self.stable_numerics else q1-(q1*self.p1).sum(2,keepdim=True))
+                self.reg1.add_(advantage).clamp_min_(0)
                 self.p1.copy_(self.normalize(self.reg1,self.legal1,self.uniform1,2))
         self.counter.add_(1)
 

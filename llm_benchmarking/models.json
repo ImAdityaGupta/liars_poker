@@ -1,0 +1,180 @@
+﻿{
+    "checked_utc":  "2026-11-26",
+    "source":  "https://openrouter.ai/api/v1/models",
+    "note":  "Catalogue prices, not a provider-specific quote. This is a shortlist, not an automatic batch run.",
+    "models":  [
+                   {
+                       "id":  "anthropic/claude-opus-5.5",
+                       "canonical_slug":  "anthropic/claude-opus-5.5-20260921",
+                       "name":  "Anthropic: Claude Opus 5.5",
+                       "url":  "https://openrouter.ai/anthropic/claude-opus-5.5",
+                       "usd_per_million_input":  4,
+                       "usd_per_million_output":  20,
+                       "reasoning":  {
+                                         "mandatory":  true,
+                                         "supported_efforts":  [
+                                                                   "max",
+                                                                   "xhigh",
+                                                                   "high",
+                                                                   "medium",
+                                                                   "low"
+                                                               ],
+                                         "default_effort":  "high"
+                                     },
+                       "supported_parameters":  [
+                                                    "include_reasoning",
+                                                    "max_completion_tokens",
+                                                    "max_tokens",
+                                                    "reasoning",
+                                                    "reasoning_effort",
+                                                    "response_format",
+                                                    "stop",
+                                                    "structured_outputs",
+                                                    "tool_choice",
+                                                    "tools",
+                                                    "verbosity"
+                                                ]
+                   },
+                   {
+                       "id":  "openai/gpt-6.2-sol",
+                       "canonical_slug":  "openai/gpt-6.2-sol-20261117",
+                       "name":  "OpenAI: GPT-6.2 Sol",
+                       "url":  "https://openrouter.ai/openai/gpt-6.2-sol",
+                       "usd_per_million_input":  2,
+                       "usd_per_million_output":  10,
+                       "reasoning":  {
+                                         "mandatory":  true,
+                                         "default_enabled":  true,
+                                         "supported_efforts":  [
+                                                                   "max",
+                                                                   "xhigh",
+                                                                   "high",
+                                                                   "medium",
+                                                                   "low"
+                                                               ],
+                                         "default_effort":  "medium"
+                                     },
+                       "supported_parameters":  [
+                                                    "include_reasoning",
+                                                    "max_completion_tokens",
+                                                    "max_tokens",
+                                                    "reasoning",
+                                                    "reasoning_effort",
+                                                    "response_format",
+                                                    "seed",
+                                                    "structured_outputs",
+                                                    "tool_choice",
+                                                    "tools",
+                                                    "verbosity"
+                                                ]
+                   },
+                   {
+                       "id":  "google/gemini-4-neon",
+                       "canonical_slug":  "google/gemini-4-neon-20261118",
+                       "name":  "Google: Gemini 4 Neon",
+                       "url":  "https://openrouter.ai/google/gemini-4-neon",
+                       "usd_per_million_input":  3,
+                       "usd_per_million_output":  15,
+                       "reasoning":  {
+                                         "mandatory":  true,
+                                         "supported_efforts":  [
+                                                                   "xhigh",
+                                                                   "high",
+                                                                   "medium",
+                                                                   "low"
+                                                               ],
+                                         "default_effort":  "medium"
+                                     },
+                       "supported_parameters":  [
+                                                    "include_reasoning",
+                                                    "max_tokens",
+                                                    "reasoning",
+                                                    "reasoning_effort",
+                                                    "response_format",
+                                                    "seed",
+                                                    "stop",
+                                                    "structured_outputs",
+                                                    "temperature",
+                                                    "tool_choice",
+                                                    "tools",
+                                                    "top_p"
+                                                ]
+                   },
+                   {
+                       "id":  "deepseek/deepseek-v4.1-flash",
+                       "canonical_slug":  "deepseek/deepseek-v4.1-flash-20260910",
+                       "name":  "DeepSeek: DeepSeek V4.1 Flash",
+                       "url":  "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+                       "usd_per_million_input":  0.14,
+                       "usd_per_million_output":  0.42,
+                       "reasoning":  {
+                                         "mandatory":  false,
+                                         "default_enabled":  true,
+                                         "supported_efforts":  [
+                                                                   "max",
+                                                                   "high",
+                                                                   "low",
+                                                                   "none"
+                                                               ],
+                                         "default_effort":  "high"
+                                     },
+                       "supported_parameters":  [
+                                                    "frequency_penalty",
+                                                    "include_reasoning",
+                                                    "logit_bias",
+                                                    "logprobs",
+                                                    "max_tokens",
+                                                    "min_p",
+                                                    "parallel_tool_calls",
+                                                    "presence_penalty",
+                                                    "reasoning",
+                                                    "reasoning_effort",
+                                                    "repetition_penalty",
+                                                    "response_format",
+                                                    "seed",
+                                                    "stop",
+                                                    "structured_outputs",
+                                                    "temperature",
+                                                    "tool_choice",
+                                                    "tools",
+                                                    "top_a",
+                                                    "top_k",
+                                                    "top_logprobs",
+                                                    "top_p"
+                                                ]
+                   },
+                   {
+                       "id":  "anthropic/claude-haiku-5.5",
+                       "canonical_slug":  "anthropic/claude-haiku-5.5-20261007",
+                       "name":  "Anthropic: Claude Haiku 5.5",
+                       "url":  "https://openrouter.ai/anthropic/claude-haiku-5.5",
+                       "usd_per_million_input":  0.1,
+                       "usd_per_million_output":  0.5,
+                       "reasoning":  {
+                                         "mandatory":  false,
+                                         "supported_efforts":  [
+                                                                   "max",
+                                                                   "xhigh",
+                                                                   "high",
+                                                                   "medium",
+                                                                   "low",
+                                                                   "none"
+                                                               ],
+                                         "default_effort":  "medium"
+                                     },
+                       "supported_parameters":  [
+                                                    "include_reasoning",
+                                                    "max_completion_tokens",
+                                                    "max_tokens",
+                                                    "reasoning",
+                                                    "reasoning_effort",
+                                                    "response_format",
+                                                    "stop",
+                                                    "structured_outputs",
+                                                    "tool_choice",
+                                                    "tools",
+                                                    "verbosity"
+                                                ]
+                   }
+               ]
+}

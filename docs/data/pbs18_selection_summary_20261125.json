@@ -1,0 +1,431 @@
+{
+  "configurations": 40,
+  "single_expansions": 34,
+  "runner_seconds": 744.5039118607529,
+  "comparisons": [
+    {
+      "budget": 4096,
+      "case": "Reach; 4 updates",
+      "edges": 4095,
+      "gap": 10.700133323669434,
+      "cold": 8.9491548538208,
+      "seconds": 7.5278222328051925
+    },
+    {
+      "budget": 4096,
+      "case": "Reach; 16 updates",
+      "edges": 4095,
+      "gap": 43.050445556640625,
+      "cold": 43.220375061035156,
+      "seconds": 7.806971792597324
+    },
+    {
+      "budget": 4096,
+      "case": "Reach; 64 updates",
+      "edges": 4096,
+      "gap": 42.999996185302734,
+      "cold": 43.58403778076172,
+      "seconds": 9.11706033255905
+    },
+    {
+      "budget": 4096,
+      "case": "Historical reach; 16 updates",
+      "edges": 4096,
+      "gap": 7.988304615020752,
+      "cold": 7.856221675872803,
+      "seconds": 7.944888362661004
+    },
+    {
+      "budget": 4096,
+      "case": "Exploratory reach; 16 updates",
+      "edges": 4096,
+      "gap": 8.670967102050781,
+      "cold": 9.244429588317871,
+      "seconds": 7.574071396142244
+    },
+    {
+      "budget": 4096,
+      "case": "Exploratory reach; 64 updates",
+      "edges": 4094,
+      "gap": 24.14069175720215,
+      "cold": 23.265729904174805,
+      "seconds": 8.48885837290436
+    },
+    {
+      "budget": 4096,
+      "case": "Damage; 4 updates",
+      "edges": 4095,
+      "gap": 5.603168487548828,
+      "cold": 5.275003433227539,
+      "seconds": 6.899076773785055
+    },
+    {
+      "budget": 4096,
+      "case": "Damage; 16 updates",
+      "edges": 4096,
+      "gap": 11.751044273376465,
+      "cold": 12.785096168518066,
+      "seconds": 8.354761355556548
+    },
+    {
+      "budget": 4096,
+      "case": "Damage; 64 updates",
+      "edges": 4095,
+      "gap": 12.843701362609863,
+      "cold": 12.648327827453613,
+      "seconds": 9.10923000331968
+    },
+    {
+      "budget": 4096,
+      "case": "Reach + damage; 4 updates",
+      "edges": 4094,
+      "gap": 28.77398681640625,
+      "cold": 29.212730407714844,
+      "seconds": 8.619994533248246
+    },
+    {
+      "budget": 4096,
+      "case": "Historical reach + damage; 16",
+      "edges": 4095,
+      "gap": 41.361167907714844,
+      "cold": 35.36223220825195,
+      "seconds": 9.071192918810993
+    },
+    {
+      "budget": 4096,
+      "case": "Restricted-response reach; 16",
+      "edges": 4095,
+      "gap": 43.14817810058594,
+      "cold": 43.55659103393555,
+      "seconds": 8.365082383621484
+    },
+    {
+      "budget": 4096,
+      "case": "Exact-response reach; 16",
+      "edges": 4096,
+      "gap": 34.96479415893555,
+      "cold": 29.428974151611328,
+      "seconds": 8.602130444254726
+    },
+    {
+      "budget": 5714,
+      "case": "Reach; 4 updates",
+      "edges": 5712,
+      "gap": 8.466374397277832,
+      "cold": 6.305055141448975,
+      "seconds": 7.324492419138551
+    },
+    {
+      "budget": 5714,
+      "case": "Reach; 16 updates",
+      "edges": 5714,
+      "gap": 38.88573455810547,
+      "cold": 30.33509635925293,
+      "seconds": 8.463364363182336
+    },
+    {
+      "budget": 5714,
+      "case": "Reach; 64 updates",
+      "edges": 5278,
+      "gap": 42.76696014404297,
+      "cold": 43.56459426879883,
+      "seconds": 9.666890154127032
+    },
+    {
+      "budget": 5714,
+      "case": "Historical reach; 16 updates",
+      "edges": 5712,
+      "gap": 6.127276420593262,
+      "cold": 3.209470510482788,
+      "seconds": 7.844801778905094
+    },
+    {
+      "budget": 5714,
+      "case": "Exploratory reach; 16 updates",
+      "edges": 5714,
+      "gap": 8.473876953125,
+      "cold": 4.251561164855957,
+      "seconds": 7.446658730506897
+    },
+    {
+      "budget": 5714,
+      "case": "Exploratory reach; 64 updates",
+      "edges": 5714,
+      "gap": 5.039395332336426,
+      "cold": 3.403488874435425,
+      "seconds": 8.354067414067686
+    },
+    {
+      "budget": 5714,
+      "case": "Damage; 4 updates",
+      "edges": 5714,
+      "gap": 8.468704223632812,
+      "cold": 8.517189025878906,
+      "seconds": 8.768157243262976
+    },
+    {
+      "budget": 5714,
+      "case": "Damage; 16 updates",
+      "edges": 5714,
+      "gap": 6.550965309143066,
+      "cold": 6.143259048461914,
+      "seconds": 9.506668669637293
+    },
+    {
+      "budget": 5714,
+      "case": "Damage; 64 updates",
+      "edges": 5712,
+      "gap": 7.202968120574951,
+      "cold": 6.8969831466674805,
+      "seconds": 9.519126356579363
+    },
+    {
+      "budget": 5714,
+      "case": "Reach + damage; 4 updates",
+      "edges": 5713,
+      "gap": 7.799988269805908,
+      "cold": 7.78298807144165,
+      "seconds": 8.679853223264217
+    },
+    {
+      "budget": 5714,
+      "case": "Historical reach + damage; 16",
+      "edges": 5712,
+      "gap": 5.6428985595703125,
+      "cold": 4.804316997528076,
+      "seconds": 9.471293482929468
+    },
+    {
+      "budget": 5714,
+      "case": "Restricted-response reach; 16",
+      "edges": 5713,
+      "gap": 43.15392303466797,
+      "cold": 43.531944274902344,
+      "seconds": 9.08173499442637
+    },
+    {
+      "budget": 5714,
+      "case": "Exact-response reach; 16",
+      "edges": 5712,
+      "gap": 3.9198522567749023,
+      "cold": 4.2032036781311035,
+      "seconds": 9.239534448366612
+    }
+  ],
+  "probes": [
+    {
+      "anchor": "probes_reach",
+      "trials": 19,
+      "correlations": {
+        "reach": -0.21534120229276799,
+        "restricted": -0.37823506274902224,
+        "exact_reach": 0.6569647385052287,
+        "damage": 0.7598287977565351
+      },
+      "best": [
+        {
+          "history": 5,
+          "updates": 1024,
+          "edges": 4245,
+          "added_edges": 150,
+          "scores": {
+            "reach": 0.0,
+            "restricted": 0.0,
+            "exact_reach": 0.06115905940532684,
+            "damage": 0.3653467893600464
+          },
+          "setup_seconds": 0.20595792727544904,
+          "solve_seconds": 3.113394016865641,
+          "improvement_pp": 0.5591392517089844,
+          "gap_percent": 42.49160385131836,
+          "p1_win_percent": 53.73530578613281,
+          "p2_win_percent": 3.7730960845947266,
+          "ev": 0.07472290098667145
+        },
+        {
+          "history": 9,
+          "updates": 1024,
+          "edges": 4228,
+          "added_edges": 133,
+          "scores": {
+            "reach": 0.0,
+            "restricted": 0.0,
+            "exact_reach": 0.06185503676533699,
+            "damage": 0.36680930852890015
+          },
+          "setup_seconds": 0.20163167407736182,
+          "solve_seconds": 3.0705572073347867,
+          "improvement_pp": 0.5579757690429688,
+          "gap_percent": 42.492767333984375,
+          "p1_win_percent": 53.735286712646484,
+          "p2_win_percent": 3.7719459533691406,
+          "ev": 0.07472290843725204
+        },
+        {
+          "history": 3,
+          "updates": 1024,
+          "edges": 4263,
+          "added_edges": 168,
+          "scores": {
+            "reach": 0.0,
+            "restricted": 0.0,
+            "exact_reach": 0.05278109014034271,
+            "damage": 0.3200112581253052
+          },
+          "setup_seconds": 0.23161010490730405,
+          "solve_seconds": 3.1083109038881958,
+          "improvement_pp": 0.5274009704589844,
+          "gap_percent": 42.52334213256836,
+          "p1_win_percent": 53.73526382446289,
+          "p2_win_percent": 3.7413926124572754,
+          "ev": 0.07472290843725204
+        },
+        {
+          "history": 6,
+          "updates": 1024,
+          "edges": 4245,
+          "added_edges": 150,
+          "scores": {
+            "reach": 0.0,
+            "restricted": 0.0,
+            "exact_reach": 0.01308236550539732,
+            "damage": 0.07896409183740616
+          },
+          "setup_seconds": 0.20254796417430043,
+          "solve_seconds": 3.1126738963648677,
+          "improvement_pp": 0.009998321533203125,
+          "gap_percent": 43.04074478149414,
+          "p1_win_percent": 53.7353515625,
+          "p2_win_percent": 3.2238988876342773,
+          "ev": 0.07472284883260727
+        },
+        {
+          "history": 10,
+          "updates": 1024,
+          "edges": 4228,
+          "added_edges": 133,
+          "scores": {
+            "reach": 0.0,
+            "restricted": 0.0,
+            "exact_reach": 0.013108869083225727,
+            "damage": 0.07873363792896271
+          },
+          "setup_seconds": 0.20464294590055943,
+          "solve_seconds": 3.069999596104026,
+          "improvement_pp": 0.009899139404296875,
+          "gap_percent": 43.04084396362305,
+          "p1_win_percent": 53.73525619506836,
+          "p2_win_percent": 3.2238988876342773,
+          "ev": 0.07472289353609085
+        }
+      ]
+    },
+    {
+      "anchor": "probes_damage",
+      "trials": 15,
+      "correlations": {
+        "reach": 0.32433748657040123,
+        "restricted": 0.30466145516137794,
+        "exact_reach": 0.5233008523948374,
+        "damage": 0.4794646635951012
+      },
+      "best": [
+        {
+          "history": 16410,
+          "updates": 1024,
+          "edges": 4108,
+          "added_edges": 12,
+          "scores": {
+            "reach": 0.011384406127035618,
+            "restricted": 0.010890712961554527,
+            "exact_reach": 0.005692203063517809,
+            "damage": 0.0
+          },
+          "setup_seconds": 0.17401318484917283,
+          "solve_seconds": 2.845493066124618,
+          "improvement_pp": 0.903529167175293,
+          "gap_percent": 10.851346015930176,
+          "p1_win_percent": 50.17110824584961,
+          "p2_win_percent": 38.9775505065918,
+          "ev": 0.07490812987089157
+        },
+        {
+          "history": 198,
+          "updates": 1024,
+          "edges": 4171,
+          "added_edges": 75,
+          "scores": {
+            "reach": 3.100911635556258e-05,
+            "restricted": 8.28881275083404e-05,
+            "exact_reach": 0.008477928948195768,
+            "damage": 0.020034169778227806
+          },
+          "setup_seconds": 0.18102750880643725,
+          "solve_seconds": 2.844122914131731,
+          "improvement_pp": 0.6596240997314453,
+          "gap_percent": 11.095251083374023,
+          "p1_win_percent": 49.65568923950195,
+          "p2_win_percent": 39.249061584472656,
+          "ev": 0.07654991000890732
+        },
+        {
+          "history": 20,
+          "updates": 1024,
+          "edges": 4213,
+          "added_edges": 117,
+          "scores": {
+            "reach": 1.887015741885989e-06,
+            "restricted": 1.1435525522074386e-06,
+            "exact_reach": 0.018239854054058924,
+            "damage": 0.06739259183314061
+          },
+          "setup_seconds": 0.1783007369376719,
+          "solve_seconds": 2.8390777809545398,
+          "improvement_pp": 0.5254096984863281,
+          "gap_percent": 11.22946548461914,
+          "p1_win_percent": 48.39064407348633,
+          "p2_win_percent": 40.37989044189453,
+          "ev": 0.07663927227258682
+        },
+        {
+          "history": 1122,
+          "updates": 1024,
+          "edges": 4138,
+          "added_edges": 42,
+          "scores": {
+            "reach": 0.002474216977134347,
+            "restricted": 0.004246328724548221,
+            "exact_reach": 0.0012371084885671735,
+            "damage": 0.0
+          },
+          "setup_seconds": 0.17836637701839209,
+          "solve_seconds": 2.8519636001437902,
+          "improvement_pp": 0.448883056640625,
+          "gap_percent": 11.305992126464844,
+          "p1_win_percent": 49.48680114746094,
+          "p2_win_percent": 39.20720672607422,
+          "ev": 0.07561016082763672
+        },
+        {
+          "history": 166,
+          "updates": 1024,
+          "edges": 4171,
+          "added_edges": 75,
+          "scores": {
+            "reach": 6.421357102226466e-05,
+            "restricted": 4.435653227119474e-05,
+            "exact_reach": 0.010844360476767179,
+            "damage": 0.025811078026890755
+          },
+          "setup_seconds": 0.1764817158691585,
+          "solve_seconds": 2.839942912105471,
+          "improvement_pp": 0.3593711853027344,
+          "gap_percent": 11.395503997802734,
+          "p1_win_percent": 49.38955307006836,
+          "p2_win_percent": 39.214942932128906,
+          "ev": 0.07654985040426254
+        }
+      ]
+    }
+  ]
+}

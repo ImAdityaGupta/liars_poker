@@ -1,0 +1,135 @@
+{
+  "note": "Read-only review of 42 completed records: 11 per seat against GSG_SHORT, 10 per seat against H152. No fresh-attacker scores. Approximate 95% normal sampling intervals; conditional on the frozen policy and attack. Variance ratios are descriptive on this small sample, not guaranteed future speedups.",
+  "GSG_SHORT/P1": {
+    "raw": {
+      "n": 11,
+      "mean": 66.33560007077398,
+      "ci95": [
+        43.951493959292776,
+        88.71970618225518
+      ],
+      "variance": 0.14346965510491858,
+      "se": 11.420462301776125
+    },
+    "controlled": {
+      "n": 11,
+      "mean": 71.95704742896913,
+      "ci95": [
+        49.61313165606581,
+        94.30096320187246
+      ],
+      "variance": 0.14295492223897788,
+      "se": 11.399957026991489
+    },
+    "variance_ratio": 0.9964122527125038,
+    "mean_control_pp": 5.621447358195156,
+    "average_blocks": 0.8181818181818182,
+    "mean_seconds": 95.68848078545521,
+    "maximum_seconds": 310.6362251243554,
+    "controlled_range": [
+      0.1637320429036696,
+      1.603954532381481
+    ]
+  },
+  "GSG_SHORT/P2": {
+    "raw": {
+      "n": 11,
+      "mean": 57.43183061500597,
+      "ci95": [
+        45.309459536723864,
+        69.55420169328809
+      ],
+      "variance": 0.04207805826101822,
+      "se": 6.184883203205158
+    },
+    "controlled": {
+      "n": 11,
+      "mean": 49.80152649566226,
+      "ci95": [
+        48.25844161379696,
+        51.34461137752755
+      ],
+      "variance": 0.0006818049895630352,
+      "se": 0.787288205033314
+    },
+    "variance_ratio": 0.016203337742765334,
+    "mean_control_pp": -7.6303041193437044,
+    "average_blocks": 0,
+    "mean_seconds": 0.0016784822060303254,
+    "maximum_seconds": 0.005497914273291826,
+    "controlled_range": [
+      0.455800801162369,
+      0.5493319032034937
+    ]
+  },
+  "H152/P1": {
+    "raw": {
+      "n": 10,
+      "mean": 39.969021830414974,
+      "ci95": [
+        28.661067480786507,
+        51.27697618004344
+      ],
+      "variance": 0.03328556631957553,
+      "se": 5.7693644640961566
+    },
+    "controlled": {
+      "n": 10,
+      "mean": 49.651053872717256,
+      "ci95": [
+        47.085051568931185,
+        52.21705617650333
+      ],
+      "variance": 0.0017139649685119264,
+      "se": 1.3091848488704436
+    },
+    "variance_ratio": 0.05149273868607514,
+    "mean_control_pp": 9.682032042302279,
+    "average_blocks": 1.4,
+    "mean_seconds": 102.73169144159183,
+    "maximum_seconds": 466.3855047947727,
+    "controlled_range": [
+      0.4113776300700045,
+      0.5478129694260161
+    ]
+  },
+  "H152/P2": {
+    "raw": {
+      "n": 10,
+      "mean": 51.746110830066016,
+      "ci95": [
+        44.09823043343704,
+        59.393991226695
+      ],
+      "variance": 0.015225446314333039,
+      "se": 3.9019797941984575
+    },
+    "controlled": {
+      "n": 10,
+      "mean": 49.508238854650166,
+      "ci95": [
+        47.19619841804848,
+        51.82027929125185
+      ],
+      "variance": 0.0013914855738445676,
+      "se": 1.1796124676539188
+    },
+    "variance_ratio": 0.09139210405508054,
+    "mean_control_pp": -2.237871975415846,
+    "average_blocks": 1.2,
+    "mean_seconds": 48.37086563119665,
+    "maximum_seconds": 348.6464832909405,
+    "controlled_range": [
+      0.4562189192040605,
+      0.5617996787705406
+    ]
+  },
+  "hybrid_equal_seat": {
+    "mean": 49.57964636368371,
+    "ci95": [
+      47.852662084404024,
+      51.30663064296339
+    ],
+    "scope": "Independent per-seat trajectory streams; approximate normal CI; shared opening treated as frozen."
+  }
+}

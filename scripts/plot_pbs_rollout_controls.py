@@ -12,7 +12,7 @@ def main(a):
     data=json.loads(Path(a.results).read_text());rows=data['confirmation'];names=list(rows)
     labels=[x.replace('existing_frozen','Existing coefficients').replace('existing_refit','Refitted coefficients').replace('raw','Hand-integrated raw').replace('rollout_','Rollout ').replace('combined_','Combined ') for x in names]
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
-    fig,axes=plt.subplots(1,3,figsize=(15,5.4),sharey=True)
+    fig,axes=plt.subplots(1,3,figsize=(15,max(5.4,len(names)*.45+1.4)),sharey=True)
     y=np.arange(len(names))
     for s,ax in enumerate(axes):
         points=[rows[n]['seats'][s] if s<2 else {'win_percent':rows[n]['balanced_win_percent'],'ci95':rows[n]['balanced_ci95']} for n in names]

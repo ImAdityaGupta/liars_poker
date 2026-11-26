@@ -1,0 +1,1356 @@
+<title>Showdown Solver Lineage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one long reading column (max 1080px) with a sticky chip bar; each era is a coloured band whose diagrams sit in scrollable figure frames. */
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --sunk:#EBEFF3; --ink:#15202B; --muted:#5B6776; --line:#D5DCE4;
+  --hy:#2F6FD0; --me:#A86F08; --rb:#7B4BC0; --sg:#0F8A6C; --warn:#C0412C;
+  --hy-soft:#E3ECFA; --me-soft:#F6ECD9; --rb-soft:#EEE6F9; --sg-soft:#DDF2EB; --warn-soft:#F8E3DE;
+  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1217; --surface:#161C24; --sunk:#1C242E; --ink:#E6EAF0; --muted:#9AA6B4; --line:#2B3541;
+  --hy:#78A8F3; --me:#E3AA48; --rb:#B48EEC; --sg:#41C8A3; --warn:#F07B63;
+  --hy-soft:#1B2A40; --me-soft:#33291A; --rb-soft:#2A2140; --sg-soft:#173129; --warn-soft:#3A1F1A;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1217; --surface:#161C24; --sunk:#1C242E; --ink:#E6EAF0; --muted:#9AA6B4; --line:#2B3541;
+  --hy:#78A8F3; --me:#E3AA48; --rb:#B48EEC; --sg:#41C8A3; --warn:#F07B63;
+  --hy-soft:#1B2A40; --me-soft:#33291A; --rb-soft:#2A2140; --sg-soft:#173129; --warn-soft:#3A1F1A;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,3.4vw,2.15rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:600;margin-top:2.2rem}
+h4{font-size:1.02rem;font-weight:600}
+p,li{max-width:68ch}
+p{margin:.7rem 0}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:9px}
+.bar .brand{font-family:var(--display);font-weight:700;white-space:nowrap;font-size:.98rem}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chips a{white-space:nowrap;text-decoration:none;font-size:.82rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.chips a:hover,.chips a:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
+.chips a[data-era="hy"]{border-color:var(--hy);color:var(--hy)}
+.chips a[data-era="me"]{border-color:var(--me);color:var(--me)}
+.chips a[data-era="rb"]{border-color:var(--rb);color:var(--rb)}
+.chips a[data-era="sg"]{border-color:var(--sg);color:var(--sg)}
+
+/* hero */
+.hero{padding-block:3.2rem 2rem}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:2rem}
+@media (max-width:860px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.eras{grid-template-columns:1fr}}
+.era{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;min-width:0}
+.era:hover{border-color:var(--c)}
+.era .when{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.era h4{color:var(--c)}
+.era p{font-size:.88rem;margin:0;color:var(--ink)}
+.era .score{margin-top:auto;font-family:var(--mono);font-size:.78rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+
+/* sections */
+section{padding-block:3rem 1rem;border-top:1px solid var(--line)}
+section.band{--c:var(--muted)}
+.head{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:2px 8px}
+.oneline{font-size:1.18rem;font-weight:500;border-left:4px solid var(--c);padding:6px 0 6px 14px;margin:1.2rem 0;max-width:64ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h4{margin-bottom:.35rem}
+.card p,.card li{font-size:.93rem}
+.card ul,.card ol{padding-left:1.15rem;margin:.4rem 0}
+.lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1rem 0}
+@media (max-width:820px){.lens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.lens{grid-template-columns:1fr}}
+.lens div{background:var(--sunk);border-radius:8px;padding:10px 12px;font-size:.88rem;min-width:0}
+.lens b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+
+figure{margin:1.4rem 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+figure .frame{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto}
+figure .frame svg{min-width:640px}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px;max-width:80ch}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1rem 0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;position:relative;padding:10px 14px 10px 50px;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:none}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--surface);font-family:var(--mono);font-size:.8rem;display:grid;place-items:center;font-weight:600}
+.algo{font-family:var(--mono);font-size:.8rem;line-height:1.7;background:var(--sunk);border-left:3px solid var(--c,var(--ink));border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:0;color:var(--ink);tab-size:4}
+.algo b{color:var(--c,var(--ink));font-weight:600}
+.algo i{color:var(--muted);font-style:normal}
+.algo u{text-decoration:none;font-weight:600}
+.algo-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:1.1rem 0 .4rem}
+.algo-head h4{font-size:1rem}
+.algo-head span{font-size:.85rem;color:var(--muted)}
+.algo-src{font-size:.8rem;color:var(--muted);margin:.35rem 0 0}
+.formula{font-family:var(--mono);font-size:.86rem;background:var(--sunk);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+.cmp th:nth-child(2){color:var(--hy)} .cmp th:nth-child(3){color:var(--me)} .cmp th:nth-child(4){color:var(--rb)} .cmp th:nth-child(5){color:var(--sg)}
+.note{font-size:.88rem;background:var(--warn-soft);border-radius:8px;padding:10px 14px;margin:1rem 0;max-width:80ch}
+.note b{color:var(--warn)}
+.keep{font-size:.9rem;background:var(--sunk);border-radius:8px;padding:10px 14px;margin:1rem 0;max-width:80ch}
+.pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 7px;border-radius:99px;background:var(--sunk);color:var(--muted);vertical-align:1px}
+
+/* svg vocabulary */
+svg text{fill:var(--ink);font-family:var(--body);font-size:13px}
+svg .sm{font-size:11px;fill:var(--muted)}
+svg .mono{font-family:var(--mono);font-size:11.5px}
+svg .ttl{font-family:var(--display);font-weight:600;font-size:14px}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg .sunk{fill:var(--sunk);stroke:none}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .dash{stroke-dasharray:4 4}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .hy{stroke:var(--hy)} svg .me{stroke:var(--me)} svg .rb{stroke:var(--rb)} svg .sg{stroke:var(--sg)} svg .wa{stroke:var(--warn)}
+svg .fhy{fill:var(--hy)} svg .fme{fill:var(--me)} svg .frb{fill:var(--rb)} svg .fsg{fill:var(--sg)} svg .fwa{fill:var(--warn)} svg .fmu{fill:var(--muted)} svg .fink{fill:var(--ink)}
+svg .shy{fill:var(--hy-soft)} svg .sme{fill:var(--me-soft)} svg .srb{fill:var(--rb-soft)} svg .ssg{fill:var(--sg-soft)} svg .swa{fill:var(--warn-soft)}
+svg .w2{stroke-width:2.2}
+svg .onbg{fill:var(--surface)}
+
+/* interactive */
+.toy{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.toy{grid-template-columns:1fr}}
+.ctl{display:flex;flex-direction:column;gap:6px;margin:.4rem 0 1rem}
+.ctl label{font-size:.9rem;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--sg)}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.out div{background:var(--sunk);border-radius:8px;padding:8px 10px;font-size:.85rem}
+.out b{display:block;font-family:var(--mono);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.choice{font-weight:600}
+.choice.c{color:var(--warn)} .choice.k{color:var(--sg)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:6px 9px;border-radius:6px;max-width:260px;z-index:20;opacity:0;transition:opacity .1s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+footer{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--hy);outline-offset:2px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+    <marker id="arsg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--sg)"/></marker>
+    <marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--rb)"/></marker>
+    <marker id="arhy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--hy)"/></marker>
+    <marker id="arme" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--me)"/></marker>
+  </defs>
+</svg>
+
+<div class="bar"><div class="wrap">
+  <span class="brand">Solver lineage</span>
+  <nav class="chips" aria-label="Sections">
+    <a href="#map">Map</a>
+    <a href="#ground">Common ground</a>
+    <a href="#hybrid" data-era="hy">1 · Hybrid CFR+</a>
+    <a href="#meta" data-era="me">2 · Meta-solves</a>
+    <a href="#rebel" data-era="rb">3 · ReBeL</a>
+    <a href="#bridge">What changed</a>
+    <a href="#sog" data-era="sg">4 · SoG leaf games</a>
+    <a href="#compare">Side by side</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+</div></div>
+
+<header class="wrap hero" id="map">
+  <div class="eyebrow">Liar's Poker Showdown · 5v5 · 69 claims · 246 hands per player</div>
+  <h1>Showdown Solver Lineage</h1>
+  <p class="lede">Four ways we have tried to play the 5v5 Showdown round well, in the order we tried them. Each section gives the idea in one sentence, a picture, the mechanics step by step, the real numbers, and what went wrong. The last era is the new one: a search agent whose leaves are tiny learned games.</p>
+
+  <div class="eras">
+    <a class="era" href="#hybrid" style="--c:var(--hy)">
+      <span class="when">ERA 1 · 28 OCT – 12 NOV</span>
+      <h4>Hybrid neural CFR+</h4>
+      <p>Learn the whole playbook offline. Tables for the first four decisions, networks after. Play by lookup.</p>
+      <span class="score">H152 own-D1 gap 4.93% [4.86, 5.01]</span>
+    </a>
+    <a class="era" href="#meta" style="--c:var(--me)">
+      <span class="when">ERA 2 · 19 OCT – 3 NOV</span>
+      <h4>Continuation meta-solves</h4>
+      <p>Freeze play after four claims. Re-solve the start exactly against a growing menu of opponent styles.</p>
+      <span class="score">No clear gain on 2v5; plateau on 4v4</span>
+    </a>
+    <a class="era" href="#rebel" style="--c:var(--rb)">
+      <span class="when">ERA 3 · 3 – 19 NOV</span>
+      <h4>ReBeL-style search</h4>
+      <p>No playbook. Solve a few moves ahead at every decision, with a value network judging the edge.</p>
+      <span class="score">A011 vs H152: 50.70% head-to-head</span>
+    </a>
+    <a class="era" href="#sog" style="--c:var(--sg)">
+      <span class="when">ERA 4 · 20 – 22 NOV</span>
+      <h4>SoG resolver + leaf games</h4>
+      <p>Grow the search tree, carry promises between solves, and end each branch in a small learned CALL-or-CONTINUE game.</p>
+      <span class="score">Cycle 3 own-D1 gap 2.06 pp [0.59, 3.52]</span>
+    </a>
+  </div>
+
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 960 210" role="img" aria-label="Where each era stores knowledge and where it computes">
+      <text x="20" y="24" class="ttl">Where does the knowledge live, and when is the work done?</text>
+      <line x1="180" y1="186" x2="940" y2="186" class="ln"/>
+      <text x="180" y="204" class="sm">all work done before play (offline)</text>
+      <text x="940" y="204" class="sm" text-anchor="end">heavy work at every decision (online)</text>
+      <!-- rows -->
+      <g>
+        <text x="20" y="62" class="mono">Hybrid</text>
+        <rect x="190" y="48" width="170" height="22" rx="4" class="shy hy" style="stroke-width:1.4"/>
+        <text x="200" y="63">big tables + networks</text>
+        <text x="372" y="63" class="sm">lookup at play time</text>
+      </g>
+      <g>
+        <text x="20" y="96" class="mono">Meta-solve</text>
+        <rect x="230" y="82" width="190" height="22" rx="4" class="sme me" style="stroke-width:1.4"/>
+        <text x="240" y="97">tables + 7.9 GiB columns</text>
+        <text x="432" y="97" class="sm">lookup at play time</text>
+      </g>
+      <g>
+        <text x="20" y="130" class="mono">ReBeL</text>
+        <rect x="560" y="116" width="200" height="22" rx="4" class="srb rb" style="stroke-width:1.4"/>
+        <text x="570" y="131">value net + block solves</text>
+        <text x="772" y="131" class="sm">512–4,096 updates</text>
+      </g>
+      <g>
+        <text x="20" y="164" class="mono">SoG</text>
+        <rect x="610" y="150" width="230" height="22" rx="4" class="ssg sg" style="stroke-width:1.4"/>
+        <text x="620" y="165">16.7 MB tables + growing solve</text>
+        <text x="852" y="165" class="sm">per decision</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>The arc of the project: from storing a complete policy (cheap to play, expensive to learn) towards computing the policy fresh at each decision from a small learned model (cheap to learn, expensive to play).</figcaption>
+  </figure>
+</header>
+
+<!-- ================= COMMON GROUND ================= -->
+<section id="ground" class="band">
+<div class="wrap">
+  <div class="head">
+    <span class="tag" style="--c:var(--muted)">Common ground</span>
+    <h2>Four ideas every era shares</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>The game</h4>
+      <p>Six ranks, four suits, 5 cards each in the 5v5 round. Claims go up a fixed ladder of <b class="num">69</b>: rank-high (6), pair (6), two pair (15), trips (6), full house (30), quads (6). Each turn you either raise to a higher claim or CALL, which ends the round and checks the last claim against both hands.</p>
+      <p>Suits never matter for these claims, so a hand is a multiset of ranks. With 5 cards there are <b class="num">246</b> distinct hands per player. A public history is any increasing list of claims, so there are 2<sup>69</sup> ≈ 5.9 × 10<sup>20</sup> of them.</p>
+    </div>
+    <div class="card">
+      <h4>What "good" means: the own-D1 gap</h4>
+      <p>We build an attacker called <b>D1</b> against the exact policy being tested. At each of its turns, for every hand, D1 compares CALL now against every raise, where a raise is scored by modelling the defender's reply and then calling. D1 knows the defender's policy and tracks its range.</p>
+      <p><b>Gap = 100% − (P1 win% vs its D1) − (P2 win% vs its D1).</b> 0 means D1 finds nothing. A stronger attacker could only find more, so this is a lower bound on true exploitability.</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 150" role="img" aria-label="Gap equals 100 minus P1 and P2 win rates">
+      <text x="20" y="22" class="ttl">Reading a gap: hybrid 152k against its own D1 (same scorer as the SoG lab)</text>
+      <rect x="20" y="44" width="860" height="34" rx="4" class="sunk"/>
+      <rect x="20" y="44" width="396.5" height="34" rx="4" class="fhy" opacity=".85"/>
+      <text x="32" y="66" class="onbg" style="fill:var(--surface)">P1 wins 46.10%</text>
+      <rect x="416.5" y="44" width="421.5" height="34" class="fhy" opacity=".55"/>
+      <text x="428" y="66" style="fill:var(--surface)">P2 wins 49.01%</text>
+      <rect x="838" y="44" width="42" height="34" class="fwa"/>
+      <line x1="859" y1="80" x2="859" y2="104" class="ln wa" />
+      <text x="880" y="122" text-anchor="end">gap 4.89 pp: what D1 extracted</text>
+      <text x="20" y="100" class="sm">0%</text><text x="880" y="100" class="sm" text-anchor="end">100%</text>
+    </svg>
+    </div>
+    <figcaption>Showdown is not symmetric between seats, so the two win rates differ. A perfect policy would make the bars meet exactly at 100%.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>CFR+ in five lines</h4>
+      <p>All four eras run some form of counterfactual regret minimisation on some game. At an information set I (your hand plus the public history):</p>
+<div class="formula">v(I)      = Σₐ σₜ(I,a) · v(I,a)
+r(I,a)    = v(I,a) − v(I)                  regret this round
+R⁺(I,a)   = max(0, R⁺(I,a) + r(I,a))       clip the running sum
+σₜ₊₁(I,a) = R⁺(I,a) / Σ_b R⁺(I,b)           regret matching
+S(I,a)   += t · own_reach(I) · σₜ(I,a)      linear average</div>
+      <p>v is <b>counterfactual</b>: hidden deals are weighted by chance and the opponent's reach, never your own.</p>
+    </div>
+    <div class="card">
+      <h4>The average is the answer</h4>
+      <p>The current policy σ oscillates. The guarantee is about the <b>average</b> S, weighted by iteration number and by how often you reach I. Every era has had to get that average right, and each found its own way to get it wrong:</p>
+      <ul>
+        <li><b>Hybrid:</b> a neural average network is hard to fit. O4 fixed it.</li>
+        <li><b>ReBeL:</b> safe play needs a sampled iterate, and the CFR-AVG shortcut broke when leaf choices flipped.</li>
+        <li><b>SoG:</b> plays the linear own-reach average directly, and gives leaf choices their own regrets and averages.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 190" role="img" aria-label="The CFR+ loop">
+      <rect x="30" y="60" width="160" height="58" rx="8" class="box"/>
+      <text x="110" y="85" text-anchor="middle" class="ttl">Regrets R⁺</text>
+      <text x="110" y="104" text-anchor="middle" class="sm">table or network</text>
+      <rect x="260" y="60" width="160" height="58" rx="8" class="box"/>
+      <text x="340" y="85" text-anchor="middle" class="ttl">Current policy σ</text>
+      <text x="340" y="104" text-anchor="middle" class="sm">regret matching</text>
+      <rect x="490" y="60" width="170" height="58" rx="8" class="box"/>
+      <text x="575" y="85" text-anchor="middle" class="ttl">Values v(I,a)</text>
+      <text x="575" y="104" text-anchor="middle" class="sm">walk the game tree</text>
+      <rect x="720" y="60" width="160" height="58" rx="8" class="box" style="stroke:var(--sg);stroke-width:2"/>
+      <text x="800" y="85" text-anchor="middle" class="ttl">Average S</text>
+      <text x="800" y="104" text-anchor="middle" class="sm">what we play</text>
+      <path d="M190 89 H256" class="ln" marker-end="url(#ar)"/>
+      <path d="M420 89 H486" class="ln" marker-end="url(#ar)"/>
+      <path d="M575 118 C575 170 110 170 110 122" class="ln" marker-end="url(#ar)"/>
+      <text x="342" y="168" text-anchor="middle" class="sm">r = v(I,a) − v(I) feeds back into the regrets</text>
+      <path d="M340 60 C340 20 800 20 800 56" class="ln dash" marker-end="url(#arsg)" style="stroke:var(--sg)"/>
+      <text x="570" y="26" text-anchor="middle" class="sm">add t · own reach · σ every iteration</text>
+    </svg>
+    </div>
+  </figure>
+</div>
+</section>
+
+<!-- ================= ERA 1: HYBRID ================= -->
+<section id="hybrid" class="band" style="--c:var(--hy)">
+<div class="wrap">
+  <div class="head">
+    <span class="tag">Era 1 · Hybrid neural CFR+ · 28 Oct – 12 Nov</span>
+    <h2>A complete playbook, learned offline</h2>
+  </div>
+  <p class="oneline">Run sampled CFR+ on the whole game. Store the first four public decisions in exact tables and everything after in neural networks. At play time, just look up the move.</p>
+
+  <div class="lens">
+    <div><b>Analogy</b>A memorised opening book plus a trained intuition for the middle game.</div>
+    <div><b>Learned</b>Regrets and the average policy for every decision in the game.</div>
+    <div><b>At play time</b>A lookup. No search.</div>
+    <div><b>Weak spot</b>The neural regret network. Big games plateau.</div>
+  </div>
+
+  <h3>Why split tables and networks?</h3>
+  <p>The number of information-set rows at depth d is C(69, d) × 246. It is tiny at the start and astronomical in the middle. The first decisions are also the ones every game passes through, so they deserve exact answers. Hover or tap a bar.</p>
+  <figure>
+    <div class="frame"><svg id="depthChart" viewBox="0 0 900 300" role="img" aria-label="Information-set rows per depth, log scale"></svg></div>
+    <div class="legend"><span><i style="background:var(--hy)"></i>Tabular in the 5v5 hybrid (depths 0–3, 13.5 million rows in total)</span><span><i style="background:var(--line)"></i>Neural networks (depth 4 onward)</span></div>
+    <figcaption>Depth 4 alone has 864,501 histories (213 million rows). The middle depths have about 10<sup>22</sup> rows, so only a function approximator can generalise there.</figcaption>
+  </figure>
+
+  <h3>One training update, step by step</h3>
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Sampled traversal: traverser expands all actions, opponent samples one">
+      <text x="20" y="22" class="ttl">One traversal (traverser = P1 here)</text>
+      <rect x="20" y="40" width="860" height="70" rx="6" class="shy"/>
+      <text x="30" y="58" class="sm">depths 0–3: regret and average TABLES</text>
+      <rect x="20" y="120" width="860" height="160" rx="6" class="sunk"/>
+      <text x="30" y="138" class="sm">depth 4 onward: regret and average NETWORKS, played to a real CALL</text>
+      <circle cx="450" cy="72" r="16" class="box" style="stroke:var(--hy);stroke-width:2"/><text x="450" y="77" text-anchor="middle" class="mono">P1</text>
+      <text x="476" y="64" class="sm">traverser: try EVERY action</text>
+      <path d="M440 86 L300 150" class="ln hy w2"/><path d="M450 88 L450 150" class="ln hy w2"/><path d="M460 86 L600 150" class="ln hy w2"/>
+      <circle cx="300" cy="164" r="15" class="box"/><text x="300" y="168" text-anchor="middle" class="mono">P2</text>
+      <circle cx="450" cy="164" r="15" class="box"/><text x="450" y="168" text-anchor="middle" class="mono">P2</text>
+      <circle cx="600" cy="164" r="15" class="box"/><text x="600" y="168" text-anchor="middle" class="mono">P2</text>
+      <text x="636" y="160" class="sm">opponent: SAMPLE one action</text>
+      <path d="M292 178 L250 230" class="ln dash"/><path d="M300 179 L300 230" class="ln w2"/><path d="M308 178 L350 230" class="ln dash"/>
+      <path d="M442 178 L400 230" class="ln w2"/><path d="M450 179 L450 230" class="ln dash"/><path d="M458 178 L500 230" class="ln dash"/>
+      <path d="M592 178 L550 230" class="ln dash"/><path d="M600 179 L600 230" class="ln dash"/><path d="M608 178 L650 230" class="ln w2"/>
+      <rect x="282" y="232" width="36" height="22" rx="4" class="box"/><text x="300" y="248" text-anchor="middle" class="mono">+1</text>
+      <rect x="382" y="232" width="36" height="22" rx="4" class="box"/><text x="400" y="248" text-anchor="middle" class="mono">−1</text>
+      <rect x="632" y="232" width="36" height="22" rx="4" class="box"/><text x="650" y="248" text-anchor="middle" class="mono">+1</text>
+      <text x="450" y="272" text-anchor="middle" class="sm">…each sampled line continues until somebody CALLs; the payoff is +1 or −1</text>
+    </svg>
+    </div>
+    <figcaption>"8M edges per update" counts these sampled claim edges. Hybrid 152k ran 152,000 updates: 1.196 trillion sampled edges in 5,525 measured training minutes (about 92 hours on one GPU, excluding O4 refits and evaluation).</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><b>Traverse.</b> Sample deals. At its own decisions the traverser always values CALL exactly. It tries every raise at its first decision on that deal, then 8 raises at later decisions: the highest-regret raise plus 7 at random, reweighted by how likely each was to be picked. At the opponent's decisions one action is sampled from the opponent's current policy. Every line plays out to a real CALL worth +1 or −1. Nothing is ever cut off.</li>
+    <li><b>Regret, tables (depths 0–3).</b> Add the sampled advantage straight into the table: <code>R ← max(0, R + (1/K) Σₖ Zₖ·Gₖ)</code>, where K is the number of roots and a root that misses I counts as zero. That is an unbiased estimate of exact CFR+.</li>
+    <li><b>Regret, networks (depth 4+).</b> Write a record with target <code>max(0, R̂_old + mean advantage)</code> ("aggregate then clip"), then fit the regret network: 24 Adam steps, batch 4,096, learning rate 1e-3. The network is its own memory of cumulative regret.</li>
+    <li><b>Average records.</b> At every opponent decision visited, write (information set, current policy, weight t) into a reservoir of 8 million records per player. Because the opponent's moves were sampled from its own policy, records arrive in proportion to its own reach, which is exactly the weighting the average needs.</li>
+    <li><b>Publish.</b> Every 500 updates early on, every 2,000 from about update 19,500: export the table averages directly, run the O4 refit for the neural part, and score the result with 1,048,576 games per seat against its own D1.</li>
+  </ol>
+
+  <h3>The algorithm as pseudocode</h3>
+  <p>First the whole loop in a few lines, then each function in full. <code>I</code> is an information set (your hand plus the public claims), <code>σ</code> a policy at one information set, <code>t</code> the update number. Values are always from the point of view of the player being discussed.</p>
+  <div class="algo-head"><h4>Skeleton</h4><span>one training run</span></div>
+<pre class="algo"><b>initialise</b>  table regrets R[I,a] = 0 and table averages S[I,a] = 0   <i># depths 0–3: 13.5M rows</i>
+            regret nets   Rθ₁, Rθ₂                                <i># depth 4+, one per player</i>
+            average nets  Πφ₁, Πφ₂  and reservoirs B₁, B₂ (8M records each)
+<b>for</b> t = 1, 2, 3, …                                            <i># one "update"</i>
+    <b>for</b> traverser p <b>in</b> (P1, P2):
+        deals ← K random deals        <i># K set by a controller so sampled raise edges ≈ budget</i>
+                                      <i># budget: 1M, 2M from update 500, 4M from 1,500, 8M from 4,000</i>
+        <b>for each</b> deal: <u>TRAVERSE</u>(empty history, deal, p, t)
+        <u>UPDATE_TABLES</u>(p);  <u>FIT_REGRET_NET</u>(p);  <u>FIT_ONLINE_AVERAGE</u>(p)
+    <b>if</b> it is a publication update:  <u>PUBLISH</u>()      <i># O4 averaging + D1 score</i></pre>
+
+  <div class="algo-head"><h4>In full</h4><span>what each step actually does</span></div>
+<pre class="algo"><b>function</b> <u>CURRENT_POLICY</u>(I):                       <i># regret matching</i>
+    r ← R[I]         <b>if</b> depth(I) ≤ 3              <i># the table</i>
+        max(0, Rθ(I)) <b>otherwise</b>                    <i># the regret network's guess</i>
+    <b>return</b> r / Σ r     (uniform over legal actions <b>if</b> Σ r = 0)
+
+<b>function</b> <u>TRAVERSE</u>(h, deal, p, t):
+    <b>if</b> h ends in CALL: <b>return</b> +1 <b>if</b> p wins the showdown <b>else</b> −1
+    i ← player to move;   I ← (hand of i, h);   σ ← <u>CURRENT_POLICY</u>(I)
+
+    <b>if</b> i ≠ p:                                       <i># opponent: sample one move, no branching</i>
+        <b>if</b> depth(I) ≤ 3:  S[I] += t · σ              <i># table average: add directly</i>
+        <b>else</b>:            reservoir-add (I, σ, weight t) to B_i    <i># algorithm R</i>
+        a ~ σ;   <b>return</b> <u>TRAVERSE</u>(h + a, deal, p, t)
+
+    <i># the traverser's own decision: branch</i>
+    v[CALL] ← +1 or −1, the exact result of calling now
+    A ← <b>every</b> legal raise                     <b>if</b> this is p's first decision on this deal
+        the highest-regret raise + 7 random  <b>otherwise</b>
+    <b>for</b> a <b>in</b> A:   v[a] ← <u>TRAVERSE</u>(h + a, deal, p, t)
+    v̄ ← Σₐ σ[a]·v[a]                 <i># unsampled raises enter only through 1/q(a) reweighting,</i>
+                                      <i># where q(a) is the chance raise a was picked</i>
+    adv[a] ← v[a] − v̄  for CALL and each sampled raise (reweighted by 1/q(a)), else 0
+    <b>if</b> depth(I) ≤ 3:  Δ[I] += adv / P(this line was sampled)   <i># unbiased counterfactual regret</i>
+    <b>else</b>:            add record (I, adv) to p's regret buffer
+    <b>return</b> v̄
+
+<b>function</b> <u>UPDATE_TABLES</u>(p):                         <i># CFR+ on the first four decisions</i>
+    <b>for each</b> table row I of p:  R[I] ← max(0, R[I] + Δ[I] / K);   Δ[I] ← 0
+
+<b>function</b> <u>FIT_REGRET_NET</u>(p):
+    group this update's records by information set
+    target(I) ← max(0, Rθ_old(I) + mean of adv(I))      <i># "aggregate, then clip"</i>
+    24 Adam steps on Rθ_p:  batch 4,096,  learning rate 1e-3,
+        squared error on legal actions                <i># the network IS the cumulative regret</i>
+
+<b>function</b> <u>FIT_ONLINE_AVERAGE</u>(p):
+    6 Adam steps on Πφ_p, batches from B_p:
+        loss ← − t · Σₐ σ[a] · log Πφ_p(I)[a]          <i># weighted cross-entropy</i>
+
+<b>function</b> <u>PUBLISH</u>():
+    tables:  average[I] ← S[I] / Σₐ S[I,a]            <i># the exact linear average, no fitting</i>
+    <b>for each</b> player p:                                <i># O4 (next section)</i>
+        Π ← copy of Πφ_p, together with its Adam state   <i># warm start</i>
+        freeze B_p
+        <b>repeat</b> 5,000 steps:
+            lr ← cosine schedule from 1e-3 down to 1e-5
+            16,384 records (I, σ, t) from B_p
+            loss ← − mean( t · Σₐ σ[a] · log Π(I)[a] )
+        save Π as p's playable average past depth 3
+    score the published policy: tensor D1, 1,048,576 games per seat</pre>
+  <p class="algo-src">Code: <code>liars_poker/algo/deep_cfr_plus.py</code>, <code>neural_cfr_plus_gpu.py</code> (batched traversal), <code>liars_poker/training/hybrid_both.py</code> (the tables), <code>scripts/run_cfr69_neural_suffix.py</code> (<code>refit</code> = O4). The traversal really runs as one batched GPU sweep, level by level, not recursively.</p>
+
+  <h3>O4 averaging, and why it mattered so much</h3>
+  <div class="grid2">
+    <div>
+      <p>The guarantee is about the average policy, and at 69 claims the gap between "current" and "average" was large: the current regret-matched policy scored <b class="num">0.139</b> on D1, a mixture of five recent current policies <b class="num">0.137</b>, and the historical average <b class="num">0.084</b>.</p>
+      <p>But a neural average is hard to get right. The online average network only takes six small, noisy steps per update at a fixed learning rate. Late in a run, most strategy records ever produced have been evicted from the reservoir, so a fresh fit to the reservoir has lost history.</p>
+      <p><b>O4 combines both sources.</b> Copy the online network and its Adam state (its long memory), then run a careful annealed fit to the frozen reservoir (its precision): 5,000 steps per player, batch 16,384, cosine learning rate 1e-3 → 1e-5. The result is published as a side copy; the online network carries on unchanged.</p>
+    </div>
+    <figure style="margin-top:0">
+      <svg id="o4Chart" viewBox="0 0 460 300" role="img" aria-label="Average-policy quality relative to the exact average"></svg>
+      <figcaption>Exploitability of the neural average relative to the exact average, 18-claim test game. Lower is better; 1.0 is perfect.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 170" role="img" aria-label="O4 pipeline">
+      <rect x="20" y="50" width="150" height="62" rx="8" class="box"/>
+      <text x="95" y="76" text-anchor="middle" class="ttl">Strategy records</text>
+      <text x="95" y="95" text-anchor="middle" class="sm">(I, σₜ, weight t)</text>
+      <rect x="215" y="50" width="160" height="62" rx="8" class="box"/>
+      <text x="295" y="76" text-anchor="middle" class="ttl">Reservoir</text>
+      <text x="295" y="95" text-anchor="middle" class="sm">8M rows, uniform sample</text>
+      <rect x="420" y="50" width="170" height="62" rx="8" class="box"/>
+      <text x="505" y="76" text-anchor="middle" class="ttl">Online average net</text>
+      <text x="505" y="95" text-anchor="middle" class="sm">6 steps every update</text>
+      <rect x="640" y="40" width="240" height="82" rx="8" class="box" style="stroke:var(--hy);stroke-width:2"/>
+      <text x="760" y="64" text-anchor="middle" class="ttl">O4 refit → published policy</text>
+      <text x="760" y="84" text-anchor="middle" class="sm">warm start: online weights + Adam</text>
+      <text x="760" y="101" text-anchor="middle" class="sm">5,000 steps · batch 16,384 · cosine LR</text>
+      <path d="M170 81 H211" class="ln" marker-end="url(#ar)"/>
+      <path d="M375 81 H416" class="ln" marker-end="url(#ar)"/>
+      <path d="M590 81 H636" class="ln" marker-end="url(#arhy)" style="stroke:var(--hy)"/>
+      <path d="M295 112 C295 150 760 150 760 126" class="ln dash" marker-end="url(#arhy)" style="stroke:var(--hy)"/>
+      <text x="530" y="160" text-anchor="middle" class="sm">frozen reservoir is the fitting data</text>
+      <text x="140" y="30" class="sm">algorithm R keeps a uniform sample of every record ever written</text>
+    </svg>
+    </div>
+  </figure>
+
+  <h3>How far it got on 5v5</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Snapshot</th><th>Own-D1 gap</th><th>Scorer</th></tr></thead>
+    <tbody>
+      <tr><td>13,000 updates</td><td class="n">8.88%</td><td>Tensor D1, 1,048,576 games per seat</td></tr>
+      <tr><td>32,000 updates</td><td class="n">6.47% [6.40, 6.54]</td><td>Tensor D1, 1,048,576 games per seat</td></tr>
+      <tr><td>74,000 updates (H074)</td><td class="n">5.34% [5.27, 5.42]</td><td>Tensor D1, 1,048,576 games per seat</td></tr>
+      <tr><td><b>152,000 updates (H152)</b></td><td class="n"><b>4.93% [4.86, 5.01]</b></td><td>Tensor D1, 1,048,576 games per seat; 5,525 measured training minutes, 1.196 trillion sampled edges</td></tr>
+      <tr><td>H152, SoG lab scorer</td><td class="n">4.89 pp [3.59, 6.19]</td><td>256 public trajectories per seat; used only for like-for-like comparison with the SoG rows</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Smaller allocations got much lower: 3v2 reached 0.06% and most others 0.2–1.7%. 5v5 is the hardest round, and the regret network is the bottleneck: at 18 claims, tables improved like roots<sup>−0.58</sup> while the neural run improved like roots<sup>−0.32</sup>.</p>
+</div>
+</section>
+
+<!-- ================= ERA 2: META ================= -->
+<section id="meta" class="band" style="--c:var(--me)">
+<div class="wrap">
+  <div class="head">
+    <span class="tag">Era 2 · Continuation meta-solves · 19 Oct – 3 Nov</span>
+    <h2>Patch the opening against a menu of futures</h2>
+  </div>
+  <p class="oneline">Keep a frozen policy for everything after four claims. Re-solve the first four claims exactly with tabular CFR+, and at the four-claim cut let the opponent pick, for each of its hands, whichever continuation from a growing menu hurts us most.</p>
+
+  <div class="lens">
+    <div><b>Analogy</b>Rewrite your opening book while sparring against a list of known opponent styles, adding each new style that beats you.</div>
+    <div><b>Learned</b>Exact tables for the first four decisions of one seat.</div>
+    <div><b>At play time</b>A lookup: new tables, then the frozen network.</div>
+    <div><b>Weak spot</b>The menu is narrow and its values are noisy rollouts.</div>
+  </div>
+
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Meta-solve: tabular top, opponent menu choice at the four-claim cut">
+      <text x="20" y="22" class="ttl">2v5 target P1: one meta round</text>
+      <rect x="20" y="40" width="560" height="120" rx="8" class="sme"/>
+      <text x="32" y="60" class="sm">claims 1–4: tabular CFR+ (864,501 four-claim histories)</text>
+      <g class="mono">
+        <rect x="40" y="78" width="110" height="30" rx="5" class="box" style="stroke:var(--me);stroke-width:2"/><text x="95" y="98" text-anchor="middle">P1 claim 1</text>
+        <rect x="170" y="78" width="110" height="30" rx="5" class="box"/><text x="225" y="98" text-anchor="middle">P2 claim 2</text>
+        <rect x="300" y="78" width="110" height="30" rx="5" class="box" style="stroke:var(--me);stroke-width:2"/><text x="355" y="98" text-anchor="middle">P1 claim 3</text>
+        <rect x="430" y="78" width="110" height="30" rx="5" class="box"/><text x="485" y="98" text-anchor="middle">P2 claim 4</text>
+      </g>
+      <path d="M150 93 H166" class="ln" marker-end="url(#ar)"/><path d="M280 93 H296" class="ln" marker-end="url(#ar)"/><path d="M410 93 H426" class="ln" marker-end="url(#ar)"/>
+      <text x="40" y="134" class="sm">orange = the target seat's decisions being re-solved; grey = the attacker's early decisions, also optimised</text>
+      <path d="M540 93 C600 93 600 200 620 200" class="ln" marker-end="url(#ar)"/>
+      <rect x="620" y="40" width="260" height="240" rx="8" class="box"/>
+      <text x="750" y="62" text-anchor="middle" class="ttl">P2 picks one column per hand</text>
+      <rect x="640" y="78" width="220" height="32" rx="5" class="sunk"/><text x="652" y="99">frozen self-play</text>
+      <rect x="640" y="118" width="220" height="32" rx="5" class="sunk"/><text x="652" y="139">always CALL</text>
+      <rect x="640" y="158" width="220" height="32" rx="5" class="sunk"/><text x="652" y="179">receding D1 vs frozen policy</text>
+      <rect x="640" y="198" width="220" height="32" rx="5" class="sme" style="stroke:var(--me);stroke-dasharray:4 3"/><text x="652" y="219">D1 vs candidate 1, 2, … (added)</text>
+      <text x="750" y="258" text-anchor="middle" class="sm">each column: Monte Carlo value of every</text>
+      <text x="750" y="272" text-anchor="middle" class="sm">four-claim history × compatible hand pair</text>
+      <rect x="20" y="180" width="560" height="100" rx="8" class="box"/>
+      <text x="32" y="202" class="ttl">The outer loop (a double-oracle style meta-iteration)</text>
+      <text x="32" y="226">1. Solve candidate tables against the current menu (2,000 updates).</text>
+      <text x="32" y="246">2. Build a fresh D1 against the candidate and score it.</text>
+      <text x="32" y="266">3. Turn that D1 into a new column, add it to the menu, repeat.</text>
+    </svg>
+    </div>
+    <figcaption>The opponent's choice cannot depend on our hidden hand: it is one choice per (four-claim history, opponent hand) information set, learned by CFR+ alongside the tables.</figcaption>
+  </figure>
+
+  <div class="grid3">
+    <div class="card"><h4>Storage</h4><p><span class="num">864,501</span> histories × <span class="num">4,896</span> compatible 2v5 hand pairs = <b class="num">4.23 billion</b> values per column, <b class="num">7.9 GiB</b> in FP16, compressed in blocks.</p></div>
+    <div class="card"><h4>69-claim cousin (4v4)</h4><p>The M, Q, R and rho series did the same at 69 claims with 4 cards: menu of B (the D8M network), always-CALL and earlier D1 columns, 16 rollouts per compatible hand pair.</p></div>
+    <div class="card"><h4>Brown-style variant</h4><p>The 69-claim "multivalue" test let the opponent choose among blueprint, 4× more calling and 4× more raising at each leaf, as in Brown, Sandholm and Amos (2018).</p></div>
+  </div>
+
+  <h3>The algorithm as pseudocode</h3>
+  <p>The target seat <code>s</code> is the one whose opening is being rewritten. The other seat <code>o</code> owns the menu. A <em>column</em> is a stored table of values: for every four-claim public history and every compatible pair of hands, what P1 expects to win if play continues in one particular way.</p>
+  <div class="algo-head"><h4>Skeleton</h4><span>the outer, double-oracle style loop</span></div>
+<pre class="algo">columns ← { <u>BUILD_COLUMN</u>(frozen self-play),  <u>BUILD_COLUMN</u>(always CALL) }
+candidate_s ← the frozen policy
+<b>for</b> round r = 1, 2, …:
+    <b>for</b> target seat s:
+        columns += <u>BUILD_COLUMN</u>(o plays D1 against candidate_s)   <i># the best reply to the latest candidate</i>
+        candidate_s ← <u>FOUR_CFR</u>(s, columns)                         <i># re-solve the opening against the menu</i>
+        score candidate_s against its own D1</pre>
+
+  <div class="algo-head"><h4>In full</h4></div>
+<pre class="algo"><b>function</b> <u>BUILD_COLUMN</u>(way of continuing):
+    <b>for each</b> four-claim public history h               <i># 864,501 of them (5v5)</i>
+      <b>for each</b> compatible hand pair (x₁, x₂)              <i># 4,896 per history</i>
+        V[h, x₁, x₂] ← P1's average result over rollouts that continue from h
+                       (always CALL: just the showdown result of calling now;
+                        D1 column: o re-plans with D1 at each of its decisions,
+                        s plays its frozen continuation)
+    store V in FP16                                      <i># 4.23B entries ≈ 7.9 GiB</i>
+    <b>return</b> V
+
+<b>function</b> <u>FOUR_CFR</u>(s, columns C₁ … C_m):
+    tables R_d, S_d for public decisions d = 0…3, <b>both</b> seats      <i># o's early play is optimised too</i>
+    menu regrets M[h, x_o, j] for every four-claim history h, o's hand x_o, column j
+    <b>for</b> t = 1 … 2,000:
+        <b>for</b> traverser p <b>in</b> (P1, P2):
+            <b>for each of</b> 4,096 deals drawn from the real deck:  <u>TRAVERSE4</u>(empty, deal, p, t)
+            R_d ← max(0, R_d + Δ_d / 4,096)      <i># sum every visit's increment first, then clip</i>
+            <b>if</b> p = o:  M ← max(0, M + ΔM / 4,096)
+    <b>return</b> s's two average tables   <i># o's tables and the menu are thrown away</i>
+
+<b>function</b> <u>TRAVERSE4</u>(h, deal, p, t):
+    <b>if</b> h ends in CALL:  <b>return</b> the showdown result
+    <b>if</b> h has 4 claims:                                   <i># the cut: o picks a column, privately</i>
+        λ ← regret matching on M[h, x_o]
+        v[j] ← C_j[h, x₁, x₂]  for every column j           <i># a table lookup, no play</i>
+        <b>if</b> p = o:  ΔM[h, x_o] += v − λ·v;   <b>return</b> λ·v
+        j ~ λ;   <b>return</b> v[j]
+    i ← player to move;   I ← (hand of i, h);   σ ← regret matching on R[I]
+    <b>if</b> i ≠ p:   S[I] += t·σ;   a ~ σ;   <b>return</b> <u>TRAVERSE4</u>(h + a, deal, p, t)
+    <b>for every</b> legal a:   v[a] ← <u>TRAVERSE4</u>(h + a, deal, p, t)    <i># full width, all four levels</i>
+    Δ[I] += v − σ·v;   <b>return</b> σ·v
+
+<i># Deployed policy: s's new tables for its first two decisions, then the original</i>
+<i># hybrid for every decision after the cut.</i></pre>
+  <p class="algo-src">Code: <code>scripts/showdown_four_meta_core.py</code> (<code>FourCFR</code>, <code>rollout</code>, <code>D1Oracle</code>) and <code>scripts/run_showdown_four_meta.py</code> (<code>worker</code> is the outer loop). The real outer loop also builds an always-CALL column per seat, and runs an optimised D1 attack on each previous candidate before training the next.</p>
+
+  <h3>What happened</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Experiment</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>2v5 meta, both seats, 7 rounds</td><td>Direct D1 showed no clear improvement over the frozen 25k hybrid (P1 33.59% vs 33.55% baseline). The frozen hybrid stayed the reference.</td></tr>
+      <tr><td>4v4 Mu11 + S1 / rho07 + S2</td><td>Gap 2.27% against a stronger optimised-start attacker. rho07 vs rho06: −0.0019 pp [−0.022, +0.019], so meta iterations had stopped helping.</td></tr>
+      <tr><td>69-claim opening multivalue</td><td>Three-option menu: −0.11 pp vs fixed opponent J. Single continuation: +0.23 pp vs J, but very exploitable by its own D1.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="keep"><b>What carried forward.</b> The idea of a <i>leaf where somebody chooses among continuations, with CFR regrets on that choice</i>. It returns in era 4, with two changes: the chooser is the actor, and one option is learned rather than a fixed rollout-valued policy.</div>
+</div>
+</section>
+
+<!-- ================= ERA 3: REBEL ================= -->
+<section id="rebel" class="band" style="--c:var(--rb)">
+<div class="wrap">
+  <div class="head">
+    <span class="tag">Era 3 · ReBeL-style search · 3 – 19 Nov</span>
+    <h2>Think a few moves ahead, ask a network about the rest</h2>
+  </div>
+  <p class="oneline">Do not store a playbook. At each decision, solve a small game a few moves deep starting from the public belief state, and ask a value network what the positions at the edge are worth. Train that network on the results of solves.</p>
+
+  <div class="lens">
+    <div><b>Analogy</b>A chess engine: search a few plies, then trust an evaluation function at the horizon.</div>
+    <div><b>Learned</b>A value network over public belief states.</div>
+    <div><b>At play time</b>A CFR solve of a block, 512–4,096 updates.</div>
+    <div><b>Weak spot</b>The value network: inconsistent where it matters, and hard to supervise.</div>
+  </div>
+
+  <h3>The public belief state (PBS)</h3>
+  <p>Both players know the public claims and both players' policies, so both can compute the same probability over each player's 246 hands. That pair of ranges plus the history is common knowledge. It behaves like a perfect-information state, which is what makes chess-style search possible.</p>
+  <figure>
+    <div class="frame"><svg id="pbsFig" viewBox="0 0 900 230" role="img" aria-label="A public belief state: history plus two range vectors"></svg></div>
+    <figcaption>Illustrative shapes only: a PBS is the claim history plus one probability per hand for each player. The value network maps it to 2 × 246 per-hand values.</figcaption>
+  </figure>
+
+  <h3>Searching from a PBS</h3>
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 290" role="img" aria-label="Depth-limited CFR from a PBS with value-network leaves">
+      <rect x="380" y="20" width="140" height="40" rx="8" class="box" style="stroke:var(--rb);stroke-width:2"/>
+      <text x="450" y="45" text-anchor="middle" class="ttl">root PBS</text>
+      <g class="ln"><path d="M420 60 L260 110"/><path d="M450 60 L450 110"/><path d="M480 60 L640 110"/></g>
+      <circle cx="260" cy="122" r="12" class="box"/><circle cx="450" cy="122" r="12" class="box"/><circle cx="640" cy="122" r="12" class="box"/>
+      <g class="ln"><path d="M252 132 L190 180"/><path d="M268 132 L320 180"/><path d="M444 133 L400 180"/><path d="M456 133 L500 180"/><path d="M634 133 L590 180"/><path d="M646 133 L700 180"/></g>
+      <text x="740" y="128" class="sm">2–4 plies of real moves</text>
+      <g>
+        <rect x="160" y="182" width="60" height="26" rx="5" class="srb"/><rect x="290" y="182" width="60" height="26" rx="5" class="srb"/>
+        <rect x="370" y="182" width="60" height="26" rx="5" class="srb"/><rect x="470" y="182" width="60" height="26" rx="5" class="srb"/>
+        <rect x="560" y="182" width="60" height="26" rx="5" class="srb"/><rect x="670" y="182" width="60" height="26" rx="5" class="srb"/>
+      </g>
+      <text x="745" y="200" class="sm">leaf PBSs</text>
+      <rect x="300" y="236" width="300" height="38" rx="8" class="box" style="stroke:var(--rb);stroke-width:2"/>
+      <text x="450" y="260" text-anchor="middle" class="ttl">value network → 2 × 246 values</text>
+      <path d="M190 210 C190 250 296 255 296 255" class="ln dash rb" marker-end="url(#arrb)"/>
+      <path d="M700 210 C700 250 604 255 604 255" class="ln dash rb" marker-end="url(#arrb)"/>
+      <text x="40" y="252" class="sm">every iteration the leaf ranges change,</text>
+      <text x="40" y="267" class="sm">so leaves are queried again (A011: every 4)</text>
+    </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div>
+      <h4>The value network</h4>
+      <p>Inputs: claim and history features plus both ranges (2,664 inputs for A011). Outputs: a value for each of P1's 246 hands and each of P2's 246 hands. It was built as the exact <b>CALL baseline</b> plus a learned residual, then projected to stay within [−1, 1] and zero-sum.</p>
+      <h4>Training loop</h4>
+      <ol>
+        <li>Self-play with search; save the PBSs the search visited or queried.</li>
+        <li>Label a sample with separate local solves.</li>
+        <li>Add to a replay buffer, fit the network, repeat.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>Playing safely: blocks and sampled iterates</h4>
+      <p>ReBeL's safety argument needs the agent to play one <b>privately sampled CFR iterate</b> t, chosen with probability 2t / (U(U+1)), and keep it for the whole block. Beliefs passed to the next block come from the average policy.</p>
+      <p>A011's schedule: a four-ply opening block with 4,096 updates. Later blocks use 4,096 / 2,048 / 512 updates by latest claim index (0–22, 23–47, 48+), with depth 2, 3 or 4 by how many raises remain.</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 170" role="img" aria-label="Block deployment with sampled iterate and belief handoff">
+      <rect x="20" y="40" width="300" height="56" rx="8" class="srb"/>
+      <text x="170" y="62" text-anchor="middle" class="ttl">Opening block: 4 plies</text>
+      <text x="170" y="82" text-anchor="middle" class="sm">solve 4,096 updates · sample iterate t ∝ t</text>
+      <rect x="370" y="40" width="230" height="56" rx="8" class="srb"/>
+      <text x="485" y="62" text-anchor="middle" class="ttl">Next block: 2–4 plies</text>
+      <text x="485" y="82" text-anchor="middle" class="sm">new PBS from average beliefs</text>
+      <rect x="650" y="40" width="230" height="56" rx="8" class="srb"/>
+      <text x="765" y="62" text-anchor="middle" class="ttl">… until CALL</text>
+      <text x="765" y="82" text-anchor="middle" class="sm">exact solve near the end</text>
+      <path d="M320 68 H366" class="ln rb" marker-end="url(#arrb)"/><path d="M600 68 H646" class="ln rb" marker-end="url(#arrb)"/>
+      <text x="343" y="118" text-anchor="middle" class="sm">hand over</text>
+      <text x="343" y="132" text-anchor="middle" class="sm">beliefs</text>
+      <text x="20" y="158" class="sm">The handoff later proved fragile: in the depth study, beliefs assumed at the handoff were about 90% total variation away from the real ones.</text>
+    </svg>
+    </div>
+  </figure>
+
+  <h3>The algorithm as pseudocode</h3>
+  <p><code>β = (β₁, β₂)</code> is the pair of ranges, one probability for each of the 246 hands per player. A PBS is <code>(h, β)</code>. <code>V_θ</code> is the value network. This is the A011 recipe (the stronger-target A learner of 12 November).</p>
+  <div class="algo-head"><h4>Skeleton</h4><span>one learning round</span></div>
+<pre class="algo"><b>repeat</b>:
+    <u>COLLECT</u>    play self-play games, searching at every decision; keep the PBSs seen
+    <u>LABEL</u>      give a sample of them targets from separate local solves
+    <u>FIT</u>        train V_θ on the replay buffer
+    evaluate against H152 now and then</pre>
+
+  <div class="algo-head"><h4>In full</h4></div>
+<pre class="algo"><b>function</b> <u>SOLVE_BLOCK</u>(h, β):
+    tree ← every line from h, cut after
+             4 plies              <b>if</b> h is the opening
+             2 plies              <b>if</b> more than 20 raises remain
+             3 plies              <b>if</b> 9–20 remain
+             up to 4 plies        <b>if</b> 8 or fewer    (or to the real end of the game)
+    U ← 4,096 <b>if</b> latest claim index ≤ 22;   2,048 <b>if</b> 23–47;   512 <b>if</b> 48 or more
+    t* ~ P(t) = 2t / (U(U+1))                         <i># one private, linearly weighted draw</i>
+    <b>for</b> t = 1 … U:                                        <i># CFR over the block</i>
+        <b>if</b> t mod 4 = 1:                                     <i># re-query the net every 4 updates</i>
+            <b>for each</b> leaf PBS (h_leaf, β_leaf):            <i># β_leaf from the average so far (CFR-AVG)</i>
+                leaf values ← CALL value + V_θ residual,  kept in [−1, 1] and zero-sum
+        one CFR update of both players over the tree, using those leaf values
+        <b>if</b> t = t*:  σ* ← this iterate's policy
+    <b>return</b> σ* (to play),  σ̄ (the average, for beliefs),  root values for both seats
+
+<b>function</b> <u>PLAY_GAME</u>():                                       <i># used by COLLECT and by the agent</i>
+    h ← empty;   β ← (uniform, uniform)
+    <b>while</b> the game has not ended:
+        block ← <u>SOLVE_BLOCK</u>(h, β)
+        save training row (h, β, block's root values); mark 16 internal leaf PBSs as queries
+        <b>while</b> h is still inside block:
+            next action ~ σ*                <i># self-play: a public path, weighted by the mover's range</i>
+                                            <i># real game: the agent uses σ*(· | its real hand)</i>
+            h ← h + action
+        β ← ranges reached at h under σ̄, not σ*      <i># the "handoff" (CFR-AVG beliefs)</i>
+
+<b>function</b> <u>LABEL</u>(queries):
+    <b>for each</b> query PBS q (time capped at 50% of collection time; old labels refreshed, ≤ 10%):
+        target(q) ← root values of a separate local solve from q   <i># never a copied network prediction</i>
+    add rows to replay:  300,000 rows, of which 75,000 are the most recent
+
+<b>function</b> <u>FIT</u>():
+    Adam (state kept across rounds) on V_θ: regress each row's 2 × 246 values,
+    weighting hands by how likely they are; keep the checkpoint that does best on validation</pre>
+  <p class="algo-src">Code: <code>scripts/pbs_strong_search.py</code>, <code>scripts/run_pbs_seat_dual.py</code>, <code>scripts/pbs55_query_learning.py</code>. Recipe: <code>2026-11-12_02-35-00_5v5_stronger_target_timing_and_storage.md</code>. Within a block the real code solves both seats at once with batched tensors, and terminal CALLs near the end need no iterative solve.</p>
+
+  <h3>Results and the plateau</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Measurement</th><th>Result</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>A011 vs hybrid 152k, head-to-head</td><td class="n">50.70% [50.47, 50.93]</td><td>The best ReBeL-era agent; vs H074 50.76%</td></tr>
+      <tr><td>N006 / HALF0 / CALL4 vs A011</td><td class="n">49.60 / 49.63 / 48.67%</td><td>Later variants did not beat A011</td></tr>
+      <tr><td>N006 against D1(N006)</td><td class="n">≈ 38% P1, 48% P2</td><td>Gap about 14 pp, hidden-iteration D1</td></tr>
+      <tr><td>A011 against its own D1</td><td class="n">P1 54.5% [39.6, 69.4]</td><td>Only 8 trajectories per seat: effectively unmeasured</td></tr>
+    </tbody>
+  </table></div>
+  <p>Head-to-head scores around 50.5–50.8% against a fixed opponent say little about exploitability, and own-D1 for these agents was hard to measure because of hidden iterates and block boundaries. The diagnostics found a long list of specific problems:</p>
+  <div class="grid3">
+    <div class="card"><h4>Flat opening</h4><p>Opening swings changed 13% of the policy but only about 0.002 in value, so they were hard to learn and easy to get wrong.</p></div>
+    <div class="card"><h4>Float32 cancellation</h4><p>The CFR-AVG correction <code>((t+1)/2)F_t − ((t−1)/2)F_{t−1}</code> lost precision. The rewrite cut the error from 0.21 to 0.00008.</p></div>
+    <div class="card"><h4>Thin early supervision</h4><p>Label caps and the replay reservoir gave early positions about 2.3% of fitting mass. Refits gained at most about 1%.</p></div>
+    <div class="card"><h4>Inconsistent heads</h4><p>The non-acting player's head was much harder to fit (error 0.15 vs 0.08), and the two heads were predicted separately.</p></div>
+    <div class="card"><h4>Below CALL</h4><p>On about 18% of hand mass the actor's predicted value was below the value of simply calling, which is impossible in a real subgame.</p></div>
+    <div class="card"><h4>Averaging broke</h4><p>With half-mixture leaves, modified CFR-AVG drifted away from equilibrium: 24.5% restricted gap at 2,048 updates, against 0.007% for the explicit game.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= BRIDGE ================= -->
+<section id="bridge" class="band">
+<div class="wrap">
+  <div class="head">
+    <span class="tag" style="--c:var(--muted)">Bridge · ReBeL → SoG</span>
+    <h2>Five changes that made era 4</h2>
+  </div>
+  <p>Era 4 is still "search plus learned leaves". It changes how the search is anchored, how it grows, what is carried between solves, what the leaves are, and how the played policy is formed.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Problem in era 3</th><th>Era 4 fix</th><th>Where it came from</th></tr></thead>
+    <tbody>
+      <tr><td>Fixed-depth blocks spend effort evenly</td><td><b>Grow the tree</b> toward reachable branches, then solve</td><td>Student of Games (GT-CFR); our GSG experiments</td></tr>
+      <tr><td>Handoff assumed beliefs that were wrong</td><td><b>Carry values, not beliefs:</b> our range plus a value bound for each opponent hand, enforced by a gadget</td><td>CFR-D gadget, DeepStack, SoG</td></tr>
+      <tr><td>Sampled hidden iterate made D1 awkward</td><td><b>Play the average</b> policy directly</td><td>SoG resolver design</td></tr>
+      <tr><td>Two free value heads, inconsistent, below CALL</td><td><b>A leaf game</b>: exact CALL or a learned CONTINUE payoff, both players from one table</td><td>21 Nov learning lab</td></tr>
+      <tr><td>Leaf choices re-decided each update broke the average</td><td><b>Explicit leaf regrets</b> and an own-reach average for the CALL/CONTINUE choice</td><td>15 Nov half-mixture diagnosis</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</section>
+
+<!-- ================= ERA 4: SOG ================= -->
+<section id="sog" class="band" style="--c:var(--sg)">
+<div class="wrap">
+  <div class="head">
+    <span class="tag">Era 4 · SoG resolver + learned leaf games · 20 – 22 Nov</span>
+    <h2>Search that ends in tiny learned games</h2>
+  </div>
+  <p class="oneline">Before each of our decisions, grow and solve a local game that starts right after our previous move. Keep the promises the last solve made to every opponent hand. Wherever the tree stops, the player to move chooses between exact CALL and a learned CONTINUE payoff.</p>
+
+  <div class="lens">
+    <div><b>Analogy</b>Plan ahead, and where you stop planning, play a tiny pretend game whose payoffs were learned from deeper planning.</div>
+    <div><b>Learned</b>69 payoff tables, one per latest claim: 4,175,604 numbers, 16.7 MB.</div>
+    <div><b>At play time</b>Grow plus solve: 4,096 updates at the opening, 512 later.</div>
+    <div><b>Weak spot</b>A very restricted leaf model; repeated learning is not yet proven.</div>
+  </div>
+
+  <h3>Birds-eye: one solve per own decision</h3>
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 250" role="img" aria-label="Game timeline with solves anchored after our previous action">
+      <text x="20" y="22" class="ttl">A game seen from P1</text>
+      <line x1="40" y1="120" x2="870" y2="120" class="ln"/>
+      <g class="mono">
+        <circle cx="90" cy="120" r="16" class="box" style="stroke:var(--sg);stroke-width:2"/><text x="90" y="124" text-anchor="middle">P1</text>
+        <circle cx="210" cy="120" r="16" class="box"/><text x="210" y="124" text-anchor="middle">P2</text>
+        <circle cx="330" cy="120" r="16" class="box" style="stroke:var(--sg);stroke-width:2"/><text x="330" y="124" text-anchor="middle">P1</text>
+        <circle cx="450" cy="120" r="16" class="box"/><text x="450" y="124" text-anchor="middle">P2</text>
+        <circle cx="570" cy="120" r="16" class="box" style="stroke:var(--sg);stroke-width:2"/><text x="570" y="124" text-anchor="middle">P1</text>
+        <circle cx="690" cy="120" r="16" class="box"/><text x="690" y="124" text-anchor="middle">P2</text>
+        <rect x="790" y="106" width="70" height="28" rx="5" class="box"/><text x="825" y="124" text-anchor="middle">CALL</text>
+      </g>
+      <rect x="60" y="40" width="300" height="34" rx="6" class="ssg" style="stroke:var(--sg)"/>
+      <text x="210" y="62" text-anchor="middle">Opening solve: P1's move and every P2 reply</text>
+      <rect x="230" y="150" width="250" height="34" rx="6" class="ssg" style="stroke:var(--sg)"/>
+      <text x="355" y="172" text-anchor="middle">Solve 2: anchored after P1's move 1</text>
+      <rect x="470" y="40" width="250" height="34" rx="6" class="ssg" style="stroke:var(--sg)"/>
+      <text x="595" y="62" text-anchor="middle">Solve 3: anchored after P1's move 2</text>
+      <path d="M230 167 L210 140" class="ln sg" marker-end="url(#arsg)"/>
+      <path d="M470 57 L450 100" class="ln sg" marker-end="url(#arsg)"/>
+      <text x="40" y="212" class="sm">Each solve starts just after our own last move, so it covers all of the opponent's possible replies and our answer to each.</text>
+      <text x="40" y="230" class="sm">The real reply picks which row to play. Carried in: our range so far + one value bound per opponent hand from the previous solve.</text>
+    </svg>
+    </div>
+  </figure>
+
+  <h3>Inside one solve: grow, then solve</h3>
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 260" role="img" aria-label="Three stages of tree growth">
+      <g>
+        <text x="150" y="24" text-anchor="middle" class="ttl">1 · Full width, 2 plies</text>
+        <circle cx="150" cy="54" r="9" class="box" style="stroke:var(--sg);stroke-width:2"/>
+        <g class="ln"><path d="M150 63 L70 110"/><path d="M150 63 L110 110"/><path d="M150 63 L150 110"/><path d="M150 63 L190 110"/><path d="M150 63 L230 110"/></g>
+        <g class="ln"><path d="M70 110 L55 150"/><path d="M70 110 L85 150"/><path d="M110 110 L100 150"/><path d="M110 110 L120 150"/><path d="M150 110 L140 150"/><path d="M150 110 L160 150"/><path d="M190 110 L180 150"/><path d="M190 110 L200 150"/><path d="M230 110 L220 150"/><path d="M230 110 L245 150"/></g>
+        <text x="150" y="182" text-anchor="middle" class="sm">every legal action for two public plies</text>
+      </g>
+      <g transform="translate(300,0)">
+        <text x="150" y="24" text-anchor="middle" class="ttl">2 · Two growth passes</text>
+        <circle cx="150" cy="54" r="9" class="box" style="stroke:var(--sg);stroke-width:2"/>
+        <g class="ln"><path d="M150 63 L70 110"/><path d="M150 63 L110 110"/><path d="M150 63 L150 110"/><path d="M150 63 L190 110"/><path d="M150 63 L230 110"/></g>
+        <g class="ln"><path d="M70 110 L55 150"/><path d="M70 110 L85 150"/><path d="M110 110 L100 150"/><path d="M110 110 L120 150"/><path d="M150 110 L140 150"/><path d="M150 110 L160 150"/><path d="M190 110 L180 150"/><path d="M190 110 L200 150"/><path d="M230 110 L220 150"/><path d="M230 110 L245 150"/></g>
+        <g class="ln sg w2"><path d="M100 150 L90 190"/><path d="M100 150 L110 190"/><path d="M90 190 L82 225"/><path d="M90 190 L98 225"/><path d="M160 150 L150 190"/><path d="M160 150 L172 190"/><path d="M172 190 L166 225"/><path d="M172 190 L182 225"/></g>
+        <text x="150" y="250" text-anchor="middle" class="sm">16 CFR+ updates, rank branches by reach, add up to 4,096 edges</text>
+      </g>
+      <g transform="translate(600,0)">
+        <text x="150" y="24" text-anchor="middle" class="ttl">3 · Final solve</text>
+        <circle cx="150" cy="54" r="9" class="box" style="stroke:var(--sg);stroke-width:2"/>
+        <g class="ln"><path d="M150 63 L70 110"/><path d="M150 63 L110 110"/><path d="M150 63 L150 110"/><path d="M150 63 L190 110"/><path d="M150 63 L230 110"/></g>
+        <g class="ln"><path d="M70 110 L55 150"/><path d="M70 110 L85 150"/><path d="M110 110 L100 150"/><path d="M110 110 L120 150"/><path d="M150 110 L140 150"/><path d="M150 110 L160 150"/><path d="M190 110 L180 150"/><path d="M190 110 L200 150"/><path d="M230 110 L220 150"/><path d="M230 110 L245 150"/></g>
+        <g class="ln sg w2"><path d="M100 150 L90 190"/><path d="M100 150 L110 190"/><path d="M90 190 L82 225"/><path d="M90 190 L98 225"/><path d="M160 150 L150 190"/><path d="M160 150 L172 190"/><path d="M172 190 L166 225"/><path d="M172 190 L182 225"/></g>
+        <g class="fsg"><circle cx="55" cy="150" r="4"/><circle cx="85" cy="150" r="4"/><circle cx="120" cy="150" r="4"/><circle cx="140" cy="150" r="4"/><circle cx="180" cy="150" r="4"/><circle cx="200" cy="150" r="4"/><circle cx="220" cy="150" r="4"/><circle cx="245" cy="150" r="4"/><circle cx="110" cy="190" r="4"/><circle cx="150" cy="190" r="4"/><circle cx="82" cy="225" r="4"/><circle cx="98" cy="225" r="4"/><circle cx="166" cy="225" r="4"/><circle cx="182" cy="225" r="4"/></g>
+        <text x="150" y="250" text-anchor="middle" class="sm">4,096 updates (opening) or 512 · ● = leaf game</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Reach-based growth keeps a 1% exploration floor and extends two plies at a time, up to depth 8. When 10 or fewer higher claims remain, the solve expands all the way to terminal CALLs instead of using leaf games. All 246 hands are kept. The grown opening tree has about 6,600 edges.</figcaption>
+  </figure>
+
+  <h3>The leaves: a CALL-or-CONTINUE game</h3>
+  <div class="grid2">
+    <figure style="margin-top:0">
+      <svg viewBox="0 0 460 300" role="img" aria-label="Leaf game structure">
+        <rect x="150" y="16" width="160" height="40" rx="8" class="box" style="stroke:var(--sg);stroke-width:2"/>
+        <text x="230" y="34" text-anchor="middle" class="ttl">leaf, latest claim c</text>
+        <text x="230" y="50" text-anchor="middle" class="sm">actor holds hand h₁</text>
+        <path d="M200 56 L110 120" class="ln w2 wa"/><path d="M260 56 L350 120" class="ln w2 sg"/>
+        <text x="120" y="88" class="mono" style="fill:var(--warn)">CALL</text>
+        <text x="300" y="88" class="mono" style="fill:var(--sg)">CONTINUE</text>
+        <rect x="20" y="122" width="190" height="64" rx="8" class="swa"/>
+        <text x="115" y="146" text-anchor="middle" class="ttl">exact rules</text>
+        <text x="115" y="166" text-anchor="middle" class="sm">claim true or false for (h₁, h₂)</text>
+        <rect x="250" y="122" width="190" height="64" rx="8" class="ssg"/>
+        <text x="345" y="146" text-anchor="middle" class="ttl">M[c][h₁][h₂]</text>
+        <text x="345" y="166" text-anchor="middle" class="sm">learned, clamped to [−1, 1]</text>
+        <text x="20" y="214" class="sm">The value of each option = its row averaged over the</text>
+        <text x="20" y="230" class="sm">opponent's range, weighted by card compatibility.</text>
+        <text x="20" y="254" class="sm">The opponent's value uses the same entries with a minus</text>
+        <text x="20" y="270" class="sm">sign and the same choice per actor hand, so both players</text>
+        <text x="20" y="286" class="sm">always see one consistent zero-sum game.</text>
+      </svg>
+    </figure>
+    <div>
+      <p>The table starts at plain CALL (the correction is zero), so before training CONTINUE is identical to CALL. Each entry says: <i>if play goes on from here with these two hands, this is how well the player to move does</i>. It ignores everything except the latest claim.</p>
+      <p>The table is fixed, but the <b>choice</b> responds to beliefs. Try it below: drag the slider to change how likely the opponent is to hold a strong hand. The numbers are a toy, the mechanism is real.</p>
+      <p>The opponent has no decision inside today's leaf. That is the main limitation, and the planned two-table version below addresses it.</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="toy">
+      <div>
+        <svg id="leafPlot" viewBox="0 0 520 300" role="img" aria-label="CALL and CONTINUE values as the opponent range changes"></svg>
+        <div class="legend"><span><i style="background:var(--warn)"></i>CALL</span><span><i style="background:var(--sg)"></i>CONTINUE</span><span>solid = my weak hand · dashed = my strong hand</span></div>
+      </div>
+      <div>
+        <div class="ctl">
+          <label for="pStrong">Chance the opponent holds a strong hand: <span id="pStrongV" class="num">50%</span></label>
+          <input id="pStrong" type="range" min="0" max="100" value="50">
+        </div>
+        <div class="out">
+          <div>My weak hand<b id="wCall">CALL 0.00</b><b id="wCont">CONT 0.00</b><span id="wPick" class="choice">…</span></div>
+          <div>My strong hand<b id="sCall">CALL 0.00</b><b id="sCont">CONT 0.00</b><span id="sPick" class="choice">…</span></div>
+        </div>
+        <p class="muted" style="font-size:.85rem">CALL challenges the opponent's last claim: it wins against a weak opponent (+1) and loses against a strong one (−1). The CONTINUE rows are fixed numbers from the toy table. In the real search, CFR learns the choice gradually instead of switching instantly.</p>
+      </div>
+    </div>
+  </figure>
+
+  <h3>Why the leaf choice needs its own regrets</h3>
+  <div class="grid2">
+    <div>
+      <p>The first version recomputed the best leaf choice from scratch every update. When a hand's best choice flips back and forth, the averaged strategy above it no longer matches any consistent behaviour at the leaf. This is the same failure the 15 November half-mixture diagnosis found.</p>
+      <p>Treating CALL/CONTINUE as a real decision fixes it: the choice gets regrets and a linear, own-reach-weighted average like every other node. On the same 6,647-edge opening with the same table, the local gap fell from 0.078 to 0.000149, and whole-game own-D1 improved from 8.71 to 5.29 pp.</p>
+    </div>
+    <figure style="margin-top:0">
+      <svg id="avgChart" viewBox="0 0 460 250" role="img" aria-label="Local game gap by leaf handling, log scale"></svg>
+      <figcaption>Local restricted-game gap after 2,048 updates, log scale. Lower is better.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Promises between solves: bounds and the gadget</h3>
+  <figure>
+    <div class="frame">
+    <svg viewBox="0 0 900 250" role="img" aria-label="Gadget: each opponent hand opts out for its bound or enters the new solve">
+      <rect x="20" y="30" width="250" height="190" rx="8" class="box"/>
+      <text x="145" y="54" text-anchor="middle" class="ttl">Previous solve</text>
+      <text x="40" y="82">1. Take its average policy.</text>
+      <text x="40" y="104">2. Best-respond for the opponent</text>
+      <text x="40" y="122">   (one backward pass).</text>
+      <text x="40" y="146">3. At the node after our real move,</text>
+      <text x="40" y="164">   keep b(h₂) for every opponent hand</text>
+      <text x="40" y="182">   and our own range.</text>
+      <path d="M270 125 H326" class="ln sg w2" marker-end="url(#arsg)"/>
+      <rect x="330" y="30" width="550" height="190" rx="8" class="ssg"/>
+      <text x="605" y="54" text-anchor="middle" class="ttl">New solve: one gadget decision per opponent hand</text>
+      <g class="mono">
+        <text x="350" y="88">h₂ = 11223</text>
+        <rect x="470" y="72" width="150" height="26" rx="5" class="box"/><text x="545" y="90" text-anchor="middle">opt out → b(h₂)</text>
+        <rect x="640" y="72" width="220" height="26" rx="5" class="box" style="stroke:var(--sg)"/><text x="750" y="90" text-anchor="middle">enter → play new tree</text>
+        <text x="350" y="128">h₂ = 44566</text>
+        <rect x="470" y="112" width="150" height="26" rx="5" class="box"/><text x="545" y="130" text-anchor="middle">opt out → b(h₂)</text>
+        <rect x="640" y="112" width="220" height="26" rx="5" class="box" style="stroke:var(--sg)"/><text x="750" y="130" text-anchor="middle">enter → play new tree</text>
+        <text x="350" y="168">… 246 hands</text>
+      </g>
+      <text x="350" y="200" class="sm">The opponent starts uniform and its range is uniform × enter probability: no belief about its cards is assumed.</text>
+    </svg>
+    </div>
+    <figcaption>Every opponent hand can always take at least what it could get against our previous plan, so the new plan cannot be worse for any hand they might hold. This is the CFR-D re-solving gadget (Burch, Johanson and Bowling, 2014), used by DeepStack and Student of Games. The bounds come from the frozen-leaf game, so they inherit leaf error: this is not a whole-game safety proof.</figcaption>
+  </figure>
+
+  <h3>How the tables are learned</h3>
+  <div class="grid2">
+    <figure style="margin-top:0">
+      <svg viewBox="0 0 460 330" role="img" aria-label="Learning cycle">
+        <circle cx="230" cy="170" r="112" class="ln dash" style="stroke:var(--line)"/>
+        <rect x="150" y="22" width="160" height="50" rx="8" class="box" style="stroke:var(--sg);stroke-width:2"/>
+        <text x="230" y="44" text-anchor="middle" class="ttl">Freeze tables</text><text x="230" y="62" text-anchor="middle" class="sm">the current model</text>
+        <rect x="300" y="120" width="150" height="56" rx="8" class="box"/>
+        <text x="375" y="143" text-anchor="middle" class="ttl">Self-play</text><text x="375" y="161" text-anchor="middle" class="sm">collect search queries</text>
+        <rect x="230" y="246" width="200" height="56" rx="8" class="box"/>
+        <text x="330" y="269" text-anchor="middle" class="ttl">Teacher solves</text><text x="330" y="287" text-anchor="middle" class="sm">deeper real tree → targets</text>
+        <rect x="10" y="190" width="170" height="56" rx="8" class="box"/>
+        <text x="95" y="213" text-anchor="middle" class="ttl">Fit tables</text><text x="95" y="231" text-anchor="middle" class="sm">4,000 Adam steps, ~20 s</text>
+        <path d="M310 60 C350 75 370 95 372 116" class="ln" marker-end="url(#ar)"/>
+        <path d="M380 176 C385 210 370 230 360 242" class="ln" marker-end="url(#ar)"/>
+        <path d="M230 278 C170 280 120 262 105 250" class="ln" marker-end="url(#ar)"/>
+        <path d="M90 190 C90 120 120 70 146 55" class="ln" marker-end="url(#ar)"/>
+      </svg>
+    </figure>
+    <div>
+      <ol>
+        <li><b>Inputs.</b> Each example is a position: latest claim, who acts, P1's range and P2's range.</li>
+        <li><b>Targets.</b> A teacher search starts at that position, goes deeper with real moves, uses the frozen tables where it stops, and reports each player's value per hand under its averaged strategy.</li>
+        <li><b>Prediction.</b> The table makes the same 246 + 246 predictions from the ranges: the actor takes the better of CALL and CONTINUE for each hand, and the opponent's values use the same choice.</li>
+        <li><b>Fit.</b> Huber loss, a small pull back towards CALL, Adam. Cycle 3 used 12 self-play trajectories, 2,048 new plus 2,048 refreshed inputs, and a replay of 10,364 positions. It took 23.9 minutes plus 21.5 minutes of D1 scoring.</li>
+      </ol>
+      <p class="keep"><b>Ranges are everything.</b> One example only reveals rows and columns averaged with that example's range weights. An entry for a pair of hands that never appears together in any training range never moves from CALL. That is why coverage of odd, deviation-branch ranges matters.</p>
+    </div>
+  </div>
+
+  <h3>The algorithm as pseudocode</h3>
+  <p><code>r</code> is our own range, <code>b(x₂)</code> the value each opponent hand was promised by our previous solve, <code>c</code> the last claim at a leaf, and <code>M[c][x₁][x₂]</code> the learned table (one 246 × 246 matrix per claim). Everything in a solve is batched over all hands at once.</p>
+  <div class="algo-head"><h4>Skeleton</h4><span>playing, then learning</span></div>
+<pre class="algo"><i># playing</i>
+opening ← <u>SOLVE</u>(empty, our range uniform, no bounds)
+at each of our later decisions:
+    anchor ← the public state just after our previous move
+    <b>if</b> anchor not solved yet:  block ← <u>SOLVE</u>(anchor, r and b from the block that led here)
+    play from block's average policy, for our real hand
+
+<i># learning (the lab's cycles)</i>
+<b>repeat</b>:  play a few games  →  pick PBSs  →  <u>LABEL</u> them with full solves  →  <u>FIT</u> M</pre>
+
+  <div class="algo-head"><h4>In full</h4></div>
+<pre class="algo"><b>function</b> <u>SOLVE</u>(h, r, b):
+    ranges ← (ours: r,  opponent: uniform)          <i># the gadget, not a belief, carries the opponent</i>
+    remaining ← claims left above the last claim of h
+    <b>if</b> remaining ≤ 10:
+        tree ← the whole rest of the game              <i># exact tail, no leaves at all</i>
+    <b>else</b>:                                               <i># grow</i>
+        tree ← every line 2 plies deep
+        <b>repeat</b> 2 times:
+            <u>CFR_PLUS</u>(tree, 16 updates)
+            mass(leaf) ← reach₁ · reach₂ under the average  +  1% floor
+            extend the heaviest leaves by 2 plies, until 4,096 extra edges in total (depth ≤ 8)
+    <u>CFR_PLUS</u>(tree, 4,096 updates <b>if</b> opening <b>else</b> 512)
+    <b>return</b> average policy,  our range at each node,
+           opponent best-response values at each node   <i># the next solve's bounds b</i>
+
+<b>function</b> <u>CFR_PLUS</u>(tree, U):                            <i># three kinds of decision, all with regrets</i>
+    <b>for</b> t = 1 … U,  alternating seats:
+        <i># 1. gadget, opponent only, per hand x₂</i>
+        OPT-OUT value ← b(x₂)  (scaled by how compatible x₂ is with r);   ENTER value ← subgame value
+        regret-match OPT-OUT vs ENTER;  opponent's entry range ← uniform × P(ENTER | x₂)
+        <i># 2. real moves inside the tree, per hand</i>
+        ordinary CFR+:  regrets, clipped at 0, regret matching
+        <i># 3. at each leaf, the player to move picks per hand</i>
+        CALL     ← exact showdown odds against the other range
+        CONTINUE ← Σ over the other's hands of M[c][x₁][x₂] × their reach
+                   M = clamp(CALL utility + learned correction, −1, +1)
+        regret-match CALL vs CONTINUE, with its own regrets and its own average
+        averages weighted by t                         <i># linear averaging; we play the average</i>
+
+<b>function</b> <u>LABEL</u>(PBS (c, mover, β₁, β₂)):
+    v₁, v₂ ← per-hand values at the root of a full <u>SOLVE</u>   <i># teacher: 512 updates, 4,096 extra edges</i>
+
+<b>function</b> <u>FIT</u>(replay):                                     <i># ≈ 20 seconds on one GPU</i>
+    <b>for</b> 4,000 Adam steps (learning rate 0.003, batch 128):
+        prediction ← what the leaf game says at that PBS:
+                     each mover hand takes the better of CALL and CONTINUE
+        loss ← Huber(prediction − (v₁, v₂)), weighted by how likely each hand is,
+               + 0.001 × (size of the correction)²      <i># ridge: untouched entries stay at CALL</i>
+
+<i># one cycle (cycle 3): 12 games → 2,048 new PBSs + 2,048 refreshed old ones,</i>
+<i># chosen spread out by ply and claim band → LABEL → replay of 10,364 → FIT   (23.9 min)</i></pre>
+  <p class="algo-src">Code: <code>scripts/pbs_sog.py</code> (<code>SOGSearch.solve</code>, <code>SOGEngine.step</code> with the gadget, <code>SOGPolicy.block</code>), <code>scripts/pbs_sog_explicit_choice.py</code> (leaf regrets), <code>scripts/pbs_sog_matrix_value.py</code> (the table), <code>scripts/pbs_sog_learning_lab.py</code> and <code>scripts/screen_pbs_sog_matrix_fit.py</code> (labels and fitting). One anchor solve covers every reply the opponent might make, so D1 can query siblings without new solves.</p>
+
+  <h3>Results so far</h3>
+  <p>Every row is a policy facing its own fresh D1, scored with compatible hands integrated. Hover or tap a row for details. Intervals are exploratory 95% sampling intervals; many ideas were screened, so the best row is probably a little optimistic.</p>
+  <figure>
+    <div class="frame"><svg id="resChart" viewBox="0 0 900 420" role="img" aria-label="Own-D1 gaps with intervals"></svg></div>
+    <div class="legend"><span><i style="background:var(--muted)"></i>CALL leaves, no learning</span><span><i style="background:var(--rb)"></i>Neural value network leaves</span><span><i style="background:var(--sg)"></i>Leaf-game tables</span><span><i style="background:var(--hy)"></i>Hybrid 152k</span></div>
+    <figcaption>Paired comparisons on matched trajectories: cycle 3 beats the initial table by 3.24 pp [0.83, 5.65], and beats hybrid 152k by 2.31 pp [−0.13, 4.74]. Promising, not yet decisive. Cycle 3 changed batching and budgets as well as data size.</figcaption>
+  </figure>
+
+  <h3>What it costs</h3>
+  <div class="grid3">
+    <div class="card"><h4>To learn</h4><p>A few GPU-hours of self-play, teacher labels and fitting, starting from earlier saved search inputs. Hybrid 152k took 5,525 measured training minutes (about 92 hours).</p></div>
+    <div class="card"><h4>To store</h4><p><b class="num">16.7 MB</b> of payoff tables, plus a few MB per cached solve (up to 16 kept). No growing global table.</p></div>
+    <div class="card"><h4>To play</h4><p>A full grow-and-solve before each of our decisions. Scoring 128 games per seat against D1 takes about 20 minutes. Hybrid plays by lookup.</p></div>
+  </div>
+
+  <h3>Planned, not yet trained: the two-table leaf</h3>
+  <div class="grid2">
+    <div>
+      <p>Today's CONTINUE value for my hand depends only on the opponent's range. It cannot punish over-bluffing, because a bluff is worth the same whether it is my only one or one of a hundred.</p>
+      <p>The planned version adds a reply: after CONTINUE, the opponent picks table M1 or M2 for each of its hands. Its pick depends on <b>my</b> range, so now my continuation value does too. The code exists (<code>pbs_sog_bayesian_choice.py</code>) and passes small-game checks; no fitted model or D1 score exists yet.</p>
+      <div class="ctl">
+        <label for="qBluff">Share of my range here that is a bluff: <span id="qBluffV" class="num">20%</span></label>
+        <input id="qBluff" type="range" min="0" max="100" value="20">
+      </div>
+      <div class="out">
+        <div>Opponent's reply<b id="oPick">backs off (M1)</b></div>
+        <div>My bluff's CONTINUE value<b id="bVal">+0.50</b></div>
+      </div>
+      <p class="muted" style="font-size:.85rem">Toy numbers. M1: bluff +0.5, value hand +0.3. M2: bluff −0.8, value hand +0.7. The real solve lets the opponent mix, and CFR finds the mix.</p>
+    </div>
+    <figure style="margin-top:0">
+      <svg id="twoPlot" viewBox="0 0 460 260" role="img" aria-label="Bluff continuation value as bluff share rises"></svg>
+      <figcaption>Once bluffs pass about 24% of my range, the opponent switches to challenging and my bluffs lose value. One table cannot express this.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Open questions, in priority order</h3>
+  <ol class="steps">
+    <li><b>Does learning compound?</b> Run several more cycles of the fixed cycle-3 recipe and confirm each with larger D1 panels.</li>
+    <li><b>Does more search help a frozen table?</b> Vary later CFR updates, growth budget and the exact-ending cutoff separately.</li>
+    <li><b>Richer leaves.</b> Fit the two-table model, starting from today's table plus small noise to break the symmetry.</li>
+    <li><b>Scale.</b> Generate table entries from shared hand features or low-rank factors so the idea survives bigger games.</li>
+    <li><b>Distil.</b> Train a cheap lookup policy from the search agent, then validate it independently.</li>
+  </ol>
+</div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare" class="band">
+<div class="wrap">
+  <div class="head">
+    <span class="tag" style="--c:var(--muted)">Side by side</span>
+    <h2>The same questions, four answers</h2>
+  </div>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>Question</th><th>Hybrid CFR+</th><th>Meta-solve</th><th>ReBeL</th><th>SoG leaf games</th></tr></thead>
+    <tbody>
+      <tr><td>What is learned?</td><td>Regrets and average policy for the whole game</td><td>Exact early tables for one seat</td><td>Value network over PBSs</td><td>69 CALL-or-CONTINUE payoff tables</td></tr>
+      <tr><td>What is stored?</td><td>13.5M table rows + networks</td><td>Tables + 7.9 GiB per menu column</td><td>Network weights</td><td>16.7 MB tables</td></tr>
+      <tr><td>What happens at a decision?</td><td>Lookup</td><td>Lookup</td><td>Solve a block, play a sampled iterate</td><td>Grow and solve from after my last move, play the average</td></tr>
+      <tr><td>Beyond the horizon?</td><td>No horizon: plays to the end</td><td>Frozen policies valued by rollouts</td><td>Network's per-hand values</td><td>Exact CALL or learned CONTINUE, chosen by CFR</td></tr>
+      <tr><td>Who chooses at the leaf?</td><td>Nobody</td><td>The opponent, from a menu</td><td>Nobody</td><td>The actor (opponent too, if the two-table version works)</td></tr>
+      <tr><td>How is the average formed?</td><td>Tables exported, O4 for networks</td><td>Tabular average</td><td>Sampled iterate; average beliefs</td><td>Linear own-reach average, leaf choices included</td></tr>
+      <tr><td>Carried between decisions</td><td>Nothing</td><td>Nothing</td><td>Beliefs</td><td>Our range + opponent value bounds</td></tr>
+      <tr><td>Training compute</td><td>5,525 measured minutes (~92 h), one GPU</td><td>Hours per meta round + columns</td><td>Multi-day learning runs</td><td>A few GPU-hours</td></tr>
+      <tr><td>Best own-D1 gap, 5v5</td><td class="n">4.93% [4.86, 5.01]</td><td>n/a (no clear gain)</td><td>Not reliably measured</td><td class="n">2.06 pp [0.59, 3.52]</td></tr>
+      <tr><td>Main weakness</td><td>Neural regret plateau</td><td>Narrow, noisy menu</td><td>Inconsistent, poorly supervised values</td><td>Restricted leaf model, unproven compounding</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section id="glossary" class="band">
+<div class="wrap">
+  <div class="head">
+    <span class="tag" style="--c:var(--muted)">Glossary</span>
+    <h2>Terms used above</h2>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>Information set</h4><p>Your hand plus the public claim history: everything you know when deciding.</p></div>
+    <div class="card"><h4>Range</h4><p>A probability over a player's 246 possible hands, given the public history and their policy.</p></div>
+    <div class="card"><h4>PBS</h4><p>Public belief state: the history plus both players' ranges. Common knowledge.</p></div>
+    <div class="card"><h4>Regret matching</h4><p>Play each action in proportion to its positive accumulated regret.</p></div>
+    <div class="card"><h4>Linear averaging</h4><p>Weight iteration t's policy by t and by your own reach probability.</p></div>
+    <div class="card"><h4>O4 averaging</h4><p>Warm-started, annealed refit of the neural average network on the frozen strategy reservoir.</p></div>
+    <div class="card"><h4>Reservoir</h4><p>Fixed-size uniform sample of every strategy record ever written (algorithm R).</p></div>
+    <div class="card"><h4>Edge</h4><p>One sampled claim transition in a training traversal. "8M edges per update" is a budget.</p></div>
+    <div class="card"><h4>D1 attacker</h4><p>Picks CALL or the raise whose modelled reply-then-CALL is best, per hand, with exact beliefs.</p></div>
+    <div class="card"><h4>Own-D1 gap</h4><p>100% minus both seats' win rates against a D1 built for that exact policy.</p></div>
+    <div class="card"><h4>Iterate</h4><p>One CFR iteration's current policy. ReBeL agents secretly played a sampled one.</p></div>
+    <div class="card"><h4>Block</h4><p>A stretch of moves covered by one ReBeL solve, e.g. the four-ply opening.</p></div>
+    <div class="card"><h4>Frontier / leaf</h4><p>Where a search tree stops. Something must stand in for the rest of the game there.</p></div>
+    <div class="card"><h4>CALL baseline</h4><p>The exact value of calling right now. A floor on the actor's value at any leaf.</p></div>
+    <div class="card"><h4>Gadget</h4><p>A per-hand opt-out (take your bound) or enter (play the new tree) choice for the opponent at a re-solve.</p></div>
+    <div class="card"><h4>Bound</h4><p>The best the opponent's hand could get against our previous plan, carried into the next solve.</p></div>
+    <div class="card"><h4>Growth pass</h4><p>A quick solve to measure reach, then adding the most-reached branches to the tree.</p></div>
+    <div class="card"><h4>Teacher label</h4><p>Per-hand values from a deeper solve, used as training targets.</p></div>
+  </div>
+</div>
+</section>
+
+<footer><div class="wrap">
+  Sources: <code>docs/explainers/showdown_rank6_progress.md</code>, <code>neural_recipe_lessons_and_30_claim_plan.md</code>, <code>69_claim_neural_cfr_plus_recipe_and_lessons.md</code>, <code>hybrid_cfr_plus_explainer.html</code>; experiments <code>2026-10-31_13-00-00_2v5_four_claim_meta.md</code>, <code>2026-11-13_00-44-02_5v5_frozen_pairwise_matrix_and_precision.md</code>, <code>2026-11-16_20-45-00_5v5_baseline_neural_matrix_extension.md</code>, <code>2026-11-19_04-00-00_own_d1_search_policy_campaign.md</code>, <code>2026-11-15_23-21-58_5v5_call_teacher_learning.md</code>, <code>2026-11-21_13-10-49_sog_small_learning_studies.md</code>; code <code>scripts/pbs_sog.py</code>, <code>pbs_sog_matrix_value.py</code>, <code>pbs_sog_explicit_choice.py</code>, <code>pbs_sog_bayesian_choice.py</code>. Gaps are approximate-attacker lower bounds, not exact exploitability.
+</div></footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const tip=document.getElementById('tip');
+function showTip(evt,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(evt.clientX+14,window.innerWidth-270);tip.style.left=x+'px';tip.style.top=(evt.clientY+14)+'px';}
+function hideTip(){tip.style.opacity=0;}
+function bindTip(node,html){node.addEventListener('mousemove',e=>showTip(e,html));node.addEventListener('mouseleave',hideTip);node.addEventListener('click',e=>{showTip(e,html);setTimeout(hideTip,2600);});node.style.cursor='pointer';}
+function fmt(n){return n.toLocaleString('en-GB');}
+
+/* ---------- rows per depth ---------- */
+(function(){
+  const svg=document.getElementById('depthChart');if(!svg)return;
+  const lg=[0];for(let i=1;i<=69;i++)lg[i]=lg[i-1]+Math.log10(i);
+  const L=(n,k)=>lg[n]-lg[k]-lg[n-k];
+  const H=246, x0=60,x1=880,y0=250,y1=30, maxLog=23;
+  const bw=(x1-x0)/69;
+  const ys=v=>y0-(v/maxLog)*(y0-y1);
+  for(let t=0;t<=maxLog;t+=5){const y=ys(t);el('line',{x1:x0,x2:x1,y1:y,y2:y,class:'grid'},svg);el('text',{x:x0-8,y:y+4,'text-anchor':'end',class:'sm'},svg,'10^'+t);}
+  for(let d=0;d<69;d++){
+    const lv=L(69,d)+Math.log10(H);
+    const y=ys(lv);
+    const r=el('rect',{x:x0+d*bw+1,y:y,width:Math.max(bw-2,1),height:y0-y,rx:1.5},svg);
+    r.style.fill=d<=3?'var(--hy)':'var(--line)';
+    const exact=d<=4?fmt(Math.round(Math.pow(10,L(69,d)))*H):('about 10^'+lv.toFixed(1));
+    bindTip(r,'<b>Depth '+d+'</b><br>'+(d<=4?fmt(Math.round(Math.pow(10,L(69,d))))+' histories<br>':'')+exact+' rows'+(d<=3?'<br>tabular':''));
+  }
+  el('line',{x1:x0,x2:x1,y1:y0,y2:y0,class:'ln'},svg);
+  [0,4,10,20,34,50,68].forEach(d=>el('text',{x:x0+d*bw+bw/2,y:y0+18,'text-anchor':'middle',class:'sm'},svg,String(d)));
+  el('text',{x:(x0+x1)/2,y:y0+38,'text-anchor':'middle',class:'sm'},svg,'public depth (claims made so far)');
+  el('text',{x:x0+4*bw+8,y:ys(8.33)-8,class:'sm'},svg,'depth 4: 213M rows');
+})();
+
+/* ---------- O4 chart ---------- */
+(function(){
+  const svg=document.getElementById('o4Chart');if(!svg)return;
+  const rows=[
+    {l:'Online net only',lo:2,hi:5,t:'2–5× the exact average: few small noisy steps per update'},
+    {l:'Fresh fit to reservoir',v:2.30,t:'2.30× late in a long run: evicted history is lost'},
+    {l:'O4, 2M reservoir',v:1.2,t:'About 1.2×'},
+    {l:'O4, 8M reservoir',v:1.0,t:'Matches the exact average when compared by samples'}
+  ];
+  const x0=150,x1=440,max=5.5,sx=v=>x0+(v/max)*(x1-x0);
+  for(let t=0;t<=5;t++){el('line',{x1:sx(t),x2:sx(t),y1:20,y2:250,class:'grid'},svg);el('text',{x:sx(t),y:268,'text-anchor':'middle',class:'sm'},svg,t+'×');}
+  rows.forEach((r,i)=>{
+    const y=36+i*54;
+    el('text',{x:x0-10,y:y+16,'text-anchor':'end'},svg,r.l);
+    let rect;
+    if(r.lo){rect=el('rect',{x:sx(r.lo),y:y,width:sx(r.hi)-sx(r.lo),height:24,rx:4},svg);rect.style.fill='var(--warn)';rect.style.opacity=.75;el('rect',{x:x0,y:y+10,width:sx(r.lo)-x0,height:4},svg).style.fill='var(--line)';el('text',{x:sx(r.hi)-6,y:y+16,'text-anchor':'end',class:'mono'},svg,'2–5×').style.fill='var(--surface)';}
+    else{rect=el('rect',{x:x0,y:y,width:sx(r.v)-x0,height:24,rx:4},svg);rect.style.fill=i>=2?'var(--hy)':'var(--warn)';rect.style.opacity=i>=2?1:.75;el('text',{x:sx(r.v)+6,y:y+16,class:'mono'},svg,r.v.toFixed(r.v===1?1:2)+'×');}
+    bindTip(rect,'<b>'+r.l+'</b><br>'+r.t);
+  });
+  el('line',{x1:sx(1),x2:sx(1),y1:20,y2:250,class:'ln dash'},svg).style.stroke='var(--sg)';
+  el('text',{x:sx(1)+4,y:16,class:'sm'},svg,'exact average');
+  el('text',{x:x0,y:290,class:'sm'},svg,'69 claims: current policy 0.139 vs O4 average 0.084 (D1)');
+})();
+
+/* ---------- PBS figure ---------- */
+(function(){
+  const svg=document.getElementById('pbsFig');if(!svg)return;
+  el('text',{x:20,y:24,class:'ttl'},svg,'PBS = public history + both ranges');
+  const chips=['pair of 3s','pair of 5s','two pair 2s+4s','trips 3s'];
+  let x=20;chips.forEach((c,i)=>{const w=c.length*7.4+22;const r=el('rect',{x:x,y:40,width:w,height:28,rx:14,class:'box'},svg);r.style.stroke=i%2?'var(--muted)':'var(--rb)';el('text',{x:x+w/2,y:59,'text-anchor':'middle',class:'mono'},svg,c);x+=w+10;});
+  el('text',{x:x+6,y:59,class:'sm'},svg,'← claims so far (P1, P2, P1, P2)');
+  function bars(y,label,seed,col){
+    el('text',{x:20,y:y+30,class:'mono'},svg,label);
+    let s=seed;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
+    const n=82,w=(860-120)/n;
+    for(let i=0;i<n;i++){const base=Math.exp(-Math.pow((i-(seed%2?60:25))/16,2));const h=6+48*(0.25*rnd()+0.75*base);const r=el('rect',{x:120+i*w,y:y+56-h,width:w-1.2,height:h},svg);r.style.fill=col;r.style.opacity=.85;}
+    el('line',{x1:120,x2:860,y1:y+56,y2:y+56,class:'ln'},svg);
+  }
+  bars(80,'P1 range',7,'var(--rb)');
+  bars(150,'P2 range',4,'var(--muted)');
+  el('text',{x:120,y:224,class:'sm'},svg,'246 hands, grouped (low ranks → high, rank-high → quads)');
+})();
+
+/* ---------- averaging chart ---------- */
+(function(){
+  const svg=document.getElementById('avgChart');if(!svg)return;
+  const rows=[{l:'Explicit leaf regrets',v:0.000149,c:'var(--sg)'},{l:'Best choice each update',v:0.07836,c:'var(--warn)'},{l:'Modified average query',v:0.68544,c:'var(--warn)'}];
+  const x0=170,x1=440,lo=-4,hi=0,sx=v=>x0+((Math.log10(v)-lo)/(hi-lo))*(x1-x0);
+  for(let t=lo;t<=hi;t++){el('line',{x1:sx(Math.pow(10,t)),x2:sx(Math.pow(10,t)),y1:20,y2:190,class:'grid'},svg);el('text',{x:sx(Math.pow(10,t)),y:208,'text-anchor':'middle',class:'sm'},svg,t===0?'1':'1e'+t);}
+  rows.forEach((r,i)=>{const y=34+i*52;el('text',{x:x0-10,y:y+16,'text-anchor':'end'},svg,r.l);const b=el('rect',{x:x0,y:y,width:Math.max(sx(r.v)-x0,3),height:24,rx:4},svg);b.style.fill=r.c;el('text',{x:Math.min(sx(r.v)+6,x1-40),y:y+16,class:'mono'},svg,String(r.v));bindTip(b,'<b>'+r.l+'</b><br>local gap '+r.v);});
+  el('text',{x:x0,y:236,class:'sm'},svg,'Whole-game own-D1: explicit 5.29 pp vs best-choice 8.71 pp');
+})();
+
+/* ---------- results chart ---------- */
+(function(){
+  const svg=document.getElementById('resChart');if(!svg)return;
+  const R=[
+    {l:'CALL leaves only (128/seat)',v:11.97,lo:9.18,hi:14.76,c:'var(--muted)',t:'SoG search with exact CALL at every leaf, no learning'},
+    {l:'Neural net, 1,024 labels',v:30.49,lo:23.27,hi:37.72,c:'var(--rb)',t:'Two free value heads fitted to CALL-teacher labels'},
+    {l:'Neural net + query coverage',v:24.28,lo:19.28,hi:29.29,c:'var(--rb)',t:'Added counterfactual-only queries the collector had dropped'},
+    {l:'… + legal CALL floor',v:14.33,lo:9.67,hi:19.00,c:'var(--rb)',t:'Same weights; actor value forced ≥ CALL (old floor code had a rounding bug)'},
+    {l:'Fixed payoff table, no CALL option',v:75.18,lo:65.48,hi:84.88,c:'var(--warn)',t:'Converged locally (gap 0.0003) but played terribly'},
+    {l:'CALL-or-table, best choice each update',v:8.71,lo:4.61,hi:12.80,c:'var(--sg)',t:'Leaf choice recomputed instantly; average inconsistent'},
+    {l:'CALL-or-table, explicit regrets (256/seat)',v:5.12,lo:3.63,hi:6.61,c:'var(--sg)',t:'The initial leaf-game agent, normalized D1'},
+    {l:'Leaf-game cycle 3 (128/seat)',v:2.06,lo:0.59,hi:3.52,c:'var(--sg)',t:'Third learning update; 4,096 new labels'},
+    {l:'Hybrid 152k (256/seat)',v:4.89,lo:3.59,hi:6.19,c:'var(--hy)',t:'Same scorer as the lab rows. The tensor D1 with 1,048,576 games per seat gives 4.93% [4.86, 5.01]'}
+  ];
+  const x0=300,x1=860,max=40,sx=v=>x0+(Math.min(v,max)/max)*(x1-x0);
+  const top=30,rh=40;
+  for(let t=0;t<=max;t+=5){el('line',{x1:sx(t),x2:sx(t),y1:top-10,y2:top+R.length*rh,class:'grid'},svg);el('text',{x:sx(t),y:top+R.length*rh+18,'text-anchor':'middle',class:'sm'},svg,String(t));}
+  el('text',{x:(x0+x1)/2,y:top+R.length*rh+38,'text-anchor':'middle',class:'sm'},svg,'own-D1 gap, percentage points (lower is better)');
+  R.forEach((r,i)=>{
+    const y=top+i*rh+rh/2;
+    const hit=el('rect',{x:0,y:y-rh/2,width:900,height:rh,fill:'transparent'},svg);
+    el('text',{x:x0-12,y:y+4,'text-anchor':'end'},svg,r.l);
+    if(r.v>max){
+      const a=el('line',{x1:x1-60,x2:x1,y1:y,y2:y,class:'ln w2','marker-end':'url(#ar)'},svg);a.style.stroke=r.c;
+      el('text',{x:x1-66,y:y+4,'text-anchor':'end',class:'mono'},svg,'75.2 off scale');
+    }else{
+      const l=el('line',{x1:sx(r.lo),x2:sx(r.hi),y1:y,y2:y,class:'w2'},svg);l.style.stroke=r.c;l.style.strokeWidth=2.2;
+      const c=el('circle',{cx:sx(r.v),cy:y,r:6},svg);c.style.fill=r.c;c.style.stroke='var(--surface)';c.style.strokeWidth=2;
+      el('text',{x:sx(r.hi)+8,y:y+4,class:'mono'},svg,r.v.toFixed(2));
+    }
+    bindTip(hit,'<b>'+r.l+'</b><br>'+r.v.toFixed(2)+' pp ['+r.lo.toFixed(2)+', '+r.hi.toFixed(2)+']<br>'+r.t);
+  });
+})();
+
+/* ---------- leaf toy ---------- */
+(function(){
+  const svg=document.getElementById('leafPlot');const sl=document.getElementById('pStrong');if(!svg||!sl)return;
+  const x0=50,x1=500,y0=260,y1=20,sx=p=>x0+p*(x1-x0),sy=v=>y0-((v+1)/2)*(y0-y1);
+  for(let v=-1;v<=1.001;v+=0.5){el('line',{x1:x0,x2:x1,y1:sy(v),y2:sy(v),class:'grid'},svg);el('text',{x:x0-8,y:sy(v)+4,'text-anchor':'end',class:'sm'},svg,(v>0?'+':'')+v.toFixed(1));}
+  [0,.25,.5,.75,1].forEach(p=>el('text',{x:sx(p),y:y0+18,'text-anchor':'middle',class:'sm'},svg,Math.round(p*100)+'%'));
+  el('text',{x:(x0+x1)/2,y:y0+36,'text-anchor':'middle',class:'sm'},svg,'chance the opponent is strong');
+  const call=p=>1-2*p, wc=p=>0.2-0.5*p, scn=p=>0.6-0.2*p;
+  function line(f,col,dash){const l=el('line',{x1:sx(0),y1:sy(f(0)),x2:sx(1),y2:sy(f(1))},svg);l.style.stroke=col;l.style.strokeWidth=2.4;if(dash)l.style.strokeDasharray='6 5';return l;}
+  line(call,'var(--warn)',false);
+  line(wc,'var(--sg)',false);
+  line(scn,'var(--sg)',true);
+  const cur=el('line',{y1:y1,y2:y0,class:'ln dash'},svg);
+  const d1=el('circle',{r:5},svg),d2=el('circle',{r:5},svg),d3=el('circle',{r:5},svg);
+  d1.style.fill='var(--warn)';d2.style.fill='var(--sg)';d3.style.fill='var(--sg)';
+  el('text',{x:sx(.533)+4,y:sy(wc(.533))-10,class:'sm'},svg,'weak hand switches');
+  el('text',{x:sx(.222)+6,y:sy(scn(.222))+18,class:'sm'},svg,'strong hand switches');
+  function f2(v){return (v>=0?'+':'')+v.toFixed(2);}
+  function upd(){
+    const p=sl.value/100;document.getElementById('pStrongV').textContent=sl.value+'%';
+    cur.setAttribute('x1',sx(p));cur.setAttribute('x2',sx(p));
+    d1.setAttribute('cx',sx(p));d1.setAttribute('cy',sy(call(p)));
+    d2.setAttribute('cx',sx(p));d2.setAttribute('cy',sy(wc(p)));
+    d3.setAttribute('cx',sx(p));d3.setAttribute('cy',sy(scn(p)));
+    const c=call(p),w=wc(p),s=scn(p);
+    document.getElementById('wCall').textContent='CALL '+f2(c);document.getElementById('wCont').textContent='CONT '+f2(w);
+    document.getElementById('sCall').textContent='CALL '+f2(c);document.getElementById('sCont').textContent='CONT '+f2(s);
+    const wp=document.getElementById('wPick'),sp=document.getElementById('sPick');
+    wp.textContent=c>w?'→ calls':'→ continues';wp.className='choice '+(c>w?'c':'k');
+    sp.textContent=c>s?'→ calls':'→ continues';sp.className='choice '+(c>s?'c':'k');
+  }
+  sl.addEventListener('input',upd);upd();
+})();
+
+/* ---------- two-table toy ---------- */
+(function(){
+  const svg=document.getElementById('twoPlot');const sl=document.getElementById('qBluff');if(!svg||!sl)return;
+  const x0=50,x1=440,y0=210,y1=20,sx=q=>x0+q*(x1-x0),sy=v=>y0-((v+1)/2)*(y0-y1);
+  for(let v=-1;v<=1.001;v+=0.5){el('line',{x1:x0,x2:x1,y1:sy(v),y2:sy(v),class:'grid'},svg);el('text',{x:x0-8,y:sy(v)+4,'text-anchor':'end',class:'sm'},svg,(v>0?'+':'')+v.toFixed(1));}
+  [0,.25,.5,.75,1].forEach(q=>el('text',{x:sx(q),y:y0+18,'text-anchor':'middle',class:'sm'},svg,Math.round(q*100)+'%'));
+  el('text',{x:(x0+x1)/2,y:y0+38,'text-anchor':'middle',class:'sm'},svg,'share of my range that is a bluff');
+  const qs=0.4/1.7;
+  const a=el('line',{x1:sx(0),x2:sx(qs),y1:sy(.5),y2:sy(.5)},svg);a.style.stroke='var(--sg)';a.style.strokeWidth=2.6;
+  const b=el('line',{x1:sx(qs),x2:sx(1),y1:sy(-.8),y2:sy(-.8)},svg);b.style.stroke='var(--warn)';b.style.strokeWidth=2.6;
+  el('line',{x1:sx(qs),x2:sx(qs),y1:sy(.5),y2:sy(-.8),class:'ln dash'},svg);
+  el('text',{x:sx(0)+6,y:sy(.5)-8,class:'sm'},svg,'opponent backs off (M1)');
+  el('text',{x:sx(qs)+6,y:sy(-.8)-8,class:'sm'},svg,'opponent challenges (M2)');
+  const dot=el('circle',{r:6},svg);
+  function upd(){
+    const q=sl.value/100;document.getElementById('qBluffV').textContent=sl.value+'%';
+    const m1=0.3+0.2*q,m2=0.7-1.5*q,ch=m2<m1;
+    const v=ch?-0.8:0.5;
+    document.getElementById('oPick').textContent=ch?'challenges (M2)':'backs off (M1)';
+    document.getElementById('bVal').textContent=(v>=0?'+':'')+v.toFixed(2);
+    dot.setAttribute('cx',sx(q));dot.setAttribute('cy',sy(v));dot.style.fill=ch?'var(--warn)':'var(--sg)';
+  }
+  sl.addEventListener('input',upd);upd();
+})();
+})();
+</script>

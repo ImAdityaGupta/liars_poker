@@ -1,0 +1,496 @@
+{
+  "utc": "2026-11-20T13:41:36Z",
+  "before_manifest_sha256": "8ed480f94f3d851061c2d06a59198cea4c6eca91d6f0ccd2cdefef4904c03eae",
+  "changed_files": [
+    "pbs_repair_search.py",
+    "run_pbs_repair_campaign.py"
+  ],
+  "tests": 25,
+  "full_position": {
+    "passed": true,
+    "records": [
+      {
+        "case": "H152_p1_0010",
+        "repeat": 0,
+        "seconds": 65.49145884299651,
+        "edges": 969112,
+        "hands": [
+          220,
+          218
+        ],
+        "peak_allocated_gib": 13.584719181060791,
+        "peak_reserved_gib": 20.8984375,
+        "released_allocated_gib": 1.7827391624450684
+      }
+    ]
+  },
+  "native_stress": {
+    "passed": true,
+    "records": [
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 0,
+        "seconds": 1.2148076589219272,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.1706562042236328,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 1,
+        "seconds": 0.5845989580266178,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 2,
+        "seconds": 0.5796751347370446,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 3,
+        "seconds": 0.5789877641946077,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 4,
+        "seconds": 0.568453636020422,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 5,
+        "seconds": 0.5735115599818528,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 6,
+        "seconds": 0.5603440012782812,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 7,
+        "seconds": 0.6036986513063312,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 8,
+        "seconds": 0.5698092579841614,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 9,
+        "seconds": 0.5626996820792556,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 10,
+        "seconds": 0.564545214176178,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 11,
+        "seconds": 0.5931437541730702,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 12,
+        "seconds": 0.5993847791105509,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 13,
+        "seconds": 0.5898617310449481,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 14,
+        "seconds": 0.5647971937432885,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 15,
+        "seconds": 0.5724897091276944,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 16,
+        "seconds": 0.5831062467768788,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 17,
+        "seconds": 0.5664762547239661,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 18,
+        "seconds": 0.574276499915868,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 19,
+        "seconds": 0.6278751790523529,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 20,
+        "seconds": 0.5670032859779894,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 21,
+        "seconds": 0.5842674779705703,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 22,
+        "seconds": 0.6038393117487431,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 23,
+        "seconds": 0.5843172976747155,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 24,
+        "seconds": 0.5639295433647931,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 25,
+        "seconds": 0.5954241058789194,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 26,
+        "seconds": 0.6003027791157365,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 27,
+        "seconds": 0.5828526169061661,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 28,
+        "seconds": 0.558924209792167,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 29,
+        "seconds": 0.6315680216066539,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 30,
+        "seconds": 0.6329373922199011,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      },
+      {
+        "case": "GSG_SHORT_p1_0010",
+        "repeat": 31,
+        "seconds": 0.6330271428450942,
+        "edges": 2047,
+        "hands": [
+          136,
+          162
+        ],
+        "peak_allocated_gib": 0.17127370834350586,
+        "peak_reserved_gib": 0.21484375,
+        "released_allocated_gib": 0.10339975357055664
+      }
+    ]
+  },
+  "explanation": "No policy arithmetic, data, model, recipe or seeds changed. Stop after exporting the selected pre-update policy; synchronize and release graph/workspace ownership; reuse warm-up stream.",
+  "native_cause": "Original SIGSEGV was not reproduced. The subsequent OOM was reproduced and fixed. Native recovery is bounded to one fresh-process retry per phase.",
+  "queue_sha256": "5a5fdd25a1203d1a84128de7caed8c9b299937a0a22772adfc4942017f20bd37",
+  "result_hashes": {
+    "GSG_SHORT_p1_0000.json": "80d05d5fa58dae170223fbf9df0f0e3c4fcbaaa5b55667ca93ff051e4aeabc54",
+    "GSG_SHORT_p1_0001.json": "52ea14c7b5a81a539316047a641b8de26e4affb0fce34aa664c61757813a4e2b",
+    "GSG_SHORT_p1_0002.json": "5b93c2eda00c809ec8dc3e719e76e80ad5533f79285e5c6470edf1e166b72b88",
+    "GSG_SHORT_p1_0003.json": "08b12982a8253b2aa800fdd817c82f81374e927c00ec7995d97313a3a600beaa",
+    "GSG_SHORT_p1_0004.json": "30e49b5468ced35b04468ee7562f68bbc7eb724f86746a2bf3c010ecb70513a6",
+    "GSG_SHORT_p1_0005.json": "47d2a67af4c3b7e2e0c32664eda8f5ec3229657b129574eae3f65108f2eaf62e",
+    "GSG_SHORT_p1_0006.json": "74a2a5eac27f791158b7b7963c125853599377825c4ccb5ebbf3a93fdfec5b81",
+    "GSG_SHORT_p1_0007.json": "d9f6ae97b67dee7854ad812c6284f7ca8f3f090a912c99ca250ccc7c15055d72",
+    "GSG_SHORT_p1_0008.json": "60214d6f18897e38cbecde9d4f544d2d9f928d2c61e9d4fa31bf1c6ff4e8b94b",
+    "GSG_SHORT_p1_0009.json": "d09c4efd61d86e729dacf8bdb2b8e9d9d75a3d27bd06bbad981844dd683d3657",
+    "GSG_SHORT_p1_0010.json": "d56595dd8def7c81939b4a0fb98df3fa1a1b898bf54ed2000fdbffb07aa99710",
+    "GSG_SHORT_p2_0000.json": "d361144ff2c939e9a767a628340295f89659d47e321e26560631308b51fd5743",
+    "GSG_SHORT_p2_0001.json": "d4c6853ee4e26197e8fe5840b559859382296950e3e90512923ff4bb4e5d60a4",
+    "GSG_SHORT_p2_0002.json": "bec58a4a4aeb295db66f0f8732698023ab8dda7087c8fa5ee50451eb6cecf0d9",
+    "GSG_SHORT_p2_0003.json": "3b3af0b4b73afbecde3cb19f5fd3066e7b830d2b6483306002acf92cf8b08f0e",
+    "GSG_SHORT_p2_0004.json": "6e50cefafabbef7f3c7919d0d452661748d25a6c2dd74e3c26531455f8befd5a",
+    "GSG_SHORT_p2_0005.json": "9c013f8aa047e22807a9ae4b1206e18d81a2eef5d8435e75081f530ba074bbb9",
+    "GSG_SHORT_p2_0006.json": "885140c4c46524f214ddb1542c6b82670fe5e4b8f86751b97e9967ee26bfeab7",
+    "GSG_SHORT_p2_0007.json": "b4a9ed4ddfa28ea373a49a9f2c1f53124443e98e1397045c8580e1192f0f7a92",
+    "GSG_SHORT_p2_0008.json": "03632f49da1c46294e4237d45a650601d931ee2ef61d56cb2383cebdde14ea19",
+    "GSG_SHORT_p2_0009.json": "03b709c2b7eef0d088d29ddb77441dd87e0a8640b9f97fde31906f8b0a145b0e",
+    "GSG_SHORT_p2_0010.json": "36df5fe79f885061050a533e409c073a9210175f7a1e20a25a7d1abc255e3322",
+    "H152_p1_0000.json": "eb2c9dbaa44b9a58b7bc28f1fbd6367e23d8651bcb74a2fae12f0595f611b6ae",
+    "H152_p1_0001.json": "6b6f0784e417a0aea40c2a95580c45587658b6a96f130f70b9fb657df3947c97",
+    "H152_p1_0002.json": "45caefd69ae727e5c08406b1931ff479a298f4c223b8ecfc8ae6f1178b3d20c8",
+    "H152_p1_0003.json": "42eeda38be7be235d5b93f1edc7518127974ddd888c7bc9b6be676a85227cc79",
+    "H152_p1_0004.json": "8a6152fbd522684adc7c6925be2cd5c6ad4ce666c53303926b7dc5bb5c5e089c",
+    "H152_p1_0005.json": "35f206ab97f9942a58f082ccca22b889851e81b1a48461b65d7f65fc8145c78d",
+    "H152_p1_0006.json": "3110c0bcdd221188325d9d53bf2e3bbca8cb2383335af87cc1d7880ed2936f1d",
+    "H152_p1_0007.json": "3aa3f05295bd5a7f8e56da2e3608787e156be6c32321142618668f0b07ebf61f",
+    "H152_p1_0008.json": "a7f5ddcc7ee0ca780a1b383f08e12b3114080bf8a16308b77fbadf85f7377705",
+    "H152_p1_0009.json": "e6fa547793d1293ed9dba37de22296e2eb7ed1bc3710abf21a62603f2b0c8588",
+    "H152_p2_0000.json": "ec15be0667f2ae1e6a0c9de7a558c646f2ca041ef726f49ec5f64e76c2fea2bf",
+    "H152_p2_0001.json": "3048bc25a8e89a34724758f575ed5090dc83d8ba04ba518da50572a6c4a5a194",
+    "H152_p2_0002.json": "4c05a0056eec5288b97041bbe48da68efc23bb6f970f3512c00085d3c2a9df11",
+    "H152_p2_0003.json": "77c891db38520947ad371281dbdb046cbd5efd71c91dd3a34b48ad47477f8618",
+    "H152_p2_0004.json": "ddc3fd68d506cd4c9d84d80a71a5afc8507789be1891db1843771195459203bc",
+    "H152_p2_0005.json": "5ba576a81051032545c01e00098c007a188acecde8fbc3db6daebb9b1f41d678",
+    "H152_p2_0006.json": "b94b5abb8168072140a0486f177bd5da39670867c336e55145d51b2873f78094",
+    "H152_p2_0007.json": "0050ae193882b8591226d4927667bb4488e18b4ee334a24ce7bb86c545c9adb5",
+    "H152_p2_0008.json": "896961166dc0d55e8cf4ceba839c0aba40c480fec261f6142e6974925cc7f9e9",
+    "H152_p2_0009.json": "4a822caab83cfb0d75ee6237b449a68096b5a1545b080495e18b1441863b8af3"
+  },
+  "applied": true
+}

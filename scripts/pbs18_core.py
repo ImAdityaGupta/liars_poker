@@ -73,7 +73,7 @@ class Tree:
         self.parent=idx(parent);self.child=idx(child);self.column=idx(column)
         self.lasts=idx(lasts);self.actors=idx(acts);self.boundary=idx(self.boundary)
         self.e=len(parent)
-        self.degrees=torch.bincount(self.parent,minlength=self.n).float()
+        self.degrees=torch.bincount(self.parent,minlength=self.n).to(deal.dtype)
         self.offsets=torch.cat((self.degrees.new_zeros(1),self.degrees.cumsum(0)[:-1])).long()
         self.uniform=(1/self.degrees[self.parent]).view(1,-1,1).expand(1,-1,self.h)
         self.call_u=[];self.shared_calls=shared_calls;self.call_groups=[]

@@ -1,0 +1,53 @@
+{
+  "scores": {
+    "learned_gsg_o4096_m2048_v2 / H152 / P1": {
+      "n": 30,
+      "win_percent": 49.9142693155556,
+      "ci95": [
+        48.67274313644096,
+        51.15579549467025
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / GSG_SHORT / P1": {
+      "n": 30,
+      "win_percent": 66.22393424155268,
+      "ci95": [
+        55.17881410114516,
+        77.26905438196022
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / GSG_SHORT / P2": {
+      "n": 30,
+      "win_percent": 49.50558437147941,
+      "ci95": [
+        48.11519852863756,
+        50.89597021432125
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / H152 / P2": {
+      "n": 29,
+      "win_percent": 48.98904173701298,
+      "ci95": [
+        47.798277160154576,
+        50.17980631387139
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / FRESH_SHORT / P1": {
+      "n": 16,
+      "win_percent": 46.322133455914106,
+      "ci95": [
+        40.55782071278008,
+        52.08644619904813
+      ]
+    },
+    "learned_gsg_o4096_m2048_v2 / FRESH_SHORT / P2": {
+      "n": 16,
+      "win_percent": 47.861382844752264,
+      "ci95": [
+        46.23157196097794,
+        49.49119372852659
+      ]
+    }
+  },
+  "scope": "Complete rebuilt policy. Short-model attackers are legal restricted attacks, not full own-D1. H152 is a fixed-opponent match."
+}

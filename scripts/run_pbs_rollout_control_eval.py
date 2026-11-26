@@ -43,15 +43,16 @@ def score(data,columns,coefficients):
         balanced_half_width_pp=radius,balanced_observation_variance=sum(s['variance'] for s in seats)/4)
 
 
-def fit_methods(data,old):
+def fit_methods(data,old,counts=(4,16,64)):
     columns={'raw':[],'existing_frozen':[0,1],'existing_refit':[0,1]}
-    for i,n in enumerate((4,16,64),2):
+    for i,n in enumerate(counts,2):
         columns[f'rollout_{n}']=[i];columns[f'combined_{n}']=[0,1,i]
     methods={}
     for name,ix in columns.items():
         co=[[0.],[0.]] if not ix else old if name=='existing_frozen' else [
             fit_coefficients(data['scores'][s],np.array(data['controls'][s])[:,ix]) for s in (0,1)]
-        methods[name]=dict(columns=ix,coefficients=co,pilot=score(data,ix,co))
+        methods[name]=dict(columns=ix,coefficients=co,pilot=score(data,ix,co),
+            calibration_trajectories_per_seat=data['trajectories_per_seat'])
     return methods
 
 
@@ -138,15 +139,42 @@ def main(a):
         panels=torch.load(out/'smoke_panels.pt',weights_only=False,map_location='cpu')
         atomic_json(out/'tuning.json',benchmark_panels(op,t,panels,log))
     tuning=json.loads((out/'tuning.json').read_text());best=tuning['best']
-    methods=None;summary=dict(manifest=manifest,tuning=tuning)
-    for stage,count,base_seed in (('pilot',256,manifest['seed_pilot']),('confirmation',512,manifest['seed_confirmation'])):
+    # Extend baseline precision using a SEPARATE calibration pool, selected
+    # before any confirmation pool completed. Keep original pilot coefficients.
+    counts=(4,16,64,256,1024)
+    extension=json.loads((out/'baseline_extension.json').read_text())
+    extension.update(rollout_counts=list(counts),seed_calibration=811103709,
+        driver_sha256=sha(__file__),max_rollout_rows_per_chunk=131072)
+    atomic_json(out/'baseline_extension.json',extension)
+    if not (out/'high_count_tuning.json').exists():
+        panels=torch.load(out/'smoke_panels.pt',weights_only=False,map_location='cpu')
+        costs={}
+        for count in counts:
+            sampler=HybridRolloutControls(op,t,counts=(count,),seed=993,
+                action_chunk=min(best['action_chunk'],131072//count),inference_rows=best['inference_rows'])
+            for panel in panels.values():
+                panel={k:(v.to(t.device) if torch.is_tensor(v) else v) for k,v in panel.items()}
+                for k,v in list(panel.items()):
+                    if torch.is_tensor(v):panel[k]=v.repeat((8,)+(1,)*(v.ndim-1))
+                    elif k=='histories':panel[k]=v*8
+                sampler.baselines(**panel)
+            costs[str(count)]=sampler.stats()
+            log(kind='high_count_probe',count=count,result=costs[str(count)])
+        atomic_json(out/'high_count_tuning.json',dict(costs=costs,scope='replicated saved panels; projected standalone costs'))
+    high_tuning=json.loads((out/'high_count_tuning.json').read_text())
+    methods=None;summary=dict(manifest=manifest,tuning=tuning,baseline_extension=extension,high_count_tuning=high_tuning)
+    stages=(('pilot',256,manifest['seed_pilot']),('pilot_high',128,extension['seed_calibration']),
+        ('confirmation',512,manifest['seed_confirmation']))
+    for stage,count,base_seed in stages:
         records=[]
         for i in range(count//128):
             path=out/f'{stage}_{i:03d}.json'
             if path.exists():record=json.loads(path.read_text())
             else:
-                engine=search();extra=HybridRolloutControls(op,t,seed=base_seed+500000003+10000019*i,
-                    action_chunk=best['action_chunk'],inference_rows=best['inference_rows'],capture=True)
+                stage_counts=(4,16,64) if stage=='pilot' else counts
+                engine=search();extra=HybridRolloutControls(op,t,counts=stage_counts,seed=base_seed+500000003+10000019*i,
+                    action_chunk=min(best['action_chunk'],131072//max(stage_counts)),
+                    inference_rows=best['inference_rows'],capture=True)
                 log(kind='pool_start',stage=stage,pool=i+1,pools=count//128,round=manifest['round'])
                 def progress(**kw):log(stage=stage,pool=i+1,pools=count//128,**kw)
                 record=evaluate_claim_order(engine,op,128,progress,updates=4096,seed=base_seed+10000019*i,
@@ -166,12 +194,18 @@ def main(a):
             methods=fit_methods(data,manifest['old_coefficients']);summary.update(methods=methods,pilot_seconds=data['seconds'])
             atomic_json(out/'coefficients.json',methods);atomic_json(out/'results.json',summary)
             log(kind='pilot_coefficients_frozen',methods=methods)
+        elif stage=='pilot_high':
+            new_methods=fit_methods(data,manifest['old_coefficients'],counts)
+            methods.update({name:m for name,m in new_methods.items() if name.endswith(('_256','_1024'))})
+            summary.update(methods=methods,extra_calibration_seconds=data['seconds'])
+            atomic_json(out/'coefficients.json',methods);atomic_json(out/'results.json',summary)
+            log(kind='extended_coefficients_frozen',methods=methods)
         else:
             no_extra=data['seconds']-data['extra_seconds']
             baseline_var=summary['confirmation']['existing_frozen']['balanced_observation_variance']
             for name,res in summary['confirmation'].items():
-                n=next((str(k) for k in (4,16,64) if name.endswith('_'+str(k))),None)
-                extra_cost=0 if n is None else data['extra_seconds']*tuning['costs'][n]['seconds']/tuning['costs']['64']['seconds']
+                n=next((str(k) for k in counts if name.endswith('_'+str(k))),None)
+                extra_cost=0 if n is None else data['extra_seconds']*high_tuning['costs'][n]['seconds']/high_tuning['costs']['1024']['seconds']
                 total=no_extra+extra_cost
                 res.update(projected_standalone_seconds=total,variance_ratio_vs_existing=baseline_var/res['balanced_observation_variance'],
                     projected_information_per_second_ratio=no_extra*baseline_var/(total*res['balanced_observation_variance']),

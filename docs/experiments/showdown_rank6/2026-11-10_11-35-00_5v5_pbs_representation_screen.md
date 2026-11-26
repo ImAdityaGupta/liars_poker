@@ -1,5 +1,342 @@
 # 5v5 PBS representation screen and continued learning
 
+## One-hour continuation-baseline exploration (23:40-00:24 UTC, complete)
+
+User authorized a bounded exploration before deciding on the overnight run.
+GPU B is reserved for this screen; GPU A's learner is unchanged. B's original
+round-30 checkpoint and replay remain read only, with its PAUSE marker intact.
+
+### Hypothesis and construction
+
+The previous compact baseline solved each latest-claim state with CALL at its
+shallow frontier, then evaluated the resulting fixed policy to the end. The
+new baseline constructs policies in descending claim order: its depth-two
+local solves use the already constructed deeper suffix at their frontier.
+Each local root uses uniform likelihood factors and the physical deal matrix.
+Save the root policy for every own hand, and exactly back up the resulting
+fixed continuation pair.
+
+This remains a simplified last-claim policy, not a full-game equilibrium.
+In particular, a local solve's second-action policy is not stored: play at
+that later state uses its separately saved root policy. There is no claimed
+monotonic improvement guarantee from the backward construction.
+
+The exact P1 payoff tables, including chance/blocker weights, occupy
+33,888,960 bytes (32.32 MiB): actor x 70 states x 246 x 246 hands. Their
+contraction with fresh likelihood factors supplies both players' conditional
+values at a PBS. No rollout or local solve is required to query this frozen
+baseline. Both hands are used to score fixed policies; neither policy observes
+the opponent's private hand.
+
+### Prespecified fitting comparison
+
+- Reuse the exact B30 split from the small model-family screen: 16,384 train,
+  1,024 validation, 2,048 test PBS. No new labels or opponent matches.
+- Two seeds, matched minibatch streams, batch 1,024, Adam 1e-4, weighted MSE.
+  Cold fits: up to 24,000 updates or 240 seconds, validation selection every
+  500 updates. Warm fits: up to 8,000 updates. Save curves and selected steps.
+- Cold candidates: CALL reference; old-policy residual; backward-policy
+  residual; CALL residual with backward-policy values as additional inputs.
+  Both policy-input variants retain exact CALL inputs. Existing-input weights
+  are matched at initialization; the new input columns start at zero.
+- Warm comparison: B30 with extra fitting versus B30 with zero-initialized
+  continuation inputs and the same extra fitting. Retain the trained function
+  at initialization; do not mistake a cold-versus-warm difference for a
+  baseline benefit. Warm comparisons retain B30's historical selection caveat.
+- Report full-vector held-out error, both seats, ordinary/query positions,
+  claim blocks and concentrated ranges. These are bootstrap-target errors,
+  not exact game values or exploitability measurements.
+- Measure complete 256-update local solves at latest claims -1, 24 and 50,
+  batches 8, 16 and 128 respectively, refresh-4. Measure baseline contractions
+  inside search with changing beliefs; do not time cached PBS lookups alone.
+
+### Correctness and isolation
+
+`tests/test_pbs_continuation_baseline.py` compares the fixed-policy backup to
+an independently expanded small game tree, checks conditional values and
+blocker handling, and verifies unchanged warm predictions after adding inputs.
+The GPU driver compares grouped contractions to direct PBS evaluation, checks
+both actors and sparse ranges, and compares eager and captured search. Full
+float32 establishes numerical parity; production timing uses the existing
+matmul precision. A tiny smoke exercises all fit and serialization paths.
+
+Code: `scripts/pbs_continuation_baseline.py` and
+`scripts/probe_pbs_continuation_baselines.py`. Output:
+`artifacts/pbs55_baselines_20261110`. No production learner source is changed,
+and no overnight learner is automatically launched by this finite screen.
+
+### Completed 16k-position comparison and runtime checks
+
+The initial screen completed at 00:11:27 UTC after 20.4 minutes. Values below
+are means across two fitting seeds; every model uses the same 2,048 test PBS.
+
+| Cold model | Test RMSE | Relative to CALL |
+|---|---:|---:|
+| CALL residual | **0.12801** | reference |
+| Old fixed-policy residual, with CALL inputs retained | 0.13368 | 4.43% higher error |
+| Backward fixed-policy residual, with CALL inputs retained | 0.13366 | 4.41% higher error |
+| CALL residual + backward-policy inputs | 0.13019 | 1.70% higher error |
+
+Both warm alternatives, in both seeds, selected update zero: the unchanged
+B30 network, test RMSE 0.09501. Additional fitting on the small subset did not
+improve validation error. This does not establish that either architecture is
+at its eventual ceiling. In particular, cold training uses only a subset of
+the available replay, and warm validation was initially checked every 500
+updates. The full-data checks below address these specific limitations.
+
+![Baseline fitting and timing comparison](../../figures/pbs55_continuation_baselines_20261110.png)
+
+![Baseline fitting curves](../../figures/pbs55_continuation_baseline_curves_20261110.png)
+
+The code optimization reduced additional-input overhead from 16-18% to
+7-8%. Timings are **per batch of complete 256-update local solves**, excluding
+one-time graph capture, not per decision/game:
+
+| Root (last-claim index) | Batch | CALL | CALL + policy inputs | Replace baseline |
+|---|---:|---:|---:|---:|
+| Opening (-1) | 8 | 0.952 s | 1.023 s (+7.4%) | 1.116 s (+17.2%) |
+| 24 | 16 | 0.736 s | 0.792 s (+7.6%) | 0.863 s (+17.3%) |
+| 50 | 128 | 0.959 s | 1.027 s (+7.1%) | 1.115 s (+16.3%) |
+
+All use refresh-4 and production matmul precision. Both actors' full-float
+grouped-versus-direct counterfactual discrepancies were below 6e-9. Eager
+versus captured values matched exactly in the checked solves. Skipping unused
+auxiliary-input contractions also produced exactly identical checked values.
+Baseline replacement always continues to recompute its offset using current
+beliefs; only the auxiliary input calculations are skipped between refreshes.
+
+### Follow-up decisions during the bounded exploration
+
+The initial real baseline errors were CALL 0.38119, old policy 0.32207,
+backward policy 0.32192. Backward construction alone barely changed this
+metric. The first completed CALL fit had training-subset RMSE 0.06121 versus
+held-out 0.12846, indicating a substantial generalization gap on the selected
+16k training positions. This is not evidence of a fundamental network ceiling.
+
+To address that limitation, queue a second matched comparison using **all
+89,159 eligible training groups**, with the original 1,024 validation and
+2,048 test positions unchanged. Test CALL versus CALL+backward-policy inputs,
+two seeds, the same 24k-update/240-second cap. No new targets are generated.
+This follow-up is in `artifacts/pbs55_baselines_20261110/full_data`.
+
+A short full-data warm comparison is also queued in `full_warm`: two seeds,
+2,000 updates, checking 50/100/200/300 updates before the ordinary 500-update
+cadence. It uses the same MSE loss and LR as the initial screen. This checks
+whether the first warm test missed a short improvement or lost one through
+restricting the training data. All models still select using validation only.
+
+The first full search timings showed 16-18% overhead. For the additional-input
+version, the policy value is needed only on neural refresh updates: skipping
+the unused intervening contractions preserves the deployed function exactly.
+The replacement-offset version still requires fresh policy values every
+update. A separate finite timing job checks that optimization against the
+always-fresh implementation for both actors before measuring its throughput;
+it also precomputes the constant signed CALL matrices. Its output is
+`artifacts/pbs55_baselines_20261110/optimized_timing`. The original benchmark
+and its source files remain preserved. All jobs share the same GPU lock.
+
+### Full-data results and longer fitting
+
+The all-training-group comparison completed in 6.9 minutes; the finer warm
+comparison took 82.7 seconds. Both use the same held-out positions as before.
+The following are means over two seeds:
+
+| Initialization / training pool | CALL test RMSE | CALL + continuation inputs | Interpretation |
+|---|---:|---:|---|
+| Cold / 16,384 PBS | 0.12801 | 0.13019 | Additional inputs worse |
+| Cold / 89,159 PBS | 0.10882 | 0.10719 | Additional inputs 1.50% lower test error |
+| Warm B30 / 89,159 PBS | **0.09211** | 0.09309 | CALL-only extra fitting better |
+
+The cold full-data validation means were effectively tied: CALL 0.10898,
+additional inputs 0.10900. The warm models selected update 1,500 for both CALL
+seeds, and 1,500/500 for the two additional-input seeds. Frozen B30 before
+extra fitting was approximately 0.09501 on the same test set. These warm
+results still have the source model's historical validation-selection caveat.
+
+![Effect of training-data coverage](../../figures/pbs55_baseline_data_volume_20261110.png)
+
+Using all available training groups reduced cold CALL test error by about
+15% at the same 24k-update cap. **This demonstrates a limitation of our small
+saved-data screen, not that the production learner only used 16k positions.**
+The production run already uses a larger replay and carries learned weights
+across rounds. It does not establish that collecting 5x more new positions
+would give a comparable production-strength gain.
+
+Since the full-data cold fits were still improving at the cap, give the first
+prespecified seed's two selected models an additional bounded fitting phase:
+fresh Adam at 3e-5, at most 60k additional updates or 180 seconds per model,
+the same validation selection and 6k-update patience. This was a matched
+refitting phase from saved weights, **not an optimizer-state resume**.
+
+| Additional fit from selected full-data model | Validation RMSE | Test RMSE | Selected / attempted additional updates |
+|---|---:|---:|---:|
+| CALL | **0.10479** | **0.10520** | 31,000 / 31,500 |
+| CALL + continuation inputs | 0.10778 | 0.10566 | 2,500 / 8,500 |
+
+CALL reached its time cap; the additional-input model stopped for validation
+patience. Thus the small early test advantage of extra inputs did not persist
+in this longer paired fit. This is one seed and a finite budget, not an
+asymptotic convergence claim. The phase finished at 00:24:11 UTC in 236 seconds.
+
+### Decision after the exploration
+
+Retain the exact CALL baseline for the next production run. We have not found
+a consistent fitted-error gain from these fixed-policy baselines, and they
+add 7-8% runtime as inputs or 16-18% as a replacement offset. No playing
+strength or exploitability gain was measured: this exploration generated no
+new matches or search labels.
+
+The compact construction and runtime are usable for future baselines. A
+plausible limitation of this particular baseline is that its actions were
+constructed under full-support reference beliefs: its values respond exactly
+to new PBS weights, but the underlying fixed policy does not adapt to those
+weights. This is an interpretation, not something the fitting screen proves.
+
+All finite jobs exited. B's original training PAUSE remains and the GPU is
+idle; A's learner was not changed. No overnight learner was launched. Small
+metrics, logs, manifests and the full-data split were downloaded in a verified
+343,589-byte archive at
+`artifacts/pbs55_baselines_20261110/final_results.tar.gz`, SHA256
+`f83b555330357a024ea2cab52dc35c2ce5d453537c7c4aa303ff40281ef709e8`.
+Fitted models and baseline tables remain on B. Plots are reproducible with
+`scripts/plot_pbs_continuation_baselines.py`.
+
+## Follow-up: saved-data model families and input removal (23:00 UTC, complete)
+
+User authorized a small comparison of regression, trees and neural residuals,
+and an explanation of the full joint belief. The interactive local visual is
+[PBS joint beliefs](../../explainers/pbs_joint_beliefs.html). It shows both a
+physical-card toy example and the actual 246 x 246 joint matrix, its marginals,
+conditional beliefs, and the incorrect independent-marginal product.
+
+The finite screen completed on GPU B in **216 seconds**, leaving GPU A learning.
+Source is B's paused round-30 resumable checkpoint. Output:
+`artifacts/pbs55_saved_models_20261110`; driver:
+`scripts/screen_pbs_saved_models.py`. The checkpoint is read only; no new
+search targets, matches or continuation-policy tables are generated.
+
+### Prespecified comparison
+
+- 16,384 training, 1,024 validation and 2,048 test PBS groups, sampled from saved
+  B-generated/refreshed rows. Group identical and seat-symmetric positions;
+  retain the newest label and keep any original validation group out of train.
+  Partition those original held-out groups into validation and reserved test.
+- Every selected PBS gets equal metric weight; both players get equal weight.
+  Hand weights are 90% blocker-corrected posterior plus 10% counterfactual
+  coverage. All reported final metrics integrate all 246 hands per player.
+- References: exact CALL and frozen B30. B30 has extensive prior training and
+  used the original validation set for selection; it is a context reference,
+  not a fresh-model comparison with equal training history.
+- Cold vector MLPs: all 1,602 B inputs; remove 492 full marginal inputs; remove 492
+  likelihood inputs. Retain CALL inputs, rank summaries, exact blocker
+  arithmetic, both output heads, and bounded zero-sum projection in each.
+- Ridge regression; ridge plus a vector MLP residual; shared scalar MLP;
+  CUDA boosted trees with maximum depths 4 and 6. These search model classes,
+  not additional depth in the game tree.
+- Scalar models receive the full 1,602 PBS inputs plus 65 explicit seat/hand/
+  claim-relative features. They share 262,144 sampled hand rows (8 hands per
+  seat per training PBS), sampled with the same hand weighting. The shared
+  scalar MLP controls for the sampled-row representation used by the trees.
+  Vector MLPs integrate every hand during fitting; this training-data
+  difference must not be attributed entirely to model class.
+- Neural fits: one seed, Adam 1e-4, MSE, at most 8,000 updates or 120 seconds
+  (checked every 250 updates), validation checkpoint selection. This differs
+  from the production Huber objective. Ridge tunes five regularizers on
+  validation. Trees use at most 400 rounds or 120 seconds and validation early
+  stopping. Fit curves and attempted/selected steps are retained.
+- All families use exact CALL plus a learned correction. The ridge+MLP model
+  adds the fitted linear correction before learning a further residual.
+  New fixed continuation policies are deliberately deferred.
+- Measure all-hand held-out RMSE, both seats, internal-query/ordinary roots,
+  early/middle/late and narrow ranges, output consistency, and inference at
+  8/32/128 PBS. Candidate inference timings start from cached common PBS features;
+  they include scalar-hand expansion and output projection, but exclude
+  common feature construction. They are not end-to-end search timings.
+  Two exceptions must not be used as speed comparisons: frozen B30 also
+  reconstructs features; ridge+MLP reads a cached ridge offset, omitting the
+  cost of generating that offset at a new PBS.
+
+This is a bounded fitting screen, not a conclusion about eventual convergence
+or playing strength. A candidate still improving at its cap should not be
+declared inferior at convergence. Validation selects fits; test metrics are
+reported after selection. Warm B30 comparisons have the historical selection
+caveat above. No new policy is deployed by this job.
+
+### Checks and launch
+
+Two unit checks passed locally and on the VM: exact input-column removal,
+and symmetry-aware split grouping. A tiny GPU smoke exercised all 10 reference/
+model paths, serialization, finite bounded zero-sum outputs, and CUDA XGBoost
+with zero-copy CuPy/PyTorch handoff. It caught and fixed a reference-model
+device-placement issue before production. The real finite job started 22:57 UTC
+under tmux `pbs_saved_models`, using the existing GPU lock and leaving B's
+training PAUSE intact. Libraries added on the VM: XGBoost 3.4.1,
+scikit-learn 1.9.1 and CuPy 14.2.0 (CUDA 13).
+
+The visual's actual JavaScript mathematics passed normalization, physical-deal
+symmetry, 246-hand enumeration, 14,940 impossible-pair checks, toy posterior and
+factor-versus-full-matrix contraction checks. Chrome checks passed desktop and
+mobile overflow, presets, impossible evidence, sliders, cell inspection, and
+absence of JavaScript errors.
+
+### Results
+
+![Saved-PBS input and model comparison](../../figures/pbs55_saved_models_20261110.png)
+
+RMSE is in the [-1, 1] utility scale. Lower means closer to saved bootstrapped
+labels, not necessarily closer to the true game value.
+
+| Model | Test RMSE | P1 | P2 | Fitting seconds |
+|---|---:|---:|---:|---:|
+| Exact CALL reference | 0.38119 | 0.29747 | 0.44958 | — |
+| Frozen B30, long-trained reference | 0.09501 | 0.06629 | 0.11687 | — |
+| Cold MLP: factors + marginals | 0.13035 | 0.10198 | 0.15357 | 46.6 |
+| Cold MLP: remove full marginals | 0.13033 | 0.10291 | 0.15291 | 45.8 |
+| Cold MLP: remove likelihood factors | 0.12950 | 0.10174 | 0.15228 | 44.5 |
+| Linear regression | 0.26416 | 0.23274 | 0.29223 | 0.4 |
+| Linear + MLP residual | 0.13460 | 0.10775 | 0.15692 | 46.1 |
+| Shared scalar MLP | 0.14650 | 0.11615 | 0.17156 | 23.0 |
+| Boosted trees, depth 4 | 0.15069 | 0.12299 | 0.17403 | 1.8 |
+| Boosted trees, depth 6 | 0.13606 | 0.10931 | 0.15835 | 2.6 |
+
+Times exclude shared data preparation; tree times exclude shared quantile
+construction. All vector fits reached the 8,000-update cap. The three input
+variants selected update 7,750; linear+MLP selected 7,000; scalar MLP selected
+4,000. Both tree fits selected all 400 trees. These are short-budget results,
+not demonstrated asymptotic plateaus, and there is only one training seed.
+
+**Interpretation:**
+
+- Supplying both full vector pairs did not materially improve this short fit.
+  Removing the factors was 0.65% lower in RMSE; removing marginals was almost
+  identical. That is enough to justify a simpler input candidate, not to
+  declare a robust representation winner. CALL features and rank summaries
+  still carry blocker-derived information in all three variants.
+- Linear regression explains some structure but is far less accurate. Its
+  neural residual improved early-claim RMSE (0.0652 versus 0.0701) while losing
+  overall and on narrow ranges (0.1945 versus 0.1846). Thus a single aggregate
+  metric also hides meaningful differences between kinds of PBS.
+- Trees are a credible comparison model: depth 6 beats the scalar MLP on the
+  same sampled-hand training rows. It does not beat the vector MLP here. At
+  128 PBS, all-hand prediction takes 6.90 ms for depth-6 trees versus 0.62 ms
+  for the vector MLP (and 3.17 ms for the scalar MLP), excluding common feature
+  construction. Scalar hand expansion contributes to this cost. More trees
+  could improve the fit, but their current all-hand inference is already
+  about 11 times slower than the vector model.
+- Frozen B30's 0.0950 is useful context, but its training history and original
+  validation selection differ. It cannot establish that the alternative
+  representations would remain worse after comparable continued learning.
+- All scored outputs were finite, bounded, and passed the zero-sum check
+  (maximum discrepancy below 1e-4). No new model was deployed. B remains
+  paused; A's learning run was untouched.
+
+The small result files are saved locally in
+`artifacts/pbs55_saved_models_20261110/`: `results.json`, `manifest.json`,
+`status.json`, `events.jsonl`, and `report.md`. The VM also retains split IDs,
+fitted weights and test predictions. The plot is reproducible with
+`scripts/plot_pbs_saved_models.py`. Fixed-policy continuation baselines remain
+for a separate discussion; this screen used exact CALL throughout.
+
 ## Question
 
 Can a different representation fit the modified CFR-AVG targets from GPU B

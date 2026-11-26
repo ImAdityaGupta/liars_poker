@@ -57,6 +57,9 @@ def frontier_queries(engine, n, generator, policies=None):
     legal=(xx.double()*(yy.double()@engine.tree.d.double().T)).sum(1)>0
     result=dict(last=jj+engine.tree.last+1,actor=torch.full_like(jj,engine.a),x=xx,y=yy,
                 query_kind=torch.cat((torch.zeros_like(rows),torch.ones_like(rows[active]))))
+    capture=getattr(engine,'capture',None)
+    if hasattr(capture,'enrich_two_action'):
+        result=capture.enrich_two_action(result,engine,rr,ii,jj)
     return {k:v[legal].detach().cpu() for k,v in result.items()}
 
 
@@ -194,8 +197,13 @@ def label_queries(search,queries,log,budget_seconds,updates=1024,max_rows=8192,s
             chunk=chunk[:max_rows-count]
             if not len(chunk):break
             x=queries['x'][chunk].to(search.d.device);y=queries['y'][chunk].to(search.d.device)
+            if getattr(search,'requires_history',False):
+                search.set_histories([int(l)|(int(h)<<62) for l,h in zip(queries['history_lo'][chunk],queries['history_hi'][chunk])])
             solved=search.solve(last,actor,x,y,updates,values=True)
-            records.append(row(search.tree(last,actor),x,y,solved['values']));used.append(chunk);count+=len(chunk)
+            record=row(search.tree(last,actor),x,y,solved['values'])
+            for key in ('history_lo','history_hi'):
+                if key in queries:record[key]=queries[key][chunk].cpu()
+            records.append(record);used.append(chunk);count+=len(chunk)
             log(kind='query_label_progress',last=last,actor=actor,completed=count,
                 budget_seconds=budget_seconds,seconds=time.perf_counter()-begin)
         if count and (time.perf_counter()-begin>=budget_seconds or count>=max_rows):break

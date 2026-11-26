@@ -32,3 +32,5 @@ docs/data/**/kl_by_reach.png
 
 
 /*.tar.gz
+/.private-workspace-setup/
+/.pytest_tmp*/

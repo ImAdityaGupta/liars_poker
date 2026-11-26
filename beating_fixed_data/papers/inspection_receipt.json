@@ -1,0 +1,74 @@
+[
+  {
+    "file": "01_data_biased_robust_counter_strategies_2009.pdf",
+    "pages": 8,
+    "text_characters": 54063,
+    "title": ""
+  },
+  {
+    "file": "02_kl_regularized_search_human_like_gameplay_2022.pdf",
+    "pages": 34,
+    "text_characters": 172389,
+    "title": "Modeling Strong and Human-Like Gameplay with KL-Regularized Search"
+  },
+  {
+    "file": "03_computing_robust_counter_strategies_2007.pdf",
+    "pages": 9,
+    "text_characters": 40250,
+    "title": ""
+  },
+  {
+    "file": "04_safe_robust_subgame_exploitation_2024.pdf",
+    "pages": 16,
+    "text_characters": 133339,
+    "title": "Safe and Robust Subgame Exploitation in Imperfect Information Games"
+  },
+  {
+    "file": "05_safe_exploitation_epsilon_equilibrium_2023.pdf",
+    "pages": 8,
+    "text_characters": 60313,
+    "title": ""
+  },
+  {
+    "file": "06_continual_depth_limited_responses_2024.pdf",
+    "pages": 16,
+    "text_characters": 144584,
+    "title": "Continual Depth-limited Responses for Computing Counter-strategies in Sequential Games"
+  },
+  {
+    "file": "07_bayes_bluff_opponent_modelling_2005.pdf",
+    "pages": 9,
+    "text_characters": 60077,
+    "title": ""
+  },
+  {
+    "file": "08_diplodocus_human_regularized_planning_2022.pdf",
+    "pages": 30,
+    "text_characters": 108200,
+    "title": ""
+  },
+  {
+    "file": "09_brown_sandholm_safe_nested_subgame_solving_2017.pdf",
+    "pages": 22,
+    "text_characters": 93639,
+    "title": ""
+  },
+  {
+    "file": "10_safe_opponent_exploitation_subgame_refinement_2022.pdf",
+    "pages": 13,
+    "text_characters": 49410,
+    "title": ""
+  },
+  {
+    "file": "11_ganzfried_sandholm_safe_opponent_exploitation_2012.pdf",
+    "pages": 18,
+    "text_characters": 55301,
+    "title": ""
+  },
+  {
+    "file": "12_confidence_scheduled_restricted_responses_2026_preprint.pdf",
+    "pages": 21,
+    "text_characters": 69108,
+    "title": "Agents That Certify Their Own Exploits: Confidence-Scheduled Restricted Responses for Safe Opponent Exploitation"
+  }
+]

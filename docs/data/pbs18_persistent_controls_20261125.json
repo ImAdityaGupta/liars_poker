@@ -1,0 +1,35 @@
+[
+  {
+    "arm": "unchanged_small_tree",
+    "updates": 1920,
+    "edges": 5714,
+    "edge_updates": 10970880,
+    "seconds": 5.569102013017982,
+    "gap_percent": 5.20189905166626,
+    "p1_win_percent": 53.73585891723633,
+    "p2_win_percent": 41.0622444152832,
+    "ev": 0.0747227594256401
+  },
+  {
+    "arm": "unchanged_small_tree",
+    "updates": 8399,
+    "edges": 5714,
+    "edge_updates": 47991886,
+    "seconds": 24.343657001387328,
+    "gap_percent": 5.201653957366943,
+    "p1_win_percent": 53.73610305786133,
+    "p2_win_percent": 41.0622444152832,
+    "ev": 0.07472274452447891
+  },
+  {
+    "arm": "fresh_expanded_tree",
+    "updates": 1050,
+    "edges": 45710,
+    "edge_updates": 47995500,
+    "seconds": 5.204679373186082,
+    "gap_percent": 0.00759810209274292,
+    "p1_win_percent": 53.73391342163086,
+    "p2_win_percent": 46.25848388671875,
+    "ev": 0.07471217960119247
+  }
+]

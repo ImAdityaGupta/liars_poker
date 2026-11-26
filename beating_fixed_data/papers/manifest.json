@@ -1,0 +1,14 @@
+[
+  {"id":"dbr2009","file":"01_data_biased_robust_counter_strategies_2009.pdf","title":"Data Biased Robust Counter Strategies","url":"https://johanson.ca/publications/poker/2009-aistats-dbr/2009-aistats-dbr.pdf","year":2009},
+  {"id":"pikl2022","file":"02_kl_regularized_search_human_like_gameplay_2022.pdf","title":"Modeling Strong and Human-Like Gameplay with KL-Regularized Search","url":"https://proceedings.mlr.press/v162/jacob22a/jacob22a.pdf","year":2022},
+  {"id":"rnr2007","file":"03_computing_robust_counter_strategies_2007.pdf","title":"Computing Robust Counter-Strategies","url":"https://www.johanson.ca/publications/poker/2007-nips-rnash/2007-nips-rnash.pdf","year":2007},
+  {"id":"ox2024","file":"04_safe_robust_subgame_exploitation_2024.pdf","title":"Safe and Robust Subgame Exploitation in Imperfect Information Games","url":"https://raw.githubusercontent.com/mlresearch/v235/main/assets/ge24b/ge24b.pdf","year":2024},
+  {"id":"prime2023","file":"05_safe_exploitation_epsilon_equilibrium_2023.pdf","title":"Safe Opponent Exploitation For Epsilon Equilibrium Strategies","url":"https://arxiv.org/pdf/2307.12338","year":2023},
+  {"id":"cdrnr2024","file":"06_continual_depth_limited_responses_2024.pdf","title":"Continual Depth-limited Responses for Computing Counter-strategies in Sequential Games","url":"https://arxiv.org/pdf/2112.12594v7","year":2024},
+  {"id":"bayes2005","file":"07_bayes_bluff_opponent_modelling_2005.pdf","title":"Bayes' Bluff: Opponent Modelling in Poker","url":"https://arxiv.org/pdf/1207.1411","year":2005},
+  {"id":"diplodocus2022","file":"08_diplodocus_human_regularized_planning_2022.pdf","title":"Mastering the Game of No-Press Diplomacy via Human-Regularized Reinforcement Learning and Planning","url":"https://arxiv.org/pdf/2210.05492","year":2022},
+  {"id":"brown2017","file":"09_brown_sandholm_safe_nested_subgame_solving_2017.pdf","title":"Safe and Nested Subgame Solving for Imperfect-Information Games","url":"https://arxiv.org/pdf/1705.02955","year":2017},
+  {"id":"ses2022","file":"10_safe_opponent_exploitation_subgame_refinement_2022.pdf","title":"Safe Opponent-Exploitation Subgame Refinement","url":"https://papers.nips.cc/paper_files/paper/2022/file/b12a1d1014e952e676f5d6931d03241a-Paper-Conference.pdf","year":2022},
+  {"id":"safe2012","file":"11_ganzfried_sandholm_safe_opponent_exploitation_2012.pdf","title":"Safe Opponent Exploitation","url":"https://www-2.cs.cmu.edu/~sandholm/safeExploitation.ec12.pdf","year":2012},
+  {"id":"csrnr2026","file":"12_confidence_scheduled_restricted_responses_2026_preprint.pdf","title":"Agents That Certify Their Own Exploits: Confidence-Scheduled Restricted Responses for Safe Opponent Exploitation","url":"https://arxiv.org/pdf/2607.28520v1","year":2026,"status":"preprint"}
+]

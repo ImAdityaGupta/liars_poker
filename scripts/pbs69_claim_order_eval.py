@@ -10,7 +10,8 @@ from scripts.pbs_match_controls import action_baselines,action_correction,summar
 
 @torch.no_grad()
 def evaluate_claim_order(search,opponent,games,log,updates=512,seed=2026110502,controls=True,coefficients=None,
-                         opening_depth=2,stream_root=False,cohort_size=None,cohort_callback=None,extra_controls=None):
+                         opening_depth=2,stream_root=False,cohort_size=None,cohort_callback=None,extra_controls=None,
+                         resume_scores=None,control_provider=None):
     started=time.perf_counter();device=search.d.device;h,k=len(search.d),search.t.shape[-1]
     opponents=opponent if isinstance(opponent,(list,tuple)) else [opponent]
     n=2*games*len(opponents);seat=torch.arange(2,device=device).repeat_interleave(games).repeat(len(opponents))
@@ -27,8 +28,10 @@ def evaluate_claim_order(search,opponent,games,log,updates=512,seed=2026110502,c
     pending=np.zeros(n,dtype=bool);lasts=np.full(n,-1,dtype=np.int64)
     result=torch.full((n,),float('nan'),device=device,dtype=torch.float64)
     if extra_controls is not None and not controls:raise ValueError('Extra controls require controls=True')
+    if control_provider is not None and not controls:raise ValueError('Control provider requires controls=True')
+    base_names=['neural','call'] if control_provider is None else list(control_provider.names)
     extra_names=[] if extra_controls is None else list(extra_controls.names)
-    cv=torch.zeros((n,2+len(extra_names)),device=device,dtype=torch.float64);packed=PackedTrees(search)
+    cv=torch.zeros((n,len(base_names)+len(extra_names)),device=device,dtype=torch.float64);packed=PackedTrees(search)
     weights=torch.arange(1,updates+1,device=device,dtype=torch.float32)
     solve_seconds=0.;control_seconds=0.;queries=0
     def sync():
@@ -59,7 +62,12 @@ def evaluate_claim_order(search,opponent,games,log,updates=512,seed=2026110502,c
             if controls:
                 sync();begin=time.perf_counter()
                 current=torch.as_tensor([int(v).bit_length()-1 for v in histories[global_rows]],device=device)
-                b=action_baselines(search,joint[ids],actual,p,cols,legal,current,ax[ids],ay[ids],actor,seat[ids])
+                if control_provider is None:
+                    b=action_baselines(search,joint[ids],actual,p,cols,legal,current,ax[ids],ay[ids],actor,seat[ids])
+                else:
+                    b=control_provider.baselines(histories[global_rows].tolist(),joint[ids],actual,p,cols,legal,current,actor,seat[ids])
+                    assert b.shape==(*p.shape,len(base_names))
+                    assert bool(torch.isfinite(b).all())
                 if extra_controls is not None:
                     extra=extra_controls.baselines(histories[global_rows].tolist(),joint[ids],actual,p,cols,legal,current,actor,seat[ids])
                     b=torch.cat((b,extra),dim=2)
@@ -88,11 +96,25 @@ def evaluate_claim_order(search,opponent,games,log,updates=512,seed=2026110502,c
                 else:ay[target]=valid_range(ay[target]*like)
             nodes[following]=children[np.arange(len(alive)),selected][raised]
             histories[group[following]]=[int(v)|(1<<(int(a)-1)) for v,a in zip(histories[group[following]],actions[raised])]
-            if step==steps-1:
-                pending[group[following]]=True
-                lasts[group[following]]=[int(v).bit_length()-1 for v in histories[group[following]]]
-                assert bool((lasts[group[following]]>last).all())
-            alive=following
+            # A compressed/uneven tree may end a block before its maximum
+            # depth. Never index node -1 as if it were another decision.
+            boundary=(nodes[following]<0)|(step==steps-1)
+            if boundary.any():
+                ended=group[following[boundary]]
+                # An odd boundary can only be the final legal raise. Its
+                # forced CALL has exactly known payoff and zero action CV.
+                odd=np.array([int(histories[i]).bit_count()%2 for i in ended],dtype=bool)
+                if odd.any():
+                    terminal=ended[odd]
+                    assert all(int(histories[i]).bit_length()==k for i in terminal)
+                    done=torch.as_tensor(terminal,device=device);caller=1-actor
+                    win=torch.where((seat[done]!=caller)[:,None,None],truth[:,:,-1],1-truth[:,:,-1])
+                    result[done]=(joint[done]*win).sum((1,2))
+                ended=ended[~odd]
+                pending[ended]=True
+                lasts[ended]=[int(v).bit_length()-1 for v in histories[ended]]
+                assert bool((lasts[ended]>last).all())
+            alive=following[~boundary]
     sync();begin=time.perf_counter()
     allids=torch.arange(n,device=device)
     if hasattr(search,'stream_opening'):
@@ -123,7 +145,16 @@ def evaluate_claim_order(search,opponent,games,log,updates=512,seed=2026110502,c
     sync();solve_seconds+=time.perf_counter()-begin
     opening_seconds=time.perf_counter()-begin
     cohort_size=games if cohort_size is None else cohort_size
-    for cohort_begin in range(0,games,cohort_size):
+    completed_prefix=0
+    if resume_scores is not None:
+        assert len(opponents)==1 and not controls,'Cohort replay currently supports one opponent and raw integrated scores'
+        assert len(resume_scores)==2 and len(resume_scores[0])==len(resume_scores[1])
+        completed_prefix=len(resume_scores[0]);assert 0<=completed_prefix<=games
+        assert np.isfinite(resume_scores).all()
+        for s in (0,1):
+            result[s*games:s*games+completed_prefix]=torch.as_tensor(resume_scores[s],device=device,dtype=result.dtype)
+            pending[s*games:s*games+completed_prefix]=False
+    for cohort_begin in range(completed_prefix,games,cohort_size):
         cohort_end=min(games,cohort_begin+cohort_size)
         cohort=np.tile((np.arange(games)>=cohort_begin)&(np.arange(games)<cohort_end),2*len(opponents))
         for last in range(k):
@@ -138,23 +169,34 @@ def evaluate_claim_order(search,opponent,games,log,updates=512,seed=2026110502,c
             local_weights=torch.arange(1,count+1,device=device,dtype=torch.float32)
             draws=sample(local_weights,ids,ply,1)+1;sync();begin=time.perf_counter()
             if hasattr(search,'set_histories'):search.set_histories(histories[group].tolist())
-            solved=search.solve(last,0,xx[ids],yy[ids],count,draws,values=False)
-            p=solved['sampled_policy'];bp=solved.get('belief_policy')
-            sync();elapsed=time.perf_counter()-begin;solve_seconds+=elapsed;queries+=len(group)
             depth=search.tree(last,0).depth
             # A terminal odd-depth tree includes a forced CALL after its final
             # raise. Finish that action so every surviving boundary is even.
-            advance(group,last,p,steps=max(2,depth+depth%2),belief_policy=bp);del p,bp,solved
+            if hasattr(search,'stream_blocks'):
+                # Deep policies can be large. Score each solved microbatch
+                # immediately rather than concatenate every live root's table.
+                def consume_block(start,end,p,b):
+                    advance(group[start:end],last,p,steps=max(2,depth+depth%2),belief_policy=b)
+                search.stream_blocks(last,0,xx[ids],yy[ids],count,draws,consume_block)
+                sync();elapsed=time.perf_counter()-begin
+            else:
+                solved=search.solve(last,0,xx[ids],yy[ids],count,draws,values=False)
+                p=solved['sampled_policy'];bp=solved.get('belief_policy')
+                sync();elapsed=time.perf_counter()-begin
+                advance(group,last,p,steps=max(2,depth+depth%2),belief_policy=bp);del p,bp,solved
+            solve_seconds+=elapsed;queries+=len(group)
             log(kind='claim_order_search',last=last,queries=len(group),search_seconds=elapsed,
                 pending=int(pending.sum()),completed=int(torch.isfinite(result).sum()),total=n,
                 cohort_end=cohort_end,seconds=time.perf_counter()-started)
         assert not (pending&cohort).any()
         if cohort_callback:
-            assert len(opponents)==1
-            raw=[result[s*games:s*games+cohort_end].cpu().tolist() for s in (0,1)]
-            ctrl=[cv[s*games:s*games+cohort_end].cpu().tolist() for s in (0,1)]
-            cohort_callback(dict(completed_per_seat=cohort_end,scores=raw,controls=ctrl,
-                opening_seconds=opening_seconds,seconds=time.perf_counter()-started))
+            partials=[]
+            for oi,op in enumerate(opponents):
+                raw=[result[(2*oi+s)*games:(2*oi+s)*games+cohort_end].cpu().tolist() for s in (0,1)]
+                ctrl=[cv[(2*oi+s)*games:(2*oi+s)*games+cohort_end].cpu().tolist() for s in (0,1)]
+                partials.append(dict(scores=raw,controls=ctrl,opponent=getattr(op,'tag','fixed')))
+            progress=dict(completed_per_seat=cohort_end,opening_seconds=opening_seconds,seconds=time.perf_counter()-started)
+            cohort_callback(dict(**progress,**partials[0]) if len(opponents)==1 else dict(**progress,comparisons=partials))
     assert not pending.any()
     scores=result.cpu().numpy();control_values=cv.cpu().numpy()
     assert np.isfinite(scores).all() and scores.min()>=-1e-10 and scores.max()<=1+1e-10
@@ -171,7 +213,10 @@ def evaluate_claim_order(search,opponent,games,log,updates=512,seed=2026110502,c
         control_seconds=control_seconds,search_queries=queries,updates=updates,seed=seed,
         games_per_seat=games,particles=1,batch=n,metric='fixed-opponent head-to-head, not exploitability',
         opening_depth=opening_depth,opening_seconds=opening_seconds,
+        resumed_trajectories_per_seat=completed_prefix,
         timing_synchronized=True,scheduler='ascending latest claim across turns and seats')
+    if controls:common['control_names']=base_names+extra_names
+    if control_provider is not None:common['control_provider_stats']=control_provider.stats()
     if extra_controls is not None:
-        common.update(control_names=['neural','call']+extra_names,extra_control_stats=extra_controls.stats())
+        common.update(extra_control_stats=extra_controls.stats())
     return {**common,**comparisons[0]} if len(comparisons)==1 else dict(**common,comparisons=comparisons)

@@ -4,11 +4,12 @@ import torch
 from scripts.pbs_seat_search import AvgEngine,SeatSearch
 from scripts.pbs18_value_v2 import valid_range
 from scripts.pbs18_core import normalize
+from scripts.pbs_cfr_avg_numerics import linear_cfr_avg_difference
 
 
 class RepresentationEngine(AvgEngine):
-    def __init__(self,tree,net,batch,values=True,graph=True,refresh=4,capture=None):
-        super().__init__(tree,net,batch,values,False,refresh,capture)
+    def __init__(self,tree,net,batch,values=True,graph=True,refresh=4,capture=None,stable_numerics=False):
+        super().__init__(tree,net,batch,values,False,refresh,capture,stable_numerics)
         self.raw_cache=[tree.d.new_zeros((len(self.leaf_last),net.raw_width)) for _ in (0,1)]
         if len(self.leaf_last):
             self.baseline_matrices=(net.baseline_payoff[self.a,tree.last+3:tree.k]
@@ -56,12 +57,14 @@ class RepresentationEngine(AvgEngine):
         yy=(y[:,None]*p1[:,self.ni,self.nj]).reshape(-1,self.h)
         raw=(xx,yy) if self.a==0 else (yy,xx)
         value=self.direct_values(raw,self.phase);t=self.counter+1
-        result=tuple(((t+1)/2)*v-((t-1)/2)*old for v,old in zip(value,self.previous[self.phase]))
+        result=tuple(linear_cfr_avg_difference(v,old,self.counter,roundoff_zero=True) if self.stable_numerics
+            else ((t+1)/2)*v-((t-1)/2)*old for v,old in zip(value,self.previous[self.phase]))
         for old,v in zip(self.previous[self.phase],value):old.copy_(v)
         return result
 
 
 class RepresentationSearch(SeatSearch):
-    def __init__(self,*args,refresh=4,capture=None,**kw):
+    def __init__(self,*args,refresh=4,capture=None,stable_numerics=False,**kw):
+        self.stable_numerics=stable_numerics
         super().__init__(*args,method='average',refresh=refresh,capture=capture,**kw)
-        self.engine_type=partial(RepresentationEngine,refresh=refresh,capture=capture)
+        self.engine_type=partial(RepresentationEngine,refresh=refresh,capture=capture,stable_numerics=stable_numerics)

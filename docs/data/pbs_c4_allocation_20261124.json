@@ -1,0 +1,410 @@
+{
+  "utc": "2026-11-24T15:56:31.369083+00:00",
+  "nodes": 1880771,
+  "total_edges": 2072809,
+  "added_edges": 1048574,
+  "expanded_positions": 1296,
+  "growth_stages": [
+    {
+      "growth_stage": 0,
+      "edges": 1024235,
+      "added": 524287,
+      "added_total": 524287,
+      "seconds": 11.047559471800923,
+      "selected": 825,
+      "ordinary_reach": 4.6034784872972523e-07,
+      "deviation_reach": 0.0,
+      "frontier_ordinary_reach": 3.8896187106729485e-06,
+      "frontier_deviation_score": 0.0
+    },
+    {
+      "growth_stage": 1,
+      "edges": 1548522,
+      "added": 524287,
+      "added_total": 1048574,
+      "seconds": 16.648732378147542,
+      "selected": 471,
+      "ordinary_reach": 2.8601198209798895e-07,
+      "deviation_reach": 0.0,
+      "frontier_ordinary_reach": 4.732676643470768e-06,
+      "frontier_deviation_score": 0.0
+    }
+  ],
+  "by_frontier_ply": [
+    {
+      "group": "4",
+      "positions": 1296,
+      "edges": 1048574,
+      "edge_percent": 100.0
+    }
+  ],
+  "by_opening_category": [
+    {
+      "group": "Pair",
+      "positions": 590,
+      "edges": 394881,
+      "edge_percent": 37.65885860225411
+    },
+    {
+      "group": "RankHigh",
+      "positions": 562,
+      "edges": 627558,
+      "edge_percent": 59.848708817880286
+    },
+    {
+      "group": "Trips",
+      "positions": 11,
+      "edges": 946,
+      "edge_percent": 0.09021776240875704
+    },
+    {
+      "group": "TwoPair",
+      "positions": 133,
+      "edges": 25189,
+      "edge_percent": 2.402214817456851
+    }
+  ],
+  "by_opening_claim": [
+    {
+      "group": "1 high",
+      "positions": 45,
+      "edges": 46556,
+      "edge_percent": 4.439934615964157
+    },
+    {
+      "group": "2 high",
+      "positions": 67,
+      "edges": 72883,
+      "edge_percent": 6.950677777629428
+    },
+    {
+      "group": "3 high",
+      "positions": 80,
+      "edges": 91107,
+      "edge_percent": 8.68865716678079
+    },
+    {
+      "group": "4 high",
+      "positions": 105,
+      "edges": 123603,
+      "edge_percent": 11.78772313637378
+    },
+    {
+      "group": "5 high",
+      "positions": 139,
+      "edges": 157611,
+      "edge_percent": 15.030984937639117
+    },
+    {
+      "group": "6 high",
+      "positions": 126,
+      "edges": 135798,
+      "edge_percent": 12.95073118349301
+    },
+    {
+      "group": "Pair 2x1",
+      "positions": 91,
+      "edges": 78460,
+      "edge_percent": 7.482542958341519
+    },
+    {
+      "group": "Pair 2x2",
+      "positions": 116,
+      "edges": 93070,
+      "edge_percent": 8.875863792159638
+    },
+    {
+      "group": "Pair 2x3",
+      "positions": 101,
+      "edges": 73089,
+      "edge_percent": 6.97032350601865
+    },
+    {
+      "group": "Pair 2x4",
+      "positions": 98,
+      "edges": 61136,
+      "edge_percent": 5.830394421376078
+    },
+    {
+      "group": "Pair 2x5",
+      "positions": 87,
+      "edges": 44850,
+      "edge_percent": 4.277237467265067
+    },
+    {
+      "group": "Pair 2x6",
+      "positions": 97,
+      "edges": 44276,
+      "edge_percent": 4.222496457093157
+    },
+    {
+      "group": "Trips 3x1",
+      "positions": 2,
+      "edges": 600,
+      "edge_percent": 0.05722056812394738
+    },
+    {
+      "group": "Trips 3x2",
+      "positions": 2,
+      "edges": 291,
+      "edge_percent": 0.02775197554011448
+    },
+    {
+      "group": "Trips 3x4",
+      "positions": 2,
+      "edges": 10,
+      "edge_percent": 0.000953676135399123
+    },
+    {
+      "group": "Trips 3x5",
+      "positions": 5,
+      "edges": 45,
+      "edge_percent": 0.0042915426092960535
+    },
+    {
+      "group": "TwoPair 2x1/2x2",
+      "positions": 4,
+      "edges": 1411,
+      "edge_percent": 0.13456370270481627
+    },
+    {
+      "group": "TwoPair 2x1/2x3",
+      "positions": 6,
+      "edges": 1438,
+      "edge_percent": 0.1371386282703939
+    },
+    {
+      "group": "TwoPair 2x1/2x4",
+      "positions": 9,
+      "edges": 1755,
+      "edge_percent": 0.1673701617625461
+    },
+    {
+      "group": "TwoPair 2x1/2x5",
+      "positions": 12,
+      "edges": 2409,
+      "edge_percent": 0.22974058101764874
+    },
+    {
+      "group": "TwoPair 2x1/2x6",
+      "positions": 10,
+      "edges": 480,
+      "edge_percent": 0.045776454499157904
+    },
+    {
+      "group": "TwoPair 2x2/2x3",
+      "positions": 9,
+      "edges": 2905,
+      "edge_percent": 0.2770429173334452
+    },
+    {
+      "group": "TwoPair 2x2/2x4",
+      "positions": 13,
+      "edges": 4012,
+      "edge_percent": 0.38261486552212814
+    },
+    {
+      "group": "TwoPair 2x2/2x5",
+      "positions": 10,
+      "edges": 1938,
+      "edge_percent": 0.18482243504035004
+    },
+    {
+      "group": "TwoPair 2x2/2x6",
+      "positions": 8,
+      "edges": 335,
+      "edge_percent": 0.03194815053587062
+    },
+    {
+      "group": "TwoPair 2x3/2x4",
+      "positions": 12,
+      "edges": 3960,
+      "edge_percent": 0.3776557496180527
+    },
+    {
+      "group": "TwoPair 2x3/2x5",
+      "positions": 10,
+      "edges": 1646,
+      "edge_percent": 0.15697509188669564
+    },
+    {
+      "group": "TwoPair 2x3/2x6",
+      "positions": 8,
+      "edges": 308,
+      "edge_percent": 0.029373224970292988
+    },
+    {
+      "group": "TwoPair 2x4/2x5",
+      "positions": 11,
+      "edges": 2314,
+      "edge_percent": 0.22068065773135706
+    },
+    {
+      "group": "TwoPair 2x4/2x6",
+      "positions": 7,
+      "edges": 206,
+      "edge_percent": 0.019645728389221934
+    },
+    {
+      "group": "TwoPair 2x5/2x6",
+      "positions": 4,
+      "edges": 72,
+      "edge_percent": 0.0068664681748736855
+    }
+  ],
+  "by_last_category": [
+    {
+      "group": "FullHouse",
+      "positions": 418,
+      "edges": 63195,
+      "edge_percent": 6.026756337654758
+    },
+    {
+      "group": "Pair",
+      "positions": 107,
+      "edges": 191867,
+      "edge_percent": 18.297897907062353
+    },
+    {
+      "group": "Quads",
+      "positions": 52,
+      "edges": 507,
+      "edge_percent": 0.048351380064735536
+    },
+    {
+      "group": "Trips",
+      "positions": 251,
+      "edges": 198238,
+      "edge_percent": 18.905484972925134
+    },
+    {
+      "group": "TwoPair",
+      "positions": 468,
+      "edges": 594767,
+      "edge_percent": 56.721509402293016
+    }
+  ],
+  "cost_quantiles": {
+    "min": 3.0,
+    "p10": 33.0,
+    "p25": 168.0,
+    "median": 817.0,
+    "p75": 1272.0,
+    "p90": 1708.0,
+    "max": 2077.0
+  },
+  "top_expensive": [
+    {
+      "history": "116",
+      "depth": 4,
+      "remaining": 62,
+      "cost": 2077,
+      "first": 2,
+      "last": 6,
+      "claims": [
+        "3 high",
+        "5 high",
+        "6 high",
+        "Pair 2x1"
+      ]
+    },
+    {
+      "history": "120",
+      "depth": 4,
+      "remaining": 62,
+      "cost": 2077,
+      "first": 3,
+      "last": 6,
+      "claims": [
+        "4 high",
+        "5 high",
+        "6 high",
+        "Pair 2x1"
+      ]
+    },
+    {
+      "history": "180",
+      "depth": 4,
+      "remaining": 61,
+      "cost": 2013,
+      "first": 2,
+      "last": 7,
+      "claims": [
+        "3 high",
+        "5 high",
+        "6 high",
+        "Pair 2x2"
+      ]
+    },
+    {
+      "history": "184",
+      "depth": 4,
+      "remaining": 61,
+      "cost": 2013,
+      "first": 3,
+      "last": 7,
+      "claims": [
+        "4 high",
+        "5 high",
+        "6 high",
+        "Pair 2x2"
+      ]
+    },
+    {
+      "history": "312",
+      "depth": 4,
+      "remaining": 60,
+      "cost": 1950,
+      "first": 3,
+      "last": 8,
+      "claims": [
+        "4 high",
+        "5 high",
+        "6 high",
+        "Pair 2x3"
+      ]
+    },
+    {
+      "history": "562",
+      "depth": 4,
+      "remaining": 59,
+      "cost": 1888,
+      "first": 1,
+      "last": 9,
+      "claims": [
+        "2 high",
+        "5 high",
+        "6 high",
+        "Pair 2x4"
+      ]
+    },
+    {
+      "history": "564",
+      "depth": 4,
+      "remaining": 59,
+      "cost": 1888,
+      "first": 2,
+      "last": 9,
+      "claims": [
+        "3 high",
+        "5 high",
+        "6 high",
+        "Pair 2x4"
+      ]
+    },
+    {
+      "history": "568",
+      "depth": 4,
+      "remaining": 59,
+      "cost": 1888,
+      "first": 3,
+      "last": 9,
+      "claims": [
+        "4 high",
+        "5 high",
+        "6 high",
+        "Pair 2x4"
+      ]
+    }
+  ]
+}

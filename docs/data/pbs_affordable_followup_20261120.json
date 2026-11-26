@@ -1,0 +1,1159 @@
+{
+  "first_48_64": {
+    "opening_control": {
+      "n": 16,
+      "mean": 0.4701643482158958,
+      "ci95": [
+        0.4219797131745863,
+        0.5183489832572052
+      ]
+    },
+    "reply_control": {
+      "n": 16,
+      "mean": 0.46178609735994236,
+      "ci95": [
+        0.39883155340909215,
+        0.5247406413107926
+      ]
+    },
+    "raw": {
+      "n": 16,
+      "mean": 0.28333437133067363,
+      "ci95": [
+        0.14711201135179916,
+        0.41955673130954807
+      ]
+    },
+    "seconds": 896.9889395278879,
+    "refinement_seconds": 798.1742918677628,
+    "refinement_decisions": 12,
+    "restricted_p2": 0.4794039071997004,
+    "screening_gap": {
+      "mean": 0.050431744584403804,
+      "ci95": [
+        0.002247109543094372,
+        0.09861637962571324
+      ]
+    },
+    "paired_change": {
+      "n": 16,
+      "mean": -0.06840483372669703,
+      "ci95": [
+        -0.16564996106234037,
+        0.0288402936089463
+      ]
+    },
+    "changed_fourth_actions": 6
+  },
+  "second_16_32": {
+    "opening_control": {
+      "n": 16,
+      "mean": 0.4530443127465616,
+      "ci95": [
+        0.3900886232934639,
+        0.5160000021996594
+      ]
+    },
+    "reply_control": {
+      "n": 16,
+      "mean": 0.43912071759159604,
+      "ci95": [
+        0.3626302198111621,
+        0.5156112153720299
+      ]
+    },
+    "raw": {
+      "n": 16,
+      "mean": 0.5041862916430687,
+      "ci95": [
+        0.3646891784038335,
+        0.6436834048823039
+      ]
+    },
+    "seconds": 1164.519948866684,
+    "refinement_seconds": 1065.3949551600963,
+    "refinement_decisions": 12,
+    "restricted_p2": 0.4794039071997004,
+    "screening_gap": {
+      "mean": 0.06755178005373808,
+      "ci95": [
+        0.004596090600640257,
+        0.13050746950683567
+      ]
+    },
+    "paired_change": null,
+    "changed_fourth_actions": 0
+  },
+  "pooled": {
+    "opening_control": {
+      "n": 32,
+      "mean": 0.4616043304812286,
+      "ci95": [
+        0.4224931064538634,
+        0.5007155545085938
+      ]
+    },
+    "reply_control": {
+      "n": 32,
+      "mean": 0.45045340747576923,
+      "ci95": [
+        0.40156284253043134,
+        0.4993439724211071
+      ]
+    },
+    "raw": {
+      "n": 32,
+      "mean": 0.3937603314868712,
+      "ci95": [
+        0.29027839012823275,
+        0.4972422728455096
+      ]
+    },
+    "seconds": 2061.508888394572,
+    "refinement_seconds": 1863.569247027859,
+    "refinement_decisions": 24,
+    "restricted_p2": 0.4794039071997004,
+    "screening_gap": {
+      "mean": 0.058991762319070995,
+      "ci95": [
+        0.019880538291705774,
+        0.09810298634643622
+      ]
+    },
+    "paired_change": {
+      "n": 16,
+      "mean": -0.06840483372669703,
+      "ci95": [
+        -0.16564996106234037,
+        0.0288402936089463
+      ]
+    },
+    "changed_fourth_actions": 6
+  },
+  "independent_pilot_controls": {
+    "pilot": "short64 A011 indices32:48; disjoint from refined confirmation seeds",
+    "coefficients": [
+      0.9672986214915232,
+      0.9106430780707198
+    ],
+    "ridge": 0.0011084894196442061,
+    "score": {
+      "n": 32,
+      "mean": 0.45875397658806766,
+      "ci95": [
+        0.41974568912526683,
+        0.4977622640508685
+      ]
+    },
+    "variance_ratio_vs_primary": 0.9947431404616606,
+    "interpretation": "Secondary precision audit; primary score retains coefficients1. Coefficients fit only on independent pilot data."
+  },
+  "handoff": {
+    "n": 25,
+    "mean_actual_discarded": 0.06332294262671688,
+    "max_actual_discarded": 1.0,
+    "discarded_over_point_one_percent": 2,
+    "low_discard_call_mae": 0.6780156548588748,
+    "mean_call_value_mae": 0.685092343558758,
+    "mean_call_assumed": 0.3030126540180948,
+    "mean_call_actual": 0.9707523695944215,
+    "call_advantage_over_recorded_result": 0.8393781038549162,
+    "noncall_responses": 21,
+    "rows": [
+      {
+        "index": 34,
+        "actions": [
+          3,
+          25,
+          26,
+          30,
+          44,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 3)",
+          "('TwoPair', 12)",
+          "('TwoPair', 13)",
+          "('Trips', 3)",
+          "('FullHouse', 10)",
+          "CALL"
+        ],
+        "internal_discarded": 9.422259662827948e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": -2.220446049250313e-16,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 78,
+        "opponent_kept": 115,
+        "call_value_mae": 0.6480520100772407,
+        "call_value_assumed": 0.34928277912770267,
+        "call_value_actual": 0.9949900650928433,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 36,
+        "actions": [
+          9,
+          20,
+          21,
+          33,
+          63,
+          0
+        ],
+        "claims": [
+          "('Pair', 3)",
+          "('TwoPair', 7)",
+          "('TwoPair', 8)",
+          "('Trips', 6)",
+          "('FullHouse', 29)",
+          "CALL"
+        ],
+        "internal_discarded": 9.626234775317322e-05,
+        "actual_discarded": 4.980399393561541e-06,
+        "actual_own_hand_discarded": 4.980399393561541e-06,
+        "actual_opponent_hand_discarded": -2.220446049250313e-16,
+        "own_kept": 107,
+        "opponent_kept": 95,
+        "call_value_mae": 0.7082855128463938,
+        "call_value_assumed": 0.2913204592110826,
+        "call_value_actual": 0.9996059720574767,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 37,
+        "actions": [
+          2,
+          13,
+          17,
+          33,
+          62,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 2)",
+          "('TwoPair', 0)",
+          "('TwoPair', 4)",
+          "('Trips', 6)",
+          "('FullHouse', 28)",
+          "CALL"
+        ],
+        "internal_discarded": 9.631144502730837e-05,
+        "actual_discarded": 0.00016742913299849782,
+        "actual_own_hand_discarded": 0.00016742913299849782,
+        "actual_opponent_hand_discarded": 1.1102230246251565e-16,
+        "own_kept": 143,
+        "opponent_kept": 96,
+        "call_value_mae": 0.7437743971505109,
+        "call_value_assumed": 0.2597668125897586,
+        "call_value_actual": 0.9089414912501647,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 38,
+        "actions": [
+          4,
+          12,
+          27,
+          43,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 4)",
+          "('Pair', 6)",
+          "('TwoPair', 14)",
+          "('FullHouse', 9)",
+          "CALL"
+        ],
+        "internal_discarded": 9.933991238697537e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 112,
+        "opponent_kept": 112,
+        "call_value_mae": 0.4623830803783043,
+        "call_value_assumed": 0.5376169196216957,
+        "call_value_actual": 0.9999999999999999,
+        "p1_terminal_score": 1.0
+      },
+      {
+        "index": 39,
+        "actions": [
+          3,
+          12,
+          26,
+          28,
+          38,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 3)",
+          "('Pair', 6)",
+          "('TwoPair', 13)",
+          "('Trips', 1)",
+          "('FullHouse', 4)",
+          "CALL"
+        ],
+        "internal_discarded": 9.389915486823774e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 74,
+        "opponent_kept": 103,
+        "call_value_mae": 0.6218080635397792,
+        "call_value_assumed": 0.37819193646022087,
+        "call_value_actual": 1.0,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 40,
+        "actions": [
+          5,
+          16,
+          19,
+          33,
+          69
+        ],
+        "claims": [
+          "('RankHigh', 5)",
+          "('TwoPair', 3)",
+          "('TwoPair', 6)",
+          "('Trips', 6)",
+          "('Quads', 6)"
+        ],
+        "internal_discarded": 9.904180287068076e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 140,
+        "opponent_kept": 109,
+        "call_value_mae": 0.6210965885757753,
+        "call_value_assumed": 0.3737455265799914,
+        "call_value_actual": 0.8777282718770905,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 41,
+        "actions": [
+          1,
+          12,
+          16,
+          22,
+          32,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 1)",
+          "('Pair', 6)",
+          "('TwoPair', 3)",
+          "('TwoPair', 9)",
+          "('Trips', 5)",
+          "CALL"
+        ],
+        "internal_discarded": 9.47462066135385e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 74,
+        "opponent_kept": 77,
+        "call_value_mae": 0.7961976127405728,
+        "call_value_assumed": 0.2038023872594272,
+        "call_value_actual": 1.0,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 42,
+        "actions": [
+          6,
+          12,
+          19,
+          22,
+          31,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 6)",
+          "('Pair', 6)",
+          "('TwoPair', 6)",
+          "('TwoPair', 9)",
+          "('Trips', 4)",
+          "CALL"
+        ],
+        "internal_discarded": 9.720547246250266e-05,
+        "actual_discarded": 1.0,
+        "actual_own_hand_discarded": -2.220446049250313e-16,
+        "actual_opponent_hand_discarded": 1.0,
+        "own_kept": 90,
+        "opponent_kept": 69,
+        "call_value_mae": 0.7958819563066097,
+        "call_value_assumed": 0.20411804369339048,
+        "call_value_actual": 1.0000000000000002,
+        "p1_terminal_score": 0.012060410151640312
+      },
+      {
+        "index": 43,
+        "actions": [
+          3,
+          15,
+          24,
+          32,
+          58,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 3)",
+          "('TwoPair', 2)",
+          "('TwoPair', 11)",
+          "('Trips', 5)",
+          "('FullHouse', 24)",
+          "CALL"
+        ],
+        "internal_discarded": 9.673065835869021e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 160,
+        "opponent_kept": 130,
+        "call_value_mae": 0.6404556634357237,
+        "call_value_assumed": 0.35169184796301356,
+        "call_value_actual": 0.9690675651456537,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 44,
+        "actions": [
+          6,
+          13,
+          27,
+          30,
+          47,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 6)",
+          "('TwoPair', 0)",
+          "('TwoPair', 14)",
+          "('Trips', 3)",
+          "('FullHouse', 13)",
+          "CALL"
+        ],
+        "internal_discarded": 8.864776668193741e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 164,
+        "opponent_kept": 121,
+        "call_value_mae": 0.6689431736189357,
+        "call_value_assumed": 0.31538635705052825,
+        "call_value_actual": 0.9843295306694639,
+        "p1_terminal_score": 0.03913242842793614
+      },
+      {
+        "index": 46,
+        "actions": [
+          1,
+          13,
+          19,
+          31,
+          49,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 1)",
+          "('TwoPair', 0)",
+          "('TwoPair', 6)",
+          "('Trips', 4)",
+          "('FullHouse', 15)",
+          "CALL"
+        ],
+        "internal_discarded": 9.445598837543034e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 1.1102230246251565e-16,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 152,
+        "opponent_kept": 91,
+        "call_value_mae": 0.8236406256034411,
+        "call_value_assumed": 0.17410776274978326,
+        "call_value_actual": 0.9773565311210617,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 47,
+        "actions": [
+          3,
+          23,
+          25,
+          30,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 3)",
+          "('TwoPair', 10)",
+          "('TwoPair', 12)",
+          "('Trips', 3)",
+          "CALL"
+        ],
+        "internal_discarded": 9.409521120862241e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 146,
+        "opponent_kept": 101,
+        "call_value_mae": 0.5311549924966372,
+        "call_value_assumed": 0.46597264940726946,
+        "call_value_actual": 0.9971276419039068,
+        "p1_terminal_score": 0.9999999999999999
+      },
+      {
+        "index": 48,
+        "actions": [
+          5,
+          14,
+          26,
+          32,
+          57,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 5)",
+          "('TwoPair', 1)",
+          "('TwoPair', 13)",
+          "('Trips', 5)",
+          "('FullHouse', 23)",
+          "CALL"
+        ],
+        "internal_discarded": 9.325697393069987e-05,
+        "actual_discarded": 0.00011310296980671097,
+        "actual_own_hand_discarded": 0.00011310296980659995,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 136,
+        "opponent_kept": 127,
+        "call_value_mae": 0.5777773361384949,
+        "call_value_assumed": 0.4084558541985961,
+        "call_value_actual": 0.9862331903370912,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 49,
+        "actions": [
+          10,
+          17,
+          23,
+          30,
+          44,
+          0
+        ],
+        "claims": [
+          "('Pair', 4)",
+          "('TwoPair', 4)",
+          "('TwoPair', 10)",
+          "('Trips', 3)",
+          "('FullHouse', 10)",
+          "CALL"
+        ],
+        "internal_discarded": 9.585510296838962e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 1.1102230246251565e-16,
+        "own_kept": 111,
+        "opponent_kept": 109,
+        "call_value_mae": 0.6251343143793306,
+        "call_value_assumed": 0.3748653561555819,
+        "call_value_actual": 0.9999996705349126,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 51,
+        "actions": [
+          6,
+          16,
+          22,
+          25,
+          27,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 6)",
+          "('TwoPair', 3)",
+          "('TwoPair', 9)",
+          "('TwoPair', 12)",
+          "('TwoPair', 14)",
+          "CALL"
+        ],
+        "internal_discarded": 9.9300538431768e-05,
+        "actual_discarded": 6.632695255026633e-06,
+        "actual_own_hand_discarded": 6.632695255026633e-06,
+        "actual_opponent_hand_discarded": -2.220446049250313e-16,
+        "own_kept": 119,
+        "opponent_kept": 85,
+        "call_value_mae": 0.8524143990426634,
+        "call_value_assumed": 0.11933036904700657,
+        "call_value_actual": 0.9447556860820394,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 52,
+        "actions": [
+          8,
+          12,
+          29,
+          50,
+          65,
+          0
+        ],
+        "claims": [
+          "('Pair', 2)",
+          "('Pair', 6)",
+          "('Trips', 2)",
+          "('FullHouse', 16)",
+          "('Quads', 2)",
+          "CALL"
+        ],
+        "internal_discarded": 9.507833121202847e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 81,
+        "opponent_kept": 108,
+        "call_value_mae": 0.7433974734732103,
+        "call_value_assumed": 0.2568476850822196,
+        "call_value_actual": 0.9811582838512937,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 53,
+        "actions": [
+          9,
+          12,
+          30,
+          35,
+          44,
+          0
+        ],
+        "claims": [
+          "('Pair', 3)",
+          "('Pair', 6)",
+          "('Trips', 3)",
+          "('FullHouse', 1)",
+          "('FullHouse', 10)",
+          "CALL"
+        ],
+        "internal_discarded": 9.254241768452687e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 1.1102230246251565e-16,
+        "actual_opponent_hand_discarded": 1.1102230246251565e-16,
+        "own_kept": 82,
+        "opponent_kept": 105,
+        "call_value_mae": 0.683065014063207,
+        "call_value_assumed": 0.3169349859367929,
+        "call_value_actual": 0.9999999999999999,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 54,
+        "actions": [
+          12,
+          21,
+          26,
+          49,
+          53,
+          0
+        ],
+        "claims": [
+          "('Pair', 6)",
+          "('TwoPair', 8)",
+          "('TwoPair', 13)",
+          "('FullHouse', 15)",
+          "('FullHouse', 19)",
+          "CALL"
+        ],
+        "internal_discarded": 9.524193672116876e-05,
+        "actual_discarded": 0.582652448671287,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.582652448671287,
+        "own_kept": 78,
+        "opponent_kept": 29,
+        "call_value_mae": 0.7370665709082239,
+        "call_value_assumed": 0.26058709130934643,
+        "call_value_actual": 0.9963677349031317,
+        "p1_terminal_score": 0.012804257096011587
+      },
+      {
+        "index": 56,
+        "actions": [
+          3,
+          19,
+          22,
+          24,
+          27,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 3)",
+          "('TwoPair', 6)",
+          "('TwoPair', 9)",
+          "('TwoPair', 11)",
+          "('TwoPair', 14)",
+          "CALL"
+        ],
+        "internal_discarded": 9.465576463885128e-05,
+        "actual_discarded": 1.1102230246251565e-16,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 2.220446049250313e-16,
+        "own_kept": 106,
+        "opponent_kept": 98,
+        "call_value_mae": 0.6562784006137916,
+        "call_value_assumed": 0.323218666833332,
+        "call_value_actual": 0.9715930742343039,
+        "p1_terminal_score": 0.22035954781204428
+      },
+      {
+        "index": 57,
+        "actions": [
+          1,
+          15,
+          18,
+          33,
+          69
+        ],
+        "claims": [
+          "('RankHigh', 1)",
+          "('TwoPair', 2)",
+          "('TwoPair', 5)",
+          "('Trips', 6)",
+          "('Quads', 6)"
+        ],
+        "internal_discarded": 9.577493176315954e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 128,
+        "opponent_kept": 94,
+        "call_value_mae": 0.8024787382730785,
+        "call_value_assumed": 0.20251041868399794,
+        "call_value_actual": 0.9355638337386624,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 59,
+        "actions": [
+          11,
+          27,
+          33,
+          58,
+          68,
+          0
+        ],
+        "claims": [
+          "('Pair', 5)",
+          "('TwoPair', 14)",
+          "('Trips', 6)",
+          "('FullHouse', 24)",
+          "('Quads', 5)",
+          "CALL"
+        ],
+        "internal_discarded": 9.734042552289601e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 99,
+        "opponent_kept": 66,
+        "call_value_mae": 0.7248449532112453,
+        "call_value_assumed": 0.08210051298865323,
+        "call_value_actual": 0.8052747327035058,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 60,
+        "actions": [
+          5,
+          14,
+          19,
+          29,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 5)",
+          "('TwoPair', 1)",
+          "('TwoPair', 6)",
+          "('Trips', 2)",
+          "CALL"
+        ],
+        "internal_discarded": 9.668253123884529e-05,
+        "actual_discarded": 0.0001289717991809214,
+        "actual_own_hand_discarded": 0.0001289717991809214,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 130,
+        "opponent_kept": 89,
+        "call_value_mae": 0.8633268023493846,
+        "call_value_assumed": 0.13784503363236578,
+        "call_value_actual": 0.9732120095759228,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 61,
+        "actions": [
+          2,
+          16,
+          26,
+          32,
+          57,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 2)",
+          "('TwoPair', 3)",
+          "('TwoPair', 13)",
+          "('Trips', 5)",
+          "('FullHouse', 23)",
+          "CALL"
+        ],
+        "internal_discarded": 9.63378903244827e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 1.1102230246251565e-16,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 145,
+        "opponent_kept": 135,
+        "call_value_mae": 0.5594513930224231,
+        "call_value_assumed": 0.42801641159458864,
+        "call_value_actual": 0.9655039547820132,
+        "p1_terminal_score": 0.0
+      },
+      {
+        "index": 62,
+        "actions": [
+          4,
+          21,
+          30,
+          35,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 4)",
+          "('TwoPair', 8)",
+          "('Trips', 3)",
+          "('FullHouse', 1)",
+          "CALL"
+        ],
+        "internal_discarded": 9.740642575184477e-05,
+        "actual_discarded": 1.1102230246251565e-16,
+        "actual_own_hand_discarded": 2.220446049250313e-16,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 126,
+        "opponent_kept": 151,
+        "call_value_mae": 0.4707447520319707,
+        "call_value_assumed": 0.5292552479680293,
+        "call_value_actual": 0.9999999999999999,
+        "p1_terminal_score": 1.0
+      },
+      {
+        "index": 63,
+        "actions": [
+          3,
+          18,
+          23,
+          28,
+          38,
+          0
+        ],
+        "claims": [
+          "('RankHigh', 3)",
+          "('TwoPair', 5)",
+          "('TwoPair', 10)",
+          "('Trips', 1)",
+          "('FullHouse', 4)",
+          "CALL"
+        ],
+        "internal_discarded": 9.457736360740654e-05,
+        "actual_discarded": 0.0,
+        "actual_own_hand_discarded": 0.0,
+        "actual_opponent_hand_discarded": 0.0,
+        "own_kept": 80,
+        "opponent_kept": 90,
+        "call_value_mae": 0.7696547646920046,
+        "call_value_assumed": 0.23034523530799544,
+        "call_value_actual": 1.0,
+        "p1_terminal_score": 0.0
+      }
+    ],
+    "interpretation": "Descriptive conditional paths, not an independently evaluated replacement policy; actual-range call information is unavailable to the defender."
+  },
+  "query_batches": [
+    {
+      "target": "A011",
+      "history": "536872192",
+      "refined_loss": 0.007972852830657708,
+      "agreement": 0.36446008911123434,
+      "max_candidate_q_error": 0.029127817230747394,
+      "reachable_hands": 11,
+      "candidates": [
+        0,
+        31,
+        32,
+        33,
+        35,
+        39,
+        40,
+        43,
+        46,
+        56
+      ],
+      "solves": 9,
+      "particles": 8,
+      "query_batch": 2,
+      "seconds": 73.14586717821658
+    },
+    {
+      "target": "A011",
+      "history": "536872192",
+      "refined_loss": 0.008481284910566092,
+      "agreement": 0.36446008911123434,
+      "max_candidate_q_error": 0.03474982487143741,
+      "reachable_hands": 11,
+      "candidates": [
+        0,
+        31,
+        32,
+        33,
+        35,
+        39,
+        40,
+        43,
+        46,
+        56
+      ],
+      "solves": 9,
+      "particles": 8,
+      "query_batch": 4,
+      "seconds": 45.45529586169869
+    },
+    {
+      "target": "A011",
+      "history": "536872192",
+      "refined_loss": 0.007972852830657708,
+      "agreement": 0.36446008911123434,
+      "max_candidate_q_error": 0.027429982332516867,
+      "reachable_hands": 11,
+      "candidates": [
+        0,
+        31,
+        32,
+        33,
+        35,
+        39,
+        40,
+        43,
+        46,
+        56
+      ],
+      "solves": 9,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 30.655151105951518
+    }
+  ],
+  "query_batch_confirmation": [
+    {
+      "target": "A011",
+      "history": "536872192",
+      "query_updates": 64,
+      "refined_loss": 0.07939671938723247,
+      "agreement": 0.17134456171464427,
+      "max_candidate_q_error": 0.6970725904998794,
+      "reachable_hands": 11,
+      "candidates": [
+        0,
+        31,
+        32,
+        33,
+        35,
+        39,
+        40,
+        43,
+        46,
+        56
+      ],
+      "solves": 9,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 4.387212907895446
+    },
+    {
+      "target": "A011",
+      "history": "536872192",
+      "query_updates": 256,
+      "refined_loss": 0.02559441992176163,
+      "agreement": 0.1828196314870067,
+      "max_candidate_q_error": 0.5428161707204863,
+      "reachable_hands": 11,
+      "candidates": [
+        0,
+        31,
+        32,
+        33,
+        35,
+        39,
+        40,
+        43,
+        46,
+        56
+      ],
+      "solves": 9,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 7.867042977362871
+    },
+    {
+      "target": "A011",
+      "history": "35652096",
+      "query_updates": 64,
+      "refined_loss": 0.20452346691700501,
+      "agreement": 0.0,
+      "max_candidate_q_error": 0.4876391372256369,
+      "reachable_hands": 6,
+      "candidates": [
+        0,
+        27,
+        28,
+        31,
+        33,
+        39,
+        49,
+        52,
+        57
+      ],
+      "solves": 8,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 5.404440806247294
+    },
+    {
+      "target": "A011",
+      "history": "35652096",
+      "query_updates": 256,
+      "refined_loss": 0.04174184742021937,
+      "agreement": 0.46383963527959843,
+      "max_candidate_q_error": 0.3314990754645698,
+      "reachable_hands": 6,
+      "candidates": [
+        0,
+        27,
+        28,
+        31,
+        33,
+        39,
+        49,
+        52,
+        57
+      ],
+      "solves": 8,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 11.53416472999379
+    },
+    {
+      "target": "A011",
+      "history": "2147615744",
+      "query_updates": 64,
+      "refined_loss": 0.002392028227227503,
+      "agreement": 0.8090942322768562,
+      "max_candidate_q_error": 0.28334649745605417,
+      "reachable_hands": 9,
+      "candidates": [
+        0,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        56,
+        57,
+        58,
+        68
+      ],
+      "solves": 11,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 8.428256807848811
+    },
+    {
+      "target": "A011",
+      "history": "2147615744",
+      "query_updates": 256,
+      "refined_loss": 0.0,
+      "agreement": 1.0,
+      "max_candidate_q_error": 0.0849258411944927,
+      "reachable_hands": 9,
+      "candidates": [
+        0,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        56,
+        57,
+        58,
+        68
+      ],
+      "solves": 11,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 18.178158771712333
+    },
+    {
+      "target": "A011",
+      "history": "35652096",
+      "query_updates": 0,
+      "refined_loss": 0.0,
+      "agreement": 1.0,
+      "max_candidate_q_error": 0.043107609927650975,
+      "reachable_hands": 6,
+      "candidates": [
+        0,
+        27,
+        28,
+        31,
+        33,
+        39,
+        49,
+        52,
+        57
+      ],
+      "solves": 8,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 33.36869470681995
+    },
+    {
+      "target": "A011",
+      "history": "2147615744",
+      "query_updates": 0,
+      "refined_loss": 0.0,
+      "agreement": 1.0,
+      "max_candidate_q_error": 0.032037200447945,
+      "reachable_hands": 9,
+      "candidates": [
+        0,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        56,
+        57,
+        58,
+        68
+      ],
+      "solves": 11,
+      "particles": 8,
+      "query_batch": 8,
+      "seconds": 36.120356595143676
+    }
+  ],
+  "scope": "Legal restricted attackers with unchanged defenders; neither full-D1 estimates nor upper bounds on exploitability."
+}
