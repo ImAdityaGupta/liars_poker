@@ -1,0 +1,210 @@
+﻿{
+    "utc":  "2026-11-27T11:19:39Z",
+    "results":  [
+                    {
+                        "model":  "dense",
+                        "attack":  0,
+                        "P1":  {
+                                   "n":  128,
+                                   "tail_n":  79,
+                                   "win_percent":  49.48169033979838,
+                                   "ci95":  [
+                                                48.44645894847034,
+                                                50.516921731126416
+                                            ],
+                                   "half_pp":  1.0352313913280446,
+                                   "method":  "exact_opening_call_residual",
+                                   "tail_mass":  0.6066848898343731
+                               },
+                        "P2":  {
+                                   "n":  128,
+                                   "tail_n":  12,
+                                   "win_percent":  50.73652344348347,
+                                   "ci95":  [
+                                                50.60354239031236,
+                                                50.869504496654585
+                                            ],
+                                   "half_pp":  0.13298105317110873,
+                                   "method":  "exact_opening_call_residual",
+                                   "tail_mass":  0.06160532047364212
+                               },
+                        "gap":  -0.21821378328184693,
+                        "gap_ci":  [
+                                       -1.2619512953477336,
+                                       0.8255237287840398
+                                   ],
+                        "estimator":  "exact opening + suffix controls"
+                    },
+                    {
+                        "model":  "dense",
+                        "attack":  2,
+                        "P1":  {
+                                   "n":  128,
+                                   "win_percent":  51.147492669376945,
+                                   "ci95":  [
+                                                49.461490652888635,
+                                                52.833494685865254
+                                            ]
+                               },
+                        "P2":  {
+                                   "n":  128,
+                                   "win_percent":  47.36462742512684,
+                                   "ci95":  [
+                                                45.42943768098382,
+                                                49.29981716926986
+                                            ]
+                               },
+                        "gap":  1.4878799054962144,
+                        "gap_ci":  [
+                                       -1.0787447545269404,
+                                       4.05450456551937
+                                   ],
+                        "estimator":  "integrated private hands + action controls"
+                    },
+                    {
+                        "model":  "game",
+                        "attack":  0,
+                        "P1":  {
+                                   "n":  128,
+                                   "tail_n":  77,
+                                   "win_percent":  50.26094000958364,
+                                   "ci95":  [
+                                                49.75812568879549,
+                                                50.7637543303718
+                                            ],
+                                   "half_pp":  0.5028143207881549,
+                                   "method":  "exact_opening_call_residual",
+                                   "tail_mass":  0.6113343561397262
+                               },
+                        "P2":  {
+                                   "n":  128,
+                                   "tail_n":  9,
+                                   "win_percent":  50.5219637062823,
+                                   "ci95":  [
+                                                50.291223612917136,
+                                                50.75270379964747
+                                            ],
+                                   "half_pp":  0.23074009336516502,
+                                   "method":  "exact_opening_call_residual",
+                                   "tail_mass":  0.07787043100559733
+                               },
+                        "gap":  -0.7829037158659418,
+                        "gap_ci":  [
+                                       -1.33613353418363,
+                                       -0.22967389754825351
+                                   ],
+                        "estimator":  "exact opening + suffix controls"
+                    },
+                    {
+                        "model":  "game",
+                        "attack":  2,
+                        "P1":  {
+                                   "n":  128,
+                                   "win_percent":  51.198152681799044,
+                                   "ci95":  [
+                                                49.45146720052147,
+                                                52.944838163076625
+                                            ]
+                               },
+                        "P2":  {
+                                   "n":  128,
+                                   "win_percent":  49.025987695073184,
+                                   "ci95":  [
+                                                47.32259938643039,
+                                                50.72937600371598
+                                            ]
+                               },
+                        "gap":  -0.22414037687222788,
+                        "gap_ci":  [
+                                       -2.6639030498645906,
+                                       2.215622296120135
+                                   ],
+                        "estimator":  "integrated private hands + action controls"
+                    }
+                ],
+    "selection":  {
+                      "arm":  "game",
+                      "reason":  "Inconclusive playing-strength comparison; better validation fit and no substantial point-estimate regression",
+                      "provisional":  true,
+                      "matrix_sha":  "a2d0f305c289068b664e47318859a87a22ca48382d902f8a5ab328b7250d7297",
+                      "comparison":  {
+                                         "count":  512,
+                                         "paired_game_minus_dense":  {
+                                                                         "n":  128,
+                                                                         "mean_pp":  0.8078222492166467,
+                                                                         "ci95_pp":  [
+                                                                                         -0.16574295094289854,
+                                                                                         1.781387449376192
+                                                                                     ]
+                                                                     },
+                                         "panels":  {
+                                                        "N0":  {
+                                                                   "n":  128,
+                                                                   "mean_pp":  0.759634357249072,
+                                                                   "ci95_pp":  [
+                                                                                   -0.2587877204240653,
+                                                                                   1.7780564349222094
+                                                                               ]
+                                                               },
+                                                        "N2":  {
+                                                                   "n":  128,
+                                                                   "mean_pp":  0.8560101411842216,
+                                                                   "ci95_pp":  [
+                                                                                   -0.7427123299493166,
+                                                                                   2.4547326123177595
+                                                                               ]
+                                                               }
+                                                    },
+                                         "validation_rmse":  {
+                                                                 "dense":  0.08621723196030451,
+                                                                 "game":  0.06815767247014894
+                                                             },
+                                         "note":  "Selection uses matched standard-control scores for paired differences; exact-opening scores are separately reported."
+                                     },
+                      "recipe":  {
+                                     "version":  1,
+                                     "opening":  {
+                                                     "depth":  4,
+                                                     "extra_edges":  2097152,
+                                                     "stages":  16,
+                                                     "selection_updates":  16,
+                                                     "allocation":  "50/25/25 reach/P1-BR/P2-BR",
+                                                     "updates":  8192,
+                                                     "max_depth":  8
+                                                 },
+                                     "later":  {
+                                                   "depth":  2,
+                                                   "extra_edges":  65536,
+                                                   "stages":  4,
+                                                   "selection_updates":  16,
+                                                   "updates":  1024,
+                                                   "max_depth":  8,
+                                                   "terminal_cutoff":  10
+                                               },
+                                     "gadget_alpha":  0.5,
+                                     "commit_to_frontier":  true,
+                                     "train_per_claim":  512,
+                                     "averaging":  "float32 linear own reach; retain compatible real-action regrets, restart average after growth",
+                                     "evaluation":  {
+                                                        "prefixes":  [
+                                                                         0,
+                                                                         1,
+                                                                         2
+                                                                     ],
+                                                        "targets":  [
+                                                                        16,
+                                                                        64,
+                                                                        128,
+                                                                        256
+                                                                    ],
+                                                        "opponents":  [
+                                                                          "G50",
+                                                                          "H152"
+                                                                      ],
+                                                        "controls":  256,
+                                                        "seed":  2026112700,
+                                                        "exact_opening":  true
+                                                    }
+                                 }
+                  }
+}

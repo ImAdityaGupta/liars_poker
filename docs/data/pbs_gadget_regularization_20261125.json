@@ -1,5 +1,5 @@
 {
-  "utc": "2026-11-26T05:12:54Z",
+  "utc": "2026-11-26T19:16:52Z",
   "status": {
     "utc": "2026-11-26T00:59:40Z",
     "stage": "loading_cached_opening",
@@ -1552,5 +1552,5 @@
       "note": "Fixed CALL baseline chosen on historical data; independent seats; tail-conditional normal CIs."
     }
   },
-  "free_gib": 6.11419677734375
+  "free_gib": 1.4614067077636719
 }

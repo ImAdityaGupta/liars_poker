@@ -1,0 +1,200 @@
+﻿{
+    "utc":  "2026-11-27T15:58:36Z",
+    "state":  "running",
+    "stage":  "final_later_search",
+    "task":  "final_attack_64",
+    "matches":  [
+                    {
+                        "opponent":  "G50",
+                        "n":  16,
+                        "completed":  [
+                                          16,
+                                          16
+                                      ],
+                        "requested":  16,
+                        "complete":  true,
+                        "identity":  {
+                                         "recipe":  {
+                                                        "version":  1,
+                                                        "opening":  {
+                                                                        "depth":  4,
+                                                                        "extra_edges":  2097152,
+                                                                        "stages":  16,
+                                                                        "selection_updates":  16,
+                                                                        "allocation":  "50/25/25 reach/P1-BR/P2-BR",
+                                                                        "updates":  8192,
+                                                                        "max_depth":  8
+                                                                    },
+                                                        "later":  {
+                                                                      "depth":  2,
+                                                                      "extra_edges":  65536,
+                                                                      "stages":  4,
+                                                                      "selection_updates":  16,
+                                                                      "updates":  1024,
+                                                                      "max_depth":  8,
+                                                                      "terminal_cutoff":  10
+                                                                  },
+                                                        "gadget_alpha":  0.5,
+                                                        "commit_to_frontier":  true,
+                                                        "train_per_claim":  512,
+                                                        "averaging":  "float32 linear own reach; retain compatible real-action regrets, restart average after growth",
+                                                        "evaluation":  {
+                                                                           "prefixes":  [
+                                                                                            0,
+                                                                                            1,
+                                                                                            2
+                                                                                        ],
+                                                                           "targets":  [
+                                                                                           16,
+                                                                                           64,
+                                                                                           128,
+                                                                                           256
+                                                                                       ],
+                                                                           "opponents":  [
+                                                                                             "G50",
+                                                                                             "H152"
+                                                                                         ],
+                                                                           "controls":  256,
+                                                                           "seed":  2026112700,
+                                                                           "exact_opening":  true
+                                                                       }
+                                                    },
+                                         "arm":  "game",
+                                         "matrix_sha":  "a2d0f305c289068b664e47318859a87a22ca48382d902f8a5ab328b7250d7297",
+                                         "code":  {
+                                                      "pbs_final_engine.py":  "8fd3abc382d0cbb80d4fb597cd6c481261ca1358ec29955a502fa65db22d733c",
+                                                      "pbs_final_build.py":  "1399ff50cd3c5c2c75a6b7541c4f1da21243607c3e1c09e52e765233dfb9c860",
+                                                      "pbs_final_study.py":  "1ed711cfb6f3fca4773a17d4a3697d510374482f2fc0603cba055011956c2c92",
+                                                      "pbs_final_evaluate.py":  "f9ba1663da1ea04b4a39a2e50d8d25edb500edb72a6a4acbc4fa7eb2d12959ed",
+                                                      "pbs_continuation_game_engine.py":  "0ec1862611cbbc145a34be6bf5caf5885f1b4564f923302dc9b3f75ebeaa9154",
+                                                      "pbs_large_choice.py":  "aab0e6a8d8dbc89510309d209695c6bf01fcc54422c50a2d39bba1cc39ae99a3",
+                                                      "pbs_large_tree.py":  "8b2126110652615899c7aa11798dd9535b86c7c65abc98679fdf159b3c0d7a97",
+                                                      "pbs_large_search.py":  "e45647169ed82d4b9ea6e4fa7a38311c5ddb9100a6236ea6946424d4bb624e85",
+                                                      "pbs_regularized_gadget.py":  "f2700fa6d0dbb9be325cf1d9000a9701300ffc6a5271cae7dd4d0ebebd95e4b1",
+                                                      "pbs_sog_committed.py":  "ed069b4d22172a8c5539530ab0912f4cd61e2f2450edf99f5a495c65ae30629d"
+                                                  }
+                                     },
+                        "scores":  [
+                                       {
+                                           "n":  16,
+                                           "win_percent":  50.59501689141347,
+                                           "ci95":  [
+                                                        48.977656755918204,
+                                                        52.212377026908726
+                                                    ],
+                                           "half_pp":  1.617360135495265
+                                       },
+                                       {
+                                           "n":  16,
+                                           "win_percent":  49.80362632629643,
+                                           "ci95":  [
+                                                        47.93558846496928,
+                                                        51.67166418762358
+                                                    ],
+                                           "half_pp":  1.8680378613271493
+                                       }
+                                   ],
+                        "balanced":  50.19932160885495,
+                        "ci95":  [
+                                     48.96386427862851,
+                                     51.43477893908139
+                                 ]
+                    },
+                    {
+                        "opponent":  "H152",
+                        "n":  16,
+                        "completed":  [
+                                          16,
+                                          16
+                                      ],
+                        "requested":  16,
+                        "complete":  true,
+                        "identity":  {
+                                         "recipe":  {
+                                                        "version":  1,
+                                                        "opening":  {
+                                                                        "depth":  4,
+                                                                        "extra_edges":  2097152,
+                                                                        "stages":  16,
+                                                                        "selection_updates":  16,
+                                                                        "allocation":  "50/25/25 reach/P1-BR/P2-BR",
+                                                                        "updates":  8192,
+                                                                        "max_depth":  8
+                                                                    },
+                                                        "later":  {
+                                                                      "depth":  2,
+                                                                      "extra_edges":  65536,
+                                                                      "stages":  4,
+                                                                      "selection_updates":  16,
+                                                                      "updates":  1024,
+                                                                      "max_depth":  8,
+                                                                      "terminal_cutoff":  10
+                                                                  },
+                                                        "gadget_alpha":  0.5,
+                                                        "commit_to_frontier":  true,
+                                                        "train_per_claim":  512,
+                                                        "averaging":  "float32 linear own reach; retain compatible real-action regrets, restart average after growth",
+                                                        "evaluation":  {
+                                                                           "prefixes":  [
+                                                                                            0,
+                                                                                            1,
+                                                                                            2
+                                                                                        ],
+                                                                           "targets":  [
+                                                                                           16,
+                                                                                           64,
+                                                                                           128,
+                                                                                           256
+                                                                                       ],
+                                                                           "opponents":  [
+                                                                                             "G50",
+                                                                                             "H152"
+                                                                                         ],
+                                                                           "controls":  256,
+                                                                           "seed":  2026112700,
+                                                                           "exact_opening":  true
+                                                                       }
+                                                    },
+                                         "arm":  "game",
+                                         "matrix_sha":  "a2d0f305c289068b664e47318859a87a22ca48382d902f8a5ab328b7250d7297",
+                                         "code":  {
+                                                      "pbs_final_engine.py":  "8fd3abc382d0cbb80d4fb597cd6c481261ca1358ec29955a502fa65db22d733c",
+                                                      "pbs_final_build.py":  "1399ff50cd3c5c2c75a6b7541c4f1da21243607c3e1c09e52e765233dfb9c860",
+                                                      "pbs_final_study.py":  "1ed711cfb6f3fca4773a17d4a3697d510374482f2fc0603cba055011956c2c92",
+                                                      "pbs_final_evaluate.py":  "f9ba1663da1ea04b4a39a2e50d8d25edb500edb72a6a4acbc4fa7eb2d12959ed",
+                                                      "pbs_continuation_game_engine.py":  "0ec1862611cbbc145a34be6bf5caf5885f1b4564f923302dc9b3f75ebeaa9154",
+                                                      "pbs_large_choice.py":  "aab0e6a8d8dbc89510309d209695c6bf01fcc54422c50a2d39bba1cc39ae99a3",
+                                                      "pbs_large_tree.py":  "8b2126110652615899c7aa11798dd9535b86c7c65abc98679fdf159b3c0d7a97",
+                                                      "pbs_large_search.py":  "e45647169ed82d4b9ea6e4fa7a38311c5ddb9100a6236ea6946424d4bb624e85",
+                                                      "pbs_regularized_gadget.py":  "f2700fa6d0dbb9be325cf1d9000a9701300ffc6a5271cae7dd4d0ebebd95e4b1",
+                                                      "pbs_sog_committed.py":  "ed069b4d22172a8c5539530ab0912f4cd61e2f2450edf99f5a495c65ae30629d"
+                                                  }
+                                     },
+                        "scores":  [
+                                       {
+                                           "n":  16,
+                                           "win_percent":  51.03798604504688,
+                                           "ci95":  [
+                                                        49.697958451239735,
+                                                        52.37801363885403
+                                                    ],
+                                           "half_pp":  1.3400275938071464
+                                       },
+                                       {
+                                           "n":  16,
+                                           "win_percent":  52.103998784146846,
+                                           "ci95":  [
+                                                        50.90717786646466,
+                                                        53.30081970182903
+                                                    ],
+                                           "half_pp":  1.1968209176821842
+                                       }
+                                   ],
+                        "balanced":  51.57099241459686,
+                        "ci95":  [
+                                     50.67265307710153,
+                                     52.46933175209219
+                                 ]
+                    }
+                ]
+}

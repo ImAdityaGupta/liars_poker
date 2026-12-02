@@ -1,0 +1,1041 @@
+{
+  "utc": "2026-12-02T06:27:10Z",
+  "order": [
+    "H074",
+    "H152",
+    "A011",
+    "L030",
+    "B005",
+    "CALL4",
+    "HALF0",
+    "N006",
+    "C2",
+    "C4",
+    "G100",
+    "G50",
+    "G0",
+    "2x2_50",
+    "S6-2580",
+    "S6-4685"
+  ],
+  "pairs": [
+    {
+      "left": "L030",
+      "right": "H074",
+      "win": 50.616,
+      "ci": [
+        50.394,
+        50.838
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "A011",
+      "right": "H074",
+      "win": 50.756,
+      "ci": [
+        50.553,
+        50.959
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "A011",
+      "right": "H152",
+      "win": 50.701,
+      "ci": [
+        50.473,
+        50.93
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "H074",
+      "right": "H152",
+      "win": 49.729,
+      "ci": [
+        49.661,
+        49.797
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "L030",
+      "right": "H152",
+      "win": 50.274,
+      "ci": [
+        50.074,
+        50.474
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "A011",
+      "right": "L030",
+      "win": 50.104,
+      "ci": [
+        49.803,
+        50.405
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "A011",
+      "right": "B005",
+      "win": 50.4,
+      "ci": [
+        50.055,
+        50.745
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "B005",
+      "right": "H074",
+      "win": 50.805,
+      "ci": [
+        50.512,
+        51.098
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "B005",
+      "right": "H152",
+      "win": 50.252,
+      "ci": [
+        49.97,
+        50.533
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "B005",
+      "right": "L030",
+      "win": 49.851,
+      "ci": [
+        49.489,
+        50.213
+      ],
+      "source": "13 November",
+      "n": null
+    },
+    {
+      "left": "N006",
+      "right": "H074",
+      "win": 50.596,
+      "ci": [
+        50.254,
+        50.939
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "N006",
+      "right": "H152",
+      "win": 50.135,
+      "ci": [
+        49.8,
+        50.47
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "HALF0",
+      "right": "H074",
+      "win": 50.951,
+      "ci": [
+        50.522,
+        51.381
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "HALF0",
+      "right": "H152",
+      "win": 50.531,
+      "ci": [
+        50.075,
+        50.987
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "CALL4",
+      "right": "H074",
+      "win": 49.771,
+      "ci": [
+        49.332,
+        50.21
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "CALL4",
+      "right": "H152",
+      "win": 49.569,
+      "ci": [
+        49.217,
+        49.921
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "N006",
+      "right": "HALF0",
+      "win": 49.498,
+      "ci": [
+        48.801,
+        50.196
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "N006",
+      "right": "A011",
+      "win": 49.598,
+      "ci": [
+        49.161,
+        50.036
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "HALF0",
+      "right": "A011",
+      "win": 49.629,
+      "ci": [
+        48.952,
+        50.306
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "CALL4",
+      "right": "A011",
+      "win": 48.667,
+      "ci": [
+        48.156,
+        49.179
+      ],
+      "source": "16\u201317 November",
+      "n": 128
+    },
+    {
+      "left": "C2",
+      "right": "H152",
+      "win": 50.63520676586829,
+      "ci": [
+        49.78720239856997,
+        51.48321113316661
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C4",
+      "right": "H152",
+      "win": 50.73554062099336,
+      "ci": [
+        50.2064480178497,
+        51.26463322413702
+      ],
+      "n": 128,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G100",
+      "right": "H152",
+      "win": 51.0080977955737,
+      "ci": [
+        50.16752436526596,
+        51.84867122588143
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G50",
+      "right": "H152",
+      "win": 51.46048697248743,
+      "ci": [
+        50.75978647795103,
+        52.16118746702383
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C2",
+      "right": "C4",
+      "win": 49.06007749074965,
+      "ci": [
+        48.23212720927868,
+        49.88802777222062
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C2",
+      "right": "G100",
+      "win": 49.86498665210749,
+      "ci": [
+        49.086376341072864,
+        50.643596963142116
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C2",
+      "right": "G50",
+      "win": 49.10770102228978,
+      "ci": [
+        48.20720052223358,
+        50.008201522345985
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C4",
+      "right": "G100",
+      "win": 49.65861311057884,
+      "ci": [
+        49.21102981629509,
+        50.106196404862594
+      ],
+      "n": 128,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C4",
+      "right": "G50",
+      "win": 49.709687641109966,
+      "ci": [
+        49.25962303885431,
+        50.159752243365624
+      ],
+      "n": 128,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G100",
+      "right": "G50",
+      "win": 49.566325625525714,
+      "ci": [
+        49.162887139401484,
+        49.969764111649944
+      ],
+      "n": 128,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C2",
+      "right": "A011",
+      "win": 49.53100107726108,
+      "ci": [
+        48.489214499886494,
+        50.57278765463567
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "C4",
+      "right": "A011",
+      "win": 50.097130306121514,
+      "ci": [
+        49.18552705054647,
+        51.00873356169656
+      ],
+      "n": 32,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G100",
+      "right": "A011",
+      "win": 50.49319663588538,
+      "ci": [
+        50.01588232017177,
+        50.970510951598996
+      ],
+      "n": 128,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G50",
+      "right": "A011",
+      "win": 50.81933220468937,
+      "ci": [
+        50.33325659115915,
+        51.305407818219585
+      ],
+      "n": 128,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G0",
+      "right": "C4",
+      "win": 50.86915972465631,
+      "ci": [
+        50.47718587037545,
+        51.26113357893718
+      ],
+      "n": 192,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G0",
+      "right": "G100",
+      "win": 50.16725203696875,
+      "ci": [
+        49.81795676308758,
+        50.516547310849916
+      ],
+      "n": 192,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G0",
+      "right": "G50",
+      "win": 50.16505313848715,
+      "ci": [
+        49.75427221915059,
+        50.57583405782371
+      ],
+      "n": 192,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "G0",
+      "right": "H152",
+      "win": 51.718697628066,
+      "ci": [
+        51.360097632917196,
+        52.07729762321481
+      ],
+      "n": 192,
+      "source": "26 November",
+      "allocation": "retained; no more games"
+    },
+    {
+      "left": "2x2_50",
+      "right": "G50",
+      "win": 50.05651529137229,
+      "ci": [
+        49.976286910155125,
+        50.13674367258946
+      ],
+      "n": 3528,
+      "source": "27 November",
+      "allocation": "final candidate queue"
+    },
+    {
+      "left": "2x2_50",
+      "right": "H152",
+      "win": 51.095535760396615,
+      "ci": [
+        50.75519163815407,
+        51.435879882639156
+      ],
+      "n": 264,
+      "source": "27 November",
+      "allocation": "final candidate queue"
+    },
+    {
+      "left": "2x2_50",
+      "right": "G100",
+      "win": 50.394002720505476,
+      "ci": [
+        50.1053906450356,
+        50.682614795975354
+      ],
+      "n": 264,
+      "source": "27 November",
+      "allocation": "final candidate queue"
+    },
+    {
+      "left": "2x2_50",
+      "right": "G0",
+      "win": 49.994436478253114,
+      "ci": [
+        49.91206123908644,
+        50.07681171741979
+      ],
+      "n": 3528,
+      "source": "27 November",
+      "allocation": "final candidate queue"
+    },
+    {
+      "left": "2x2_50",
+      "right": "A011",
+      "win": 50.85619474454522,
+      "ci": [
+        50.470774273321474,
+        51.24161521576897
+      ],
+      "n": 256,
+      "source": "27 November",
+      "allocation": "final candidate queue"
+    },
+    {
+      "left": "S6-2580",
+      "right": "H152",
+      "win": 51.36818711414507,
+      "ci": [
+        51.048035819749146,
+        51.688338408541
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 51.44094482788218,
+          "ci95": [
+            51.12141052593159,
+            51.76047912983276
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/H152/p0/score.json",
+          "sha256": "60e5fe175a4077f9fa79a836d2a464a222aad4a81980f0ec66caed28aa850e80"
+        },
+        {
+          "seat": 1,
+          "win_percent": 51.29542940040797,
+          "ci95": [
+            50.740555329027345,
+            51.850303471788585
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/H152/p1/score.json",
+          "sha256": "37eab07ffc226fb1024e53c397cd43789fb9dfbd617d83a768bc674e925cf855"
+        }
+      ],
+      "source": "1 December source2580 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "2x2_50",
+      "win": 50.07660922174051,
+      "ci": [
+        49.9249032056539,
+        50.228315237827125
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 50.188906732349004,
+          "ci95": [
+            49.98967463551588,
+            50.388138829182125
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/2x2_50/p0/score.json",
+          "sha256": "6bcc4c012f64dbbfc29cfd14be219c82cc9e38e4d2cdec1d896e2101476e2dc3"
+        },
+        {
+          "seat": 1,
+          "win_percent": 49.96431171113203,
+          "ci95": [
+            49.73547676437134,
+            50.19314665789272
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/2x2_50/p1/score.json",
+          "sha256": "6d05fd05a73fb3b343675874474406ffd4784402347a6f72a904c9a89cfb176c"
+        }
+      ],
+      "source": "1 December source2580 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "G0",
+      "win": 50.28915364075232,
+      "ci": [
+        50.115855195564905,
+        50.46245208593973
+      ],
+      "seats": [
+        {
+          "panel": "G0",
+          "seat": 0,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.324937144805105,
+          "ci95": [
+            50.09256591497323,
+            50.557308374636975
+          ],
+          "tail_mass": 0.20970935604117796,
+          "exact_terminal_win": 0.3955489471700885,
+          "frontier_control_mean": 0.4847564940133906,
+          "conditional_residual_std": 0.06396073758641402,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G0",
+          "seat": 1,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.25337013669953,
+          "ci95": [
+            49.99620673346353,
+            50.51053353993552
+          ],
+          "tail_mass": 0.33989166281714805,
+          "exact_terminal_win": 0.3318441175950694,
+          "frontier_control_mean": 0.4491964631771236,
+          "conditional_residual_std": 0.04367345658511819,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "1 December G0 extension; original frozen 2x2 matrices",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "G50",
+      "win": 50.264168447613045,
+      "ci": [
+        50.10463997286844,
+        50.42369692235765
+      ],
+      "seats": [
+        {
+          "panel": "G50",
+          "seat": 0,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.3505691078622,
+          "ci95": [
+            50.14645825717244,
+            50.55467995855195
+          ],
+          "tail_mass": 0.20970935604117796,
+          "exact_terminal_win": 0.3955489471700885,
+          "frontier_control_mean": 0.4847564940133906,
+          "conditional_residual_std": 0.05618200053833052,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G50",
+          "seat": 1,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.17776778736389,
+          "ci95": [
+            49.93254116228401,
+            50.422994412443764
+          ],
+          "tail_mass": 0.33989166281714805,
+          "exact_terminal_win": 0.3318441175950694,
+          "frontier_control_mean": 0.4491964631771236,
+          "conditional_residual_std": 0.041646261595445044,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "G100",
+      "win": 50.18272986025467,
+      "ci": [
+        49.996849067224744,
+        50.36861065328459
+      ],
+      "seats": [
+        {
+          "panel": "G100",
+          "seat": 0,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.233025047408006,
+          "ci95": [
+            50.01121017096221,
+            50.45483992385381
+          ],
+          "tail_mass": 0.20970935604117796,
+          "exact_terminal_win": 0.3955489471700885,
+          "frontier_control_mean": 0.4847564940133906,
+          "conditional_residual_std": 0.06105507603233535,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G100",
+          "seat": 1,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.132434673101336,
+          "ci95": [
+            49.83409788781152,
+            50.430771458391156
+          ],
+          "tail_mass": 0.33989166281714805,
+          "exact_terminal_win": 0.3318441175950694,
+          "frontier_control_mean": 0.4491964631771236,
+          "conditional_residual_std": 0.05066583532549434,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "2x2_50",
+      "win": 50.059098001723314,
+      "ci": [
+        49.90156249256689,
+        50.21663351087974
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "panel": "2x2_50",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.17660775156251,
+          "ci95": [
+            49.99466380703732,
+            50.358551696087694
+          ],
+          "tail_mass": 0.197377542938722,
+          "exact_terminal_win": 0.4008613458144919,
+          "frontier_control_mean": 0.4925066970799208,
+          "conditional_residual_std": 0.05320945137253115,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "2x2_50",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 49.94158825188412,
+          "ci95": [
+            49.68436043917463,
+            50.19881606459361
+          ],
+          "tail_mass": 0.290460392509846,
+          "exact_terminal_win": 0.3580046765599526,
+          "frontier_control_mean": 0.4483797502295574,
+          "conditional_residual_std": 0.051118713844564394,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "source": "1 December source4685 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "H152",
+      "win": 51.45907449621728,
+      "ci": [
+        51.05377704604849,
+        51.86437194638608
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "panel": "H152",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 51.26299072596281,
+          "ci95": [
+            50.928064708193254,
+            51.59791674373236
+          ],
+          "tail_mass": 0.19098593580272422,
+          "exact_terminal_win": 0.41061643536838077,
+          "frontier_control_mean": 0.5544110630058039,
+          "conditional_residual_std": 0.10122701074884381,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "H152",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 51.65515826647176,
+          "ci95": [
+            50.91699252961157,
+            52.39332400333194
+          ],
+          "tail_mass": 0.6793569769464112,
+          "exact_terminal_win": 0.1604594256352821,
+          "frontier_control_mean": 0.46276276410223655,
+          "conditional_residual_std": 0.06271981322625582,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "source": "1 December source4685 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "G0",
+      "win": 50.28579288364065,
+      "ci": [
+        50.12743029340506,
+        50.44415547387624
+      ],
+      "seats": [
+        {
+          "panel": "G0",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.30050999976626,
+          "ci95": [
+            50.103667515631244,
+            50.49735248390128
+          ],
+          "tail_mass": 0.20785549870708298,
+          "exact_terminal_win": 0.39649261956690734,
+          "frontier_control_mean": 0.4844675294370503,
+          "conditional_residual_std": 0.05466460730426781,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G0",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.271075767515036,
+          "ci95": [
+            50.02294701790295,
+            50.51920451712712
+          ],
+          "tail_mass": 0.34006866749150527,
+          "exact_terminal_win": 0.33174847772432864,
+          "frontier_control_mean": 0.44920944694741766,
+          "conditional_residual_std": 0.042117189305340176,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "1 December G0 extension; original frozen 2x2 matrices",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "S6-2580",
+      "win": 50.03880514067642,
+      "ci": [
+        49.94292922196415,
+        50.1346810593887
+      ],
+      "seats": [
+        {
+          "panel": "source2580",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.06863298543527,
+          "ci95": [
+            49.93974041555944,
+            50.197525555311096
+          ],
+          "tail_mass": 0.15587712928925593,
+          "exact_terminal_win": 0.41854791581673545,
+          "frontier_control_mean": 0.5311103866160316,
+          "conditional_residual_std": 0.04773032562895031,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "source2580",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.008977295917575,
+          "ci95": [
+            49.867007325196674,
+            50.15094726663848
+          ],
+          "tail_mass": 0.15808363963727046,
+          "exact_terminal_win": 0.4244407628405938,
+          "frontier_control_mean": 0.469587960667447,
+          "conditional_residual_std": 0.05183922257963668,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December direct saved-average comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "G50",
+      "win": 50.258781363038025,
+      "ci": [
+        50.09969979775038,
+        50.41786292832567
+      ],
+      "seats": [
+        {
+          "panel": "G50",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.24001834146075,
+          "ci95": [
+            50.03751035166296,
+            50.44252633125853
+          ],
+          "tail_mass": 0.20785549870708298,
+          "exact_terminal_win": 0.39649261956690734,
+          "frontier_control_mean": 0.4844675294370503,
+          "conditional_residual_std": 0.05623795994506658,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G50",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.27754438461531,
+          "ci95": [
+            50.03215022876491,
+            50.52293854046571
+          ],
+          "tail_mass": 0.34006866749150527,
+          "exact_terminal_win": 0.33174847772432864,
+          "frontier_control_mean": 0.44920944694741766,
+          "conditional_residual_std": 0.041653021395276886,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "G100",
+      "win": 50.27514372338675,
+      "ci": [
+        50.09173347659011,
+        50.45855397018339
+      ],
+      "seats": [
+        {
+          "panel": "G100",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.30486995382404,
+          "ci95": [
+            50.09561817447948,
+            50.514121733168594
+          ],
+          "tail_mass": 0.20785549870708298,
+          "exact_terminal_win": 0.39649261956690734,
+          "frontier_control_mean": 0.4844675294370503,
+          "conditional_residual_std": 0.058110759960452466,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G100",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.24541749294945,
+          "ci95": [
+            49.94413528743251,
+            50.54669969846639
+          ],
+          "tail_mass": 0.34006866749150527,
+          "exact_terminal_win": 0.33174847772432864,
+          "frontier_control_mean": 0.44920944694741766,
+          "conditional_residual_std": 0.05113941735459997,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    }
+  ]
+}

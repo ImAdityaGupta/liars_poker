@@ -1,0 +1,27 @@
+{
+  "actor2_opponent2_vs_dense_512": {
+    "difference": -0.029170287904016684,
+    "relative_reduction": 0.17659747851079932,
+    "ci95": [
+      -0.047663642374079926,
+      -0.013578143160952233
+    ]
+  },
+  "actor4_opponent4_vs_dense_512": {
+    "difference": -0.030504926713864094,
+    "relative_reduction": 0.18467740728343407,
+    "ci95": [
+      -0.05148945110997453,
+      -0.012947628555001449
+    ]
+  },
+  "actor4_opponent4_vs_actor2_opponent2": {
+    "difference": -0.0013346388098474105,
+    "relative_reduction": 0.009812854055901488,
+    "ci95": [
+      -0.007367222246585513,
+      0.004321148316064632
+    ]
+  },
+  "interpretation": "Paired bootstrap over 32 fresh real histories at one claim. Predictive accuracy, not whole-game strength; exploratory model comparison."
+}

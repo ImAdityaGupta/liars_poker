@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "topology": "grown",
+      "reference_seconds": 26.394043956999667,
+      "new5090_seconds": 23.463116941042244,
+      "speedup": 1.124916353753093,
+      "reference_usd_per1000_updates": 4.724859720371619,
+      "new5090_usd_per1000_updates": 6.264072886965097,
+      "new5090_150GB_usd_per1000_updates": 6.626158025233811,
+      "trace_max_error": 0.0,
+      "upper_errors": {
+        "reg": 0.0,
+        "p": 0.0,
+        "sums": 0.0,
+        "value_sum": 0.0
+      },
+      "early_pages": 165,
+      "early_hash_mismatches": []
+    },
+    {
+      "topology": "full10m",
+      "reference_seconds": 34.64755158300977,
+      "new5090_seconds": 24.574950054986402,
+      "speedup": 1.409872716139237,
+      "reference_usd_per1000_updates": 6.20233948048141,
+      "new5090_usd_per1000_updates": 6.560904875715274,
+      "new5090_150GB_usd_per1000_updates": 6.9401479324227795,
+      "trace_max_error": 0.0,
+      "upper_errors": {
+        "reg": 0.0,
+        "p": 0.0,
+        "sums": 0.0,
+        "value_sum": 0.0
+      },
+      "early_pages": 165,
+      "early_hash_mismatches": []
+    }
+  ],
+  "pro6000": "20-minute first-topology timeout; incomplete second update, not a valid warmed median",
+  "h100": "Not tested: upload approval pending; stopped to avoid idle compute charges"
+}

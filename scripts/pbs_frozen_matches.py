@@ -83,7 +83,7 @@ def prepare_openings(tasks,us,search,policies,log):
 
 
 @torch.no_grad()
-def evaluate(tasks,policies,d,t,control,save,log,legacy=None,prepared=None):
+def evaluate(tasks,policies,d,t,control,save,log,legacy=None,prepared=None,initial=None):
     started=time.perf_counter();device=d.device;k=t.shape[-1];h=len(d);n=len(tasks)
     us=np.stack([np.random.default_rng(task['seed']).random((k+1,2)) for task in tasks])
     names=[task_players(task) for task in tasks]
@@ -98,10 +98,23 @@ def evaluate(tasks,policies,d,t,control,save,log,legacy=None,prepared=None):
     joint=(d.double()/d.double().sum()).expand(n,-1,-1).clone()
     ranges=[d.new_full((n,h),1/h),d.new_full((n,h),1/h)]
     histories=[0]*n;actions=[[] for _ in tasks];alive=set(range(n))
+    start_ply=0
+    if initial is not None:
+        assert legacy is None and len(initial)==n
+        depths={int(row['history']).bit_count() for row in initial}
+        assert len(depths)==1,'Conditional cohorts must start at a common public ply'
+        start_ply=depths.pop()
+        for i,row in enumerate(initial):
+            histories[i]=int(row['history'])
+            actions[i]=[a+1 for a in range(k) if histories[i]&(1<<a)]
+            x,y=[row[key].to(device=device,dtype=torch.float64) for key in ('x','y')]
+            z=d.double()*x[:,None]*y[None,:];mass=z.sum()
+            assert bool(torch.isfinite(z).all() and mass>0)
+            joint[i]=z/mass
     cv=torch.zeros(n,len(control.names),device=device,dtype=torch.float64)
     tracked=torch.tensor([r['seat'] for r in tasks],device=device)
     solve_seconds=control_seconds=0.
-    for ply in range(k+1):
+    for ply in range(start_ply,k+1):
         if not alive:break
         actor=ply%2;group=sorted(alive)
         if legacy is not None:

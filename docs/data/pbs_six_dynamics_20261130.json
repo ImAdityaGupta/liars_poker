@@ -1,0 +1,498 @@
+{
+  "source_updates": 4630,
+  "average_validation_max_pp": 2.4627485544215233e-06,
+  "jumps": [
+    {
+      "update": 300,
+      "high_jump_pp": 1.155940325618331,
+      "high6_delta_pp": 0.22606059784950958,
+      "pair_delta_pp": 2.387730066743414,
+      "higher_delta_pp": -3.5436702509460196,
+      "uniform_root_deal_percent": 0.0,
+      "top_hand": "12566",
+      "top_hand_contribution": 0.0387919009278232,
+      "response_changes": [
+        {
+          "claim": "high1",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.2988478118654285
+        },
+        {
+          "claim": "high2",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.34932639549938926
+        },
+        {
+          "claim": "high3",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.45889682819445454
+        },
+        {
+          "claim": "high4",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.3434541153994388
+        },
+        {
+          "claim": "high5",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -1.3524040116305969
+        },
+        {
+          "claim": "high6",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -1.0771371731434698
+        },
+        {
+          "claim": "pair1",
+          "call_delta_pp": 0.07836594423897358,
+          "pair_delta_pp": 0.12221803489046579
+        },
+        {
+          "claim": "pair2",
+          "call_delta_pp": 0.00031666073597380606,
+          "pair_delta_pp": 0.25320575406257717
+        },
+        {
+          "claim": "pair3",
+          "call_delta_pp": -0.00547868667671958,
+          "pair_delta_pp": 0.08170969568884345
+        },
+        {
+          "claim": "pair4",
+          "call_delta_pp": 0.23754945862639554,
+          "pair_delta_pp": 3.773063100068555
+        },
+        {
+          "claim": "pair5",
+          "call_delta_pp": 0.8171864904890009,
+          "pair_delta_pp": 2.4758745537038465
+        },
+        {
+          "claim": "pair6",
+          "call_delta_pp": 2.489852463412685,
+          "pair_delta_pp": 0.0
+        }
+      ]
+    },
+    {
+      "update": 489,
+      "high_jump_pp": 1.949949229358273,
+      "high6_delta_pp": 0.1985745469169904,
+      "pair_delta_pp": 3.1244325337547236,
+      "higher_delta_pp": -5.074381810328015,
+      "uniform_root_deal_percent": 0.0,
+      "top_hand": "12366",
+      "top_hand_contribution": 0.057251489684650436,
+      "response_changes": [
+        {
+          "claim": "high1",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.18047693479071114
+        },
+        {
+          "claim": "high2",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.3455386996763963
+        },
+        {
+          "claim": "high3",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.3078287912069868
+        },
+        {
+          "claim": "high4",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.9271329409049969
+        },
+        {
+          "claim": "high5",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.4455455888900559
+        },
+        {
+          "claim": "high6",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -0.5846360281227589
+        },
+        {
+          "claim": "pair1",
+          "call_delta_pp": 0.15347074414255202,
+          "pair_delta_pp": 0.03417747436039065
+        },
+        {
+          "claim": "pair2",
+          "call_delta_pp": 0.03920393376579001,
+          "pair_delta_pp": 1.0356331938594252
+        },
+        {
+          "claim": "pair3",
+          "call_delta_pp": 0.13640962683382563,
+          "pair_delta_pp": -0.36214859623589746
+        },
+        {
+          "claim": "pair4",
+          "call_delta_pp": 0.1739517710274976,
+          "pair_delta_pp": 4.564649282266174
+        },
+        {
+          "claim": "pair5",
+          "call_delta_pp": 1.748982028875668,
+          "pair_delta_pp": 4.358326945495023
+        },
+        {
+          "claim": "pair6",
+          "call_delta_pp": 2.3299893583181994,
+          "pair_delta_pp": 0.0
+        }
+      ]
+    },
+    {
+      "update": 677,
+      "high_jump_pp": 1.4638930823488818,
+      "high6_delta_pp": 0.28290024651235973,
+      "pair_delta_pp": 1.6308940552881543,
+      "higher_delta_pp": -3.0947869465277567,
+      "uniform_root_deal_percent": 0.0,
+      "top_hand": "12566",
+      "top_hand_contribution": 0.07365513216689235,
+      "response_changes": [
+        {
+          "claim": "high1",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 1.2818222652273477
+        },
+        {
+          "claim": "high2",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -0.14046039062404247
+        },
+        {
+          "claim": "high3",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -0.7384463933309888
+        },
+        {
+          "claim": "high4",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.4881776169901144
+        },
+        {
+          "claim": "high5",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.5006549249635981
+        },
+        {
+          "claim": "high6",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.4255655393773168
+        },
+        {
+          "claim": "pair1",
+          "call_delta_pp": 0.16567153964200876,
+          "pair_delta_pp": -0.13101256859810917
+        },
+        {
+          "claim": "pair2",
+          "call_delta_pp": 0.026838100922840002,
+          "pair_delta_pp": -0.19501692745460275
+        },
+        {
+          "claim": "pair3",
+          "call_delta_pp": 0.06351559671227458,
+          "pair_delta_pp": 2.8321106092021466
+        },
+        {
+          "claim": "pair4",
+          "call_delta_pp": 0.12003959699535383,
+          "pair_delta_pp": 5.019584758134272
+        },
+        {
+          "claim": "pair5",
+          "call_delta_pp": 1.2029613343045433,
+          "pair_delta_pp": 4.209229386121997
+        },
+        {
+          "claim": "pair6",
+          "call_delta_pp": 2.8528515714187517,
+          "pair_delta_pp": 0.0
+        }
+      ]
+    },
+    {
+      "update": 951,
+      "high_jump_pp": 1.1093837557195003,
+      "high6_delta_pp": 0.2287737753158973,
+      "pair_delta_pp": 0.8781006146231283,
+      "higher_delta_pp": -1.987484426573076,
+      "uniform_root_deal_percent": 0.0,
+      "top_hand": "12566",
+      "top_hand_contribution": 0.08836897792323455,
+      "response_changes": [
+        {
+          "claim": "high1",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -2.051940313637303
+        },
+        {
+          "claim": "high2",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -2.7186411115248674
+        },
+        {
+          "claim": "high3",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.9430328734820534
+        },
+        {
+          "claim": "high4",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.627532388812611
+        },
+        {
+          "claim": "high5",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -0.32311171953337237
+        },
+        {
+          "claim": "high6",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.46706784541265733
+        },
+        {
+          "claim": "pair1",
+          "call_delta_pp": 0.2240747539494392,
+          "pair_delta_pp": -1.959499885484604
+        },
+        {
+          "claim": "pair2",
+          "call_delta_pp": 0.033838707104301036,
+          "pair_delta_pp": -1.0829860822937718
+        },
+        {
+          "claim": "pair3",
+          "call_delta_pp": 0.09322726141045967,
+          "pair_delta_pp": 2.883107295265148
+        },
+        {
+          "claim": "pair4",
+          "call_delta_pp": 0.11185036972637308,
+          "pair_delta_pp": 3.568199559020229
+        },
+        {
+          "claim": "pair5",
+          "call_delta_pp": 1.0742567883348828,
+          "pair_delta_pp": 4.001075501035906
+        },
+        {
+          "claim": "pair6",
+          "call_delta_pp": 2.9637619559750377,
+          "pair_delta_pp": 0.0
+        }
+      ]
+    },
+    {
+      "update": 1288,
+      "high_jump_pp": 1.2564661679936027,
+      "high6_delta_pp": -0.45570371328497034,
+      "pair_delta_pp": -3.1544878637774465,
+      "higher_delta_pp": 1.8980214891182354,
+      "uniform_root_deal_percent": 0.0,
+      "top_hand": "23456",
+      "top_hand_contribution": 0.17462356507978175,
+      "response_changes": [
+        {
+          "claim": "high1",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 2.4790539364706703
+        },
+        {
+          "claim": "high2",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 0.3440559679717978
+        },
+        {
+          "claim": "high3",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 2.288794485549687
+        },
+        {
+          "claim": "high4",
+          "call_delta_pp": -0.006102796811721685,
+          "pair_delta_pp": 3.2419034248511736
+        },
+        {
+          "claim": "high5",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": 1.247529722854992
+        },
+        {
+          "claim": "high6",
+          "call_delta_pp": 0.0,
+          "pair_delta_pp": -1.199817483597343
+        },
+        {
+          "claim": "pair1",
+          "call_delta_pp": 0.23101387394783834,
+          "pair_delta_pp": 1.3776343571379925
+        },
+        {
+          "claim": "pair2",
+          "call_delta_pp": 0.04287261716826535,
+          "pair_delta_pp": -0.1240560198197187
+        },
+        {
+          "claim": "pair3",
+          "call_delta_pp": 0.006591074362474858,
+          "pair_delta_pp": -1.7696773775669925
+        },
+        {
+          "claim": "pair4",
+          "call_delta_pp": -0.026376820564512737,
+          "pair_delta_pp": -5.100020440761142
+        },
+        {
+          "claim": "pair5",
+          "call_delta_pp": -1.0815116773083826,
+          "pair_delta_pp": -5.1584125231871525
+        },
+        {
+          "claim": "pair6",
+          "call_delta_pp": -2.5767973307072367,
+          "pair_delta_pp": 0.0
+        }
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "name": "policy_1024",
+      "updates": 1024,
+      "early_pages": 2278,
+      "cached_partitions": 0,
+      "unique_metadata_and_early_gib": 0.4209774564951658,
+      "trace_prefix_gib": 0.6982036996632814
+    },
+    {
+      "name": "policy_2048",
+      "updates": 2048,
+      "early_pages": 2278,
+      "cached_partitions": 0,
+      "unique_metadata_and_early_gib": 0.4301309324800968,
+      "trace_prefix_gib": 1.4677652195096016
+    },
+    {
+      "name": "policy_256",
+      "updates": 256,
+      "early_pages": 2278,
+      "cached_partitions": 0,
+      "unique_metadata_and_early_gib": 0.3792248638346791,
+      "trace_prefix_gib": 0.15344215370714664
+    },
+    {
+      "name": "policy_512",
+      "updates": 512,
+      "early_pages": 2278,
+      "cached_partitions": 0,
+      "unique_metadata_and_early_gib": 0.40579428896307945,
+      "trace_prefix_gib": 0.33709960523992777
+    }
+  ],
+  "latest_response": [
+    {
+      "claim": "high1",
+      "reach_percent": 0.11151081422927549,
+      "call": 4.657963285314375e-06,
+      "high": 31.497364560717966,
+      "pair": 68.31809568046495,
+      "higher": 0.1845351008537932
+    },
+    {
+      "claim": "high2",
+      "reach_percent": 0.10125607681587868,
+      "call": 1.1383908725985458e-06,
+      "high": 31.183993979883617,
+      "pair": 68.62165347015659,
+      "higher": 0.1943514115689311
+    },
+    {
+      "claim": "high3",
+      "reach_percent": 0.10790224440038908,
+      "call": 1.6962892311545634e-05,
+      "high": 30.748413493858564,
+      "pair": 69.04970695550303,
+      "higher": 0.201862587746092
+    },
+    {
+      "claim": "high4",
+      "reach_percent": 0.10120949868769906,
+      "call": 3.0219386444964472e-05,
+      "high": 30.756180673420452,
+      "pair": 69.04749281888898,
+      "higher": 0.1962962883041115
+    },
+    {
+      "claim": "high5",
+      "reach_percent": 0.14739242145377843,
+      "call": 1.7291024480137207e-05,
+      "high": 26.409195979764803,
+      "pair": 73.40733199698346,
+      "higher": 0.18345473222726127
+    },
+    {
+      "claim": "high6",
+      "reach_percent": 9.463151620669871,
+      "call": 0.0,
+      "high": 0.0,
+      "pair": 99.89551936058831,
+      "higher": 0.10448063941169039
+    },
+    {
+      "claim": "pair1",
+      "reach_percent": 0.09268260833506282,
+      "call": 0.29508988856066637,
+      "high": 0.0,
+      "pair": 99.44335627363006,
+      "higher": 0.26155383780927366
+    },
+    {
+      "claim": "pair2",
+      "reach_percent": 1.6722582973378763,
+      "call": 0.21466977881734078,
+      "high": 0.0,
+      "pair": 99.63083069925095,
+      "higher": 0.15449952193171157
+    },
+    {
+      "claim": "pair3",
+      "reach_percent": 9.697715364253009,
+      "call": 0.7445297016575311,
+      "high": 0.0,
+      "pair": 97.5152708969562,
+      "higher": 1.7401994013862776
+    },
+    {
+      "claim": "pair4",
+      "reach_percent": 17.730859628090755,
+      "call": 2.602237802507641,
+      "high": 0.0,
+      "pair": 81.02818854884032,
+      "higher": 16.369573648652036
+    },
+    {
+      "claim": "pair5",
+      "reach_percent": 26.00203234781069,
+      "call": 6.284610614487532,
+      "high": 0.0,
+      "pair": 48.21155220130873,
+      "higher": 45.50383718420374
+    },
+    {
+      "claim": "pair6",
+      "reach_percent": 34.62556253088851,
+      "call": 12.388171098416963,
+      "high": 0.0,
+      "pair": 0.0,
+      "higher": 87.61182890158304
+    }
+  ]
+}

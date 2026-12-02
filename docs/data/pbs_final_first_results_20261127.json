@@ -1,0 +1,457 @@
+﻿{
+    "build":  {
+                  "edges":  3121387,
+                  "updates":  8192,
+                  "seconds":  12760.856856220998,
+                  "arm":  "game",
+                  "gadget_alpha":  0.5,
+                  "entered_leaf_game_gap_mean":  0.00041204015724360943
+              },
+    "scores":  [
+                   {
+                       "scores":  {
+                                      "P1":  {
+                                                 "n":  16,
+                                                 "tail_n":  9,
+                                                 "win_percent":  49.50854537765026,
+                                                 "ci95":  [
+                                                              47.31624040742075,
+                                                              51.700850347879765
+                                                          ],
+                                                 "half_pp":  2.1923049702295097,
+                                                 "method":  "exact_opening_call_residual",
+                                                 "tail_mass":  0.6123793166948973
+                                             },
+                                      "P2":  {
+                                                 "n":  16,
+                                                 "tail_n":  3,
+                                                 "win_percent":  49.93445525676694,
+                                                 "ci95":  [
+                                                              48.591175637794635,
+                                                              51.277734875739235
+                                                          ],
+                                                 "half_pp":  1.3432796189722989,
+                                                 "method":  "exact_opening_call_residual",
+                                                 "tail_mass":  0.07425362948033302
+                                             }
+                                  },
+                       "raw":  {
+                                   "P1":  {
+                                              "n":  16,
+                                              "win_percent":  53.418366207908704,
+                                              "ci95":  [
+                                                           40.79947652040685,
+                                                           66.03725589541057
+                                                       ]
+                                          },
+                                   "P2":  {
+                                              "n":  16,
+                                              "win_percent":  45.168538494539945,
+                                              "ci95":  [
+                                                           35.992082907033776,
+                                                           54.344994082046114
+                                                       ]
+                                          }
+                               },
+                       "requested":  16,
+                       "complete":  true,
+                       "seconds":  207.18031806200452,
+                       "gap":  0.5569993655828043,
+                       "gap_ci":  [
+                                      -2.0141095813969554,
+                                      3.128108312562564
+                                  ],
+                       "paths":  {
+                                     "P1":  {
+                                                "n":  16,
+                                                "beyond_opening_percent":  25.0,
+                                                "prefix_completed_percent":  100.0,
+                                                "mean_plies":  3.8125,
+                                                "ply_histogram":  {
+                                                                      "4":  4,
+                                                                      "3":  5,
+                                                                      "2":  2,
+                                                                      "5":  4,
+                                                                      "6":  1
+                                                                  },
+                                                "new_solves":  9
+                                            },
+                                     "P2":  {
+                                                "n":  16,
+                                                "beyond_opening_percent":  6.25,
+                                                "prefix_completed_percent":  100.0,
+                                                "mean_plies":  3.25,
+                                                "ply_histogram":  {
+                                                                      "2":  3,
+                                                                      "3":  10,
+                                                                      "6":  1,
+                                                                      "5":  2
+                                                                  },
+                                                "new_solves":  3
+                                            }
+                                 },
+                       "arm":  "final_game",
+                       "train_per_claim":  512,
+                       "prefix":  0
+                   },
+                   {
+                       "scores":  {
+                                      "P1":  {
+                                                 "n":  16,
+                                                 "win_percent":  51.460513991062506,
+                                                 "ci95":  [
+                                                              48.35216195433073,
+                                                              54.56886602779427
+                                                          ]
+                                             },
+                                      "P2":  {
+                                                 "n":  16,
+                                                 "win_percent":  48.107321443080195,
+                                                 "ci95":  [
+                                                              45.578758155732615,
+                                                              50.63588473042777
+                                                          ]
+                                             }
+                                  },
+                       "raw":  {
+                                   "P1":  {
+                                              "n":  16,
+                                              "win_percent":  59.92916955049108,
+                                              "ci95":  [
+                                                           51.88420378581179,
+                                                           67.97413531517037
+                                                       ]
+                                          },
+                                   "P2":  {
+                                              "n":  16,
+                                              "win_percent":  49.86069039128114,
+                                              "ci95":  [
+                                                           43.68044339030761,
+                                                           56.04093739225466
+                                                       ]
+                                          }
+                               },
+                       "requested":  16,
+                       "complete":  true,
+                       "seconds":  456.2189746309814,
+                       "gap":  0.4321645658573061,
+                       "gap_ci":  [
+                                      -3.5747650170498515,
+                                      4.439094148764464
+                                  ],
+                       "paths":  {
+                                     "P1":  {
+                                                "n":  16,
+                                                "beyond_opening_percent":  50.0,
+                                                "prefix_completed_percent":  100.0,
+                                                "mean_plies":  5.0625,
+                                                "ply_histogram":  {
+                                                                      "5":  5,
+                                                                      "3":  3,
+                                                                      "4":  2,
+                                                                      "6":  4,
+                                                                      "8":  1,
+                                                                      "7":  1
+                                                                  },
+                                                "new_solves":  16
+                                            },
+                                     "P2":  {
+                                                "n":  16,
+                                                "beyond_opening_percent":  0.0,
+                                                "prefix_completed_percent":  100.0,
+                                                "mean_plies":  4.5625,
+                                                "ply_histogram":  {
+                                                                      "5":  10,
+                                                                      "4":  5,
+                                                                      "3":  1
+                                                                  },
+                                                "new_solves":  7
+                                            }
+                                 },
+                       "arm":  "final_game",
+                       "train_per_claim":  512,
+                       "prefix":  1
+                   },
+                   {
+                       "scores":  {
+                                      "P1":  {
+                                                 "n":  16,
+                                                 "win_percent":  55.90615885675337,
+                                                 "ci95":  [
+                                                              52.34941563613905,
+                                                              59.462902077367694
+                                                          ]
+                                             },
+                                      "P2":  {
+                                                 "n":  16,
+                                                 "win_percent":  50.16179126156204,
+                                                 "ci95":  [
+                                                              46.90122578276863,
+                                                              53.42235674035546
+                                                          ]
+                                             }
+                                  },
+                       "raw":  {
+                                   "P1":  {
+                                              "n":  16,
+                                              "win_percent":  58.34376651891561,
+                                              "ci95":  [
+                                                           42.38254834804525,
+                                                           74.30498468978597
+                                                       ]
+                                          },
+                                   "P2":  {
+                                              "n":  16,
+                                              "win_percent":  50.31083076149165,
+                                              "ci95":  [
+                                                           40.001990211575006,
+                                                           60.61967131140831
+                                                       ]
+                                          }
+                               },
+                       "requested":  16,
+                       "complete":  true,
+                       "seconds":  217.03772016599396,
+                       "gap":  -6.067950118315409,
+                       "gap_ci":  [
+                                      -10.893062508600767,
+                                      -1.2428377280300502
+                                  ],
+                       "paths":  {
+                                     "P1":  {
+                                                "n":  16,
+                                                "beyond_opening_percent":  50.0,
+                                                "prefix_completed_percent":  81.25,
+                                                "mean_plies":  5.5625,
+                                                "ply_histogram":  {
+                                                                      "5":  6,
+                                                                      "3":  3,
+                                                                      "6":  3,
+                                                                      "10":  1,
+                                                                      "8":  1,
+                                                                      "7":  2
+                                                                  },
+                                                "new_solves":  4
+                                            },
+                                     "P2":  {
+                                                "n":  16,
+                                                "beyond_opening_percent":  31.25,
+                                                "prefix_completed_percent":  100.0,
+                                                "mean_plies":  5.375,
+                                                "ply_histogram":  {
+                                                                      "5":  5,
+                                                                      "4":  4,
+                                                                      "7":  1,
+                                                                      "6":  5,
+                                                                      "8":  1
+                                                                  },
+                                                "new_solves":  7
+                                            }
+                                 },
+                       "arm":  "final_game",
+                       "train_per_claim":  512,
+                       "prefix":  2
+                   }
+               ],
+    "selection":  {
+                      "arm":  "game",
+                      "reason":  "Inconclusive playing-strength comparison; better validation fit and no substantial point-estimate regression",
+                      "provisional":  true,
+                      "matrix_sha":  "a2d0f305c289068b664e47318859a87a22ca48382d902f8a5ab328b7250d7297",
+                      "comparison":  {
+                                         "count":  512,
+                                         "paired_game_minus_dense":  {
+                                                                         "n":  128,
+                                                                         "mean_pp":  0.8078222492166467,
+                                                                         "ci95_pp":  [
+                                                                                         -0.16574295094289854,
+                                                                                         1.781387449376192
+                                                                                     ]
+                                                                     },
+                                         "panels":  {
+                                                        "N0":  {
+                                                                   "n":  128,
+                                                                   "mean_pp":  0.759634357249072,
+                                                                   "ci95_pp":  [
+                                                                                   -0.2587877204240653,
+                                                                                   1.7780564349222094
+                                                                               ]
+                                                               },
+                                                        "N2":  {
+                                                                   "n":  128,
+                                                                   "mean_pp":  0.8560101411842216,
+                                                                   "ci95_pp":  [
+                                                                                   -0.7427123299493166,
+                                                                                   2.4547326123177595
+                                                                               ]
+                                                               }
+                                                    },
+                                         "validation_rmse":  {
+                                                                 "dense":  0.08621723196030451,
+                                                                 "game":  0.06815767247014894
+                                                             },
+                                         "note":  "Selection uses matched standard-control scores for paired differences; exact-opening scores are separately reported."
+                                     },
+                      "recipe":  {
+                                     "version":  1,
+                                     "opening":  {
+                                                     "depth":  4,
+                                                     "extra_edges":  2097152,
+                                                     "stages":  16,
+                                                     "selection_updates":  16,
+                                                     "allocation":  "50/25/25 reach/P1-BR/P2-BR",
+                                                     "updates":  8192,
+                                                     "max_depth":  8
+                                                 },
+                                     "later":  {
+                                                   "depth":  2,
+                                                   "extra_edges":  65536,
+                                                   "stages":  4,
+                                                   "selection_updates":  16,
+                                                   "updates":  1024,
+                                                   "max_depth":  8,
+                                                   "terminal_cutoff":  10
+                                               },
+                                     "gadget_alpha":  0.5,
+                                     "commit_to_frontier":  true,
+                                     "train_per_claim":  512,
+                                     "averaging":  "float32 linear own reach; retain compatible real-action regrets, restart average after growth",
+                                     "evaluation":  {
+                                                        "prefixes":  [
+                                                                         0,
+                                                                         1,
+                                                                         2
+                                                                     ],
+                                                        "targets":  [
+                                                                        16,
+                                                                        64,
+                                                                        128,
+                                                                        256
+                                                                    ],
+                                                        "opponents":  [
+                                                                          "G50",
+                                                                          "H152"
+                                                                      ],
+                                                        "controls":  256,
+                                                        "seed":  2026112700,
+                                                        "exact_opening":  true
+                                                    }
+                                 }
+                  },
+    "opening_samples":  [
+                            {
+                                "update":  128,
+                                "average":  {
+                                                "RankHigh":  56.00360112876848,
+                                                "Pair":  43.46388324297887,
+                                                "TwoPair":  0.12688602507164803,
+                                                "Trips":  0.20342313037051463,
+                                                "FullHouse":  8.6283713246261423E-05,
+                                                "Quads":  0.20212018909723187
+                                            },
+                                "current":  {
+                                                "RankHigh":  55.90077715280448,
+                                                "Pair":  43.89429792441707,
+                                                "TwoPair":  0.0059477673208553905,
+                                                "Trips":  0.006485280512722493,
+                                                "FullHouse":  0.0,
+                                                "Quads":  0.19249181931268072
+                                            }
+                            },
+                            {
+                                "update":  512,
+                                "average":  {
+                                                "RankHigh":  50.184943132539416,
+                                                "Pair":  49.623400104298995,
+                                                "TwoPair":  0.012777297117135959,
+                                                "Trips":  0.013586066616247939,
+                                                "FullHouse":  5.8339257646375084E-06,
+                                                "Quads":  0.16528756550242774
+                                            },
+                                "current":  {
+                                                "RankHigh":  45.234049750119155,
+                                                "Pair":  54.61487404056618,
+                                                "TwoPair":  0.007533975882135718,
+                                                "Trips":  0.0008815523303487224,
+                                                "FullHouse":  0.0,
+                                                "Quads":  0.14266065421391816
+                                            }
+                            },
+                            {
+                                "update":  1024,
+                                "average":  {
+                                                "RankHigh":  40.902220788900166,
+                                                "Pair":  58.94420610349111,
+                                                "TwoPair":  0.00692926359373549,
+                                                "Trips":  0.0038560644619381273,
+                                                "FullHouse":  3.05768087414148E-06,
+                                                "Quads":  0.14278472187215654
+                                            },
+                                "current":  {
+                                                "RankHigh":  32.53781898104796,
+                                                "Pair":  67.32225347294658,
+                                                "TwoPair":  0.004015381328397006,
+                                                "Trips":  0.0011749257548978678,
+                                                "FullHouse":  1.1063588695287068E-06,
+                                                "Quads":  0.134736036804129
+                                            }
+                            },
+                            {
+                                "update":  2048,
+                                "average":  {
+                                                "RankHigh":  28.43764330695555,
+                                                "Pair":  71.41913399652968,
+                                                "TwoPair":  0.003963937748391448,
+                                                "Trips":  0.002296646284004129,
+                                                "FullHouse":  2.62761141056762E-06,
+                                                "Quads":  0.1369594848709461
+                                            },
+                                "current":  {
+                                                "RankHigh":  20.674291314392324,
+                                                "Pair":  79.18680460457122,
+                                                "TwoPair":  0.0016588724125896409,
+                                                "Trips":  0.001552239383216922,
+                                                "FullHouse":  3.0434383941943082E-06,
+                                                "Quads":  0.1356899797204554
+                                            }
+                            },
+                            {
+                                "update":  4096,
+                                "average":  {
+                                                "RankHigh":  23.17659001641404,
+                                                "Pair":  76.68322758901974,
+                                                "TwoPair":  0.0012050173706825637,
+                                                "Trips":  0.0018472065135779602,
+                                                "FullHouse":  9.8323240247979861E-07,
+                                                "Quads":  0.1371291874495569
+                                            },
+                                "current":  {
+                                                "RankHigh":  23.134459731944425,
+                                                "Pair":  76.72748702621806,
+                                                "TwoPair":  3.3871478214453973E-06,
+                                                "Trips":  9.53110365698049E-06,
+                                                "FullHouse":  0.0,
+                                                "Quads":  0.1380401539788968
+                                            }
+                            },
+                            {
+                                "update":  8192,
+                                "average":  {
+                                                "RankHigh":  25.971777137264052,
+                                                "Pair":  73.88884531078874,
+                                                "TwoPair":  0.0005795935076191241,
+                                                "Trips":  0.0007764486131371367,
+                                                "FullHouse":  3.019674132148564E-07,
+                                                "Quads":  0.13802120785904382
+                                            },
+                                "current":  {
+                                                "RankHigh":  29.16635308416817,
+                                                "Pair":  70.69495548259627,
+                                                "TwoPair":  2.1625923125153424E-06,
+                                                "Trips":  2.1834634704135641E-07,
+                                                "FullHouse":  0.0,
+                                                "Quads":  0.1386889044914539
+                                            }
+                            }
+                        ]
+}

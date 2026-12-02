@@ -275,7 +275,7 @@ matches are launched as part of this dashboard/documentation update.
 <!-- LIVE_GADGET_RESULTS -->
 ## Live results
 
-Updated 2026-11-26T05:12:54Z. Stage: **loading_cached_opening**.
+Updated 2026-11-26T19:16:52Z. Stage: **loading_cached_opening**.
 
 | Policy | Attacker prefix N | Games P1/P2 | Tail P1/P2 | Played beyond P1/P2 | P1 win [95% CI] | P2 win [95% CI] | Gap [95% CI], pp |
 |---|---:|---:|---:|---:|---:|---:|---:|

@@ -10,12 +10,15 @@ with sync_playwright() as p:
     page.goto('http://localhost:18113/',wait_until='domcontentloaded')
     page.wait_for_selector('#balanced tbody tr',timeout=30000)
     for name in ('balanced','seats'):
-        assert page.locator(f'#{name} tbody tr').count()==6
-        assert page.locator(f'#{name} td').count()==36
+        assert page.locator(f'#{name} tbody tr').count()==7
+        assert page.locator(f'#{name} td').count()==49
     assert '50.701%' in page.locator('#balanced').inner_text()
     assert '51.936%' in page.locator('#seats').inner_text()
     assert '50.533%' in page.locator('#seats').inner_text()
-    assert page.locator('#samples tr').count()==15
+    assert page.locator('#samples tr').count()==19
+    assert 'G0' in page.locator('#balanced').inner_text()
+    assert 'retained; no more games' in page.locator('#samples').inner_text()
+    assert page.locator('#g0').inner_text()
     page.screenshot(path=str(out/'matrix_desktop.png'),full_page=True)
     page.set_viewport_size({'width':420,'height':900})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')

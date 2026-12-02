@@ -1,0 +1,71 @@
+{
+  "status": "Selection ready; source hashing and transfer verification remain",
+  "instance": 61054688,
+  "no_deletion_authorized": true,
+  "stored_payload_bytes": 5748924837,
+  "note": "Exact listed file lengths, not a measured compressed-archive length. Source hashes from November17 are historical, not freshly rehashed remotely.",
+  "groups": {
+    "Research records": {
+      "files": 6305,
+      "bytes": 44230167
+    },
+    "18-claim testbed": {
+      "files": 44,
+      "bytes": 226683197
+    },
+    "30-claim testbed": {
+      "files": 31,
+      "bytes": 133922153
+    },
+    "H074 playable reference": {
+      "files": 7,
+      "bytes": 705663965
+    },
+    "N006 and legacy deployment": {
+      "files": 690,
+      "bytes": 14444069
+    },
+    "Original 2x2 labels": {
+      "files": 39465,
+      "bytes": 348564329
+    },
+    "2x2 fitting and provenance": {
+      "files": 9,
+      "bytes": 17606313
+    },
+    "C1\u2013C5 playable openings": {
+      "files": 32,
+      "bytes": 4257810644
+    }
+  },
+  "common_dependencies_already_local": [
+    {
+      "path": "artifacts/pbs_sog_learning_lab_20261121/matrix_fit_review_20261122/projected_payoff.pt",
+      "bytes": 16704232,
+      "sha256": "3b8d3e2f2f95bbe6b3433522d96113f811f412edb23969d6cbae95d5c86d444c"
+    },
+    {
+      "path": "artifacts/showdown55_references_20261129/scores_and_provenance.tar.gz",
+      "bytes": 2410397,
+      "sha256": "619768f70d0ffeadc0247a37a02507b86d4826352f0c46fbefd91b9952df40ed"
+    },
+    {
+      "path": "artifacts/showdown55_references_20261129/source.tar.gz",
+      "bytes": 2603409,
+      "sha256": "4cdcfb5cd5098f0da6baa1878973641e93f2306c380bb5895eb0ec5cf7df3e0e"
+    }
+  ],
+  "laptop_free_bytes": 11702407168,
+  "exclusions": [
+    "Unselected resumable checkpoints, optimizer/replay states and repetitive model/policy intermediates",
+    "Opening reconstruction, attacker, per-match and later-plan caches",
+    "Duplicate H152/G/2x2 reference uploads and existing archive payloads",
+    "Unequal-hand policy copies already covered by parked/meta/forks/GPU-A archives and hash-matched web source files"
+  ],
+  "restore_gates": [
+    "Hash every selected remote file while packing; compare historical hashes where available",
+    "Stream archive to laptop; verify archive hash and each decompressed member without extracting giant arrays",
+    "Load H074/N006 and query all four C openings in an isolated runtime before retiring source",
+    "Complete and verify the separate S6 archive/storage plan; do not treat this manifest as permission to delete"
+  ]
+}

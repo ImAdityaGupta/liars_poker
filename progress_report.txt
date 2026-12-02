@@ -583,3 +583,217 @@ Verified the deployed GPU sampler and LR-screen runner against local file hashes
 
 
 
+
+
+======================================================================
+BEGIN CODEX RETROSPECTIVE - 29 NOVEMBER 2026
+======================================================================
+
+Authorship: the following update was written by Codex at the user's request,
+after reviewing the repository's experiment reports, source and saved results.
+It is a retrospective summary, not an entry written in the user's own voice.
+All earlier text above has been preserved byte-for-byte. Dated descriptions
+of running machines in older entries are historical, not current status.
+
+Coverage: roughly 15 October to 29 November 2026. The more detailed account,
+with graphs and links to primary experiment records, is:
+docs/explainers/showdown_rank6_5v5_research_journey.md
+
+1) From neural CFR+ to useful large-game reference policies
+
+The recipe developed earlier in this diary became a practical starting point:
+unit regret records, larger traversal budgets, balanced training work, sensible
+regret learning rates, and proper periodic O4 fitting of the average policy.
+The late D8M recipe produced B for the six-rank, four-card-each 69-claim game,
+with a restricted depth-one gap around 8.4%. This was a useful policy, not a
+certificate that the large game was solved.
+
+M-series experiments then optimized P1's first two decisions against a growing
+menu of opponents, retaining B later. Q/R did the corresponding work for P2;
+R explicitly included a second P2 decision. These methods improved early play,
+but generating new continuation columns was the expensive part. Large speedups
+came from batching and removing Python, redundant allocation and padded work.
+Mu/rho repeated the approach with a stronger learned hybrid suffix S. Gains
+eventually became small, and the selected policies/results were archived.
+
+An important evaluation lesson: direct D1 could seriously understate weakness,
+especially against P2. Q01 scored about 48.28% as P2 against direct D1 but only
+41.79% against optimized early play followed by its own frozen D1. The attacker
+had improved; the policy had not suddenly deteriorated. Optimized early play
+and direct D1 must remain separate diagnostics.
+
+2) A family of six-rank Showdown games
+
+We added asymmetric hand sizes and trained the sixteen ordered allocations
+with two to five cards per seat. Earlier 18/18e and 30-claim work supplied exact
+small-game checks and useful recipes, but their scores do not fill these rows.
+The 18e EXACT-action run and selected checkpoints were also preserved locally.
+
+The practical larger-game baseline became fully trainable early tables plus
+neural later play: first four public decisions tabular, then neural CFR+.
+Only the neural average uses O4; early table averages are accumulated directly.
+Rotating jobs used increasing intended edge budgets and periodic publication,
+with batch tuning and resumable checkpoints. Some allocations reached small
+restricted-D1 gaps quickly; larger ones plateaued higher. Meta refinement of
+2v5 helped in some comparisons but was not a universal cheap replacement.
+
+The fresh 5v5 hybrid supplied H074 and H152 (74k and 152k training updates).
+H152's calibrated D1 gap was still roughly 4.9 percentage points. It became a
+strong, inexpensive evaluation reference for the later search experiments.
+
+3) Public-belief search and value learning
+
+We explored ReBeL-inspired local CFR search with value networks, first in small
+games and then at 30 claims, 4v4 and 5v5. Public beliefs contain the history and
+both reach vectors, with deck compatibility handled explicitly. Search passes
+these reaches down the tree; the network predicts hand values, not beliefs.
+
+Deeper searches and stronger targets helped, but simply repeating more learning
+rounds did not give reliable continuing improvement. Data coverage mattered:
+extra query collection often missed important early frontiers, many labels
+were correlated, and better saved-data RMSE did not guarantee a better policy.
+The cost was dominated by search/label generation and evaluation, not fitting.
+A011 remains a useful strong neural-search reference from this period.
+
+Cheap analytic leaves were surprisingly competitive: immediate CALL, or a
+half mixture of CALL and a best action assuming the opponent then calls.
+One major correction changed the conclusions: a modified averaging update
+was unstable around changes in the baseline's chosen action. Exact reweighting
+of the explicit continuation policy improved measured P2 performance against
+H152 from about 39.54% to 50.40%, without new learning. This was not evidence
+that every earlier neural experiment had the same bug. Hidden search randomness,
+reach-weighted averaging and commitment to the planned block also needed care.
+
+4) Growing trees with explicit CALL-versus-continuation leaves
+
+The strongest recent route is SoG-inspired growing search with a deterministic
+average policy, carried reaches and a gadget at later solves. Its useful leaf
+model is a small game: the actor can CALL for an exact payoff or CONTINUE using
+a learned matrix M. The matrix is shared by latest claim, indexed by both hands,
+and produces both players' values coherently under the current ranges.
+
+M is learned indirectly from larger searches' per-hand value vectors. It is
+an option beside CALL, not a universally accurate standalone continuation.
+Projecting training parameters to the payoff range used during search fixed
+a consequential fitting/deployment mismatch. Larger public trees then helped:
+uniform four-ply openings plus selected extra branches gave strong candidates.
+Optimized kernels made million-edge solves around 10-15x faster in measured
+implementation probes. This made 3.12M-edge openings feasible on one 5090.
+
+More local CFR updates improve the chosen surrogate game, but may not improve
+whole-game play when continuation values are the bottleneck. Small exact tests
+also showed that retaining regrets across growth while publishing a fresh
+average works; old averages initially lag because they include weaker trees.
+
+5) Current evidence and remaining uncertainty
+
+The latest comparison is between a single-M reference G50 and 2x2_50, which
+adds a small two-sided continuation game with four matrices. Richer leaves
+fit targets better and the resulting policy beats H152 and A011 in the saved
+fixed matchups. However, it has not clearly beaten G50: balanced win rate
+50.050% [49.965%, 50.134%], at the 29 November 01:31 UTC snapshot.
+
+We tightened evaluation using compatible-hand integration, exact opening
+contributions and cheap rollout controls. Such intervals measure sampling
+noise, not the strength of an attacker. Near-zero restricted-D1 gaps and wins
+against one fixed opponent do not establish Nash equilibrium.
+
+The opening tendency is now pair-heavy: G50 and 2x2_50 use about 73-74% pairs
+and about 25-26% six-high. The older original-M large opening used about 67%
+high cards. The big shift happened before the latest 2x2 model. This is not
+simply bidding a private pair; both policies often open pairs without one.
+An exact opening-action diagnostic found substantial unresolved suffix mass,
+so we cannot yet infer a unique optimal human opening rule from these policies.
+
+We are preserving playable G50 and 2x2_50 references, their matrices, source
+and score provenance. The same G50 opening supports G0/G100 handoff variants.
+Preserving these does not imply keeping resumable CFR training buffers. The
+immediate research boundary is to retain these references and understand the
+opening evidence before agreeing a larger game. No eight-rank run was started
+as part of this update.
+
+Interpretation: there is real progress beyond the hybrid in fixed matches,
+and several strong structural lessons. We still lack a cheap, reliably strong
+attacker across all search architectures and a proven route from unlimited
+extra compute to indefinitely better play. Those remain research questions.
+
+END CODEX RETROSPECTIVE - 29 NOVEMBER 2026
+======================================================================
+
+
+======================================================================
+BEGIN CODEX UPDATE - 1 DECEMBER 2026: SIX-PLY REVIEW
+======================================================================
+
+Authorship: this update was written by Codex at the user's request. All
+earlier diary text, including the 29 November retrospective, is preserved
+byte-for-byte. This summarizes completed experiments and a recommendation;
+it does not change or stop the production run.
+
+We built uniform six-ply search plus 10M selected edges on one RTX 5090:
+164.6M public edges, about 53 times the 3.12M opening of 2x2_50. Partitioned
+execution and compact storage made it feasible. Production now uses a fixed
+tree and frozen 2x2 continuation game; additional updates improve the solve
+of that model rather than generating new data or extending the tree.
+
+An important engineering correction was needed: the first storage design
+could resume regrets but could not cheaply supply the complete historical
+average for play. We preserved regrets, restarted averaging after update
+2262, and now store directly playable reach-weighted averages at every depth.
+Future designs need recovery and policy deployment to work from the outset.
+
+The tested source2580 snapshot has 318 updates in that restarted average.
+Its balanced win rates (95% intervals) are:
+  versus H152:    51.368% [51.048%, 51.688%]
+  versus 2x2_50:  50.077% [49.925%, 50.228%]
+It beats the hybrid but has not demonstrated a gain over the smaller search
+reference. This is not an equal-convergence comparison, and a direct-match
+tie does not establish equal exploitability. Own D1 and min-raise-twice-D1
+also fail to give the attacker a balanced advantage; they do not certify
+equilibrium. Exact opening integration and controls made the intervals
+useful with only 128 sampled residual public paths per seat in each match.
+
+About 91.56% of collected source self-play games end inside the opening.
+That does not remove leaf-model dependence: alternative actions and rarely
+played continuations still affect early CFR decisions. Adversarial play
+can also reach the frontier much more often than self-play.
+
+We collected actual frontier beliefs, generated 6411 local-search labels,
+and refitted the continuation matrices. Selected-fit error fell 13.9% on
+validation, 7.7% on independent unseen histories, and 5.3% on new-policy
+frontiers. Same-claim augmentation did not clearly beat originals-only
+fitting. A separate +200-update branch scored 50.068% [49.944%, 50.191%]
+against the source: prediction improved, but playing strength did not
+demonstrably improve. Most new-frontier prediction gain was in the other
+player's head, rather than the acting player's. Production retains old M.
+
+Opening behavior remains sensitive to the model. The later original-M
+average opens about 90% pairs and 10% high cards, mostly six-high. Refitting
+raised high-card openings without a demonstrated strength gain. Pair-heavy
+play is a useful tendency, but we still cannot give a unique Nash opening
+rule or treat opening frequency itself as a strength metric.
+
+At 18:21 UTC production was running at 4665/8192, about 27.5 seconds/update,
+with 2403 updates in the new average and 632 GiB free. Reaching 8192 would
+take roughly another 27 hours before checkpoint overhead. The completed
+reference matches do not evaluate this later average.
+
+Recommendation: make one bounded comparison of a later saved six-ply policy
+against 2x2_50 and the min-raise-twice stress test, preserve the result, then
+move research to the agreed larger game. We need not wait for 8192 to make
+that decision. Six-ply was a useful engineering and research test, but has
+not yet earned its extra cost as a default recipe. Carry forward explicit
+CALL/continuation games, coherent averages, commitment to the frontier,
+selective expansion and efficient scoring. Do not declare 5v5 solved.
+
+The stopped research VM still holds the large source and refit policies.
+Its data, matrices, code and scores are backed up on the laptop, but that
+small backup does not contain the large six-ply policies. Production remains
+running unchanged; no larger-game training or new evaluations were launched.
+
+Detailed explanation, graphs and experiment links:
+docs/explainers/showdown_rank6_5v5_research_journey.md (sections 10-11)
+docs/experiments/showdown_rank6/2026-12-01_03-45-00_six_ply_frontier_refitting.md
+
+END CODEX UPDATE - 1 DECEMBER 2026: SIX-PLY REVIEW
+======================================================================

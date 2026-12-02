@@ -25,10 +25,11 @@ HALF0 is the **current-belief** zero-correction policy, not the earlier average-
 
 ## Updated matrix
 
-**26 November navigation note:** this is the latest consolidated fixed-opponent
-matrix. It predates C1-C5, the 25 November large openings, M refitting and G50.
-Their own-D1/minimum-raise scores are separate attacker experiments, not missing
-head-to-head cells that can be inferred here. See the proposed extension below.
+**26 November navigation note:** the [new consolidated matrix](2026-11-26_06-00-00_all_frozen_policy_matrix.md)
+includes every policy below plus C2, C4, G100, G50 and queued G0, with H074,
+H152 and A011 first. It updates as current head-to-head score blocks finish.
+The matrix below remains the historical eight-policy view. Attacker scores
+are separate experiments and are never substituted for missing matchups.
 
 Cells are **row policy balanced win % [95% CI]** against the column policy. `h` = historical 13 November result; `old` = previously scored candidate result pending fresh replacement; `p` = incomplete pool. Blank cells have not been scheduled or scored. Reverse cells are complements, not extra games.
 

@@ -78,12 +78,13 @@ def test_reference_and_saved_bounds_are_separate(protected):
 
 @pytest.mark.parametrize('actor',[0,1])
 @pytest.mark.parametrize('protected',[0,1])
+@pytest.mark.parametrize('alpha',[0.,.5,1.])
 @torch.no_grad()
-def test_fused_and_graph_agree_with_reference(actor,protected):
+def test_fused_and_graph_agree_with_reference(actor,protected,alpha):
     if not torch.cuda.is_available():pytest.skip('CUDA required')
     outputs=[]
     for mode in ('reference','fused','graph'):
-        e,roots,r,net=make('cuda',actor,protected,.5,graph=False)
+        e,roots,r,net=make('cuda',actor,protected,alpha,graph=False)
         if mode=='reference':e.fused=False
         if mode=='graph':e.graph_requested=True;e.compile(*roots,e.optout.clone())
         e.advance(64);e.close()

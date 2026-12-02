@@ -1,0 +1,528 @@
+{
+  "utc": "2026-12-02T06:27:10Z",
+  "pairs": [
+    {
+      "left": "S6-2580",
+      "right": "H152",
+      "win": 51.36818711414507,
+      "ci": [
+        51.048035819749146,
+        51.688338408541
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 51.44094482788218,
+          "ci95": [
+            51.12141052593159,
+            51.76047912983276
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/H152/p0/score.json",
+          "sha256": "60e5fe175a4077f9fa79a836d2a464a222aad4a81980f0ec66caed28aa850e80"
+        },
+        {
+          "seat": 1,
+          "win_percent": 51.29542940040797,
+          "ci95": [
+            50.740555329027345,
+            51.850303471788585
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/H152/p1/score.json",
+          "sha256": "37eab07ffc226fb1024e53c397cd43789fb9dfbd617d83a768bc674e925cf855"
+        }
+      ],
+      "source": "1 December source2580 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "2x2_50",
+      "win": 50.07660922174051,
+      "ci": [
+        49.9249032056539,
+        50.228315237827125
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 50.188906732349004,
+          "ci95": [
+            49.98967463551588,
+            50.388138829182125
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/2x2_50/p0/score.json",
+          "sha256": "6bcc4c012f64dbbfc29cfd14be219c82cc9e38e4d2cdec1d896e2101476e2dc3"
+        },
+        {
+          "seat": 1,
+          "win_percent": 49.96431171113203,
+          "ci95": [
+            49.73547676437134,
+            50.19314665789272
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/2x2_50/p1/score.json",
+          "sha256": "6d05fd05a73fb3b343675874474406ffd4784402347a6f72a904c9a89cfb176c"
+        }
+      ],
+      "source": "1 December source2580 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "G0",
+      "win": 50.28915364075232,
+      "ci": [
+        50.115855195564905,
+        50.46245208593973
+      ],
+      "seats": [
+        {
+          "panel": "G0",
+          "seat": 0,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.324937144805105,
+          "ci95": [
+            50.09256591497323,
+            50.557308374636975
+          ],
+          "tail_mass": 0.20970935604117796,
+          "exact_terminal_win": 0.3955489471700885,
+          "frontier_control_mean": 0.4847564940133906,
+          "conditional_residual_std": 0.06396073758641402,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G0",
+          "seat": 1,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.25337013669953,
+          "ci95": [
+            49.99620673346353,
+            50.51053353993552
+          ],
+          "tail_mass": 0.33989166281714805,
+          "exact_terminal_win": 0.3318441175950694,
+          "frontier_control_mean": 0.4491964631771236,
+          "conditional_residual_std": 0.04367345658511819,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "1 December G0 extension; original frozen 2x2 matrices",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "G50",
+      "win": 50.264168447613045,
+      "ci": [
+        50.10463997286844,
+        50.42369692235765
+      ],
+      "seats": [
+        {
+          "panel": "G50",
+          "seat": 0,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.3505691078622,
+          "ci95": [
+            50.14645825717244,
+            50.55467995855195
+          ],
+          "tail_mass": 0.20970935604117796,
+          "exact_terminal_win": 0.3955489471700885,
+          "frontier_control_mean": 0.4847564940133906,
+          "conditional_residual_std": 0.05618200053833052,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G50",
+          "seat": 1,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.17776778736389,
+          "ci95": [
+            49.93254116228401,
+            50.422994412443764
+          ],
+          "tail_mass": 0.33989166281714805,
+          "exact_terminal_win": 0.3318441175950694,
+          "frontier_control_mean": 0.4491964631771236,
+          "conditional_residual_std": 0.041646261595445044,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-2580",
+      "right": "G100",
+      "win": 50.18272986025467,
+      "ci": [
+        49.996849067224744,
+        50.36861065328459
+      ],
+      "seats": [
+        {
+          "panel": "G100",
+          "seat": 0,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.233025047408006,
+          "ci95": [
+            50.01121017096221,
+            50.45483992385381
+          ],
+          "tail_mass": 0.20970935604117796,
+          "exact_terminal_win": 0.3955489471700885,
+          "frontier_control_mean": 0.4847564940133906,
+          "conditional_residual_std": 0.06105507603233535,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G100",
+          "seat": 1,
+          "policy": "six2580",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.132434673101336,
+          "ci95": [
+            49.83409788781152,
+            50.430771458391156
+          ],
+          "tail_mass": 0.33989166281714805,
+          "exact_terminal_win": 0.3318441175950694,
+          "frontier_control_mean": 0.4491964631771236,
+          "conditional_residual_std": 0.05066583532549434,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "2x2_50",
+      "win": 50.059098001723314,
+      "ci": [
+        49.90156249256689,
+        50.21663351087974
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "panel": "2x2_50",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.17660775156251,
+          "ci95": [
+            49.99466380703732,
+            50.358551696087694
+          ],
+          "tail_mass": 0.197377542938722,
+          "exact_terminal_win": 0.4008613458144919,
+          "frontier_control_mean": 0.4925066970799208,
+          "conditional_residual_std": 0.05320945137253115,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "2x2_50",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 49.94158825188412,
+          "ci95": [
+            49.68436043917463,
+            50.19881606459361
+          ],
+          "tail_mass": 0.290460392509846,
+          "exact_terminal_win": 0.3580046765599526,
+          "frontier_control_mean": 0.4483797502295574,
+          "conditional_residual_std": 0.051118713844564394,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "source": "1 December source4685 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "H152",
+      "win": 51.45907449621728,
+      "ci": [
+        51.05377704604849,
+        51.86437194638608
+      ],
+      "n": 128,
+      "seats": [
+        {
+          "panel": "H152",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 51.26299072596281,
+          "ci95": [
+            50.928064708193254,
+            51.59791674373236
+          ],
+          "tail_mass": 0.19098593580272422,
+          "exact_terminal_win": 0.41061643536838077,
+          "frontier_control_mean": 0.5544110630058039,
+          "conditional_residual_std": 0.10122701074884381,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "H152",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 51.65515826647176,
+          "ci95": [
+            50.91699252961157,
+            52.39332400333194
+          ],
+          "tail_mass": 0.6793569769464112,
+          "exact_terminal_win": 0.1604594256352821,
+          "frontier_control_mean": 0.46276276410223655,
+          "conditional_residual_std": 0.06271981322625582,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "source": "1 December source4685 exact-prefix evaluation",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "G0",
+      "win": 50.28579288364065,
+      "ci": [
+        50.12743029340506,
+        50.44415547387624
+      ],
+      "seats": [
+        {
+          "panel": "G0",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.30050999976626,
+          "ci95": [
+            50.103667515631244,
+            50.49735248390128
+          ],
+          "tail_mass": 0.20785549870708298,
+          "exact_terminal_win": 0.39649261956690734,
+          "frontier_control_mean": 0.4844675294370503,
+          "conditional_residual_std": 0.05466460730426781,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G0",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.271075767515036,
+          "ci95": [
+            50.02294701790295,
+            50.51920451712712
+          ],
+          "tail_mass": 0.34006866749150527,
+          "exact_terminal_win": 0.33174847772432864,
+          "frontier_control_mean": 0.44920944694741766,
+          "conditional_residual_std": 0.042117189305340176,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "1 December G0 extension; original frozen 2x2 matrices",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "S6-2580",
+      "win": 50.03880514067642,
+      "ci": [
+        49.94292922196415,
+        50.1346810593887
+      ],
+      "seats": [
+        {
+          "panel": "source2580",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.06863298543527,
+          "ci95": [
+            49.93974041555944,
+            50.197525555311096
+          ],
+          "tail_mass": 0.15587712928925593,
+          "exact_terminal_win": 0.41854791581673545,
+          "frontier_control_mean": 0.5311103866160316,
+          "conditional_residual_std": 0.04773032562895031,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "source2580",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.008977295917575,
+          "ci95": [
+            49.867007325196674,
+            50.15094726663848
+          ],
+          "tail_mass": 0.15808363963727046,
+          "exact_terminal_win": 0.4244407628405938,
+          "frontier_control_mean": 0.469587960667447,
+          "conditional_residual_std": 0.05183922257963668,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December direct saved-average comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "G50",
+      "win": 50.258781363038025,
+      "ci": [
+        50.09969979775038,
+        50.41786292832567
+      ],
+      "seats": [
+        {
+          "panel": "G50",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.24001834146075,
+          "ci95": [
+            50.03751035166296,
+            50.44252633125853
+          ],
+          "tail_mass": 0.20785549870708298,
+          "exact_terminal_win": 0.39649261956690734,
+          "frontier_control_mean": 0.4844675294370503,
+          "conditional_residual_std": 0.05623795994506658,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G50",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.27754438461531,
+          "ci95": [
+            50.03215022876491,
+            50.52293854046571
+          ],
+          "tail_mass": 0.34006866749150527,
+          "exact_terminal_win": 0.33174847772432864,
+          "frontier_control_mean": 0.44920944694741766,
+          "conditional_residual_std": 0.041653021395276886,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    },
+    {
+      "left": "S6-4685",
+      "right": "G100",
+      "win": 50.27514372338675,
+      "ci": [
+        50.09173347659011,
+        50.45855397018339
+      ],
+      "seats": [
+        {
+          "panel": "G100",
+          "seat": 0,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.30486995382404,
+          "ci95": [
+            50.09561817447948,
+            50.514121733168594
+          ],
+          "tail_mass": 0.20785549870708298,
+          "exact_terminal_win": 0.39649261956690734,
+          "frontier_control_mean": 0.4844675294370503,
+          "conditional_residual_std": 0.058110759960452466,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        },
+        {
+          "panel": "G100",
+          "seat": 1,
+          "policy": "six4685",
+          "n": 128,
+          "requested": 128,
+          "completed_residuals": 128,
+          "win_percent": 50.24541749294945,
+          "ci95": [
+            49.94413528743251,
+            50.54669969846639
+          ],
+          "tail_mass": 0.34006866749150527,
+          "exact_terminal_win": 0.33174847772432864,
+          "frontier_control_mean": 0.44920944694741766,
+          "conditional_residual_std": 0.05113941735459997,
+          "cohort_note": "Only the completed contiguous IID prefix is scored."
+        }
+      ],
+      "n": 128,
+      "source": "2 December historical gadget comparison; exact prefix plus fixed controls",
+      "status": "complete"
+    }
+  ],
+  "note": "Different saved averages remain distinct policies; no pooling, no inferred cells."
+}

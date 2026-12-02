@@ -1,5 +1,1183 @@
 # Running experiments on rented machines
 
+**2 December: failed volume63635990 deleted with explicit user permission.**
+Vast confirms only verified volume **63649536** remains. Its stopped RTX3090
+helper63649537 is retained. Other stopped rentals: A4000 62648406 (separate
+Bluffy human-exploitation project, ~19GB used) and QuadroP2000 63255691
+(Gradient Lens autostop test, ~1.2MB reported use; no project files in /root).
+No permission to destroy these three additional instances has been given.
+
+**2 December: user authorized final destruction after a fresh preservation recheck.**
+Instances **61054688, 63261329, and 63415361 are destroyed**; Vast confirmed all
+three are absent from the active rental inventory. Laptop backup hashes were
+rechecked (35 files, 18,859,433,613 bytes), and the archived recovery receipts
+and independent volume identity passed. Archive volume **63649536** and stopped
+helper **63649537** remain retained, as does the unverified old volume63635990.
+Do not restart or connect to the destroyed source IDs. Restore from the archive.
+Receipts: `storage_20261202/{destruction_preflight_verified,destruction_confirmed}.json`.
+This latest authorization supersedes the historical stop-only notes below.
+
+**2 December: verified archival complete; three5090s and archive helper STOPPED, disks RETAINED. No destruction authorized pending morning review.**
+Canonical archive: volume63649536, `/showdown_s6/`; old volume63635990 is NOT verified.
+Laptop selected old-research archive and all evaluation records are verified.
+See `docs/explainers/six_ply_archive_restore.md` and `storage_20261202/retirement_certificate.json`.
+
+
+**2 December 07:10 UTC: user changed retirement instruction: STOP only, retain all disks; do NOT destroy any of the three 5090s.**
+The destruction-capable controller was stopped and replaced with a stop-only version.
+The user authorized an alternative storage route if the opaque Vast volume copy
+cannot finish promptly. Temporary helper63649537 was requested on machine25531,
+with a new350GB volume at approximately$9.33/month and helper compute about$0.30/hour.
+It is solely for direct transfer/hash verification, then must also be stopped.
+All original source checkpoints and policies remain retained. No new training.
+Automatic read-only15-minute checks: `scripts.monitor_s6_archival_progress`;
+latest output: `artifacts/six_retirement_plan_20261201/storage_20261202/quarter_hour_latest.json`.
+Earlier notes permitting destruction are superseded by this instruction.
+
+**2 December05:53 UTC: archive volume rented; S6 transfer started; source disks retained.**
+New storage-only volume **63635990**,350GB,machine154065, costs$0.012962963/hour
+(~$9.33/30days). No GPU was rented for storage. Selected S6 payload:
+240,914,042,237bytes/1,702files; source hashes completed in116s; a small volume
+round trip passed. Bulk upload destination `V.63635990:/showdown_s6/`.
+Local monitor: `scripts.manage_s6_archive_roundtrip`; receipts/status in
+`artifacts/six_retirement_plan_20261201/storage_20261202/`.
+Do not mark source rentals disposable: full restore hashes and isolated resume
+validation remain. Production63415361's evaluations are complete and backed up;
+an explicit local archive hold prevents its manager from stopping it during
+transfer work. Old63261329 continues2580/G100 evaluation and ordinary retained-stop
+management.61054688 remains stopped. Its selected5.354GiB laptop backup is NOT
+downloaded yet: selective stopped-host rsync retry awaits the user's explicit
+approval requested after automatic review rejected the repository-root endpoint
+base. The temporary trial SSH key2225084 was revoked. No laptop private key was
+uploaded. See `docs/experiments/showdown_rank6/2026-12-02_05-30-00_archive_execution.md`.
+
+**2 December05:16 UTC: old research retention selection prepared; no transfer/deletion.**
+61054688 remains STOPPED,150GB retained disk; current storage charge$0.1111/hour.
+The selected additional laptop bundle is5,748,924,837bytes (5.354GiB),46,583files.
+Exact copy list: `artifacts/six_retirement_plan_20261201/61054688/copy_files_20261202.txt`;
+reasons/evidence: adjacent `copy_manifest_20261202.json`. Includes four unique
+C1–C5 openings,H074,original2x2labels,N006 and selected18/30testbed material.
+Source hashes from17November are historical; freshly hash/verify during packing.
+Study: `2026-12-02_05-15-00_old_research_retention_manifest.md`.
+Local archive catalogs and website-source hashes checked without tensor loading.
+No big download or new rental. Both63261329 and63415361 are running their G100_128
+evaluations; existing managers still own backup/stop. Do not interrupt them.
+The proposed separate350GB S6 archive volume has not been created.
+
+**2 December 04:00 UTC: add S6-4685/G100 after G50.**
+User authorized the fourth historical-gadget cell. Both GPUs were live and
+scoring G50_128; the direct4685/2580 duel is complete at128/seat. On63415361,
+a G100-only follow-up waits on the same exclusive queue lock; current scoring
+is uninterrupted. Its local observer now requires BOTH G50/G100 at128/seat
+before backup/stop. Old63261329 continues its original G50/G100 queue.
+No policy, opening, matrix or sampling-method changes; disks retained.
+
+**2 December 02:52 UTC: G50/G100 follow-up authorized for both retained S6 GPUs.**
+User requested S6-4685/G50 and old-GPU S6-2580/G50,G100. Old63261329 restarted;
+new63415361 finishes its direct duel first. `manage_six_gadgets --instance ID`
+now owns each queue, compact backup, and STOP with disk retained. The prior
+local `manage_six_duel` observer was stopped deliberately to prevent premature
+shutdown; its remote evaluator is unchanged and its backup is still required.
+New isolated runtime/output: `artifacts/pbs_six_gadgets_20261202`; local status
+under that directory/INSTANCE. No training, new rental, or policy transfer.
+Historical G assets already exist on both VMs. 32 then128 residual paths/seat,
+exact prefix and fixed controls, persistent caches. Dashboard localhost18115
+reads both observers. Study: `2026-12-02_02-50-00_six_ply_vs_g50_g100.md`.
+Both original checkpoints and all existing scores are retained. Do not destroy.
+
+**2 December 02:30 UTC: direct matchup RUNNING; old GPU STOPPED.**
+S6-4685 vs S6-2580 passed full-file SHA256, identical-game/bank, both-seat
+opening-query and real-handoff checks. Exact prefixes are saved; `duel_32`
+is scoring on63415361, then extends to128 residual paths/seat. CUDA confirmed
+active. The42.15GiB playable2580 export transferred in436.55s with16 verified
+compressed range streams. Original checkpoints unchanged. Old63261329 stopped
+02:30:17 with disk retained after backup and transferred-policy validation.
+`manage_six_duel` owns compact-result backup and final stop63415361; no destroy.
+
+**2 December 01:35 UTC: direct S6-2580 vs S6-4685 requested and being queued.**
+Both G0 panels are complete (128 residual paths/seat), with verified laptop
+backups. Old63261329 was found idle after the interrupted local observer.
+Its average-only2580 export completed22:59 and is verified (42.147GiB; no replay).
+`scripts.manage_six_duel` owns the requested direct match on63415361: restart,
+transfer the playable2580 export, verify,32 then128 residual paths/seat,
+back up and STOP63415361 retaining disk. Stop63261329 after transferred-policy
+validation; keep both original checkpoints. No training or destruction.
+Read `artifacts/pbs_six_duel_20261201/status.json` before acting.
+Runtime/output is isolated under the same remote artifact-directory name.
+Study: `docs/experiments/showdown_rank6/2026-12-02_01-35-00_six_ply_2580_vs_4685.md`.
+The preservation/storage plan below is still a plan; no storage volume rented.
+
+**1 December22:36 UTC: preservation audit; no transfer/deletion/rental started.**
+63415361's existing manager finished the four original panels plusG0, verified
+the compact laptop backup and stopped the VM at22:14, disk retained.
+63261329's manager was still evaluatingG0_128; leave it to finish/verify/stop.
+Read each `artifacts/pbs_six_g0_20261201/{id}/status.json` for current state.
+The retirement plan is
+`docs/experiments/showdown_rank6/2026-12-01_22-00-00_six_ply_retirement_and_storage_plan.md`:
+~183GiB resumable4685 +~43GiB playable2580 to a proposed350GB volume;
+existing reference backups stay laptop-only. No volume has been purchased.
+Older63261329 expires4December16:41UTC, newer63415361 expires23December.
+Do not destroy any source before a verified archive and separate authorization.
+Stopped61054688 supports read-only filesystem listing through Vast execute;
+`scripts/inspect_stopped_vast_files.py` works around the CLI string-result bug.
+Do not parallelize execute requests on that same host: output logs can overlap.
+Its four unique C1–C5 openings total~4GiB and are candidates for the incremental
+laptop archive, after comparison with existing manifests. Full selected hash
+manifest is still pending. Separate A4000/gradient-lens rentals are out of scope.
+
+**1 December 20:23 UTC: G0 extension authorized for both saved averages.**
+63415361 continues the original four panels, then S6-4685/G0 (32 then128
+residual paths per seat). The original `finish_six_closeout` observer was
+stopped; `manage_six_g0 --instance 63415361` now owns backup and shutdown,
+including verification of the original four-panel results. Do not start a
+second completion guard. Production training remains checkpointed/paused.
+
+63261329 has S6-2580 on its retained disk. Restart is authorized for its G0
+match but Vast currently reports resources unavailable. Its local manager
+retries every5minutes for up to12h; do not rent a replacement or copy the large
+checkpoint. Both snapshots use original frozen2x2 matrices, not refit branches.
+Read `artifacts/pbs_six_g0_20261201/{instance}/status.json` before acting.
+After each requested evaluation/verified backup, stop that VM and retain disk.
+Do not destroy either. New study: `2026-12-01_20-15-00_six_ply_vs_g0.md`.
+G0 assets ~3.97GB upload separately; evaluation code has an isolated runtime.
+
+**1 December 18:40 UTC: current production PAUSED at4685; four-panel evaluation running.**
+User explicitly authorized checkpointing/pause, evaluation of the current average
+against H152,2x2_50,ownD1 and minraise2-D1 on **63415361**, then **STOP63415361,
+retain disk** after results are verified/backed up. Do not destroy it or restart
+training automatically. Old research63261329 remains stopped and retained.
+
+Graceful checkpoint completed18:32:42 at4685 (126.49s;190,557,927,037bytes).
+Average window2263–4685,2423updates; all regrets and average sums preserved.
+Protected hard-linked source and exact resume command:
+`/root/liars_poker/artifacts/pbs_six_closeout_20261201/source_checkpoint` and
+`resume_training.sh`. Complete tensor-hash and direct-policy checks passed.
+The frozen production runtime is unchanged. Evaluation runtime is isolated in
+`artifacts/pbs_six_closeout_20261201/runtime`; OUT is set byPBS_SIX_FRONTIER_OUT.
+Current endpoint113.150.232.222:42208. Do not overlap jobs.
+
+Queue `scripts.queue_six_closeout`:32/seat pilots, then128/seat forH152/2x2_50/N0,
+192/seat forN2; exact prefix plus sampled residuals and fixed controls. Laptop
+`scripts.finish_six_closeout` verifies all1152records and compact backup, then
+stops only63415361. Read `artifacts/pbs_six_closeout_20261201/finish_status.json`
+before acting. Opponent upload is ongoing from verified laptop assets; no need
+to restart the oldGPU. Dashboard18115 is the new evaluation;18114 retains paused
+training history. Study:
+`docs/experiments/showdown_rank6/2026-12-01_18-30-00_current_six_ply_closeout_evaluation.md`.
+
+**1 December 15:17 UTC: reference matches COMPLETE; research STOPPED.**
+Research **63261329** is confirmed `exited`, intended `stopped`; **disk retained**.
+Do not destroy it: source2580 and playable refit2680/2780 remain on its disk.
+Production **63415361 remains running, unchanged** (read-only15:04: update4251,
+27.45s/update,634.6GiB free). Research dashboard18115 is offline by design.
+
+Both requested fixed opponents scored128 residual trajectories per seat with
+exact opening integration and fixed controls. Source2580 balanced win rate:
+**H152 51.368% [51.048,51.688]**, **2x2_50 50.077% [49.925,50.228]**.
+The source beats H152 here; no clear gain over2x2_50. These are not results for
+the newer production checkpoint. The refit branch still has no established
+playing-strength gain over source2580.
+
+All512 new records, reports, interval audit and final figure downloaded and
+verified before stop. New report archive839,409bytes, SHA256
+`a8915b3ce0c60f5466df9f72b30321d6abf10059669bfa1d8b4234cbe2e6a054`.
+Earlier501MiB research backup remains verified. Stop/backup receipts:
+`artifacts/pbs_six_frontier_20261201/reference_finish_status.json` and
+`reference_shutdown_backup_verified.json`. Completion guard finished; no
+additional research work is queued. Full report and figure:
+`docs/experiments/showdown_rank6/2026-12-01_03-45-00_six_ply_frontier_refitting.md`.
+
+**1 December 14:53 UTC: H152 scored; final2x2_50 top-up running, then STOP.**
+Research63261329 only (84.216.160.221:40084), supervisor18913. All17 approved
+opponent files (3,980,667,618 bytes) uploaded and SHA256-verified. Policy adapters
+passed exact batch/individual parity. H152128/seat complete: source2580 wins
+51.368% balanced[51.048,51.688]. 2x2_50 top-up to128/seat is the only remaining
+GPU task. Monitor20099, remote18815/laptop18115. About88GiB free.
+
+Laptop `scripts.finish_six_frontier_references` is actively waiting. The user
+explicitly chose: finish both matchups, verify the laptop backup, **stop63261329
+with disk retained**. That guard checks all512 records, source-manifest hash
+and idle GPU before issuing the stop. Read its local
+`artifacts/pbs_six_frontier_20261201/reference_finish_status.json` before doing
+anything. Do not launch more research work or duplicate the stop observer.
+Large source/playable policies remain on the retained research disk; do not
+destroy it. Production63415361 remains running and unchanged.
+
+**1 December 13:50 UTC: reference uploads and remaining matches authorized.**
+The user approved both uploading H152/2x2_50 to research **63261329** and stopping
+that VM with disk retained, then explicitly chose this order: **upload, finish
+both matchups, verify/download results, stop**. Upload is in progress to
+84.216.160.221:40084; the GPU was confirmed idle and about100GiB free. Prepared
+assets total3,980,667,618 bytes. The bounded reference queue checks policy
+adapters, integrates opening prefixes, then scores32 and128 residual paths per
+seat against each reference. All earlier source/plan caches are reused.
+Do not stop before the two panels finish and the new results are backed up.
+Do not destroy it: the large source2580 and playable refit branches remain on
+its disk. **Production63415361 remains untouched.** The older pending-approval
+notes below are historical and superseded by these approvals.
+
+**1 December 13:35 UTC: frontier study finished; final backup VERIFIED.**
+Research **63261329**, direct **84.216.160.221:40084**, is now GPU-idle. Main
+supervisor5864, follow-up8192, final scorer14730 and bounded benchmark17261 have
+finished. Research dashboard PID18139 remains at remote18815 / laptop18115. Source2580
+is protected and fully resumable; playable refit averages2680/2780 are saved.
+The branch does not have a separate resumable regret checkpoint. About100GiB
+free. Do not destroy this VM: large source/playable policies remain there.
+
+Completed:6,411 primary labels, three full fitting arms, independent prediction
+checks, a200-update refit branch, ownD1, N2 at192 paths/seat, and direct matchup
+at128/seat. Direct balanced refit score50.0679% [49.9443,50.1915]; no established
+playing improvement. Selected matrix reduces new-policy test RMSE5.31%.
+Two-worker later-search benchmark only1.047x faster; not adopted.
+
+Initial42.6MiB and final501MiB research backups are verified locally, including
+all11,942 final archive members. Receipt:
+`artifacts/pbs_six_frontier_20261201/backup/verified_final.json`.
+Final archive SHA256 `70a80a8de7b2d6c31fb86ffcc0dc99c14ed640fa67d03fecd686674a0f224cf9`.
+Permission to stop research63261329 while retaining its disk was requested
+after verification and is pending. Do not stop/destroy it without the reply.
+H152/2x2_50 panels remain blocked pending explicit asset-upload approval.
+**Production63415361 was not changed**; read-only12:43 telemetry showed3956
+updates,27.4s/update and636GiB free. Study log:
+`docs/experiments/showdown_rank6/2026-12-01_03-45-00_six_ply_frontier_refitting.md`.
+
+**1 December10:33UTC: isolated +200 branch complete; evaluations running.**
+Research63261329 at84.216.160.221:40084, supervisor5864, monitor9204
+(18815/laptop18115). Saved playable averages2680/2780; protected source2580
+unchanged. First refit-vs-source matchup49.978% balanced[49.731,50.225].
+Current stage refit200_N2_32, thenN0/top-ups. Follow-up8192 waits onqueue.lock,
+then253 independent prediction labels/test and128-path score top-ups, bounded
+by13:45UTC. CPU publication/frontier collection8772 completed. About112GiBfree.
+Production63415361 remains untouched. Opponent-upload permission remains
+pending forH152/2x2_50. Do not upload those assets without the reply.
+
+**1 December 09:05 UTC: isolated refit branch running; production untouched.**
+Research63261329 at84.216.160.221:40084, supervisor5864, monitor8077
+(18815 / laptop18115). Branch retains source2580 regrets and averages, advances
+to2780 with the selected warm-refitted matrix bank, publishes playable policies
+at2680/2780. About29s/update; no memory-pressure events. Source2580 protected.
+Next: refit vs source2580, ownD1 and minraise2-D1. Follow-up8192 waits on the same
+queue lock, then independently tests253 unseen PBSs and tops up evaluations
+within the13:45UTC deadline. No overlapping GPU jobs. Pending opponent-upload
+permission still blocks H152/2x2_50 panels; do not upload without the reply.
+Selected bank, all labels and small metadata are verified on laptop (42.6MiB).
+
+**1 December 08:25 UTC: frontier labels/fits COMPLETE; source evaluation running.**
+Research63261329 only, direct84.216.160.221:40084. Supervisor5864 is topping up
+source2580 N=2 to64 residual paths/seat, then N=0. All6411 labels audited;
+three8k-step fitting arms completed. Selected warm augmented bank reduces
+weighted validation RMSE0.252965→0.217840 (13.89%); alternatives essentially tied.
+The queue next checks disk/time and launches the isolated200-update branch,
+then source2580/N2/N0 evaluation. Production63415361 remains untouched.
+Monitor6896, remote18815/laptop18115; about222GiB free. Source2580 is protected.
+Selected M and all labels verified in a42.6MiB laptop backup under
+`artifacts/pbs_six_frontier_20261201/backup`. H152/2x2_50 upload still awaits
+the explicit approval requested after automatic review; do not upload without it.
+
+**1 December 07:43 UTC: isolated frontier study progressing on63261329.**
+Research direct84.216.160.221:40084; CUDA needs
+`LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu`. Label worker3978 is running
+64k-edge/512-update teachers, batch16 with compiled-solver reuse; over4,100 of
+6,411 labels saved. Supervisor5864 waits, then audits and fits warm augmented,
+fresh-expert augmented, and warm originals-only banks for8k steps each. It tops
+up source N2/N0 to64 residual paths/seat, conditionally runs a separate200-update
+branch, then scores that branch against source2580, N2 and N0. **Do not overlap
+GPU work.** Research dashboard18815 / laptop18115; monitor5929.
+
+Protected source is checkpoint2580, complete averages2263–2580. Superseded2478
+was removed under the user's duplicate-data cleanup permission, reclaiming
+165.08GiB; about223.5GiB free. Source2580 remains fully resumable and untouched.
+The branch uses a verified copy of its frozen runtime, retains regrets and
+averages, and exports playable averages at+100/+200. Its queue checks validation,
+disk and the13:45UTC research deadline before launching. Main production63415361
+is **unchanged**; read-only dashboard check at06:25 found3165updates/~27.4s each.
+H152/2x2_50 opponent uploads remain blocked pending the explicitly requested
+approval. Do not run `upload_six_frontier_assets.py` without that reply.
+Outputs/log: `artifacts/pbs_six_frontier_20261201` and
+`docs/experiments/showdown_rank6/2026-12-01_03-45-00_six_ply_frontier_refitting.md`.
+
+**1 December04:12UTC: old63261329 restarted for isolated frontier study.**
+Direct84.216.160.221:40084; CUDA requires
+`LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu` as in prior production. Source2580
+is immutable, complete averages2263-2580. New outputs only in
+`artifacts/pbs_six_frontier_20261201`. Collection32,768games/79s complete;
+5,395 unique original/augmented PBSs. Fresh64k-edge/512-update labeling running.
+Own-D1 pilot complete; opponent policy upload awaiting explicit approval after
+automatic review rejected it. **Production63415361 untouched and still designated
+main training GPU.** No old checkpoint deletion yet; about61GiB free initially.
+Study/log: `docs/experiments/showdown_rank6/2026-12-01_03-45-00_six_ply_frontier_refitting.md`.
+
+**1 December: 1 TB migration COMPLETE; production running at2687.**
+RTX5090 **63415361**, direct **113.150.232.222:42208**, PID6920, 1,000GB disk,
+about239GiB cgroup RAM, $1.439/hour total. About651.5GiB free with two rolling
+images. Source **63261329 is stopped/exited, disk retained**; do not destroy it
+without permission. Other rentals untouched. All96 journaled updates after
+checkpoint2580 were recovered through2676 and passed saved-state comparisons.
+New full checkpoints2676 and2678; checkpoint2678 was independently loaded as a
+playable policy and then restored into the normal worker. Training reached2687,
+~27s/update, average_start2262/count425. **No regret or average reset.**
+Frozen runtime `production_uniform6_1tb_20261201`; same fixed164,617,244-edge tree,
+same continuation model, target8192. Average cap70GiB, proactive save/pause guard
+for host/pool pressure, synchronous checkpoints every3000s, two rolling images.
+Recovery explicitly replays a bounded tail (max128), never silently rolls back.
+Dashboard **http://localhost:18114/** and `refresh-six-ply.ps1` use the new endpoint.
+Source and destination metadata/historical files hash-verified; every original
+checkpoint tensor verified during restore. Local45,783-byte verification archive
+in `artifacts/pbs_uniform_six_20261129/migration_1tb_20261201/`; SHA256
+`2067179d45941334bdec1f2356bd442e67a797df95680edffe4eaddf362497d6`.
+Work log: `docs/experiments/showdown_rank6/2026-12-01_00-45-00_one_tb_production_migration.md`.
+
+**30 November21:02UTC: production resumed with directly playable full averages.**
+63261329, direct84.216.160.221:40084, PID25793, frozen runtime
+`production_uniform6_online_average_20261130_v2`. Healthy at update2266,
+average_start2262/count4, ~27–28s/update. Target8192, same fixed uniform-six
++9,999,998selected edges, same regrets/counters/continuation model. Linear
+average weights restarted1,2,… and are preserved across recovery.
+Complete checkpoint2264 (`update_00002264_1796072034257831165`) includes all
+real and latent average sums; direct CPU reader verified, no CFR replay.
+Full checkpoint recovery has completed and training advanced afterward.
+Save144.31s/145.97GiB payload; averages23.79GiB currently, ~120.6GiB disk free.
+Two rolling images, synchronous saves every3000s. First migration hit delayed
+free-space accounting after rotation; fixed with a bounded30s accounting wait,
+not a weaker capacity guard. Original2262 remained safe throughout.
+Dashboard **http://localhost:18114/**, remote18814, shows averaging window and
+average storage; CPU first-response audit refreshed through2266 (parity1.07e-7pp).
+No other GPU job is running. Original61054688 remains stopped/retained.
+Details: `docs/experiments/showdown_rank6/2026-11-30_19-50-00_full_tree_online_averaging.md`.
+
+**30 November20:45UTC: full-tree averaging migration in progress.**
+63261329, direct84.216.160.221:40084, production safely paused at update2262
+and restored into new frozen runtime `production_uniform6_online_average_20261130`,
+PID25281. Regrets/counters/topology retained; full-tree linear averages restart
+with weight1 after2262. A bounded two-update migration will save and pause at2264;
+the agent will verify the full checkpoint and then resume to8192. Do not launch
+another GPU job. New averages are exact sparse float32, including latent leaves.
+Final warmed benchmark27.25s versus23.03s control; small dense/reference and
+SIGKILL/restart checks passed. Old runtime and original stopped61054688 unchanged.
+Dashboard18114 now explains the average window and stored-average memory.
+Work log: `docs/experiments/showdown_rank6/2026-11-30_19-50-00_full_tree_online_averaging.md`.
+
+**30 November19:33UTC: chart refresh and averaging-storage clarification.**
+63261329/PID404 remains running unchanged, update2226, ~23.4s/update,
+~147GiB free. CPU trace audit3.55s, root average parity1.05e-6pp;
+new plotting inputs downloaded and SHA256 verified. Charts in fixed-six
+production MD refreshed through2226; publication2048 verified present.
+All six-ply and selected-extension regrets are retained. Only the upper/early
+first-four-ply strategy sums are retained online; deeper historical averages
+require trace replay. Discussed preserving regrets and starting a new fully
+stored averaging window, but **no averaging reset, training patch, pause or
+GPU workload was performed**. A full online averaging/storage implementation
+and recovery tests are still required before adopting that option.
+
+**30 November18:00UTC: read-only dynamics audit and dashboard expanded.**
+Production63261329/PID404 continues unchanged around2,000 updates. CPU audit
+of1,986 saved trace records took3.17s; reconstructed opening averages match
+telemetry within1.32e-6 percentage points. Added live high-card/pair rank charts
+and saved P2 first-response chart through1,986 to18114; monitor alone restarted.
+Browser interaction checks passed. Publications256/512/1024 verified present.
+Deep played averages still require partition materialization on cache miss;
+that evaluation cost is separate from direct training recovery. No new eval
+or other GPU work launched. Findings appended to fixed-production experiment MD.
+
+**30 November16:00UTC: fixed-six production review, healthy and unchanged.**
+63261329/PID404 has completed about1,700/8,192 updates,23.38s/update without
+gradual slowdown.14 successful full images; latest protected update1626,
+save68.94s.147.75GiB free with both rolling image slots established; no OOM
+events. Played-average opening~12.68%high/86.92%pair; current~9.5%high/90.35%pair.
+No new strength evaluation yet. CPU-only root inspection and local graphs
+added to the fixed-production experiment MD. No settings changed, no average
+reset, no new GPU work. Original61054688 still stopped/retained.
+
+**30 November04:36UTC: PRODUCTION RUNNING on replacement5090.**
+User approved main training.63261329, direct84.216.160.221:40084, PID404,
+tag`production_uniform6_fixed10m_20261130`, frozen runtime of the same name.
+Saved uniform-six+9,999,998extra-edge topology loaded at update0;44,553 selected
+nodes;164,617,244 total public edges. **No growth selection or selection updates.**
+Fresh regrets/averages; target8192updates. Direct CALL and validated settings,
+host170GiB/pool192GiB, maxbatch64/target1.2M. Saves after2 then every3000s;
+rollback recovery. First production save completed in111s; update6 completed
+at04:41:29,23.4s/update, no OOM events. Do not overlap GPU work or change the
+frozen runtime. Root checkout monitor changes are separate.
+Dashboard remote18814, laptop **http://localhost:18114/** via hidden reconnecting
+`scripts/tunnel_uniform_six.ps1` (new endpoint). All six categories including
+full houses/quads, current/average selector, zoom, update/time axes and checkpoints.
+Run folder contains`launch.json`,`worker.log`,`training.jsonl`,`restart/LATEST.json`.
+Exact source archive SHA`a4dbb8817da259a5eb38889c404eb8ffedf121d4ace98441abc53a4aa57abb61`.
+Original61054688 remains stopped at577, retained. New log:
+`docs/experiments/showdown_rank6/2026-11-30_04-40-00_fixed_six_ply_production.md`.
+
+**30 November04:30UTC: approved test-image cleanup complete.**
+On63261329, removed only `checkpoint_cycle_full_v1/restart` and
+`checkpoint_cycle_full_v2/restart` after verifying the archived evidence and
+that no solver was running. Reclaimed242.8GiB;397.6GiB free. All logs and
+reference comparisons retained. Receipt downloaded to the checkpoint-cycle
+results folder. Replacement remains running and idle, as requested; original
+61054688 remains stopped. Production has not launched. Planned checkpoints
+are synchronous (pause updates, save, continue same process), not asynchronous.
+
+**30 November: replacement5090 kept running at user request for production.**
+The bounded test stop was reversed with `start instance63261329`; Vast reports
+running and SSH confirms idle RTX5090, no solver process. User wants this rental
+kept ready for the main run. Original61054688 remains exited, disk retained.
+Runner now exposes `--pool-gib192 --host-gib170`, matching the passed full test.
+Deletion permission requested for the two disposable full-test checkpoint
+directories (~240GiB), required to make room for production's rolling images.
+No main training launch yet. Do not stop63261329 as a completed benchmark again.
+
+**30 November04:25UTC: full5090 recovery cycle PASSED; original paused/stopped.**
+Original **61054688** paused cleanly at committed update577 (321 final updates),
+then was stopped with explicit user permission and verified `exited`. Disk and
+saved journal retained; its old recovery still requires replay.
+Replacement **63261329** completed `checkpoint_cycle_full_v2`:120.34GiB image,
+68.84s save,81.39s restore,42.34s first resumed update, zero difference in
+checked values. All upper/early state plus257 decoded samples/frame compared;
+small test compares every value. Failure/corruption/immutable-journal gates
+also passed.25 small evidence files downloaded/hash-verified under
+`artifacts/pbs_uniform_six_20261129/hardware_results/63261329/checkpoint_cycle/`.
+The bounded test is complete; replacement stop requested after verification,
+disk retained. No production launch. Planned saves every3000s, rollback default.
+Before production, account for two test images currently using~240GiB; do not
+delete artifacts without permission. Production also needs the validated192GiB
+host-pool budget (full test sets it explicitly), not the smaller historical pool.
+
+**30 November: selected5090 recreated with400GB; checkpoint crash test running.**
+With explicit user approval, benchmark63232151 was destroyed after re-verifying
+its laptop archives. Same physical host101691, replacement **63261329**,
+direct **84.216.160.221:40084**, RTX5090,400GB,$1.15556/hour. Original61054688
+unchanged. CUDA works with`LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu`.
+Small SIGKILL/rollback test passed exactly: checkpoint2, advance/grow to5,
+fresh-process rollback2, reproduce3 with zero numerical difference.
+Full uniform-six+10M test is now running as
+`scripts.check_pbs_checkpoint_cycle --tag checkpoint_cycle_full_v2 --full`.
+Logs`/root/checkpoint_remaining_checks.log` and the tag's`prepare.log`/`restore.log`.
+V1 saved correctly but its verification sampler used float32 indices and failed;
+V2 uses exact integer indices. V2 saved120.34GiB in68.84s and completed the
+uninterrupted next update in24.63s; fresh-process restore is in progress.
+Do not overlap GPU work. No long production launch yet. The immutable-journal
+gate passed with zero numerical difference and preserved published hard links.
+The serial queue runs remaining failure guards and archives small results.
+Planned production flag:
+`--checkpoint-seconds 3000 --checkpoint-recovery rollback --fast-calls`.
+Log:`docs/experiments/showdown_rank6/2026-11-30_04-00-00_5090_checkpoint_crash_cycle.md`.
+
+**30 November03:41UTC: second5090 kernel comparison complete.**
+On63232151, matched baseline24.592s -> direct CALL23.301s; repeated23.285s.
+Two asynchronous write buffers reach23.102s but leave only1.34GiB free versus
+4.21GiB; recommend direct CALL with synchronous writes for production initially.
+Both numerical gates passed exactly (128 updates x3 real246-hand positions and
+14-update recapture/state check).36 evidence files downloaded and hash-verified
+under`artifacts/pbs_uniform_six_20261129/hardware_results/63232151/kernel_port/`.
+The bounded benchmark ended;63232151 is verified stopped, disk/caches
+retained. No production launch yet. User selected this5090; next deployment
+needs the approved hourly direct checkpoint/rollback path and larger disk
+(current50GB cannot hold122GiB state images). Default image CUDA error804 is
+fixed for launches by`LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu`.
+H10063250496 destroyed and verified absent; original5090 untouched.
+
+**30 November: second5090 selected; short kernel portability benchmark.**
+User chose second5090 **63232151**, direct **84.216.160.221:40007**, and requested
+a quick old/new kernel comparison before proceeding. It is restarted; no
+production run yet. `scripts.queue_pbs_5090_kernels` runs numerical gates then
+the same full uniform-six+10M tree with old/direct CALL indexing and two write
+buffers, including repeated controls. Logs `/root/5090_kernel_queue.log` and
+`/root/5090_kernel_worker.log`, tag `second5090_kernel_v1`. Use
+`LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu`: the image's default CUDA compat
+library gives error804 after restart; the host library passed CUDA smoke.
+The seven-file patch SHA256 is
+`5057fe4d37e9ab49d729dfd43e3cd50a3d529df4a322988ad62d04b90b90d724`.
+Host limit~239GiB, GPU31.36GiB,400W. Do not launch overlapping GPU work.
+H100 tuning instance **63250496** was explicitly authorised for destruction,
+destroyed and verified absent after rechecking the laptop evidence archive.
+Older benchmarkH10063234042 remains stopped; unrelated63240003 untouched.
+Original5090 untouched. Log:
+`docs/experiments/showdown_rank6/2026-11-30_03-30-00_second5090_kernel_port.md`.
+
+**30 November 03:13 UTC: H100 tuning complete, results verified, rental stopped.**
+Temporary H100 **63250496** is verified `exited`; disk retained. The final
+matched full-tree median improved from19.093s to **15.967s/update** with direct
+CALL indexing, resident child pages,20GiB compressed parent residency and two
+write buffers. The direct CALL change passed128 alternating updates at each
+of three real246-hand positions with zero measured value/regret difference.
+Second5090 remains the cost recommendation:24.575s at$0.9611/h gives$6.56 per
+1,000 updates; optimizedH100 at$1.7472/h gives$7.75 (18.1%more,1.54x faster).
+All143 small evidence files are verified in the laptop archive
+`artifacts/pbs_uniform_six_20261129/hardware_results/63250496/h100-optimization-results.tar.gz`
+(169,636bytes, SHA256`b33ca3d54a9889593df2618002be2b6ed99d8d4aec3757aac17f0df3e998217c`).
+No production launch or change to the original5090. Second5090 still stopped;
+discuss production first. Direct CALL optimization is portable but not yet
+benchmarked there. GPU-resident state still needs checkpoint flush integration.
+
+**30 November 03:05 UTC: final bounded H100 decision benchmark running.**
+Instance **63250496**, direct **66.189.182.26:52633**, worker PID12341,
+`scripts.benchmark_pbs_h100 --tag h100_full_tuned_v2 --control`; orchestrator
+PID12340, `scripts.queue_pbs_h100_decision`. Logs `/root/h100_decision.log`
+and `/root/h100_decision_queue.log`. This replaces the completed transport/
+compute sweeps and failed v1 recapture test below. Original1.2M partitioning,
+full uniform-six +10M tree. Baseline~19.1s; resident child pages~18.0s.
+Final test compares direct CALL gather/scatter kernels with the old path,
+then combines resident children and compressed parents. Recapture pool fix
+passed exact14-update gate. Do not overlap GPU work. Collect/verify small
+results and stop this temporary rental when finished. Second5090 remains
+stopped; fresh production still requires discussion.
+
+**30 November: H100 optimization authorised and starting.** Retained H100
+63234042 could not start; its pending restart was cancelled. Temporary H100
+**63250496**, direct **66.189.182.26:52633**, $1.7472/hour,50GB disk,
+~242GiB measured host-RAM limit, runs bounded numerical and whole-update speed
+tests. PID1403 is `benchmark_pbs_h100 --tag h100_transport_v1 --transport`, log
+`/root/h100_transport.log`. A serial queue waits for it, then runs the compute
+sweep (`/root/h100_compute.log`). A second waiting orchestrator runs numerical
+gates and the matched1.2M-partition whole-tree tuning afterward
+(`/root/h100_finalize.log`, `/root/h100_full_tuned.log`). It is expected for
+these queue logs to be empty while waiting. Do not run overlapping GPU tests.
+Repo `/root/liars_poker`, Python `/venv/main/bin/python`.
+Do not launch duplicate GPU work. Original5090 remains untouched; no second5090
+production launch. New log:
+`docs/experiments/showdown_rank6/2026-11-30_02-15-00_h100_optimization.md`.
+
+**30 November: user retired the tested replacement PRO 6000.** Instance
+**63244164** was destroyed with explicit permission and verified absent.
+Its benchmark archive and results remain verified on the laptop. The earlier
+empty same-host replacement63243802 is still stopped; it was not the tested
+replacement named in this action. The second5090 and benchmark H100 remain
+stopped. User is discussing further H100 optimisation; no new benchmark or
+production run was launched in this turn. Original5090 remains running.
+
+**User decision following the 30 November restart tests:** use approximately
+hourly full-state checkpoints. After a crash, restart at the latest completed
+image and accept the loss of later work; do not replay the intervening tail by
+default. Solver state and its trace/growth prefix must roll back together. This
+is approved for the next deployment, not yet installed in the original frozen
+runtime. The experimental direct-recovery code currently implements bounded
+tail replay; add/test explicit rollback before using this new default. Starting
+a fresh production run on the second5090 still requires discussion.
+
+**30 November 01:51 UTC: full direct restart PASSED; benchmark collected.**
+On replacement PRO 6000 **63244164**, the122.42GiB image loaded/verified in
+174.79s. First resumed update took53.82s including lazy setup; following updates
+21.16s/21.21s. Total272.82s including comparison; upper-state error zero, early
+averages pass. This is a fresh Python process with existing compiled caches,
+not VM provisioning. Save cost194.48s, added training delay173.02s. Hourly
+saves therefore look practical (~5% overhead), but are not yet deployed.
+Small results archive7,259,233bytes is downloaded and verified locally:
+`artifacts/pbs_uniform_six_20261129/hardware_results/63244164/results.tar.gz`,
+SHA256`3d0fc30aa73310dd8f256df2d172303418b4319729ec0b6250968072bec2a826`.
+Benchmark is finished and63244164 is verified stopped; disk retained. Original
+5090 recovery and second5090 remain unchanged. Discuss fresh production first.
+
+**30 November 01:47 UTC: fresh-process direct checkpoint restart test.**
+Replacement PRO 6000 **63244164**, direct **14.136.19.62:20140**, runs
+PID10599: `scripts.benchmark_pbs_direct_checkpoint --restore replacement_pro_checkpoint_v1`.
+Log `/root/direct_restore_full.log`. The preceding full benchmark completed:
+21.354s/update with host state; about20.57s with48GiB resident GPU state.
+The122.42GiB direct image took194.48s to write and added173.02s wall time.
+Extended small GPU correctness/failure gates passed exactly, including growth
+after a checkpoint and arithmetic-configuration rejection. Actual full-size
+load plus first continued-update timing is now being measured; do not confuse
+the194s write with restart time. User suggested hourly saves, a reasonable
+candidate. No new production run or production checkpoint setting is enabled.
+Collect and verify small results, then stop this temporary rental after tests.
+
+Original5090 **61054688** / PID74413 remains untouched. At01:46 it was replaying
+partition41/165, update416/432, after2h51; still no new training updates.
+Second5090 remains stopped; starting it fresh still requires discussion.
+
+**30 November 01:22 UTC: replacement PRO 6000 running storage/throughput tests.**
+User explicitly authorised destroying faulty PRO 6000 **63232169**; it is
+destroyed, with diagnostics retained locally. Distinct-host replacement
+**63244164**, direct **14.136.19.62:20140**, $1.5963/hour, 350GB disk,
+600W PRO 6000 WS, about235GiB container RAM, runs PID6172:
+`scripts.benchmark_pbs_pipeline_full --tag replacement_pro_checkpoint_v1`.
+Log `/root/pro_checkpoint_full.log`. This bounded test measures six full10M
+updates, asynchronous direct-state checkpoint overhead, then GPU-resident state.
+The new direct-checkpoint small numerical/failure gate passed. Full-size write
+and fresh-process restore still need measurement. Do not launch concurrent GPU
+work there; stop the temporary rental after the tests and verified collection.
+
+H100 **63234042** is stopped, results downloaded and hash-verified. Full-update
+medians17.764s/grown and18.998s/full10M. Its resident-state follow-up did not run.
+Accidental replacement **63243802** resolved to the original faulty physical
+host and was stopped before benchmarking; its empty disk remains. The retained
+second5090 **63232151** is stopped. User requires discussion before any new
+production run on it. Its50GB disk is insufficient for direct state checkpoints.
+
+Original5090 **61054688** / PID74413 remains untouched, recovering432 updates
+from its frozen runtime. At01:15 it had completed36/165 partitions; no new CFR
+updates yet. Dashboard18114. Leave A4000 **62648406** and unrelated H100
+**63240003** alone. Current log:
+`docs/experiments/showdown_rank6/2026-11-30_01-00-00_direct_restart_checkpoints_and_replacement_gpu.md`.
+
+**30 November 00:42 UTC: H100 full-update benchmark running; original recovery untouched.**
+H10063234042/direct66.189.182.26:53613: coordinator1999, child2069,
+`scripts.run_uniform_six_hardware_benchmark`, remote log`/root/hardware_benchmark.log`.
+Local coordinator`python -m scripts.collect_uniform_six_hardware_benchmark --instances 63234042`
+will collect/verify its results and stop this temporary rental. Do not launch
+another GPU task there. It runs both matched six-update topologies, then the
+opt-in48GiB resident-state probe with a small parity gate and host-state control.
+No full-update H100 result yet. The preceding actual-trace recovery test passed
+compact batching exactly (last160 updates124.976->67.705s), but its experimental
+graph mode failed numerical parity and must not be deployed. Logs/results are
+downloaded to`artifacts/pbs_uniform_six_20261129/hardware_results/h100_recovery_p17.*`.
+Original61054688/PID74413 remains recovering432; at00:35 it was processing the
+26th of165 partitions,97%GPU. No restart, patch or loss of reconstructed RAM.
+The second5090 and faulty-clockPRO6000 remain stopped. Other users' GPUs untouched.
+
+**30 November00:33 UTC: recovery still at saved432; H100 now testing with explicit upload approval.**
+Original5090 **61054688**, direct154.64.230.67:20579, PID74413 continues
+the frozen v4 recovery. It has NOT resumed new CFR updates yet. About24/165
+partitions were complete at00:28; local bounded tests have ended and further
+tests are on H100. Do not restart or discard the original RAM state without
+a measured net recovery benefit. Dashboard remains localhost18114.
+
+H100 **63234042**, direct66.189.182.26:53613, is running a bounded full-size
+replay comparison (`/tmp/recovery_full17.log`). The user explicitly approved
+uploading solver/benchmark code and required test inputs to this H100 and
+PRO6000 **63232169**. That supersedes the earlier pending-upload block below.
+Stop temporary benchmarks when finished; no destruction is authorised here.
+PRO6000 is stopped: its memory remained at405MHz under98–100% load (max14001),
+and the host denied a normal memory-clock reset. Diagnostics are downloaded.
+Second5090 **63232151** remains stopped/unavailable. Leave A4000 **62648406**
+and the newly listed `gradient-lens-h100-20261130` **63240003** alone; neither
+belongs to this task.
+
+Experimental compact replay, composite replay graphs and exact packed GPU
+child-state code are in the working tree, NOT the production frozen runtime.
+Small parity checks passed; no production speedup has yet been established.
+Current findings: `docs/experiments/showdown_rank6/2026-11-30_00-00-00_recovery_rescue_and_gpu_tuning.md`.
+
+**29 November23:36 UTC: production recovering432; dashboard restored; benchmark rentals stopped.**
+Original research5090 **61054688**, direct154.64.230.67:20579, remains running.
+Production **PID74413**, immutable `production_uniform6_10m_speed_v4`, is
+replaying432 saved updates (16 growth stages,176 final-tree averaging updates).
+It reached partition12/165 at23:33UTC. Recovery is much slower than the earlier
+50–60-minute estimate; do not mistake replay counters for new training updates.
+It automatically resumes the same10M-extra /8192-final-update schedule. Do not
+launch another writer or the old evaluation queues.
+
+The previous run failed when growing a prefetch buffer while its old buffer
+and views were still alive. v4 only fixes this allocation lifetime; small GPU
+parity checks passed. Runtime archive3,184,133bytes is downloaded and verified:
+`60cb7db50e4bd2eb6b7af68dc0ef5b0b1d78b3488e1d0a300a894df2b74f4d69`.
+Local path: `artifacts/pbs_uniform_six_20261129/pipeline_results/`.
+
+Dashboard **http://localhost:18114** -> remote18814. Remote serverPID48844
+remained healthy; local tunnel was down. Hidden reconnect helperPID24928 runs
+`scripts/tunnel_uniform_six.ps1`. UI now labels partition replay explicitly.
+
+Vast confirmed benchmark instances **63232151**, **63232169**, **63234042**
+all `exited` at23:34UTC. Disks retained, no destruction. Leave A4000 **62648406**
+alone (another task). Replacement5090 achieved23.46s/24.57s on the two matched
+trees versus26.39s/34.65s here, but was more expensive per update. Exact trace,
+upper-state and165-policy-page parity passed on both. PRO6000 timed out; its
+partial outputs are downloaded and verified. H100 was stopped before testing:
+automatic review requires explicit permission for the checked40MB source/game
+benchmark bundle upload; the asynchronous question is pending. Do not retry
+that upload without the answer. Its last direct endpoint was66.189.182.26:53613;
+re-query Vast after a restart. Experimental GPU-resident state code exists
+locally but is NOT deployed in production and has no measured gain yet.
+
+Full findings and opening-behaviour graph:
+`docs/experiments/showdown_rank6/2026-11-29_22-45-00_gpu_benchmarks_and_uniform_six_opening.md`.
+Benchmark receipts: `artifacts/pbs_uniform_six_20261129/hardware_results/`.
+About8.4GiB disk free; no experiment artifacts deleted in this task.
+
+**29 November 19:14 UTC: merged-child speed_v3 deployed; recovering saved182 updates.**
+Research5090 **61054688**, direct154.64.230.67:20579. Production
+`production_uniform6_10m_v1` runs as **PID70658** from immutable runtime
+`artifacts/pbs_uniform_six_20261129/runtimes/production_uniform6_10m_speed_v3/`.
+It preserves182committed updates /11growth stages /6.875M extra edges and is
+reconstructing partitions before continuing the same10M /8192final-update run.
+Do not launch another writer or old evaluation queue. Monitor remains18114→18814.
+
+Matched fresh-state grown-tree benchmark:43.81→26.39s/update. Separate full10M
+capacity tree:34.65s warmed median; passed six updates,123.2GiB peak stored host
+state. Sub20s has not been achieved. Enabled: cached exact selected-path
+probabilities, coalesced child pages, GPU early averages, fused fixed12 packing,
+CF-only traversal and merged global child batches. Future child updates use
+`fixed_tf32x3_v1`; the trace records kernel history, preserving legacy arithmetic
+for old updates during recovery and policy materialization. All six full trace
+records and165early policy pages matched the grouped fixed-kernel reference
+exactly; mixed-kernel restart checks passed. Paired parent compression and
+prefetch-stream decompression are disabled because whole-update timing worsened
+or did not improve. Do not enable unvalidated old global cuBLAS merging.
+
+Source archive3,184,752bytes downloaded and SHA256-verified on laptop:
+`a8f6e5f85b47bdcc6afeb0c63a228567121380284cfff332598d932fb793b82b`.
+Local receipts/archive: `artifacts/pbs_uniform_six_20261129/pipeline_results/`.
+Decision: `docs/data/pbs_uniform_six_pipeline_20261129.json`; full log:
+`docs/experiments/showdown_rank6/2026-11-29_16-25-00_uniform_six_pipeline_speed.md`.
+About9GiB disk free; no historical artifact deletion, rental or destruction.
+Recovery was advancing at19:16UTC. Actual trained-state update timing will
+only be available after that replay finishes (historically50–60minutes).
+
+**29 November 16:59 UTC: production paused at committed update182 for further speed work.**
+Same research5090 **61054688**, direct154.64.230.67:20579. PID56557 has exited
+cleanly; production trace and frozen speed_v2 runtime are preserved. Do not
+start another production writer or old evaluation queue. Isolated full-tree
+benchmarks use `pipeline_*` tags in `artifacts/pbs_uniform_six_20261129/`.
+Current benchmark `pipeline_grown_reference_v1` uses the saved6.875M-edge
+extension topology with fresh state, solely for timing/numerical comparison.
+New speed log: `docs/experiments/showdown_rank6/2026-11-29_16-25-00_uniform_six_pipeline_speed.md`.
+Dashboard remains localhost18114. No historical artifacts deleted.
+
+**29 November 15:09 UTC: faster uniform-six runtime deployed; recovering update160.**
+Same research5090 **61054688**, direct154.64.230.67:20579. Production
+`production_uniform6_10m_v1` runs as **PID56557**, launched15:06UTC, from frozen
+`artifacts/pbs_uniform_six_20261129/runtimes/production_uniform6_10m_speed_v2/`.
+It is reconstructing the preserved160 updates /9 growth stages /5.625M extra
+edges before continuing the same8192-final-update schedule. Recovery had passed
+3/165partitions at15:08UTC; it is real replay work, not a fast checkpoint load.
+The old runtime and launch receipt remain. No completed update was discarded.
+Matched uniform-six updates improved35.91s to25.28s, with identical recorded
+strategies and upper state. Enabled: lossless split packing, reused compression
+output, shared quantizer scratch, bulk child support, fewer fences, faster
+read-only leaf contractions, and raw child packing where the host guard permits.
+Separate-stream D2H and direct pinned policy-average storage were slower in full
+tests and remain disabled. The grown production update rate is not measured yet.
+Use `scripts.control_pbs_six status/pause/resume`; its receipt now points at the
+new frozen runtime. Do not launch old matchup queues over production.
+Dashboard remains **localhost:18114**. Research record:
+`docs/experiments/showdown_rank6/2026-11-29_13-55-00_uniform_six_speed_followup.md`.
+Receipt: `docs/data/pbs_uniform_six_speed_20261129.json`. The3,157,200-byte runtime
+archive is on the laptop and SHA256-verified (`25031b1f...0666d51`).
+No historical artifacts or rental instances were deleted during this follow-up.
+
+**29 November 10:55 UTC: uniform-six production launched and committing updates.**
+Existing research RTX5090 **61054688** only; direct154.64.230.67:20579 unchanged.
+Production PID **48691**, launched10:51UTC from the verified immutable runtime
+`artifacts/pbs_uniform_six_20261129/runtimes/production_uniform6_10m_v1/`.
+Worker/log/trace: `artifacts/pbs_uniform_six_20261129/production_uniform6_10m_v1/`.
+Uniform6 =154,617,246real edges; target10M extra over16growth stages,16selection
+updates/stage,8192final updates. Frozen2x2_50 matrix bank,50/25/25 current
+reach/deviation selection, full alternating updates, fixed12 stored regrets and
+float32 computation. Played averages restart after growth; commit to frontier,
+then G50 later solves. Early final-stage publications256/512/1024/2048/4096/8192.
+
+All full-size gates passed:20global updates with10M expansion; complete recovery
+of165partitions; both-seat played-policy handoffs; bounded graph cache/padding
+and conditional-value/average-policy comparisons. Stress steady updates60–63s
+before the final bounded-padding change; production's16growth stages may change
+timing. Full8192target is multi-day. First production update169.25s including
+initial compilation,116.05GiB stored state,14.64GiB disk free; it is advancing.
+**Do not resume the paused old matchup queues over this job.**
+
+Dashboard **http://localhost:18114** → remote18814. Status/pause/resume helper:
+`/venv/main/bin/python -m scripts.control_pbs_six status` (or`pause`/`resume`).
+It uses the saved recipe/frozen source and refuses a duplicate writer. Restart
+reconstructs large state; it is expensive. Do not imply a fast full-state load.
+Runtime archive3,139,053bytes copied to laptop and hash-verified:
+`060b461cf29889d8d12f6fc7efa6685751e476be697779e92bd6924293d050c5`.
+Validation receipt: `docs/data/pbs_uniform_six_engineering_20261129.json`.
+Full experiment write-up remains linked below. No historical artifacts deleted,
+no new VM rented, and no VM stopped or destroyed during this engineering task.
+
+**29 November 10:33 UTC: uniform-six engineering on current research GPU.**
+User authorized autonomous engineering and eventual larger training on the
+existing RTX5090 **61054688**, direct **154.64.230.67:20579**, interpreter
+`/venv/main/bin/python`, repository `/root/liars_poker`. The old 2x2_50/G0/G50
+matchups are paused, with scores retained. Do not resume them over this work.
+No historical artifacts or rental instances were deleted during this task.
+
+Full stress solve: **154,617,246 uniform-six real edges + 9,999,998 selected
+edges**, frozen 2x2_50 bank, fixed12 storage/float32 arithmetic, 16 committed
+global updates. After fixing duplicate restart workspaces, all **165/165
+partitions** recovered successfully; four continuation updates and both-seat
+handoff gates are now running under `scripts.queue_pbs_six_ready` (owner45926).
+`scripts.launch_pbs_six_production --wait` (46337) is gated on their success;
+it has not yet launched production at the time of this entry. Check actual
+processes/status before changing anything. Earlier failed recovery logs remain.
+
+Dashboard **localhost:18114** forwards remote18814 (`scripts.monitor_pbs_six`).
+Research record:
+`docs/experiments/showdown_rank6/2026-11-29_04-20-00_uniform_six_ply_engineering.md`.
+Run artifacts: `artifacts/pbs_uniform_six_20261129/`. Portable16-update policy
+bundle downloaded and independently verified on the laptop:206,472,361 bytes,
+172 member hashes; `full_size_playable_smoke.tar.verified.json`. Deep pages use
+bounded cached reconstruction, so compact checkpoints do **not** imply a cheap
+restart. Production's planned8192final updates will be a multi-day solve.
+
+**29 November 03:42 UTC: GPU A retired after verified laptop backup.**
+With explicit user permission, destroyed ONLY instance **55757575**. Live Vast
+inventory confirms it is absent. Its selected policies/models and research
+records remain in the fully verified laptop backup documented below. Old
+unarchived replay buffers, training states and intermediate artifacts were
+intentionally relinquished. Receipt:
+`artifacts/vast_rental_review_20261129/after_gpu_A_destruction.json`.
+Current research **61054688 remains running**; separate A4000 **62648406 remains
+stopped**. Neither instance was modified. Do not attempt to restart or SSH into
+55757575; it no longer exists.
+
+**29 November 03:32 UTC: GPU A compact backup downloaded and fully verified.**
+Temporarily started only 55757575 for the authorized backup. It accepted direct
+SSH at 175.155.64.241:19239; no old experiment resumed. Preserved original
+5v3@31000 and 3v5@30500/31000 policy exports, 28 selected research models,
+1,455 text records (including all five large hybrid training logs), and 990
+source/configuration files. Archive contains 2,485 files / 3,212,106,381 raw
+bytes, compressed to **1,421,763,266 bytes (1.324 GiB)**. Laptop destination:
+`artifacts/gpu_A_backup_20261129/`; see `README.txt`, `manifest.json` and
+`verified.json`. Entire archive SHA-256 and every decompressed member hash/size
+passed independently on the VM and laptop. SHA-256:
+`2a03a39a48a192ac3a2a6bd6b86d6df405340d7eb109a5dbb64f2a9f3eb9ed09`.
+Laptop verification completed 03:31:48 UTC, with 20.25 GiB free. Bounded four
+SSH read streams improved transfer from about 1 to 5 MiB/s; observed laptop
+worker memory was about 54 MiB. Backup utility: `scripts/backup_gpu_a_20261129.py`.
+This is a policy/model/record backup, not exact old training resumption; replay
+buffers, optimizer states and unselected intermediate artifacts were omitted
+as agreed. Existing 3v4/4v3 and H152 backups remain separately documented below.
+GPU A's stop is confirmed **actual `exited`, intended `stopped`**, disk retained;
+receipt: `artifacts/vast_rental_review_20261129/after_gpu_A_backup.json`.
+No source artifacts deleted and no instance destroyed. Current research VM
+61054688 was untouched and remains running. Separate A4000 lifecycle untouched.
+
+**29 November: GPU A temporary inspection succeeded after authorized start.**
+User approved briefly starting55757575 and stopping it again afterward. It
+became running and immediately accepted SSH at the SAME175.155.64.241:19239
+endpoint. No old Python experiment resumed. Disk34GiB used/86.54GiB free;
+artifact physical allocation32.01GiB. Full filename/size inventory saved locally
+as`artifacts/vast_rental_review_20261129/gpu_A_inventory.json`.
+All six original3v4@22500/4v3@34000 policy components hash-match the laptop;
+receipt`local_34_43_verified.json`. Remaining preservation proposal includes
+5v3@31000,3v5@30500/31000,21strong-A models plus selected earlier research
+models,1,450small record files and source. Read-only per-file zstd-level3 sizing
+measured2,513,772,314raw bytes ->1,295,800,387compressed bytes (~1.207GiB),
+excluding archive framing. Manifest/hashes:`gpu_A_proposed_preservation.json`.
+No archive was created, no large data transferred, no files deleted. Stop was
+confirmed02:57:34UTC (`exited`/`stopped`); final state receipt:
+`after_gpu_A_inspection.json`. Lean alternative (one3v5 policy and five selected
+research models, same logs/source) measures684,206,481compressed bytes (~0.637GiB).
+Current5v5 research61054688 was not changed and remains running. SeparateA4000
+62648406 was not changed by this work; final inventory independently shows
+`running`/intended`stopped`, whereas the earlier check had intended`running`.
+Do not override that other project's stop request.
+
+**29 November02:48UTC: two obsolete rentals retired; GPU A access rechecked.**
+Following explicit user authorization, destroyed ONLY61053833 (unused rejected
+replacement) and58333403 (old B, fully migrated). Live Vast inventory confirms
+both absent. Remaining:55757575 stopped with disk retained,61054688 running
+current5v5 research,62648406 running separate A4000 work. Neither running VM's
+experiment was changed. Receipt:`artifacts/vast_rental_review_20261129/after_retirement.json`.
+
+GPU A's current direct175.155.64.241:19239 and proxyssh7.vast.ai:39150 both refuse
+connections. Rechecked escalated Windows OpenSSH with`-F NUL`/explicitarena_key,
+independent Python sockets, AND Linux socket probes from the current VM. All
+fail before SSH authentication; Linux returnsECONNREFUSED for both endpoints.
+This is not a missing-key/sandbox/local-SSH-configuration issue. No restart or
+deletion of A was performed. Its stopped disk remains retained; inventory of
+remaining original5v3/3v5 policies and later A models still needs data access.
+Probe scripts/JSONL receipts are in the same local audit folder; no probe code
+or private keys were copied onto a remote disk.
+
+**29 November: read-only rental/preservation review.**
+Five retained instances verified through Vast. Current research61054688 remains
+running at100%GPU; no job or rental changes. FormerA55757575 andB58333403 are
+stopped, as is unused replacement61053833 (actual `created`, intended `stopped`).
+Separate active A4000 **62648406**, label`bluffy18-human-exploitation-20261126`,
+runs`frontier_queue.py`/`frontier18.py` in`/root/beating_fixed_data`; do not treat
+it as an idle 5v5 research rental. Direct endpoint185.201.68.112:43230 verified.
+
+B's17November full migration verified42,867 files. Today's destination
+existence/size audit:42,833 unchanged sizes,32 updated files,2 absent archive
+bundles already present in verified laptop backups (parked Showdown and meta).
+This was not a new full-content hash pass. Unused61053833 never held research.
+A's stopped disk is not SSH-accessible; it was not restarted. H152 plus its
+resume checkpoint and A011 are local. Original3v4@22500/4v3@34000 policy
+components are also local in`artifacts/showdown_web_20261030/src/`. For5v3@31000
+and3v5@30500/31000, only quantized web exports were identified locally; preserve
+originals before retiring A, plus selected later A research models/logs. Optional
+resume states for A's four asymmetric games total5.467GiB in the12November
+inventory, beyond policy exports. Laptop free2.35GiB: do not start bulk copies.
+Quoted stopped-storage rates:A$0.031111/h,B$0.027778/h,unused$0.027778/h.
+No deletion, restart, stop, destruction or large transfer authorized/performed
+in this review. Evidence:`artifacts/vast_rental_review_20261129/`.
+
+**29 November: reference preservation, opening diagnostic and retrospective.**
+Same VM61054688/direct154.64.230.67:20579. G0/G50 matchup owner12806/worker12808
+was paused for exact frozen-prefix opening-action integration. Diagnostic complete:
+`artifacts/pbs_sog_learning_lab_20261121/opening_actions_20261129/`; both per-hand
+JSON results copied into docs/data. No new search policy or larger game built.
+Existing indefinite G0/G50 matches resumed with owner16268/worker16269; fresh
+later-search events and100% GPU verified01:30UTC. Publisher12809 retained.
+Reference backup:6.747GiB compressed playable G50/G0/G100 and2x2_50, matrices,
+source and scores; no resumable CFR buffers. Local destination
+`artifacts/showdown55_references_20261129/`. Transfer/verification status is in
+`transfer_status.json` and final `verified.json`. Completed01:59:56UTC:22file
+hashes and12decompressed-array hashes passed; restored root rows also match
+the GPU diagnostic bit-for-bit. Local2.41GiB free afterward. Full catalog:
+docs/data/showdown55_reference_preservation_20261129.json. No VM artifact
+deleted and no VM stopped. Detailed method/result
+record:docs/experiments/showdown_rank6/2026-11-29_01-00-00_opening_actions_and_reference_preservation.md.
+New overview:docs/explainers/showdown_rank6_5v5_research_journey.md. Original
+progress_report.txt prefix preserved byte-for-byte; new section attributed to Codex.
+
+**27 November22:59UTC: matchup focus narrowed to G0/G50.**
+User's "60" interpreted as G0, stated in chat. Same VM61054688/direct
+154.64.230.67:20579. Paused five-opponent owner9330/worker9332 during an
+unfinished new A011 opening-pool solve. All completed scores and cached pools
+remain; G0/G50 each have264/seat, other fixed opponents264, A011256.
+Restart using queue_pbs_continuation_games --launch --matches-only
+--opponents G0 G50 --games320. Only those two receive indefinite top-ups;
+targets320,384,448,..., eight-index cohorts. Owner12806/worker12808,
+publisher12809.18.55GiB free. No policy rebuild or deletion performed.
+The pause helper now refreshes verified fork/exec identities before signalling;
+the launch guard also waited for the old CUDA context to disappear. Read live
+launch/worker/dashboard receipts before operating.
+
+**27 November16:24UTC: indefinite 2x2_50 head-to-head queue active.**
+Same VM61054688/direct154.64.230.67:20579. User requested immediate indefinite
+matchups; prior final_attack_64 worker8621 and owner8366 were stopped with
+all completed trajectories retained. They had been active at100% GPU, not
+idle: attacker-first scheduling explained the unchanged matchup scores.
+Owner9330/worker9332 now run queue_pbs_continuation_games --matches-only and
+pbs_final_matches --games64 --forever. Five opponents G50/H152/G100/G0/A011;
+eight-index cohorts, cumulative targets64,128,192,256,320,... with no cap.
+One persistent process reuses policy objects and A011 opening pools. No more
+attacker stages or training queued. Publisher9333;18113/games and/matrix.
+CPU checks/release gates passed;21.23GiB free. Initial launch retried after
+the previous owner exited; control helper now waits for that exit explicitly.
+Verified16:24UTC: active G0 matchup later solve, GPU100%. Read live receipts
+before operating; no automatic VM-reboot recovery implied.
+
+**27 November16:13UTC: 2x2_50 matchup queue extended.**
+Same VM61054688/direct154.64.230.67:20579. Supervisor8366/worker8621 continue
+final_attack_64. The next existing final_matches_64 child now includes
+G100/G0/A011 alongside H152/G50, in eight-index cohorts, then128/256 top-ups.
+No supervisor restart or opening rebuild. A011 compact private opening draws
+are compressed and reused in128-per-seat pools; its new combination smoke
+runs at the matchup boundary, excluded from production scores. Frozen-policy
+identity, repeated manifest validation, sparse reporting and release checks
+passed.21.24GiB free. Dashboard replaced with publisher9110; both18113/games
+and18113/matrix list the five opponents. Read live receipts before operating.
+
+**27 November15:44UTC: final opening complete; fixed-match reporting repaired.**
+Same VM61054688/direct154.64.230.67:20579. Supervisor8366/worker8367 resume
+final_matches_16 via pbs_final_matches. New3.12M-edge/8192update2x2/G50 policy
+is saved; N0/N1/N2 completed16/seat. Gaps0.557/0.432/-6.068pp, still wide.
+The15:16 failure was an invalid contiguous-index assertion on out-of-order
+batch completion. Three saved match records retained; frozen evaluator source
+and opening identity unchanged. New reporter emits complete8-game cohorts.
+21.24GiB free. Queue continues64/128/256 panels and reports, then stops.
+Monitor now handles empty process command captured during fork/exec by checking
+saved start tick and expected module. Read current PID/status receipts before
+operating; do not infer failure from stale receipts or empty launch command.
+
+**27 November11:26UTC: final growth-transfer OOM repaired; queue resumed.**
+Same VM61054688/direct154.64.230.67:20579. Supervisor7709 resumes final_build
+from the saved stage16 checkpoint; no comparison/growth work repeated.
+All39,326 labels and expanded128/seat N0/N2 panels completed.2x2 selected
+provisionally: paired balanced+0.808pp[-0.166,1.781], validationRMSE.06816 vs
+.08622. The08:07 failure was a62MiB regret-transfer temporary at GPU capacity;
+transfer now capped4MiB and allocator cache released. Actual saved3.12M tree
+passed every retained regret row,32updates, full export/reload;1.177s/update.
+23.673GiB free. Dashboard5563 remains live at18113/games. Growth recovery
+receipt and updated release hashes in final_checks. Final scores still pending.
+
+**27 November05:21UTC: final continuation/G50 queue released.**
+VM61054688/direct154.64.230.67:20579, RTX5090. Supervisor5589/collector5590 resume512-PBS
+collection, then both fits/openings/scores, bounded architecture selection,
+uniform4+2M extra edges/8192updates, G50 later64k/1024, N0/N1/N2 and G50/H152
+through256/seat.46 tasks, single GPU worker; no old queue resumes. Read live
+launch/worker/queue JSON under`continuation_games_20261126`. Publisher5563,
+dashboard18113/games; browser/zoom check passed. All eight final engineering
+gates passed; richer3.12M engine fits29.6GiB via pinned-host latent averages
+but takes~3.1h/8192updates.20.285GiB approved obsolete artifacts reclaimed;
+26.745GiB free at launch. Historical playable policies and scores preserved.
+See2026-11-27_04-40-00 final-candidate MD and`final_checks/ready.json` for
+released code hashes, timings and gates. Restart supervisor after VM reboot;
+no automatic rental recovery. Do not launch overlapping CUDA work.
+Verified05:22:20UTC: claim35 at384/512,26,846 retained labels, GPU100%.
+
+**27 November 04:00 UTC: initial continuation-game policies scored; expansion running.**
+Same VM61054688/direct154.64.230.67:20579. Supervisor149, collector2862
+is building512-PBS training data. Initial65-claim128-PBS fits/openings and
+N0/N2 panels64/seat completed. Ordinary-D1 gap: single M1.228pp[0.022,2.434],
+2x2game0.447pp[-0.520,1.415]; promising but not a demonstrated difference.
+Independent real-range mean claim RMSE0.15405->0.13639, better60/64claims.
+20,318labels saved at review; GPU100%,6.52GiB free. Queue unchanged: expanded
+fits/scores followed by128/256 top-ups. Read the whole-policy experiment MD
+and docs/data/pbs_continuation_review_20261127.json. Dashboard18113/games.
+
+**27 November 00:53 UTC: dashboard and continuation queue restored after reboot.**
+VM61054688/direct154.64.230.67:20579 was reachable but all experiment/service
+PIDs had disappeared; host uptime placed the reboot around23:50UTC. No worker
+traceback was recorded. Restarted only the authorized continuation-game queue
+(supervisor149, collector150) and dashboard146 on18813/local18113/games.
+All1,382 completed labels retained; claim10's interrupted batch is recomputed.
+Verified fresh128-update event, GPU100%,9.05GiB free and browser live-data/zoom
+checks. Other old experiments were not restarted. No deletions or VM changes.
+
+**26 November 23:33 UTC: whole-policy continuation-game study launched.**
+Research VM61054688, direct154.64.230.67:20579, one RTX5090. Supervisor364278
+and collector364279 started65-claim independent label collection. Read live
+`continuation_games_20261126/{queue,worker,status}.json` under
+`artifacts/pbs_sog_learning_lab_20261121` for ownership. Full-size solver,
+export/reload, fit/resume, actual N0/N2 later solves and precision replay passed.
+Queue:128 then512 training PBSs/claim; matched single-M and2x2 games; uniform4
+openings8192updates; own-D1/minraise2 through256/seat. No old queue resumes.
+Exactly five explicitly approved obsolete Call/M/C2-C4 raw artifacts deleted,
+~9.7GiB nominal;9.06GiB free at launch. No further deletion authorized.
+Publisher364473 serves18813; hidden local tunnel18552 serves18113/games.
+Browser interaction/data checks passed. Plan/results in
+`docs/experiments/showdown_rank6/2026-11-26_23-00-00_whole_policy_continuation_games.md`.
+
+**26 November 21:38 UTC: finite PBS/data architecture studies complete.**
+Same research VM61054688/direct154.64.230.67:20579. No active compute worker;
+GPU reports0%/1MiB. Old production queues remain paused. Publisher362684 serves
+18813/local18113/context. Final status `small_game_final_check_complete`;
+results in `context_research_20261126/small_game_final_check.json` and the
+2026-11-26_18-00-00 systematic architecture MD. Two-by-two continuation game
+fresh-real RMSE0.12978 versus equal-size/equal-budget actor-only0.14401;
+predictive evidence only, no whole-game candidate promoted. Data, selected
+models and compact final resumable fits preserved. Disk559MiB free; no deletion
+authorized or performed. Do not launch large opening builds at this margin.
+Local report/figures are refreshed explicitly, not by an assumed watcher.
+
+**26 November 20:57 UTC: finite concentrated-data study running.**
+Same research VM61054688/direct154.64.230.67:20579. Worker361473
+`scripts.probe_pbs_data_density` collects640 distinct PBSs at claim26/P1 on
+one fixed17,369-edge teacher tree (32/batch,512updates; two1024 checks).
+Then four8k fits compare dense M, conditional experts with128/512 training
+PBSs, and a two-sided leaf game. This is within-range-family interpolation,
+not a new whole-game candidate. Compact single-claim models and small labels
+only; ~0.60GiB disk free, no deletions. Earlier dense-supervision, stronger
+local-prefix BR, weighting and near-tie diagnostics completed. Publisher361538
+serves18813/local18113/context; it has the latest tables. Read density_launch,
+queue/status and density_collection/fit JSON under context_research_20261126.
+No production evaluations resume automatically. The experiment MD and local
+small JSON/figures are refreshed explicitly; no background local watcher is
+assumed. Numerical near-tie audit documented a target-semantic issue, not a
+proven stronger policy or a changed production solver.
+
+**26 November 20:29 UTC: matched dense-payoff supervision study running.**
+Same VM61054688/direct154.64.230.67:20579. Worker360569
+`scripts.run_pbs_dense_supervision` collects512 independently solved PBSs
+(128 histories x4ranges), saving full conditional payoff matrices plus vector
+targets/action values. Then fits four8k arms: dense/vector,dense/matrix,
+row2/matrix,global4/matrix. Finite queue, no full opening build or automatic
+old-queue resume. Each batch is retained; only selected model files saved.
+Earlier strategy-bank full-tree attacks were poor at held-out ranges; see MD.
+Disk~0.9GiB before this study, expected new footprint under300MiB. No deletions.
+Status/manifest/results in context_research_20261126, dashboard18113/context.
+
+**26 November 20:15 UTC: dense teacher supervision / real strategy-bank probe.**
+Same research VM61054688/direct154.64.230.67:20579. Earlier finite fitting,
+decision, fused-kernel and dense-payoff checks completed successfully. Worker
+360216 `scripts.probe_pbs_strategy_bank` runs four small local held-out-history
+tests, then stops. See context_research_20261126 queue/status/strategy_bank_probe
+JSON. Dense payoff extraction agrees with teacher vectors within4.2e-7 and
+takes0.05--0.07s per4-PBS batch; no full policy-strength gain established.
+No frozen production policy changes, no deletion, no old evaluation resumes.
+About0.9GiB free; only small probe matrices/JSON are added.
+
+**26 November: finite two-sided continuation-model diagnostic.**
+VM61054688/direct154.64.230.67:20579. Original architecture/data/gradient
+screens completed; 1,024 additional independent labels retained. New finite
+worker359110 `scripts.probe_pbs_bayesian_leaf` checks and fits a tiny two-sided
+fixed-payoff continuation game. Read `context_research_20261126/status.json`,
+`queue.json`, and `bayesian_launch.json` for live ownership/results. It stops
+after capacity and held-out fits; no old queue resumes. Existing frozen
+policies/solvers untouched. Disk~1.19GiB: small models and JSON only, no new
+opening exports or deletions. Dashboard18113/context and experiment MD
+`2026-11-26_18-00-00_systematic_pbs_continuation_architecture.md`.
+
+**26 November 18:45 UTC: systematic PBS/data research on the same 5090.**
+VM61054688, direct154.64.230.67:20579. Output
+`pbs_sog_learning_lab_20261121/context_research_20261126`.
+Main finite screen357200 completed: 256 fresh PBS targets (64 histories x4
+ranges), five matched8k fits. Follow-up357383 runs local decision/engine checks;
+next supervisor357726 waits, then audits target feasibility and fits three
+models using only independently solved data. Read live owner/status files,
+not these launch PIDs. No old evaluations resume, no frozen solver changed,
+no deletions. Disk~1.8GiB: small diagnostic/model files only. Dashboard18113/context;
+new experiment MD `2026-11-26_18-00-00_systematic_pbs_continuation_architecture.md`.
+
+**26 November 17:41 UTC: M precision screen finished; research queue idle.**
+Owner356183 completed dense/rank16/ranges at64/seat on N0 and N2. No failure,
+no automatic old-queue resume, and no new job launched during the review.
+Own-D1 gap point estimates: dense0.27pp, rank16 3.45pp, ranges1.54pp;
+intervals still broad, no demonstrated new-model improvement. Full results
+and interpretation in `2026-11-26_15-35-00_uniform_four_ply_m_structure.md`.
+Same VM61054688/direct154.64.230.67:20579, dashboard18113/mstudy. Disk~2.43GiB.
+
+**26 November: M screen complete; precision top-up to64/seat launched.**
+Same VM61054688/direct154.64.230.67:20579. G0 N2 completed256/seat;
+all three M policies completed16/seat on N0/N2 at16:51UTC. New owner356183
+`scripts.queue_pbs_m_structure --score-only --games 64` appends evaluations
+for dense/rank16/ranges only. No refitting, new opening, or old queue resume.
+Models/openings/scorer unchanged. About2.43GiB free; new output is small
+game records. Dashboard18113/mstudy and experiment MD mirror stay active.
+Initial range model looks better on ownD1, but16/seat intervals are too wide
+to establish a ranking. Queue is finite; read live status rather than PIDs.
+
+**26 November 15:55 UTC: queue narrowed to G0 N=2; finite M study running.**
+Same VM61054688/direct154.64.230.67:20579. Old top-up supervisor352145 and
+worker353510 retired after preserving completed records. New N2-only worker
+354307 continues only G0 minimum-raise-twice then D1 to256/seat; its opening
+and saved trajectories are retained. First replacement354178 hit a shutdown
+flock race; explicit lock-release wait fixed it. Current study owner354997
+`scripts.queue_pbs_m_structure` temporarily pauses354307 in memory for finite
+M fitting/checks, automatically resumes it, then waits for N2 completion before
+building/evaluating three uniform-four M variants. Do not resume old queues.
+Initial GPU parity checks passed and full-size timings are .0591s/update fixed
+M versus .1325s/update two range experts. Five matched 20k-update fits are in
+progress; initial2k versions retained. Additional end-to-end checks and batch
+sweep precede builds. Finite evaluations: own D1 and minraise2,16/seat each.
+No deletion or instance changes. About5.9GiB free before playable exports.
+Publisher354468 serves18813/local18113, new `/mstudy` route; local report
+mirror25592 keeps the new MD updated. Read live owner/status files, not just
+these launch PIDs. Report: `2026-11-26_15-35-00_uniform_four_ply_m_structure.md`.
+
+**26 November 14:23 UTC: overnight healthy; G0 top-ups advancing.**
+Same VM61054688/direct154.64.230.67:20579. Focused worker351161 completed128
+at12:51 and supervisor352145 launched top-up worker353510 automatically, zero
+retries. All four G0 matchups now192/seat; attackers~150/seat (published128),
+continuing256. GPU100%,~4.7GiBused;6.09GiB disk free. Publisher now353965.
+Read-only `pbs_frozen_checkpoint_stats.py` fixes dashboard omission of the
+predeclared192 checkpoint; scorer/solver hashes and worker unchanged. Existing
+means/CI widths reproduced within1e-10. Review and paired own-attacker analysis
+recorded in frozen_policy_matchup_matrices.md; frozen numerical review in
+docs/data/pbs_frozen_overnight_review_20261126.json. G0 beats H152 and C4,
+G0/G50/G100 ordering unresolved head-to-head, but N2 exposes G0 weakness.
+No new evaluation/training queue, deletion, or instance change.
+
+**26 November 06:49 UTC: G0 top-ups to 256/seat queued, with recovery supervisor.**
+Same VM61054688/direct154.64.230.67:20579. Active GPU worker351161 continues
+unchanged. Supervisor352145 (`scripts.topup_pbs_frozen_matrix --supervise`)
+adopted it; publisher352146 serves18813/local18113. The supervisor waits for
+all focused/G0 panels at128, then launches G0-only top-ups at192 and256/seat:
+four fixed opponents plus own D1 N=0/1/2, with exact-opening N=0 replay.
+No new openings, policy changes, A011 pools, or C2 games. Original scorer and
+focus wrapper remain byte-identical and their manifests passed. Four Linux
+queue/recovery tests passed. Receipts: `topup_supervisor.json`,
+`topup_validation.json`, eventually `topup_complete.json`, in frozen_matrix_20261126.
+Recoverable worker failures get at most two retries per phase using saved games;
+recipe/numerical assertions stop visibly. One GPU worker at a time, guarded by
+the existing run.lock. Supervisor survives SSH disconnect, not VM reboot.
+06:49 health: GPU worker~4.9GiB VRAM/~27GiB host RAM,6.109GiB disk free;
+all match records5.7MiB and each event/worker log under2MiB. No deletion needed.
+Old paused owners342678/345006 must remain stopped. No older queue resumes.
+
+**26 November 05:52 UTC: focused matrix queue + G0 endpoint queued.**
+Same VM61054688/direct154.64.230.67:20579. Worker351161 runs
+`scripts.focus_pbs_frozen_matrix --worker`; publisher351140 serves18813/local18113.
+Old matrix worker349479 was paused/released after verifying all922 completed
+records unchanged. No files deleted. Original frozen matrix/scorer manifest,
+pair seed IDs and A011128-index opening pool remain unchanged.
+Only G100/G50, C4/G100, C4/G50, C4/H152, G100/A011, G50/A011 continue to128/seat.
+No further C2 or other existing-pair sampling. Then G0 (same refit4k opening/M,
+alpha0 later handoff,64k/1024 later solves) against C4/G100/G50/H152 plus its own
+D1 and minraise1/2 then D1, both seats,16/32/64/128. Ordinary-D1 checkpoints
+also use the validated exact-opening precision replay. No old queue resumes.
+G0 artifacts:`pbs_sog_learning_lab_20261121/gadget_zero_20261126`, linked inputs;
+head-to-head records remain in`frozen_matrix_20261126`. No new opening build/cache.
+26 CPU/GPU tests passed including alpha0/0.5/1 fused/reference/graph parity.
+Full-size G0 handoffs passed both seats (31.2s/27.8s); cached A011 pool SHA verified.
+Receipts:`focus_takeover.json`,`focus_validation.json`,`focus_schedule.json` in
+the matrix directory. Latest observed05:53: active G100/G50 target64,6.1GiBfree.
+Dashboard and Markdown now include G0, active/retained allocation and attacker
+panels. Browser desktop/mobile checks passed. Report remains
+`2026-11-26_01-00-00_frozen_policy_matchup_matrices.md`.
+Old owners342678/345006 remain paused with released children: never SIGCONT.
+
 **26 November 03:58 UTC: matrix queue recovered from GPU OOM.**
 Worker349479 runs `scripts.recover_pbs_frozen_matrix --worker`, continuing the
 same frozen matrix manifest and scores. All320 completed games survived and

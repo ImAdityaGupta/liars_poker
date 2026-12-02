@@ -1,5 +1,7 @@
 # Showdown: six-rank progress tracker
 
+**29 November navigation note:** the dated training/VM updates below are historical. For the subsequent 5v5 work through the current G50 / 2x2_50 references, see the [research retrospective and graphs](showdown_rank6_5v5_research_journey.md) and [updating frozen-policy matrix](../experiments/showdown_rank6/2026-11-26_06-00-00_all_frozen_policy_matrix.md). Their head-to-head scores are not replacements for this table's restricted-D1 gaps.
+
 **3 November 22:23 UTC:** current schedule and table refreshed. 5v5 is running
 toward34k; completed32k D1 gap **6.470% [6.398%, 6.542%]**. 4v5 control40k:
 **4.420%**; parked5v4@37k: **4.020%**. Both2v5 meta round7 own-D1 scores

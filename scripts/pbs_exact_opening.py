@@ -94,14 +94,16 @@ class ExactOpening:
         return torch.nn.functional.one_hot(choice,self.k+1).double(), q
 
     @torch.no_grad()
-    def integrate(self, log=None, max_seconds=None):
+    def integrate(self, log=None, max_seconds=None, min_mass=0., max_ply=None):
         u = self.d.new_full((self.h,),1/self.h)
         pending = [Position(0,1.,u,u,u)]
         started = time.perf_counter()
         while pending:
             groups = defaultdict(list)
             for row in pending:
-                if not self.safe(row.history) or max_seconds is not None and time.perf_counter()-started > max_seconds:
+                if (not self.safe(row.history) or row.mass<min_mass or
+                    max_ply is not None and row.history.bit_count()>=max_ply or
+                    max_seconds is not None and time.perf_counter()-started > max_seconds):
                     self.frontier.append(row)
                 else:
                     groups[(row.history.bit_count(),row.history.bit_length())].append(row)

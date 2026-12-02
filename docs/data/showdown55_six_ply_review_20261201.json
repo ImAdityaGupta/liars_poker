@@ -1,0 +1,179 @@
+{
+  "authorship": "Codex retrospective, 1 December 2026",
+  "production_read_only_utc": "2026-12-01T18:21:24Z",
+  "production": {
+    "update": 4665,
+    "target": 8192,
+    "average_start": 2262,
+    "averaged_updates": 2403,
+    "seconds_per_update": 27.5113449501805,
+    "average_storage_gib": 55.07727336883545,
+    "disk_free_gib": 631.7674407958984,
+    "average_opening_percent": {
+      "RankHigh": 10.048572928297336,
+      "Pair": 89.8047767849563,
+      "High6": 9.467544629066833
+    }
+  },
+  "edges": {
+    "six_ply": 164617244,
+    "2x2_50": 3121387
+  },
+  "panels": {
+    "p6/H152": {
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 51.44094482788218,
+          "ci95": [
+            51.12141052593159,
+            51.76047912983276
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/H152/p0/score.json",
+          "sha256": "60e5fe175a4077f9fa79a836d2a464a222aad4a81980f0ec66caed28aa850e80"
+        },
+        {
+          "seat": 1,
+          "win_percent": 51.29542940040797,
+          "ci95": [
+            50.740555329027345,
+            51.850303471788585
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/H152/p1/score.json",
+          "sha256": "37eab07ffc226fb1024e53c397cd43789fb9dfbd617d83a768bc674e925cf855"
+        }
+      ],
+      "balanced_win_percent": 51.36818711414507,
+      "balanced_ci95": [
+        51.048035819749146,
+        51.688338408541
+      ]
+    },
+    "p6/2x2_50": {
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 50.188906732349004,
+          "ci95": [
+            49.98967463551588,
+            50.388138829182125
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/2x2_50/p0/score.json",
+          "sha256": "6bcc4c012f64dbbfc29cfd14be219c82cc9e38e4d2cdec1d896e2101476e2dc3"
+        },
+        {
+          "seat": 1,
+          "win_percent": 49.96431171113203,
+          "ci95": [
+            49.73547676437134,
+            50.19314665789272
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/2x2_50/p1/score.json",
+          "sha256": "6d05fd05a73fb3b343675874474406ffd4784402347a6f72a904c9a89cfb176c"
+        }
+      ],
+      "balanced_win_percent": 50.07660922174051,
+      "balanced_ci95": [
+        49.9249032056539,
+        50.228315237827125
+      ]
+    },
+    "p6/N0": {
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 50.14569121154223,
+          "ci95": [
+            49.922932554764024,
+            50.36844986832043
+          ],
+          "n": 64,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/N0/p0/score.json",
+          "sha256": "9b13b29af27ae14e799f60e0dcc4d0f2256a61ea8124e2214b6ec23a4b95067e"
+        },
+        {
+          "seat": 1,
+          "win_percent": 50.62100039749677,
+          "ci95": [
+            50.59488992067107,
+            50.64711087432248
+          ],
+          "n": 64,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/N0/p1/score.json",
+          "sha256": "cca463e51aa66ddc5819d4d183e22b3b4391170242ddb447c4d02037edc72b8d"
+        }
+      ],
+      "balanced_win_percent": 50.3833458045195,
+      "balanced_ci95": [
+        50.271203956655185,
+        50.495487652383815
+      ]
+    },
+    "p6/N2": {
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 52.65584306569793,
+          "ci95": [
+            51.33924211294853,
+            53.97244401844732
+          ],
+          "n": 192,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/N2/p0/score.json",
+          "sha256": "440c09ab3c43e15847555214431c5de41826aa819c4ecd89e19712474d5c4b4e"
+        },
+        {
+          "seat": 1,
+          "win_percent": 49.83532288085924,
+          "ci95": [
+            49.106039210178935,
+            50.56460655153954
+          ],
+          "n": 192,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/p6/N2/p1/score.json",
+          "sha256": "7b615e5136ee9705f333add49e1775f5f8f4f633e261aa65594529e4d018b584"
+        }
+      ],
+      "balanced_win_percent": 51.24558297327859,
+      "balanced_ci95": [
+        50.493038499326794,
+        51.99812744723038
+      ]
+    },
+    "refit200/source2580": {
+      "seats": [
+        {
+          "seat": 0,
+          "win_percent": 50.179949887474116,
+          "ci95": [
+            49.99956163945825,
+            50.36033813548998
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/refit200/source2580/p0/score.json",
+          "sha256": "996b1aad46ed4ebfff4d1c65e4094af84f655c231b1b40e2b9735df0a9eeaeee"
+        },
+        {
+          "seat": 1,
+          "win_percent": 49.95582728133394,
+          "ci95": [
+            49.78684813354001,
+            50.12480642912786
+          ],
+          "n": 128,
+          "source": "artifacts/pbs_six_frontier_20261201/reports/exact/refit200/source2580/p1/score.json",
+          "sha256": "292f504b2cc4a8f155c83ca90ae4015e832ed9361db381ca997ecd7879e0b5b1"
+        }
+      ],
+      "balanced_win_percent": 50.06788858440403,
+      "balanced_ci95": [
+        49.94430271100885,
+        50.19147445779921
+      ]
+    }
+  }
+}

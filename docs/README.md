@@ -1,15 +1,16 @@
 # Liar's Poker solver: documentation
 
-Start here. **Updated 27 October 2026.**
+Start here. **Navigation updated 29 November 2026.**
 
 | If you want… | Go to |
 | --- | --- |
 | **Which policy to use**, its files and how its strength was measured | [Best policies by spec](explainers/best_policies_by_spec.md) |
 | **Showdown, six ranks**: progress across the 16 ordered hand-size allocations | [Progress tracker](explainers/showdown_rank6_progress.md) |
+| **5v5 research history**: hybrid CFR+, belief search, CALL/M leaves, growing trees and current evidence | [Retrospective with graphs](explainers/showdown_rank6_5v5_research_journey.md) |
 | **Every experiment**: what it tested, what it found, current beliefs and next steps | [Experiment index](experiments/README.md) |
 | **69-claim neural CFR+**: the recipe that produced B and what hit the plateau | [Recipe and lessons](explainers/69_claim_neural_cfr_plus_recipe_and_lessons.md) |
 | **69-claim directions**: early tables, learned later play, stronger attacks and the proposed 117-claim game | [Research roadmap](experiments/69_claim/2026-10-26_06-04-00_69_and_117_claim_research_roadmap.md) |
-| **Current continuation experiments**: two early decisions with frozen hybrid S later | [Mu (P1)](experiments/69_claim/2026-10-26_20-20-33_69_claim_mu_frozen_hybrid_suffix.md), [rho (P2)](experiments/69_claim/2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md) |
+| **4v4 continuation series**: two early decisions with frozen hybrid S later | [Mu (P1)](experiments/69_claim/2026-10-26_20-20-33_69_claim_mu_frozen_hybrid_suffix.md), [rho (P2)](experiments/69_claim/2026-10-26_17-20-00_69_claim_rho_frozen_hybrid_suffix.md) |
 | **18e**: the EXACT action and the new ramp8m run | [Rules](explainers/exact_action.md), [experiment and exact evaluation](experiments/18_claim/2026-10-27_00-12-00_18e_ramp8m.md) |
 | **Unequal hand sizes**: ordered specs, neural training, evaluation and compatibility | [Asymmetric hand sizes](explainers/asymmetric_hand_sizes.md) |
 | **Background notes and proposals**: how the methods work, evaluation, search at play time | [Explainer index](explainers/README.md) |
@@ -18,7 +19,7 @@ Start here. **Updated 27 October 2026.**
 
 ## Layout
 
-- [`experiments/`](experiments/): reports in [`18_claim/`](experiments/18_claim/), [`30_claim/`](experiments/30_claim/) and [`69_claim/`](experiments/69_claim/). The [index](experiments/README.md) is a running log ordered by phase.
+- [`experiments/`](experiments/): reports in [`18_claim/`](experiments/18_claim/), [`30_claim/`](experiments/30_claim/), [`69_claim/`](experiments/69_claim/) and [`showdown_rank6/`](experiments/showdown_rank6/). The [index](experiments/README.md) is a running log ordered by phase.
 - [`explainers/`](explainers/): background notes, recipes, plans and proposals that aren't tied to a single run, with their own [index](explainers/README.md).
 - [`data/`](data/): small extracts of run logs used by the figures (evaluations and thinned training logs).
 - [`figures/`](figures/): figures used in the reports, each with a generating script in [`../scripts/`](../scripts/).

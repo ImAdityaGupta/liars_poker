@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six-ply opening · CFR+ training</title><script src="/plotly.js"></script>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#19283c;background:#f3f5f9}*{box-sizing:border-box}body{max-width:1380px;margin:30px auto;padding:0 24px}h1{font-size:30px;letter-spacing:-.7px;margin:10px 0}h2{font-size:19px;margin:0 0 8px}p{line-height:1.6}.muted{color:#627187}.pill{font-size:12px;font-weight:650;letter-spacing:1px;color:#27635c}section,.card{background:white;border:1px solid #dce3ec;border-radius:14px;padding:22px;margin:22px 0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{margin:0;min-height:135px}.label{font-size:12px;color:#627187;text-transform:uppercase;letter-spacing:.6px}.value{font-size:27px;font-weight:650;margin:10px 0 4px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:14px 0}select,button{font:inherit;font-size:14px;border:1px solid #cdd6e2;border-radius:7px;padding:7px 10px;background:#fff}label{font-size:14px}.graph{height:390px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.note{border-left:3px solid #b8ccdf;padding-left:14px;color:#50627a;font-size:14px}#error{color:#b03137;font-weight:600}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:right;border-bottom:1px solid #e8edf4;font-size:14px}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:#627187}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px}pre{white-space:pre-wrap;font-size:12px;max-height:340px;overflow:auto}.small{font-size:13px}footer{margin:24px 0;color:#627187;font-size:13px}details summary{cursor:pointer}#stage{font-size:21px}@media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.two{display:block}body{padding:0 12px}.graph{height:350px}}@media(max-width:500px){.card{padding:14px}.value{font-size:23px}h1{font-size:25px}section{padding:15px}}
+</style></head><body>
+<header><span class="pill">5v5 · SIX RANKS · 69 CLAIMS · RTX 5090</span><h1>Learning on a fixed six-ply opening</h1><p class="muted">Uniform six ply + 10 million preselected edges. CFR+ continues on the same tree; no new edge selection. Averaging-window details are shown below.</p></header>
+<p id="error"></p><p id="migration" class="note" hidden></p>
+<div class="cards">
+ <div class="card"><div class="label">Current work</div><div id="stage" class="value">Connecting…</div><div id="age" class="muted small"></div></div>
+ <div class="card"><div class="label">Completed CFR+ updates</div><div id="training" class="value">—</div><div id="remaining" class="muted small"></div></div>
+ <div class="card"><div class="label">Durable checkpoint</div><div id="checkpoint" class="value">—</div><div id="checkpoint-note" class="muted small">First save after update 2, then every 50 minutes.</div></div>
+ <div class="card"><div class="label">Free disk</div><div id="disk" class="value">—</div><div class="muted small">Two rolling full-state images. Updates briefly pause during each save.</div></div>
+</div>
+<section><h2>Opening behaviour over training</h2>
+<div class="controls"><label>Run <select id="run"></select></label><label>Policy <select id="policy"><option value="average">Played average</option><option value="current">Current iterate</option></select></label><label>X axis <select id="xmode"><option value="update">CFR+ updates</option><option value="compute_hours">Solver compute hours</option></select></label><label><input type="checkbox" id="logx"> Log X axis</label><button id="reset">Reset zoom</button></div>
+<p id="run-note" class="note"></p>
+<p id="average-note" class="note"></p>
+<div id="opening" class="graph"></div><div id="rare" class="graph"></div>
+<div class="two"><div id="high-ranks" class="graph"></div><div id="pair-ranks" class="graph"></div></div>
+<p class="muted small">The played average uses linear CFR+ weights and own reach. The current iterate is the latest regret-matched strategy. Percentages average over the opening hand distribution; they measure behaviour, not exploitability. Drag to zoom, scroll to zoom, click a legend to hide a category, double-click to reset.</p>
+<div class="scroll"><table><thead><tr><th>Latest opening category</th><th>Played average</th><th>Current iterate</th></tr></thead><tbody id="categories"></tbody></table></div>
+</section>
+<section><h2>P2's first response, conditional on the opening</h2>
+<div class="controls"><label>P1 opened <select id="response-claim"></select></label></div>
+<p id="response-note" class="note"></p><div id="response" class="graph"></div>
+<p class="muted small">Uses the policy selector above. These probabilities account for P1's opening strategy and deck compatibility when weighting P2's hands. Each opening has its own chart: averaging all responses together would mix changes in P1's openings with changes in P2's play. Trace audits are CPU-only; this panel is a saved audit, not a live GPU computation.</p></section>
+<section><h2>Speed and memory</h2><div class="two"><div id="speed" class="graph"></div><div id="memory" class="graph"></div></div><p class="muted small">Update time includes both players and every tree partition. It excludes checkpoint pauses. The first update includes initialization. Solver compute hours likewise exclude checkpointing and downtime. Host state guard: 170 GiB; pinned pool cap: 192 GiB; host allowance: about 239 GiB.</p></section>
+<section><details><summary><strong>Latest worker event and validation history</strong></summary><pre id="event"></pre><p class="small muted">Earlier engineering probes are separate from this production run.</p><div class="scroll"><table><thead><tr><th>Probe</th><th>Update</th><th>Seconds</th><th>State GiB</th></tr></thead><tbody id="probes"></tbody></table></div><div class="scroll"><table><thead><tr><th>Check</th><th>Result</th><th>Seconds</th></tr></thead><tbody id="checks"></tbody></table></div></details></section>
+<footer>Run log: docs/experiments/showdown_rank6/2026-11-30_04-40-00_fixed_six_ply_production.md</footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;'),n=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—';
+const categories=[['RankHigh','High card','#2479aa'],['Pair','Pair','#dc8240'],['TwoPair','Two pair','#269d84'],['Trips','Trips','#855bb3'],['FullHouse','Full house','#c74d78'],['Quads','Quads','#78833b']];
+let latest,revision=0;
+const rankColors=['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#0891b2'];
+$('#response-claim').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}" ${i===5?'selected':''}>${i<6?'High card':'Pair'} ${i%6+1}</option>`).join('');
+function plots(){if(!latest)return;const runs=latest.runs||[],select=$('#run'),chosen=select.value;select.innerHTML=runs.map(r=>`<option value="${esc(r.tag)}">${esc(r.tag)}</option>`).join('');if(runs.some(r=>r.tag===chosen))select.value=chosen;else if(runs.length)select.value=runs.at(-1).tag;const run=runs.find(r=>r.tag===select.value);if(!run)return;
+ const rows=run.history||[],s=run.status||{},field=$('#xmode').value||'update',policy=$('#policy').value||'average',type=$('#logx').checked?'log':'linear',x=rows.map(r=>r[field]);
+ $('#run-note').textContent=`${run.tag} · ${n(s.edges/1e6,2)}M total public edges · ${s.fixed_topology?'Fixed saved topology; no growth stages.':s.stage||'Initializing'} Completed ${s.phase_update??s.update??0} / ${s.phase_updates??8192} CFR+ updates. ${run.worker_alive===false?'Worker is not running.':''}`;
+ const layout=(title,ytitle)=>({title:{text:title,x:.02,font:{size:16}},margin:{l:76,r:25,t:52,b:95},xaxis:{title:{text:field==='update'?'Completed global CFR+ updates':'Solver compute hours (excluding saves)'},type,showgrid:true,minor:{showgrid:true},gridcolor:'#e3e9f1',zeroline:false},yaxis:{title:{text:ytitle},ticksuffix:ytitle.includes('%')?'%':'',showgrid:true,minor:{showgrid:true},gridcolor:'#e3e9f1',zerolinecolor:'#ccd6e2'},legend:{orientation:'h',y:-.30,x:0},hovermode:'x unified',uirevision:run.tag+field+type+policy+revision,dragmode:'zoom',paper_bgcolor:'#fff',plot_bgcolor:'#fff'}),config={responsive:true,scrollZoom:true,displaylogo:false};
+ const openingLine=([key,label,color])=>({x,y:rows.map(r=>r[policy]?.[key]??null),name:label,mode:'lines',line:{color,width:2.3},hovertemplate:'%{y:.4f}%<extra>'+label+'</extra>'});
+ const full=layout(`${policy==='average'?'Played-average':'Current-iterate'} opening categories`,'Opening probability (%)');full.yaxis.rangemode='tozero';Plotly.react('opening',categories.map(openingLine),full,config);
+ const rare=layout('Smaller opening categories · expanded vertical scale','Opening probability (%)');rare.yaxis.rangemode='tozero';Plotly.react('rare',categories.slice(2).map(openingLine),rare,config);
+ for(const [id,offset,title] of [['high-ranks',0,'High-card openings by rank'],['pair-ranks',6,'Pair openings by rank']]){
+   const traces=rankColors.map((color,i)=>({x,y:rows.map(r=>r.claims?.[policy]?.[offset+i]??null),name:`Rank ${i+1}`,mode:'lines',line:{color,width:2},hovertemplate:'%{y:.4f}%<extra>Rank '+(i+1)+'</extra>'}));
+   Plotly.react(id,traces,layout(title,'Opening probability (%)'),config);
+ }
+ const audit=latest.responses||{},choice=Number($('#response-claim').value),ar=audit.history||[];
+ const responseX=ar.map(r=>field==='update'?(policy==='current'?r.current_update:r.update):(rows.find(t=>t.update===r.update)?.compute_hours??null));
+ const responseSeries=[['call','Call','#dc2626'],['high','Higher high card','#2563eb'],['pair','Pair','#d97706'],['higher','Two pair or higher','#059669']].map(([key,name,color])=>({x:responseX,y:ar.map(r=>r[policy]?.[choice]?.[key]??null),name,mode:'lines',line:{color,width:2},hovertemplate:'%{y:.4f}%<extra>'+name+'</extra>'}));
+ const responseLayout=layout(`P2 response after ${choice<6?'high card':'pair'} ${choice%6+1}`,'Conditional response probability (%)');responseLayout.uirevision+=choice;responseLayout.yaxis.range=[0,100];
+ Plotly.react('response',responseSeries,responseLayout,config);
+ $('#response-note').textContent=`Saved trace audit through update ${audit.source_updates??'pending'}. Current-iterate samples are from the beginning of the recorded update. ${policy==='average'?'Both players use their linear averaged policies.':'Both players use the saved current strategies.'}`;
+ const line=(key,name,color)=>({x,y:rows.map(r=>r[key]),name,mode:'lines',line:{color,width:2}});
+ Plotly.react('speed',[line('seconds','Global update','#2479aa')],layout('Complete CFR+ update time','Seconds per update'),config);
+ Plotly.react('memory',[line('state_gib','Compressed regrets','#2479aa'),line('pinned_gib','Regret slabs','#dc8240'),line('average_gib','Stored averages','#855bb3'),line('gpu_gib','GPU tensors','#269d84')],layout('Memory use','GiB'),config);
+ $('#categories').innerHTML=categories.map(([key,label,color])=>`<tr><td><span class="dot" style="background:${color}"></span>${label}</td><td>${n(s.average?.categories?.[key],4)}%</td><td>${n(s.current?.categories?.[key],4)}%</td></tr>`).join('');
+ $('#training').textContent=`${s.update??0} / ${s.phase_updates??8192}`;$('#remaining').textContent=`${n(s.recent_seconds_per_update,1)} s/update · ~${n((s.cfr_minutes_remaining_estimate??NaN)/60,1)} compute hours remaining`;
+ $('#checkpoint').textContent=run.protected_update==null?'First save pending':`Update ${run.protected_update}`;
+ $('#checkpoint-note').textContent=run.protected_update==null?'First save after update 2, then every 50 minutes.':`${Math.max(0,(s.update??0)-run.protected_update)} updates since protected state. Direct rollback on restart.`;
+}
+function averageNote(){const s=latest?.training||{};$('#average-note').textContent=s.average_start!=null?`Full-tree averaging restarted after update ${s.average_start}. ${s.averaged_updates??0} new average updates, with weights 1, 2, 3, …; regrets were retained. Each new full checkpoint is directly playable. Average storage: ${n(s.average_storage_gib,1)} GiB. Earlier average points use the previous window.`:'Historical window: deep averages were trace-backed. See the work log for the full-tree average migration.';}
+for(const name of ['run','policy','xmode','logx','response-claim'])$('#'+name).onchange=()=>{plots();averageNote()};
+$('#reset').onclick=()=>{revision++;plots()};
+async function update(){try{const r=await fetch('/api');if(!r.ok)throw Error(r.status);latest=await r.json();const s=latest.status||{};$('#error').textContent='';
+ const migration=latest.migration;$('#migration').hidden=!migration||migration.stage==='production_resumed';if(migration)$('#migration').textContent=`1 TB migration: ${migration.stage.replaceAll('_',' ')}. Source disk retained. Checkpoint 2,580; journal through 2,676. Averaging still starts after 2,262.`;
+ let description=(s.stage||'Waiting for worker').replaceAll('_',' ');
+ if(s.stage==='stream_half_pass')description=`Update ${s.update+1}: P${s.seat+1}, batch ${s.batch}/${s.batches}`;
+ if(s.stage==='checkpoint_writing')description=`Saving update ${s.iteration}: ${n(s.gib,1)} GiB`;
+ if(s.stage==='checkpoint_reading')description=`Restoring update ${s.iteration}: ${n(s.gib,1)} GiB`;
+ if(migration?.stage==='waiting_for_verified_transfer')description=`Copied ${n(migration.copied_gib,1)} / ${n(migration.total_gib,1)} GiB; verified ${n(migration.verified_gib,1)}`;
+ $('#stage').textContent=description;$('#age').textContent=`Last event ${s.utc||'—'} · fetched ${latest.utc}`;$('#disk').textContent=`${n(latest.disk_free_gib,1)} GiB`;$('#event').textContent=JSON.stringify(s,null,2);
+ $('#probes').innerHTML=(latest.probes||[]).flatMap(p=>(p.rows||[]).map(v=>`<tr><td>${esc(p.tag)}</td><td>${esc(v.update)}</td><td>${n(v.seconds,1)}</td><td>${n(v.state_gib,1)}</td></tr>`)).join('');
+ $('#checks').innerHTML=(latest.checks||[]).map(v=>`<tr><td>${esc(v.name)}</td><td>${v.exit_code===0?'Passed':'Earlier failed prototype'}</td><td>${n(v.seconds,1)}</td></tr>`).join('');plots();
+ }catch(e){$('#error').textContent='Dashboard fetch failed: '+e.message}}
+update();setInterval(()=>{update().then(averageNote)},5000);
+</script></body></html>

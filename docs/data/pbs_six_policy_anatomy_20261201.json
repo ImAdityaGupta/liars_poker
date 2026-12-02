@@ -1,0 +1,635 @@
+{
+ "source": "upper.trace copy through update 2617",
+ "new_window": "updates 2263-2617",
+ "spikes": {
+  "peak_updates": [
+   300,
+   489,
+   677,
+   953,
+   1289,
+   1574,
+   1828,
+   2027,
+   2225,
+   2421
+  ],
+  "intervals": [
+   189,
+   188,
+   276,
+   336,
+   285,
+   254,
+   199,
+   198,
+   196
+  ],
+  "peak_high15_pct": [
+   18.845,
+   14.692,
+   10.199,
+   7.513,
+   5.954,
+   4.089,
+   3.207,
+   2.684,
+   2.463,
+   2.729
+  ],
+  "floor_high15_pct": [
+   18.284,
+   11.419,
+   8.103,
+   3.146,
+   1.36,
+   0.823,
+   0.54,
+   0.515,
+   0.382,
+   0.334
+  ]
+ },
+ "zoom": {
+  "peak_update": 2421,
+  "takeoff_growth_per_update": 1.539
+ },
+ "warning": {
+  "current_cycle_start": 2421,
+  "latest_update": 2617,
+  "current_envelope": [
+   3.779,
+   1.748,
+   0.167,
+   0.344,
+   0.11,
+   0.236,
+   0.314,
+   0.237,
+   0.372,
+   0.819,
+   0.8,
+   0.028,
+   0.251,
+   1.184,
+   1.265,
+   0.4,
+   1.356,
+   1.46,
+   1.388,
+   0.278,
+   2.426,
+   1.452,
+   0.96,
+   1.982
+  ]
+ },
+ "fingerprint": {
+  "events": [
+   953,
+   1289,
+   1574,
+   1828,
+   2027,
+   2225,
+   2421
+  ],
+  "extreme_change_pp": {
+   "High 1": 0.675,
+   "High 2": 0.707,
+   "High 3": 0.658,
+   "High 4": 0.614,
+   "High 5": 0.272,
+   "High 6": -0.454,
+   "Pair 1": 0.329,
+   "Pair 2": -0.152,
+   "Pair 3": -0.54,
+   "Pair 4": -0.944,
+   "Pair 5": -1.364,
+   "Pair 6": -1.436,
+   "Two pair": 1.293,
+   "Trips": 0.362,
+   "Full house": 0.0
+  }
+ },
+ "spike_shares": {
+  "No pair": {
+   "deals": 14.46,
+   "high15": 19.2,
+   "higher": 20.0
+  },
+  "One pair": {
+   "deals": 54.21,
+   "high15": 54.2,
+   "higher": 44.3
+  },
+  "Two pair": {
+   "deals": 20.33,
+   "high15": 16.5,
+   "higher": 20.5
+  },
+  "Trips": {
+   "deals": 9.03,
+   "high15": 8.8,
+   "higher": 11.9
+  },
+  "Full house": {
+   "deals": 1.69,
+   "high15": 1.2,
+   "higher": 3.2
+  },
+  "Quads": {
+   "deals": 0.28,
+   "high15": 0.0,
+   "higher": 0.1
+  }
+ },
+ "cycle": {
+  "min_reach_high15_before_spike_pct": [
+   18.284,
+   11.419,
+   8.103,
+   3.146,
+   1.36,
+   0.823,
+   0.54,
+   0.515,
+   0.382,
+   0.334
+  ]
+ },
+ "opening_pct": {
+  "High 1": 0.142,
+  "High 2": 0.205,
+  "High 3": 0.135,
+  "High 4": 0.16,
+  "High 5": 0.226,
+  "High 6": 8.555,
+  "Pair 1": 0.137,
+  "Pair 2": 2.278,
+  "Pair 3": 9.602,
+  "Pair 4": 17.71,
+  "Pair 5": 26.029,
+  "Pair 6": 34.672,
+  "Two pair..FH": 0.01,
+  "Quads": 0.141
+ },
+ "holding_pair_matrix_pct": [
+  [
+   0.09,
+   0.09,
+   0.19,
+   1.11,
+   24.46
+  ],
+  [
+   1.59,
+   1.64,
+   3.72,
+   18.27,
+   53.72
+  ],
+  [
+   6.33,
+   6.86,
+   18.74,
+   63.39,
+   32.37
+  ],
+  [
+   12.53,
+   11.78,
+   38.44,
+   87.43,
+   35.16
+  ],
+  [
+   20.85,
+   17.42,
+   54.73,
+   93.12,
+   20.0
+  ],
+  [
+   29.68,
+   24.59,
+   67.53,
+   98.68,
+   0.0
+  ]
+ ],
+ "high6_by_sixes_pct": [
+  8.83,
+  10.09,
+  4.49,
+  0.6,
+  0.0
+ ],
+ "lone_six": {
+  "pair6_no6": [
+   61.4,
+   56.5,
+   45.6,
+   31.6,
+   18.7
+  ],
+  "pair5_no6": [
+   12.5,
+   14.7,
+   16.9,
+   14.2,
+   61.2
+  ],
+  "pair6_one6": [
+   26.4,
+   27.5,
+   28.9,
+   26.2,
+   21.1
+  ],
+  "pair5_one6": [
+   32.2,
+   29.9,
+   24.0,
+   16.5,
+   53.4
+  ]
+ },
+ "reveal_expected_counts": {
+  "High 6": [
+   0.926,
+   0.944,
+   0.857,
+   0.8,
+   0.763,
+   0.711
+  ],
+  "Pair 2": [
+   0.777,
+   1.329,
+   0.74,
+   0.744,
+   0.721,
+   0.689
+  ],
+  "Pair 3": [
+   0.753,
+   0.765,
+   1.314,
+   0.725,
+   0.738,
+   0.704
+  ],
+  "Pair 4": [
+   0.797,
+   0.776,
+   0.741,
+   1.271,
+   0.713,
+   0.701
+  ],
+  "Pair 5": [
+   0.839,
+   0.82,
+   0.779,
+   0.719,
+   1.175,
+   0.668
+  ],
+  "Pair 6": [
+   0.845,
+   0.829,
+   0.79,
+   0.743,
+   0.691,
+   1.103
+  ]
+ },
+ "truth": {
+  "High 6": {
+   "own_cards": 62.4,
+   "all_cards": 90.3,
+   "when_called": null,
+   "call": 0.0
+  },
+  "Pair 2": {
+   "own_cards": 41.7,
+   "all_cards": 69.2,
+   "when_called": 57.2,
+   "call": 0.22
+  },
+  "Pair 3": {
+   "own_cards": 43.4,
+   "all_cards": 70.3,
+   "when_called": 57.2,
+   "call": 0.74
+  },
+  "Pair 4": {
+   "own_cards": 43.8,
+   "all_cards": 69.8,
+   "when_called": 57.4,
+   "call": 2.6
+  },
+  "Pair 5": {
+   "own_cards": 40.3,
+   "all_cards": 67.3,
+   "when_called": 53.8,
+   "call": 6.3
+  },
+  "Pair 6": {
+   "own_cards": 36.4,
+   "all_cards": 65.1,
+   "when_called": 50.1,
+   "call": 12.4
+  }
+ },
+ "response_by_holding": {
+  "High 6": {
+   "holds_0": {
+    "Call": 0.0,
+    "Pair 1\u20132": 7.18,
+    "Pair 3": 18.45,
+    "Pair 4": 23.95,
+    "Pair 5": 27.79,
+    "Pair 6": 22.44,
+    "Two pair or higher": 0.19
+   },
+   "holds_1": {
+    "Call": 0.0,
+    "Pair 1\u20132": 7.61,
+    "Pair 3": 18.97,
+    "Pair 4": 24.31,
+    "Pair 5": 29.19,
+    "Pair 6": 19.92,
+    "Two pair or higher": 0.01
+   },
+   "holds_2": {
+    "Call": 0.0,
+    "Pair 1\u20132": 5.09,
+    "Pair 3": 12.24,
+    "Pair 4": 14.23,
+    "Pair 5": 12.7,
+    "Pair 6": 55.74,
+    "Two pair or higher": 0.0
+   },
+   "holds_3": {
+    "Call": 0.0,
+    "Pair 1\u20132": 2.66,
+    "Pair 3": 4.13,
+    "Pair 4": 1.8,
+    "Pair 5": 0.21,
+    "Pair 6": 91.2,
+    "Two pair or higher": 0.0
+   }
+  },
+  "Pair 3": {
+   "holds_0": {
+    "Call": 1.69,
+    "Higher pair": 96.85,
+    "Two pair using the claimed rank": 1.04,
+    "Other two pair": 0.01,
+    "Trips": 0.05,
+    "Full house": 0.0,
+    "Quads": 0.36
+   },
+   "holds_1": {
+    "Call": 0.0,
+    "Higher pair": 98.65,
+    "Two pair using the claimed rank": 1.23,
+    "Other two pair": 0.0,
+    "Trips": 0.07,
+    "Full house": 0.0,
+    "Quads": 0.05
+   },
+   "holds_2": {
+    "Call": 0.0,
+    "Higher pair": 96.51,
+    "Two pair using the claimed rank": 3.45,
+    "Other two pair": 0.0,
+    "Trips": 0.04,
+    "Full house": 0.0,
+    "Quads": 0.0
+   },
+   "holds_3": {
+    "Call": 0.0,
+    "Higher pair": 91.0,
+    "Two pair using the claimed rank": 8.98,
+    "Other two pair": 0.0,
+    "Trips": 0.02,
+    "Full house": 0.0,
+    "Quads": 0.0
+   }
+  },
+  "Pair 4": {
+   "holds_0": {
+    "Call": 6.02,
+    "Higher pair": 80.15,
+    "Two pair using the claimed rank": 7.18,
+    "Other two pair": 4.23,
+    "Trips": 2.11,
+    "Full house": 0.0,
+    "Quads": 0.31
+   },
+   "holds_1": {
+    "Call": 0.0,
+    "Higher pair": 85.34,
+    "Two pair using the claimed rank": 8.5,
+    "Other two pair": 3.91,
+    "Trips": 2.21,
+    "Full house": 0.0,
+    "Quads": 0.03
+   },
+   "holds_2": {
+    "Call": 0.0,
+    "Higher pair": 72.95,
+    "Two pair using the claimed rank": 23.01,
+    "Other two pair": 2.24,
+    "Trips": 1.8,
+    "Full house": 0.0,
+    "Quads": 0.0
+   },
+   "holds_3": {
+    "Call": 0.0,
+    "Higher pair": 46.61,
+    "Two pair using the claimed rank": 41.52,
+    "Other two pair": 1.67,
+    "Trips": 10.21,
+    "Full house": 0.0,
+    "Quads": 0.0
+   }
+  },
+  "Pair 5": {
+   "holds_0": {
+    "Call": 15.07,
+    "Higher pair": 44.99,
+    "Two pair using the claimed rank": 14.97,
+    "Other two pair": 15.58,
+    "Trips": 9.1,
+    "Full house": 0.0,
+    "Quads": 0.29
+   },
+   "holds_1": {
+    "Call": 0.0,
+    "Higher pair": 54.86,
+    "Two pair using the claimed rank": 17.64,
+    "Other two pair": 16.97,
+    "Trips": 10.51,
+    "Full house": 0.0,
+    "Quads": 0.02
+   },
+   "holds_2": {
+    "Call": 0.0,
+    "Higher pair": 39.61,
+    "Two pair using the claimed rank": 46.07,
+    "Other two pair": 9.54,
+    "Trips": 4.78,
+    "Full house": 0.0,
+    "Quads": 0.0
+   },
+   "holds_3": {
+    "Call": 0.0,
+    "Higher pair": 19.63,
+    "Two pair using the claimed rank": 53.47,
+    "Other two pair": 5.75,
+    "Trips": 21.15,
+    "Full house": 0.0,
+    "Quads": 0.0
+   }
+  },
+  "Pair 6": {
+   "holds_0": {
+    "Call": 29.71,
+    "Higher pair": 0.0,
+    "Two pair using the claimed rank": 22.26,
+    "Other two pair": 36.5,
+    "Trips": 11.27,
+    "Full house": 0.0,
+    "Quads": 0.27
+   },
+   "holds_1": {
+    "Call": 0.75,
+    "Higher pair": 0.0,
+    "Two pair using the claimed rank": 30.66,
+    "Other two pair": 50.38,
+    "Trips": 18.22,
+    "Full house": 0.0,
+    "Quads": 0.0
+   },
+   "holds_2": {
+    "Call": 0.0,
+    "Higher pair": 0.0,
+    "Two pair using the claimed rank": 76.8,
+    "Other two pair": 19.77,
+    "Trips": 3.43,
+    "Full house": 0.0,
+    "Quads": 0.0
+   },
+   "holds_3": {
+    "Call": 0.0,
+    "Higher pair": 0.0,
+    "Two pair using the claimed rank": 65.01,
+    "Other two pair": 1.37,
+    "Trips": 33.62,
+    "Full house": 0.0,
+    "Quads": 0.0
+   }
+  }
+ },
+ "top_lines": [
+  {
+   "opening": "Pair 5",
+   "reply": "Pair 6",
+   "pct": 12.55
+  },
+  {
+   "opening": "Pair 4",
+   "reply": "Pair 6",
+   "pct": 7.409
+  },
+  {
+   "opening": "Pair 4",
+   "reply": "Pair 5",
+   "pct": 6.943
+  },
+  {
+   "opening": "Pair 6",
+   "reply": "Call",
+   "pct": 4.3
+  },
+  {
+   "opening": "Pair 3",
+   "reply": "Pair 6",
+   "pct": 3.36
+  },
+  {
+   "opening": "Pair 6",
+   "reply": "2P 6655",
+   "pct": 3.185
+  },
+  {
+   "opening": "Pair 3",
+   "reply": "Pair 5",
+   "pct": 3.129
+  },
+  {
+   "opening": "Pair 3",
+   "reply": "Pair 4",
+   "pct": 2.873
+  },
+  {
+   "opening": "Pair 6",
+   "reply": "2P 6644",
+   "pct": 2.816
+  },
+  {
+   "opening": "High 6",
+   "reply": "Pair 6",
+   "pct": 2.419
+  },
+  {
+   "opening": "Pair 6",
+   "reply": "2P 6633",
+   "pct": 2.348
+  },
+  {
+   "opening": "High 6",
+   "reply": "Pair 5",
+   "pct": 2.166
+  },
+  {
+   "opening": "Pair 6",
+   "reply": "2P 6622",
+   "pct": 1.94
+  },
+  {
+   "opening": "High 6",
+   "reply": "Pair 4",
+   "pct": 1.884
+  },
+  {
+   "opening": "Pair 5",
+   "reply": "2P 5544",
+   "pct": 1.721
+  },
+  {
+   "opening": "Pair 5",
+   "reply": "Call",
+   "pct": 1.639
+  },
+  {
+   "opening": "Pair 6",
+   "reply": "2P 5533",
+   "pct": 1.61
+  },
+  {
+   "opening": "Pair 6",
+   "reply": "2P 6611",
+   "pct": 1.541
+  }
+ ],
+ "top_lines_cover_pct": 63.83,
+ "stability": {
+  "tv_vs_old_pp": 3.62,
+  "tv_vs_current_pp": 0.62
+ }
+}

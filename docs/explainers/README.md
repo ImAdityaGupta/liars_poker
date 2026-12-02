@@ -6,6 +6,8 @@ Each entry gives the note's purpose and how current it is. Notes written before 
 
 ## Start here
 
+[Six-rank 5v5: the research journey](showdown_rank6_5v5_research_journey.md) — **29 November retrospective**, from hybrid CFR+ through belief search, analytic leaves, learned continuation games and larger trees; four graphs, current reference policies and limits of the evidence.
+
 [Inside the value network: inputs, swapping and CALL baselines](value_network_inputs_and_call_baseline.html): interactive seat/role mapping, all 2,092 input features, blocker-corrected immediate CALL values, future calling-range selection, residual output heads, and proposed better baselines. Works offline; examples are illustrative (9 November).
 
 [Four-ply openings, beliefs and CFR-AVG](four_ply_beliefs_and_cfr_avg.html): interactive P2 belief updates, streamed iterates, average-belief search, and the distinction between deeper search and extra query training. Includes the proposed next 5v5 run; works offline (9 November).
